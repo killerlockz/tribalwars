@@ -1,4 +1,4 @@
-import { Fragment, useMemo, useRef, useState } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import { WORLDMAP_SIZE, drawWorldMap, worldmapBias, loadSetting, saveSetting } from "../../lib/map";
 
 const FILTERS = [
@@ -16,6 +16,7 @@ export function WorldMap({ open, infos, onClose, onPick }) {
   const [place, setPlace] = useState(() => loadSetting("worldmap_pos", null));
   const rootRef = useRef(null);
   const drag = useRef(null);
+  useEffect(() => () => drag.current?.stop?.(), []);
 
   const own = useMemo(() => infos.filter((v) => v.owner !== 0), [infos]);
   const mine = useMemo(() => infos.filter((v) => v.owner === 1), [infos]);
@@ -30,7 +31,7 @@ export function WorldMap({ open, infos, onClose, onPick }) {
 
   const onPointerDown = (e) => {
     // jQuery UI draggable: everything but form controls (and the close link) starts a drag
-    if ((e.pointerType === "mouse" && e.button !== 0) || e.target.closest("input, a, label, select, textarea")) return;
+    if (drag.current || (e.pointerType === "mouse" && e.button !== 0) || e.target.closest("input, a, label, select, textarea")) return;
     const el = rootRef.current;
     const r = el.getBoundingClientRect();
     const op = el.offsetParent;
@@ -44,13 +45,18 @@ export function WorldMap({ open, infos, onClose, onPick }) {
       last = { left: Math.max(0, d.left + ev.clientX - d.mx), top: Math.max(60, d.top + ev.clientY - d.my) };
       setPlace(last);
     };
-    const up = () => {
+    const cleanup = () => {
       window.removeEventListener("pointermove", move, true);
       window.removeEventListener("pointerup", up, true);
       window.removeEventListener("pointercancel", up, true);
-      drag.current = null;
+      if (drag.current?.pointerId === e.pointerId) drag.current = null;
+    };
+    const up = (ev) => {
+      if (!drag.current || ev.pointerId !== drag.current.pointerId) return;
+      cleanup();
       if (last) saveSetting("worldmap_pos", last);
     };
+    drag.current.stop = cleanup;
     window.addEventListener("pointermove", move, true);
     window.addEventListener("pointerup", up, true);
     window.addEventListener("pointercancel", up, true);
