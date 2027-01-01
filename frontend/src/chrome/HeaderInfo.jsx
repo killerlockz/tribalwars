@@ -26,13 +26,13 @@ function GroupPopup({ village, rect, onSelect, onClose, onManage, groups }) {
         style={{ display: "block", width: 320, position: "fixed", top: (rect?.bottom ?? 60) + 1, left: Math.min(rect?.left ?? 0, window.innerWidth - 330) }}
       >
         <div id="group_popup_menu" className="popup_menu">
-          Village groups
+          Группы деревень
           <a id="closelink_group_popup" href="#" onClick={(e) => { e.preventDefault(); onClose(); }}>X</a>
         </div>
         <div id="group_popup_content" className="popup_content" style={{ height: 380, overflowY: "auto" }}>
           <form id="select_group_box" onSubmit={(e) => e.preventDefault()}>
             <p style={{ margin: "0 0 10px 0", fontWeight: "bold" }}>
-              Group:
+              Группа:
               <select
                 id="group_id"
                 name="group_id"
@@ -198,9 +198,9 @@ export function HeaderInfo({ village, go, now, fetchedAt, onSwitchVillage, onSel
                     <table className="box smallPadding" cellSpacing="0" ref={rawStyle("empty-cells:show;")}>
                       <tbody>
                         <tr ref={rawStyle("height:20px;")}>
-                          {resCell("wood", "wood", "Wood", village.wood, village.woodPerHour, "building:TIMBER_CAMP", true)}
-                          {resCell("stone", "stone", "Clay", village.clay, village.clayPerHour, "building:CLAY_PIT")}
-                          {resCell("iron", "iron", "Iron", village.iron, village.ironPerHour, "building:IRON_MINE")}
+                          {resCell("wood", "wood", "Дерево", village.wood, village.woodPerHour, "building:TIMBER_CAMP", true)}
+                          {resCell("stone", "stone", "Глина", village.clay, village.clayPerHour, "building:CLAY_PIT")}
+                          {resCell("iron", "iron", "Железо", village.iron, village.ironPerHour, "building:IRON_MINE")}
                           <td className="box-item icon-box">
                             <a href={hashOf("building:WAREHOUSE")} title="Вместимость склада" onClick={link("building:WAREHOUSE")}>
                               <span className="icon header ressources" />
