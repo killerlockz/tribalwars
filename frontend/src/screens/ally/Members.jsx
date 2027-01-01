@@ -159,9 +159,9 @@ export function Members({ state, run, go, onRights, setError }) {
                     {!editing ? (
                       <div className="show_toggle">
                         <select name="ally_action" value={action} onChange={(e) => setAction(e.target.value)}>
-                          <option value="">Choose Action...</option>
-                          <option value="rights">Rights and Titles</option>
-                          <option value="kick">Kick</option>
+                          <option value="">Выберите действие...</option>
+                          <option value="rights">Права и звания</option>
+                          <option value="kick">Исключить</option>
                         </select>{" "}
                         <input className="btn" type="submit" value="OK" />
                       </div>
