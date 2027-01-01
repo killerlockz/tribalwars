@@ -763,15 +763,15 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
         </tbody>
       </table>
       {/* Translations (read by the original's js) */}
-      <input id="newbieProt" defaultValue="The target is still under beginner protection. You may not attack before %s." type="hidden" />
+      <input id="newbieProt" defaultValue="Цель находится под защитой новичка. Вы не можете атаковать её до %s." type="hidden" />
       <input id="barbarianVillage" defaultValue="Деревня варваров" type="hidden" />
-      <input id="pointFormat" defaultValue="%s (%s points)" type="hidden" />
+      <input id="pointFormat" defaultValue="%s (%s очков)" type="hidden" />
       <input id="villageFormat" defaultValue="%name% (%x%|%y%) K%con%" type="hidden" />
       <input id="villageNotes" defaultValue="Заметки" type="hidden" />
       <input id="villageFavoriteAdded" defaultValue="Деревня добавлена в избранное." type="hidden" />
       <input id="villageFavoriteRemoved" defaultValue="Деревня удалена из избранного." type="hidden" />
       <input id="changesSaved" defaultValue="Изменения сохранены." type="hidden" />
-      <input id="confirmCenterDelete" defaultValue="Really delete the entry '%name%'?" type="hidden" />
+      <input id="confirmCenterDelete" defaultValue="Действительно удалить запись «%name%»?" type="hidden" />
       <input id="troopsSent" defaultValue="Войска отправлены." type="hidden" />
       {!fullscreen && popupEl}
       {notice && <Notice text={notice} error={noticeError} onDone={() => setNotice(null)} />}
