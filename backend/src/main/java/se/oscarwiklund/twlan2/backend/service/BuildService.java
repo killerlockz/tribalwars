@@ -53,12 +53,12 @@ public class BuildService {
         int targetLevel = currentLevel + (int) alreadyQueuedOfType + 1;
 
         if (targetLevel > type.maxLevel) {
-            throw new BuildException(type.displayName() + " уже достигло максимального уровня (" + type.maxLevel + ")");
+            throw new BuildException("Достигнут максимальный уровень здания «" + type.displayName() + "» (" + type.maxLevel + ").");
         }
 
         for (var req : type.requirements().entrySet()) {
             if (villageService.levelOf(village, req.getKey()) < req.getValue()) {
-                throw new BuildException(type.displayName() + " требует здание «" + req.getKey().displayName() + "» уровня " + req.getValue());
+                throw new BuildException("Для строительства «" + type.displayName() + "» требуется здание «" + req.getKey().displayName() + "» уровня " + req.getValue() + ".");
             }
         }
 
