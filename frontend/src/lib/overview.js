@@ -155,17 +155,9 @@ export function isNight(d = new Date()) {
 // Default widget layout of the original (`$order`): the widgets that render nothing are not part of the page.
 export const DEFAULT_ORDER = {
   leftcolumn: ["summary", "outgoingUnits", "incomingUnits"],
-  rightcolumn: ["newbie", "prod", "units", "loyalty", "flags", "buildqueue", "groups", "notes"],
+  rightcolumn: ["newbie", "prod", "units", "loyalty", "belief", "flags", "buildqueue", "groups", "notes"],
 };
 
-// Drop the removed faith widget from layouts saved by older versions.
-export function normalizeWidgetOrder(order) {
-  const source = order && typeof order === "object" ? order : DEFAULT_ORDER;
-  return {
-    leftcolumn: (Array.isArray(source.leftcolumn) ? source.leftcolumn : DEFAULT_ORDER.leftcolumn).filter((id) => id !== "belief"),
-    rightcolumn: (Array.isArray(source.rightcolumn) ? source.rightcolumn : DEFAULT_ORDER.rightcolumn).filter((id) => id !== "belief"),
-  };
-}
 
 export const WIDGET_TITLES = {
   summary: "Здания",
@@ -175,6 +167,7 @@ export const WIDGET_TITLES = {
   prod: "Производство",
   units: "Войска",
   loyalty: "Лояльность",
+  belief: "Вера",
   flags: "Флаги",
   buildqueue: "Очередь строительства",
   groups: "Группы",
