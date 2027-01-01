@@ -86,7 +86,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
   return (
     <>
       <noscript>
-        <p>Please enable JavaScript before using this website</p>
+        <p>Пожалуйста, включите JavaScript, чтобы пользоваться сайтом.</p>
       </noscript>
       <div className={"tw2-page" + (spin ? " spin" : "")}>
         <div className="tw2-topbar">
