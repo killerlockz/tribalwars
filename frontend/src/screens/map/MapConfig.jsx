@@ -226,7 +226,7 @@ export function MapConfig({
                 <input type="text" size={5} value={cy} onChange={(e) => setCy(e.target.value)} className="centercoord" id="mapy" name="y" />
               </td>
               <td>
-                <input type="submit" value="OK" />
+                <input type="submit" value="ОК" />
               </td>
               <td width="18" style={{ display: "none" }}>
                 <img className="map-slider centercoords_toggler" src="graphic/icons/slide_down.png" />
