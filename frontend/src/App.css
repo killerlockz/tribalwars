@@ -124,3 +124,74 @@
   #main_layout input, #main_layout select, #main_layout textarea, #main_layout button { max-width: 100%; }
   #main_layout a, #main_layout button { touch-action: manipulation; }
 }
+
+
+/* Mobile refinements for custom panels; original village/map artwork keeps its native dimensions. */
+@media (max-width: 600px) {
+  .inv-layout {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .inv-grid {
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .inv-slot {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+  }
+  .inv-slot img,
+  .daily-chest img {
+    max-width: 100%;
+    height: auto;
+  }
+  .inv-detail {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .daily-grid {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .daily-chest {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+  }
+  .daily-chest > img {
+    width: 72%;
+  }
+  .daily-tip {
+    left: 0;
+    width: min(280px, 90vw);
+  }
+  .map-grid {
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* Native game tables have desktop minimum widths; allow deliberate horizontal touch scrolling. */
+@media (max-width: 899px) {
+  body {
+    overscroll-behavior-x: contain;
+  }
+  #content_value {
+    -webkit-overflow-scrolling: touch;
+  }
+  #main_layout {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  #topContainer,
+  #topTable {
+    -webkit-overflow-scrolling: touch;
+  }
+}
