@@ -168,13 +168,13 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
       </Card>
       {confirmingCompact ? (
         <ConfirmDialog
-          title={`Compact "${world.name}"?`}
+          title={`Уплотнить карту мира «${world.name}»?`}
           confirmLabel="Уплотнить карту"
           busy={compacting}
           onCancel={() => setConfirmingCompact(false)}
           onConfirm={compact}
         >
-          <p>All {plural(world.villages, "village")} get new coordinates, including any player's home village. Marches on their way keep their arrival times, so travel distances may no longer match.</p>
+          <p>Все деревни ({plural(world.villages, "village")}), включая домашние деревни игроков, получат новые координаты. Время прибытия уже отправленных войск не изменится, поэтому расстояния могут перестать соответствовать времени в пути.</p>
         </ConfirmDialog>
       ) : null}
       {confirming ? (
@@ -207,8 +207,8 @@ export function WorldPlayers({ world, go }) {
     <>
       <PageHead
         title="Игроки"
-        sub={`${plural(data.length, "player")} in ${world.name}.`}
-        actions={<NavLink go={go} to={`w/${world.id}/players/npcs`} className="btn primary"><Icon name="plus" /> NPC players</NavLink>}
+        sub={`${plural(data.length, "player")} в мире ${world.name}.`}
+        actions={<NavLink go={go} to={`w/${world.id}/players/npcs`} className="btn primary"><Icon name="plus" /> Игроки NPC</NavLink>}
       />
       <Card flush>
         {data.length ? (
@@ -234,8 +234,8 @@ export function WorldPlayers({ world, go }) {
                   <td className="num">{fmtInt(p.points)}</td>
                   <td className="num">{fmtInt(p.villages)}</td>
                   <td className="acts">
-                    <NavLink go={go} to={`w/${world.id}/players/${p.accountId}`} className="btn sm"><Icon name="db" size={14} /> Data</NavLink>{" "}
-                    <NavLink go={go} to={`w/${world.id}/players/delete/${p.accountId}`} className="btn sm danger-ghost"><Icon name="trash" size={14} /> Remove</NavLink>
+                    <NavLink go={go} to={`w/${world.id}/players/${p.accountId}`} className="btn sm"><Icon name="db" size={14} /> Данные</NavLink>{" "}
+                    <NavLink go={go} to={`w/${world.id}/players/delete/${p.accountId}`} className="btn sm danger-ghost"><Icon name="trash" size={14} /> Удалить</NavLink>
                   </td>
                 </tr>
               ))}
@@ -307,15 +307,15 @@ export function DeletePlayer({ world, accountId, go }) {
     return (
       <>
         <PageHead title="Удалить игрока" back={backLink} />
-        <Notice tone="warn">This player is not in {world.name} (any more).</Notice>
+        <Notice tone="warn">Этого игрока больше нет в мире {world.name}.</Notice>
       </>
     );
   }
   return (
     <form onSubmit={ask} className="narrow">
-      <PageHead title={`Remove ${player.name}`} sub={`Takes ${player.name} out of ${world.name}. The account itself is kept.`} back={backLink} />
+      <PageHead title={`Удалить игрока ${player.name}`} sub={`Игрок ${player.name} будет удалён из мира ${world.name}. Его учётная запись сохранится.`} back={backLink} />
       {problem ? <ErrorNote>{problem}</ErrorNote> : null}
-      <Card title="Что сделать с его деревнями?" sub={`${plural(player.villages, "village")}, ${fmtInt(player.points)} points`}>
+      <Card title="Что сделать с его деревнями?" sub={`${plural(player.villages, "village")}, ${fmtInt(player.points)} очков`}>
         <div className="choices">
           {HANDLING.map(([value, title, text]) => (
             <label key={value} className={"choice" + (handle === value ? " on" : "")}>
@@ -352,7 +352,7 @@ export function DeletePlayer({ world, accountId, go }) {
   );
 }
 
-// ---- NPC players -----------------------------------------------------------------------------------------------
+// ---- Игроки NPC -----------------------------------------------------------------------------------------------
 export function CreateNpcs({ world, go }) {
   const toast = useToast();
   const [count, setCount] = useState(3);
@@ -414,11 +414,11 @@ export function CreateNpcs({ world, go }) {
           <DualRange lo={lo} hi={hi} onChange={(a, b) => { setLo(a); setHi(b); }} />
         </Field>
         <div className="formbar inline">
-          <Btn type="submit" variant="primary" icon="plus" busy={busy}>Create {plural(count, "NPC player")}</Btn>
+          <Btn type="submit" variant="primary" icon="plus" busy={busy}>Создать: {plural(count, "NPC player")}</Btn>
         </div>
       </Card>
       {created.length ? (
-        <Card title={`Created ${plural(created.length, "player")}`} flush>
+        <Card title={`Создано: ${plural(created.length, "player")}`} flush>
           <table className="tbl">
             <thead>
               <tr><th>Имя</th><th>Деревня</th></tr>
@@ -427,7 +427,7 @@ export function CreateNpcs({ world, go }) {
               {created.map((c) => (
                 <tr key={c.accountId}>
                   <td><strong>{c.name}</strong><Chip tone="npc">NPC</Chip></td>
-                  <td><NavLink go={go} to={`w/${world.id}/villages/edit/${c.villageId}`}>Village {c.villageId}</NavLink></td>
+                  <td><NavLink go={go} to={`w/${world.id}/villages/edit/${c.villageId}`}>Деревня №{c.villageId}</NavLink></td>
                 </tr>
               ))}
             </tbody>
@@ -488,8 +488,8 @@ export function WorldVillages({ world, go }) {
     <>
       <PageHead
         title="Деревни"
-        sub={`${plural(data.length, "village")} in ${world.name}.`}
-        actions={<NavLink go={go} to={`w/${world.id}/villages/create`} className="btn primary"><Icon name="plus" /> Create villages</NavLink>}
+        sub={`${plural(data.length, "village")} в мире ${world.name}.`}
+        actions={<NavLink go={go} to={`w/${world.id}/villages/create`} className="btn primary"><Icon name="plus" />Создать деревни</NavLink>}
       />
       <Card flush>
         <div className="toolbar">
