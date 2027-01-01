@@ -7,8 +7,8 @@ import { hashOf } from "../lib/nav";
 
 const RANGES = [
   ["hour", "Последний час"],
-  ["day", "Last 24 hours"],
-  ["week", "Last 7 days"],
+  ["day", "Последние 24 часа"],
+  ["week", "Последние 7 дней"],
   ["all", "Весь мир"],
 ];
 const fmt = (n) => Number(n).toLocaleString("de-DE");
