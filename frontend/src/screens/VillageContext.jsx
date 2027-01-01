@@ -30,10 +30,10 @@ export function VillageContext({ village, currentId, go }) {
       // a click on this arrow toggles in open(); anywhere else but the ring closes it
       if (e.type === "keydown" ? e.key === "Escape" : !e.target.closest?.(".village_ctx") && !arrow.current?.contains(e.target)) setAt(null);
     };
-    document.addEventListener("mousedown", close);
+    document.addEventListener("pointerdown", close);
     document.addEventListener("keydown", close);
     return () => {
-      document.removeEventListener("mousedown", close);
+      document.removeEventListener("pointerdown", close);
       document.removeEventListener("keydown", close);
     };
   }, [at]);
@@ -49,11 +49,11 @@ export function VillageContext({ village, currentId, go }) {
   const fav = at && village?.id ? isFavorite(village.id) : false;
   const own = village?.id === currentId;
   const buttons = [
-    ["ctx_info", "Village information", (e) => navigateTo(e, "info_village:" + village.id, go)],
-    !own && ["ctx_place", "Send troops", (e) => navigateTo(e, "place:" + village.id, go)],
-    !own && ["ctx_market", "Send resources", (e) => navigateTo(e, "market:" + village.id, go)],
-    village?.x != null && ["ctx_map", "Centre the map on this village", (e) => navigateTo(e, `map:${village.x},${village.y}`, go)],
-    [fav ? "ctx_unfav" : "ctx_fav", fav ? "Remove from favourites" : "Add to favourites", (e) => {
+    ["ctx_info", "Информация о деревне", (e) => navigateTo(e, "info_village:" + village.id, go)],
+    !own && ["ctx_place", "Отправить войска", (e) => navigateTo(e, "place:" + village.id, go)],
+    !own && ["ctx_market", "Отправить ресурсы", (e) => navigateTo(e, "market:" + village.id, go)],
+    village?.x != null && ["ctx_map", "Переместить карту к этой деревне", (e) => navigateTo(e, `map:${village.x},${village.y}`, go)],
+    [fav ? "ctx_unfav" : "ctx_fav", fav ? "Убрать из избранного" : "Добавить в избранное", (e) => {
       e.preventDefault();
       toggleFavorite(village.id);
     }],
@@ -61,7 +61,7 @@ export function VillageContext({ village, currentId, go }) {
 
   return (
     <>
-      <a className="ctx" href="#" title="Ещё" ref={arrow} onClick={open} />
+      <a className="ctx" href="#" title="Ещё" aria-label="Действия с деревней" ref={arrow} onClick={open} />
       {at &&
         createPortal(
           buttons.map(([id, title, act], i) => (
