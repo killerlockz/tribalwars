@@ -10,6 +10,7 @@ import se.oscarwiklund.twlan2.backend.service.GameLock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -22,6 +23,7 @@ import java.util.stream.Collectors;
 
 // One-time localization of generated NPC village names. Player-chosen names are never changed;
 // old "<player>'s village" names and abandoned camps are replaced with the Russian default.
+@Order(3)
 @Component
 public class NpcVillageRussianNameMigration implements CommandLineRunner {
 
