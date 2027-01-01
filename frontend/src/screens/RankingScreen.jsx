@@ -171,7 +171,7 @@ function ContinentForm({ continents, value, onChange }) {
         <tr>
           <td style={{ paddingRight: 10 }}>
             <form action="#" method="get" onSubmit={(e) => e.preventDefault()}>
-              Continent:{" "}
+              Континент:{" "}
               <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
                 {continents.map((c) => <option key={c} value={c}>{continentName(c)}</option>)}
               </select>
@@ -229,11 +229,11 @@ function PlayerRanking({ mode, village, go }) {
             <th width="60">Место</th>
             <th width="180">Игрок</th>
             <th width="100">Племя</th>
-            {kills ? <th>Opponents defeated</th> : (
+            {kills ? <th>Уничтожено противников</th> : (
               <>
                 <th width="60">Очки</th>
-                <th>Villages</th>
-                <th>Points per village</th>
+                <th>Деревни</th>
+                <th>Очков на деревню</th>
               </>
             )}
           </tr>
@@ -298,7 +298,7 @@ function AllyRanking({ mode, village, go }) {
           <tr>
             <th width="60">Место</th>
             <th width="60">Название племени</th>
-            {kills ? <th>Opponents defeated</th> : (
+            {kills ? <th>Уничтожено противников</th> : (
               <>
                 <th width="60">Всего очков</th>
                 <th width="100">Участники</th>
@@ -359,8 +359,8 @@ function AwardsRanking({ go }) {
         <tbody>
           <tr>
             <th width="60">Место</th>
-            <th>name</th>
-            <th>Achievements</th>
+            <th>Игрок</th>
+            <th>Достижения</th>
             <th>Levels</th>
           </tr>
           {(rows ?? []).map((p, i) => (
@@ -384,7 +384,7 @@ export function RankingScreen({ village, mode, go }) {
   const current = RANKING_MODES.some(([m]) => m === mode) ? mode : "player";
   return (
     <>
-      <h2>Ranking</h2>
+      <h2>Рейтинг</h2>
       <table width="100%">
         <tbody>
           <tr>
