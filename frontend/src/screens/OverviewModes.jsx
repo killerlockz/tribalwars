@@ -117,7 +117,7 @@ export function ProductionView({ rows, open }) {
             <td className="nowrap">
               {v.buildQueue.map((q, j) => {
                 const id = ORDER.find((b) => B[b].type === q.type);
-                const what = `${B[id]?.name ?? q.type} ${q.demolish ? "снесено до уровня" : "до уровня"} level ${q.targetLevel}`;
+                const what = `${B[id]?.name ?? q.type} ${q.demolish ? "снесено до уровня" : "до уровня"} ${q.targetLevel}`;
                 return (
                   <a key={j} href={villageHref(v.id, "building:HEADQUARTERS")} onClick={open(v.id, "building:HEADQUARTERS")} title={`${what}, ${fmtOnTime(q.completesAt)}`}>
                     <img src={`/graphic/buildings/${id}.png`} alt={what} /> {q.targetLevel}{" "}
