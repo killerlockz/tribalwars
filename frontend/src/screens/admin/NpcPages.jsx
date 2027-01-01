@@ -11,9 +11,9 @@ const DIFFICULTY_TEXT = {
   hard: "Фармят варварские деревни, отвечают на нападения, просят помощи у соплеменников, захватывают деревни NPC и игроков (кроме последней деревни игрока).",
   brutal: "Действуют быстро и точно, отправляют скоординированные волны атак и могут захватить последнюю деревню игрока.",
 };
-const KIND_TONE = { CONQUEST: "bad", BATTLE: "neutral", RAID: "npc", SCOUT: "neutral", NOBLE: "admin", DODGE: "neutral", SUPPORT: "neutral", TRADE: "neutral", MARKET: "neutral", ALARM: "bad", WAR: "bad", SAVING: "neutral" };
+const KIND_LABEL = { CONQUEST: "Захват", BATTLE: "Сражение", RAID: "Набег", SCOUT: "Разведка", NOBLE: "Атака дворянином", DODGE: "Уклонение", SUPPORT: "Поддержка", TRADE: "Торговля", MARKET: "Рынок", ALARM: "Тревога", WAR: "Война", SAVING: "Накопление ресурсов" };\nconst DIFFICULTY_LABEL = { off: "Отключена", passive: "Пассивная", normal: "Обычная", hard: "Сложная", brutal: "Безжалостная" };\nconst KIND_TONE = { CONQUEST: "bad", BATTLE: "neutral", RAID: "npc", SCOUT: "neutral", NOBLE: "admin", DODGE: "neutral", SUPPORT: "neutral", TRADE: "neutral", MARKET: "neutral", ALARM: "bad", WAR: "bad", SAVING: "neutral" };
 
-/* The ИИ неигровых персонажей of a world: difficulty, who plays which archetype (editable) and what they have been doing. */
+/* ИИ неигровых персонажей мира: сложность, архетипы NPC и журнал действий. */
 export function NpcAi({ world, go }) {
   const toast = useToast();
   const npcs = useLoad(() => A.worldNpcs(world.id), [world.id]);
@@ -53,7 +53,7 @@ export function NpcAi({ world, go }) {
   return (
     <>
       <PageHead title="ИИ неигровых персонажей" sub={`Поведение NPC-игроков мира ${world.name} и история их действий.`} />
-      <Card title={`Сложность: ${difficulty}`} sub={DIFFICULTY_TEXT[difficulty]}
+      <Card title={`Сложность: ${DIFFICULTY_LABEL[difficulty] ?? difficulty}`} sub={DIFFICULTY_TEXT[difficulty]}
         actions={<NavLink go={go} to={"w/" + world.id}>Изменить в настройках мира</NavLink>}>
         <p className="dim">Сложность и правила захвата задаются в настройках мира (раздел «NPC»). У каждого NPC есть архетип (роль) и уровень навыка, влияющий на сложность.</p>
       </Card>
@@ -113,7 +113,7 @@ export function NpcAi({ world, go }) {
                 <tr key={e.id}>
                   <td className="dim nowrap">{fmtDate(e.at)}</td>
                   <td>{e.npc}</td>
-                  <td><Chip tone={KIND_TONE[e.kind] ?? "neutral"}>{e.kind}</Chip></td>
+                  <td><Chip tone={KIND_TONE[e.kind] ?? "neutral"}>{KIND_LABEL[e.kind] ?? e.kind}</Chip></td>
                   <td>{e.message}</td>
                 </tr>
               ))}
