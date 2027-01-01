@@ -73,15 +73,15 @@ public class TrainService {
             nobleService.checkCanEducate(village, count);
         } else {
             if (buildingLevel < 1) {
-                throw new TrainException("Для найма требуется здание «" + building.displayName() + "» для обучения «" + type.displayName());
+                throw new TrainException("Для найма «" + type.displayName() + "» требуется здание «" + building.displayName() + "»);
             }
             for (var req : type.requirements().entrySet()) {
                 if (villageService.levelOf(village, req.getKey()) < req.getValue()) {
-                    throw new TrainException(type.displayName() + " requires " + req.getKey().displayName() + " level " + req.getValue());
+                    throw new TrainException(type.displayName() + " требует здание «" + req.getKey().displayName() + "» уровня " + req.getValue());
                 }
             }
             if (!research.isResearched(village, type)) {
-                throw new TrainException(type.displayName() + " has not been researched in the Smithy yet");
+                throw new TrainException(type.displayName() + " ещё не исследован в Кузнице");
             }
         }
 
@@ -95,7 +95,7 @@ public class TrainService {
         int popNeeded = type.popCost * count;
         int freePop = villageService.populationCapacity(village) - villageService.populationUsed(village);
         if (popNeeded > freePop) {
-            throw new TrainException("Недостаточно свободного населения (требуется " + popNeeded + ", have " + freePop + ")");
+            throw new TrainException("Недостаточно свободного населения (требуется " + popNeeded + ", доступно " + freePop + ")");
         }
 
         village.setWood(village.getWood() - wood);
@@ -143,12 +143,12 @@ public class TrainService {
             throw new TrainException("Количество должно быть больше нуля");
         }
         if (type == UnitType.PALADIN || type == UnitType.SNOB) {
-            throw new TrainException(type.displayName() + " cannot be decommissioned");
+            throw new TrainException(type.displayName() + " нельзя расформировать");
         }
         BuildingType building = type.recruitBuilding;
         int buildingLevel = villageService.levelOf(village, building);
         if (buildingLevel < 1) {
-            throw new TrainException("Для найма требуется здание «" + building.displayName());
+            throw new TrainException("Для расформирования войск требуется здание «" + building.displayName() + "»);
         }
 
         int atHome = unitStockRepository.findByVillageAndType(village, type).map(UnitStock::getCount).orElse(0);
@@ -157,7 +157,7 @@ public class TrainService {
                 .mapToInt(q -> q.getTotalCount() - q.getProducedCount())
                 .sum();
         if (count > atHome - alreadyQueued) {
-            throw new TrainException("Not enough " + type.displayName() + " в деревне для расформирования");
+            throw new TrainException("Недостаточно войск типа «" + type.displayName() + " в деревне для расформирования");
         }
 
         double speedFactor = recruitFactor(buildingLevel) * BonusType.recruitTimeFactor(village, building);
