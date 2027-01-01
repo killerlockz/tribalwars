@@ -25,7 +25,7 @@ class BackupRestoreTest {
         Path backup = backupDir.resolve("twlan-20270101-120000.zip");
 
         try (var c = DriverManager.getConnection("jdbc:h2:file:" + sourceBase, "sa", "")) {
-            c.createStatement().execute("CREATE TABLE game_state (value INT)");
+            c.createStatement().execute("CREATE TABLE game_state (state_value INT)");
             c.createStatement().execute("INSERT INTO game_state VALUES (42)");
             c.createStatement().execute("BACKUP TO '" + backup.toAbsolutePath().toString().replace("'", "''") + "'");
         }
@@ -33,7 +33,7 @@ class BackupRestoreTest {
         Path targetBase = tmp.resolve("target/twlan2");
         Files.createDirectories(targetBase.getParent());
         try (var c = DriverManager.getConnection("jdbc:h2:file:" + targetBase, "sa", "")) {
-            c.createStatement().execute("CREATE TABLE game_state (value INT)");
+            c.createStatement().execute("CREATE TABLE game_state (state_value INT)");
             c.createStatement().execute("INSERT INTO game_state VALUES (7)");
         }
 
@@ -47,7 +47,7 @@ class BackupRestoreTest {
         BackupService.applyPendingRestore(env);
 
         try (var c = DriverManager.getConnection("jdbc:h2:file:" + targetBase, "sa", "");
-             var rs = c.createStatement().executeQuery("SELECT value FROM game_state")) {
+             var rs = c.createStatement().executeQuery("SELECT state_value FROM game_state")) {
             rs.next();
             assertEquals(42, rs.getInt(1));
         }
@@ -66,7 +66,7 @@ class BackupRestoreTest {
         Path targetBase = tmp.resolve("target/twlan2");
         Files.createDirectories(targetBase.getParent());
         try (var c = DriverManager.getConnection("jdbc:h2:file:" + targetBase, "sa", "")) {
-            c.createStatement().execute("CREATE TABLE game_state (value INT)");
+            c.createStatement().execute("CREATE TABLE game_state (state_value INT)");
             c.createStatement().execute("INSERT INTO game_state VALUES (7)");
         }
 
@@ -80,7 +80,7 @@ class BackupRestoreTest {
         BackupService.applyPendingRestore(env);
 
         try (var c = DriverManager.getConnection("jdbc:h2:file:" + targetBase, "sa", "");
-             var rs = c.createStatement().executeQuery("SELECT value FROM game_state")) {
+             var rs = c.createStatement().executeQuery("SELECT state_value FROM game_state")) {
             rs.next();
             assertEquals(7, rs.getInt(1));
         }
