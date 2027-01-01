@@ -91,5 +91,12 @@ class ScoutReportTest {
         assertTrue(report.getDetail().keySet().stream().anyMatch(k -> k.startsWith("spy_building:")));
         assertEquals(12, report.getDetail().get("spy_home:SPEAR"));
         assertEquals(5, report.getDetail().get("spy_away:AXE"));
+
+        Movement returning = movements.findAll().stream()
+                .filter(m -> m.getType() == MovementType.RETURN)
+                .filter(m -> m.getOriginVillage().getId().equals(target.getId()))
+                .filter(m -> m.getTargetVillage().getId().equals(origin.getId()))
+                .findFirst().orElseThrow(() -> new AssertionError("Surviving scouts must return home"));
+        assertEquals(4, returning.getUnits().get(UnitType.SCOUT));
     }
 }
