@@ -33,7 +33,7 @@ public class TribeController {
 
     private Account me() {
         Account a = AccountContext.get();
-        if (a == null) throw new AuthService.AuthException("Please log in.");
+        if (a == null) throw new AuthService.AuthException("Войдите в игру.");
         return a;
     }
 
@@ -180,12 +180,12 @@ public class TribeController {
     public State uploadLogo(@RequestParam("image") MultipartFile image) {
         var actor = me();
         if (image.isEmpty() || image.getSize() > TribeLogoImages.MAX_BYTES) {
-            throw new IllegalArgumentException("Choose an image no larger than 256 KiB.");
+            throw new IllegalArgumentException("Выберите изображение размером не более 256 КиБ.");
         }
         try {
             tribes.updateLogo(actor, gameFacade.currentWorld(), image.getBytes());
         } catch (IOException ex) {
-            throw new IllegalArgumentException("The uploaded image could not be read.");
+            throw new IllegalArgumentException("Не удалось прочитать загруженное изображение.");
         }
         return state();
     }
