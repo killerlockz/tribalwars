@@ -552,7 +552,7 @@ export default function App() {
               <hr className="oldStyleOnly" />
               {village?.worldVictory && (
                 <div className="victory-banner">
-                  {VICTORY_LABELS[village.worldVictory.type] ?? "Этот мир"} has been won by {village.worldVictory.wonTribeName ?? "племя"}.
+                  {VICTORY_LABELS[village.worldVictory.type] ?? "Этот мир"} одержало победу в этом мире. {village.worldVictory.wonTribeName ?? "племя"}.
                   <span className="victory-sub">Мир закрыт, дальнейшие действия невозможны.</span>
                 </div>
               )}
@@ -596,7 +596,7 @@ export default function App() {
               <p className="server_info">
                 {`загрузка: ${genTime} мс `}
                 <b>|</b>
-                {" Server time: "}
+                {" Время мира: "}
                 <span id="serverTime">{fmtClock(nowDate)}</span>
                 {" - "}
                 <span id="serverDate">{fmtDate(nowDate)}</span>
