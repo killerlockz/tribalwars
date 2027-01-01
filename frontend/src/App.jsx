@@ -336,7 +336,7 @@ export default function App() {
   });
   const handleMintCoin = wrap(async (count = 1, villageId = null) => {
     await api.mintCoin(count, villageId);
-    showInfo(count === 1 ? "Золотая монета отчеканена." : `${count} gold coins minted.`);
+    showInfo(count === 1 ? "Золотая монета отчеканена." : `Отчеканено золотых монет: ${count}.`);
   });
   const handleRename = wrap((name) => api.renameVillage(name));
   const handleAttack = wrap((targetId, units, catapultTarget, label) => api.attack(targetId, units, catapultTarget, label));
@@ -392,7 +392,7 @@ export default function App() {
   }, [village, screen, seenReport, newestReport, seenKey, seenLoaded, worldId]);
 
   useEffect(() => {
-    if (village) document.title = `${village.name} (${village.x}|${village.y}) - Tribal Wars Lan - ${village.worldName ?? "World 1"}`;
+    if (village) document.title = `${village.name} (${village.x}|${village.y}) - Войны племён — локальная версия - ${village.worldName ?? "Мир 1"}`;
   }, [village]);
 
   // UI.InfoMessage / UI.ErrorMessage of the original: a box that hides itself after ~2s
@@ -437,7 +437,7 @@ export default function App() {
     return () => document.removeEventListener("keydown", onKey);
   });
 
-  if (!authChecked) return <div style={{ padding: 20 }}>{error ? `Error: ${error}` : "Loading…"}</div>;
+  if (!authChecked) return <div style={{ padding: 20 }}>{error ? `Ошибка: ${error}` : "Загрузка…"}</div>;
 
   // the admin panel is its own full page (hash "#admin..."), only for admin accounts
   if (account?.admin && screen.split(":")[0].split("/")[0] === "admin") {
@@ -462,7 +462,7 @@ export default function App() {
   }
 
   if (!village) {
-    return <div style={{ padding: 20 }}>{error ? `Error: ${error}` : "Loading…"}</div>;
+    return <div style={{ padding: 20 }}>{error ? `Ошибка: ${error}` : "Загрузка…"}</div>;
   }
 
   if (village.playerName) setPlayerName(village.playerName);
@@ -594,7 +594,7 @@ export default function App() {
                 </tbody>
               </table>
               <p className="server_info">
-                {`generated in ${genTime} ms `}
+                {`загрузка: ${genTime} мс `}
                 <b>|</b>
                 {" Server time: "}
                 <span id="serverTime">{fmtClock(nowDate)}</span>
@@ -626,7 +626,7 @@ export default function App() {
         <div id="footer_logo" />
         <div id="linkContainer">
           <div id="footer_left">
-            <a href="#" onClick={(e) => e.preventDefault()}>Tribal Wars Lan</a>
+            <a href="#" onClick={(e) => e.preventDefault()}>Войны племён</a>
             {"\u00a0-\u00a0"}
             <a href={ISSUES_URL} target="_blank" rel="noreferrer">Поддержка</a>
             {"\u00a0-\u00a0"}
