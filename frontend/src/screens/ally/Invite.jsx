@@ -16,11 +16,11 @@ export function Invite({ state, run, go }) {
                   <table width="400" className="vis">
                     <tbody>
                       <tr>
-                        <th colSpan="4">Applications</th>
+                        <th colSpan="4">Заявки</th>
                       </tr>
                       {state.applications.length === 0 && (
                         <tr>
-                          <td colSpan="4">No open applications.</td>
+                          <td colSpan="4">Нет активных заявок.</td>
                         </tr>
                       )}
                       {state.applications.map((a) => {
@@ -29,11 +29,11 @@ export function Invite({ state, run, go }) {
                           <Fragment key={a.id}>
                             <tr>
                               <td><PlayerLink name={a.player} go={go} /></td>
-                              <td>{thousands(a.points)} points</td>
+                              <td>{thousands(a.points)} очков</td>
                               <td>{day} {time}</td>
                               <td>
-                                <a className="btn" href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeAcceptApplication(a.id)); }}>Accept</a>{" "}
-                                <a className="btn" href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeRejectApplication(a.id)); }}>Reject</a>
+                                <a className="btn" href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeAcceptApplication(a.id)); }}>Принять</a>{" "}
+                                <a className="btn" href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeRejectApplication(a.id)); }}>Отклонить</a>
                               </td>
                             </tr>
                             {a.text && (
@@ -52,7 +52,7 @@ export function Invite({ state, run, go }) {
               <table width="400" className="vis">
                 <tbody>
                   <tr>
-                    <th colSpan="3">Invitations</th>
+                    <th colSpan="3">Приглашения</th>
                   </tr>
                   {state.invitations.map((i) => {
                     const [day, time] = eventDate(i.at);
@@ -61,7 +61,7 @@ export function Invite({ state, run, go }) {
                         <td><PlayerLink name={i.player} go={go} /></td>
                         <td>{day} {time}</td>
                         <td>
-                          <a className="btn" href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeWithdraw(i.playerId)); }}>Withdraw</a>
+                          <a className="btn" href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeWithdraw(i.playerId)); }}>Отозвать</a>
                         </td>
                       </tr>
                     );
@@ -73,10 +73,10 @@ export function Invite({ state, run, go }) {
                 <table width="400" className="vis">
                   <tbody>
                     <tr>
-                      <th colSpan="3">Invite</th>
+                      <th colSpan="3">Пригласить игрока</th>
                     </tr>
                     <tr>
-                      <td>Name:</td>
+                      <td>Имя игрока:</td>
                       <td><input type="text" value={name} name="name" className="input-text" onChange={(e) => setName(e.target.value)} /></td>
                       <td><input className="btn" type="submit" value="OK" /></td>
                     </tr>
