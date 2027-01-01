@@ -1009,16 +1009,16 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                       {r.spy && <SpyInfo spy={r.spy} popup={popup} />}
                       <br />
                       <a id="sim_insert_all" href="#" onClick={(e) => toSim(e, beforeA, beforeD, r.wallBefore)}>
-                        » Insert troops into the simulator
+                        » Вставить войска в симулятор
                       </a>
                       <br />
                       <a id="sim_insert_survivors" href="#" onClick={(e) => toSim(e, afterA, afterD, r.wallAfter ?? r.wallBefore)}>
-                        » Insert surviving troops into the simulator
+                        » Вставить выжившие войска в симулятор
                       </a>
                       <hr />
                       {enemy.live && !own(enemy) && (
                         <a id="report_attack" href="#" onClick={(e) => attackFrom(e, canRepeat ? from.id : null)}>
-                          » Attack this village
+                          » Атаковать эту деревню
                         </a>
                       )}
                       {canRepeat && enemy.live && (
