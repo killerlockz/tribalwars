@@ -26,10 +26,10 @@ class LoginSecurityTest {
         auth.register(name, "secret12");
         for (int i = 0; i < LoginThrottle.FREE; i++) {
             AuthService.AuthException e = assertThrows(AuthService.AuthException.class, () -> auth.login(name, "wrong"));
-            assertTrue(e.getMessage().startsWith("Wrong"));
+            assertTrue(e.getMessage().startsWith("Неверное"));
         }
         AuthService.AuthException blocked = assertThrows(AuthService.AuthException.class, () -> auth.login(name, "secret12"));
-        assertTrue(blocked.getMessage().startsWith("Too many"), "even the right password waits");
+        assertTrue(blocked.getMessage().startsWith("Слишком много"), "even the right password waits");
         assertEquals(Duration.ofSeconds(30), LoginThrottle.delay(LoginThrottle.FREE));
         assertEquals(Duration.ofMinutes(15), LoginThrottle.delay(LoginThrottle.FREE + 9));
     }
