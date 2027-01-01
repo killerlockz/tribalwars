@@ -312,7 +312,7 @@ export function SettingsScreen({ mode, go, onPasswordChanged, onDeleted }) {
             <td valign="top">
               {mode === "ticket" ? (
                 <div className="info_box">
-                  Found a bug or have an idea? Report it on{" "}
+                  Нашли ошибку или есть предложение? Сообщите об этом на 
                   <a href={ISSUES_URL} target="_blank" rel="noreferrer">GitHub</a>.
                 </div>
               ) : unavailable ? (
