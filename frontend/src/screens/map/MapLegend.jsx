@@ -75,7 +75,7 @@ export function MapLegend({ groups = [], onChange }) {
             <tr>
               <td valign="top">
                 <h5>Другие деревни</h5>
-                <MapГруппаs groups={groups} onChange={onChange} />
+                <MapGroups groups={groups} onChange={onChange} />
               </td>
             </tr>
           </tbody>
@@ -87,15 +87,15 @@ export function MapLegend({ groups = [], onChange }) {
 
 const KINDS = [
   ["PLAYER", "Игрок", "Имя игрока"],
-  ["TRIBE", "Tribe", "Тег или название племени"],
+  ["TRIBE", "Племя", "Тег или название племени"],
   ["VILLAGE", "Деревня", "Координаты, например 500|500"],
 ];
 const randomColor = () => "#" + Math.floor(Math.random() * 0xffffff).toString(16).padStart(6, "0");
 
 /* The group list: colour, name, shown on the map, its players / tribes / villages, and "» Создать группу". */
-function MapГруппаs({ groups, onChange }) {
+function MapGroups({ groups, onChange }) {
   const [error, setError] = useState(null);
-  const [newГруппа, setNewГруппа] = useState(null); // { name, color } while the form is open
+  const [newGroup, setNewГруппа] = useState(null); // { name, color } while the form is open
   const [editing, setEditing] = useState(null); // id of the group whose entries are open
   const [entry, setEntry] = useState({ kind: "PLAYER", query: "" });
   const run = async (call) => {
@@ -111,11 +111,11 @@ function MapГруппаs({ groups, onChange }) {
   };
   const create = async (e) => {
     e.preventDefault();
-    if (await run(() => api.createMapГруппа(newГруппа.name, newГруппа.color))) setNewГруппа(null);
+    if (await run(() => api.createMapGroup(newGroup.name, newGroup.color))) setNewГруппа(null);
   };
   const addEntry = async (e, id) => {
     e.preventDefault();
-    if (await run(() => api.addMapГруппаEntry(id, entry.kind, entry.query))) setEntry({ ...entry, query: "" });
+    if (await run(() => api.addMapGroupEntry(id, entry.kind, entry.query))) setEntry({ ...entry, query: "" });
   };
   return (
     <>
@@ -136,7 +136,7 @@ function MapГруппаs({ groups, onChange }) {
             </tr>
           )}
           {groups.map((g) => (
-            <MapГруппаRow
+            <MapGroupRow
               key={g.id}
               g={g}
               open={editing === g.id}
@@ -144,24 +144,24 @@ function MapГруппаs({ groups, onChange }) {
               run={run}
               entry={entry}
               setEntry={setEntry}
-              onДобавитьEntry={(e) => addEntry(e, g.id)}
+              onAddEntry={(e) => addEntry(e, g.id)}
             />
           ))}
-          {newГруппа && (
+          {newGroup && (
             <tr id="new_group">
               <td colSpan={5}>
                 <form onSubmit={create}>
-                  <input type="color" value={newГруппа.color} onChange={(e) => setNewГруппа({ ...newГруппа, color: e.target.value })} />{" "}
+                  <input type="color" value={newGroup.color} onChange={(e) => setNewГруппа({ ...newGroup, color: e.target.value })} />{" "}
                   <input
                     type="text"
                     name="new_group_name"
                     placeholder="Название группы"
                     maxLength={30}
                     autoFocus
-                    value={newГруппа.name}
-                    onChange={(e) => setNewГруппа({ ...newГруппа, name: e.target.value })}
+                    value={newGroup.name}
+                    onChange={(e) => setNewГруппа({ ...newGroup, name: e.target.value })}
                   />{" "}
-                  <input type="submit" className="btn" value="OK" id="for_new_group" />{" "}
+                  <input type="submit" className="btn" value="ОК" id="for_new_group" />{" "}
                   <a
                     href="#"
                     onClick={(e) => {
@@ -179,7 +179,7 @@ function MapГруппаs({ groups, onChange }) {
         </tbody>
       </table>
       <br />
-      {!newГруппа && (
+      {!newGroup && (
         <a
           href="#"
           id="map_group_create"
@@ -195,13 +195,13 @@ function MapГруппаs({ groups, onChange }) {
   );
 }
 
-function MapГруппаRow({ g, open, onToggle, run, entry, setEntry, onДобавитьEntry }) {
+function MapGroupRow({ g, open, onToggle, run, entry, setEntry, onAddEntry }) {
   const hint = KINDS.find((k) => k[0] === entry.kind)[2];
   return (
     <>
       <tr className="map_group">
         <td>
-          <ColorInput value={g.color} onCommit={(color) => run(() => api.updateMapГруппа(g.id, { color }))} />
+          <ColorInput value={g.color} onCommit={(color) => run(() => api.updateMapGroup(g.id, { color }))} />
         </td>
         <td>{g.name}</td>
         <td align="center">
@@ -209,7 +209,7 @@ function MapГруппаRow({ g, open, onToggle, run, entry, setEntry, onДоб�
             type="checkbox"
             checked={g.shown}
             title="Показывать на карте"
-            onChange={(e) => run(() => api.updateMapГруппа(g.id, { shown: e.target.checked }))}
+            onChange={(e) => run(() => api.updateMapGroup(g.id, { shown: e.target.checked }))}
           />
         </td>
         <td>
@@ -230,7 +230,7 @@ function MapГруппаRow({ g, open, onToggle, run, entry, setEntry, onДоб�
             title="Удалить группу"
             onClick={(e) => {
               e.preventDefault();
-              if (window.confirm(`Удалить группу "${g.name}"?`)) run(() => api.deleteMapГруппа(g.id));
+              if (window.confirm(`Удалить группу "${g.name}"?`)) run(() => api.deleteMapGroup(g.id));
             }}
           >
             <img src="/graphic/delete_small.png" alt="Удалить" />
@@ -250,14 +250,14 @@ function MapГруппаRow({ g, open, onToggle, run, entry, setEntry, onДоб�
                   title="Удалить"
                   onClick={(ev) => {
                     ev.preventDefault();
-                    run(() => api.removeMapГруппаEntry(g.id, e.id));
+                    run(() => api.removeMapGroupEntry(g.id, e.id));
                   }}
                 >
                   [x]
                 </a>
               </div>
             ))}
-            <form onSubmit={onДобавитьEntry} style={{ marginTop: 4 }}>
+            <form onSubmit={onAddEntry} style={{ marginTop: 4 }}>
               <select value={entry.kind} onChange={(e) => setEntry({ ...entry, kind: e.target.value })}>
                 {KINDS.map(([k, label]) => (
                   <option key={k} value={k}>
@@ -277,13 +277,13 @@ function MapГруппаRow({ g, open, onToggle, run, entry, setEntry, onДоб�
 
 /* A colour picker that saves once the player stops dragging (the input fires on every step). */
 function ColorInput({ value, onCommit }) {
-  const [shown, setПоказ] = useState(value);
+  const [shown, setShown] = useState(value);
   const [saved, setSaved] = useState(value);
   const timer = useRef(null);
   if (value !== saved) {
     // the server's answer (or another tab) changed the colour
     setSaved(value);
-    setПоказ(value);
+    setShown(value);
   }
   useEffect(() => () => clearTimeout(timer.current), []);
   return (
@@ -293,7 +293,7 @@ function ColorInput({ value, onCommit }) {
       value={shown}
       onChange={(e) => {
         const c = e.target.value;
-        setПоказ(c);
+        setShown(c);
         clearTimeout(timer.current);
         timer.current = setTimeout(() => onCommit(c), 400);
       }}
