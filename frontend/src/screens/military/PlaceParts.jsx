@@ -33,12 +33,12 @@ import { VillageContext } from "../VillageContext";
 import { hashOf } from "../../lib/nav";
 
 export const PLACE_MODES = [
-  ["command", "Commands"],
-  ["secrets", "Secret"],
-  ["units", "Troops"],
-  ["sim", "Simulator"],
-  ["templates", "Troop-Templates"],
-  ["farm", "Farm Assistant"], // not in the original: premade armies, see FarmAssistant.jsx
+  ["command", "Команды"],
+  ["secrets", "Секреты"],
+  ["units", "Войска"],
+  ["sim", "Симулятор"],
+  ["templates", "Шаблоны войск"],
+  ["farm", "Помощник фарма"], // not in the original: premade armies, see FarmAssistant.jsx
 ];
 
 /* ---------------- header + navi ---------------- */
@@ -49,11 +49,11 @@ export function PlaceHeader({ mode, navigate }) {
         <tbody>
           <tr>
             <td>
-              <img src="/graphic/big_buildings/place1.png" alt="Rally point" />
+              <img src="/graphic/big_buildings/place1.png" alt="Площадь" />
             </td>
             <td width="100%">
-              <h2>{"Rally point (Level 1)"}</h2>
-              On the rally point your fighters meet. Here you can command your armies.
+              <h2>{"Площадь (уровень 1)"}</h2>
+              На площади собираются ваши воины. Здесь вы можете отдавать приказы своим войскам.
             </td>
           </tr>
         </tbody>
@@ -114,7 +114,7 @@ export function CommandTables({ village, go, onCancel, onRename }) {
                     confirmBox("Отменить эту команду? Войска развернутся и вернутся домой.", () => onCancel(m.id));
                   }}
                 >
-                  cancel
+                  отменить
                 </a>
               )}
             </td>
@@ -129,9 +129,9 @@ export function CommandTables({ village, go, onCancel, onRename }) {
   );
   return (
     <>
-      {own.length > 0 && table("Own commands", own, "commands_outgoings")}
+      {own.length > 0 && table("Исходящие команды", own, "commands_outgoings")}
       {own.length > 0 && incoming.length > 0 && <br />}
-      {incoming.length > 0 && table("Incoming troops", incoming, "commands_incomings")}
+      {incoming.length > 0 && table("Входящие войска", incoming, "commands_incomings")}
     </>
   );
 }
@@ -225,12 +225,12 @@ function TargetsPopup({ kind, history, village, villages, rect, onPick, onClose 
     <div className="popup_helper">
       <div id="popup_box_village_targets" className="popup_style" style={{ display: "block", width: 400, position: "absolute", top: rect.bottom + window.pageYOffset + 2, left: rect.left + window.pageXOffset }} onClick={(e) => e.stopPropagation()}>
         <div className="popup_menu">
-          {kind === "favorites" ? "Favorites" : "History"}
+          {kind === "favorites" ? "Избранное" : "История"}
           <a href="#" onClick={(e) => { e.preventDefault(); onClose(); }}>X</a>
         </div>
         <div className="popup_content" style={{ maxHeight: 300, overflowY: "auto" }}>
           {items.length === 0 && (
-            <p className="grey">{kind === "favorites" ? "No favorites yet. Star villages on the map." : history === "market" ? "You have not sent any resources yet." : "You have not sent any troops yet."}</p>
+            <p className="grey">{kind === "favorites" ? "Пока нет избранных деревень. Добавьте их в избранное на карте." : history === "market" ? "Вы ещё не отправляли ресурсы." : "Вы ещё не отправляли войска."}</p>
           )}
           {items.map((v) => (
             <div key={v.id} className="target-select-autocomplete" style={{ position: "static", maxHeight: "none" }}>
@@ -672,7 +672,7 @@ export function CommandConfirm({ target, units, isAttack, duration, morale = 100
                 <input
                   id="attack_name_btn"
                   type="button"
-                  value="Ok"
+                  value="ОК"
                   onClick={() => {
                     if (draft) setName(draft);
                     setEditing(false);
@@ -981,8 +981,8 @@ function SimResult({ result }) {
             ))}
           </tr>
           {[
-            ["attackingArmy", "Attacker"],
-            ["defendingArmy", "Defender"],
+            ["attackingArmy", "Атакующий"],
+            ["defendingArmy", "Защитник"],
           ].map(([key, label]) => (
             <SimArmyRows key={key} label={label} army={result[key]} />
           ))}
