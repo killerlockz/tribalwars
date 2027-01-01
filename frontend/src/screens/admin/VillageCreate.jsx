@@ -211,7 +211,7 @@ function Randomized({ world, go }) {
                   </span>
                 ))}
               </div>
-              <div className="hint">0% is a freshly founded village, 100% a fully grown one. Each village picks a random value in your range.</div>
+              <div className="hint">0% — только что основанная деревня, 100% — полностью развитая. Для каждой деревни случайно выбирается значение из указанного диапазона.</div>
             </Field>
 
             <Field label="Радиус распределения" htmlFor="rnd_spread" hint="Необязательно. Радиус распределения деревень вокруг центра в полях. Пустое значение — автоматически.">
@@ -234,7 +234,7 @@ function Randomized({ world, go }) {
         </Card>
 
         {result ? (
-          <Card className="result" title={`${plural((result.created ?? []).length, "village")} created`} sub={world.name}>
+          <Card className="result" title={`Создано: ${plural((result.created ?? []).length, "village")}`} sub={world.name}>
             <div className="rstats">
               <div><span>Создано</span><strong>{fmtInt((result.created ?? []).length)}</strong></div>
               <div><span>Минимум очков</span><strong>{fmtInt(result.minPoints)}</strong></div>
@@ -348,12 +348,12 @@ function Custom({ world, catalog, go }) {
           </div>
         </Card>
         {created ? (
-          <Card className="result" title={`${plural(created.length, "village")} created`}>
+          <Card className="result" title={`Создано: ${plural(created.length, "village")}`}>
             <div className="chips-row">
               {created.slice(0, 12).map((id) => (
                 <NavLink key={id} go={go} to={`w/${world.id}/villages/edit/${id}`} className="tag link">#{id}</NavLink>
               ))}
-              {created.length > 12 ? <span className="dim">+{created.length - 12} more</span> : null}
+              {created.length > 12 ? <span className="dim">ещё {created.length - 12}</span> : null}
             </div>
             <div className="formbar inline">
               <NavLink go={go} to={`w/${world.id}/villages`} className="btn primary">
@@ -374,7 +374,7 @@ export function VillageCreate({ world, catalog, tab = "random", go }) {
     <>
       <PageHead
         title="Создание деревень"
-        sub={`Populate ${world.name} with barbarian villages.`}
+        sub={`Заселить мир «${world.name}» варварскими деревнями.`}
         back={{ href: `#admin/w/${world.id}/villages`, onClick: (e) => { e.preventDefault(); go(`w/${world.id}/villages`); }, label: "Деревни" }}
       />
       <Tabs
