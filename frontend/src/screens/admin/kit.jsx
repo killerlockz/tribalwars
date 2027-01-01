@@ -272,7 +272,7 @@ export function DualRange({ min = 0, max = 100, lo, hi, onChange, step = 1 }) {
         max={max}
         step={step}
         value={lo}
-        aria-label="Minimum development"
+        aria-label="Минимальное развитие"
         style={{ zIndex: lo > max - (max - min) * 0.1 ? 3 : 2 }}
         onChange={(e) => onChange(Math.min(Number(e.target.value), hi), hi)}
       />
@@ -282,7 +282,7 @@ export function DualRange({ min = 0, max = 100, lo, hi, onChange, step = 1 }) {
         max={max}
         step={step}
         value={hi}
-        aria-label="Maximum development"
+        aria-label="Максимальное развитие"
         style={{ zIndex: 2 }}
         onChange={(e) => onChange(lo, Math.max(Number(e.target.value), lo))}
       />
