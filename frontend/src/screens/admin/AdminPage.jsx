@@ -250,7 +250,7 @@ export function AdminPage({ account, onExit }) {
             <small>Панель администратора Tribal Wars Lan</small>
           </div>
         </div>
-        <nav className="nav" aria-label="Admin navigation">
+        <nav className="nav" aria-label="Навигация администратора">
           <div className="nav-t">Обзор</div>
           <NavItem to="" active={route.nav === ""} go={go} icon="dashboard">Главная</NavItem>
           <NavItem to="players" active={route.nav === "players"} go={go} icon="users">Учётные записи</NavItem>
@@ -279,10 +279,10 @@ export function AdminPage({ account, onExit }) {
       <div className="scrim" onClick={() => setNavOpen(false)} />
       <div className="main">
         <header className="top">
-          <button type="button" className="hamb" onClick={() => setNavOpen((o) => !o)} aria-label="Menu">
+          <button type="button" className="hamb" onClick={() => setNavOpen((o) => !o)} aria-label="Меню">
             <Icon name="menu" size={20} />
           </button>
-          <nav className="crumbs" aria-label="Breadcrumb">
+          <nav className="crumbs" aria-label="Навигационная цепочка">
             {trail.map((c, i) => (
               <span key={i} className={i === trail.length - 1 ? "last" : ""}>
                 {c}
