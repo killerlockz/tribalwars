@@ -66,7 +66,7 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
       <div className="pv-at">
         <span>Просмотр для уровня</span>
         <Segmented
-          ariaLabel="Preview development"
+          ariaLabel="Предпросмотр развития"
           value={at}
           onChange={setAt}
           options={[
@@ -214,7 +214,7 @@ function Randomized({ world, go }) {
               <div className="hint">0% is a freshly founded village, 100% a fully grown one. Each village picks a random value in your range.</div>
             </Field>
 
-            <Field label="Радиус распределения" htmlFor="rnd_spread" hint="Optional. How many fields around the centre the villages are scattered over. Empty = automatic.">
+            <Field label="Радиус распределения" htmlFor="rnd_spread" hint="Необязательно. Радиус распределения деревень вокруг центра в полях. Пустое значение — автоматически.">
               <input id="rnd_spread" className="inp narrow-inp" inputMode="numeric" placeholder="автоматически" value={spread} onChange={(e) => setSpread(e.target.value.replace(/[^\d.,]/g, ""))} />
             </Field>
 
@@ -243,7 +243,7 @@ function Randomized({ world, go }) {
             </div>
             <div className="formbar inline">
               <NavLink go={go} to={`w/${world.id}/villages`} className="btn primary">
-                View in villages list <Icon name="arrow" size={14} />
+                Открыть список деревень <Icon name="arrow" size={14} />
               </NavLink>
             </div>
           </Card>
@@ -357,7 +357,7 @@ function Custom({ world, catalog, go }) {
             </div>
             <div className="formbar inline">
               <NavLink go={go} to={`w/${world.id}/villages`} className="btn primary">
-                View in villages list <Icon name="arrow" size={14} />
+                Открыть список деревень <Icon name="arrow" size={14} />
               </NavLink>
             </div>
           </Card>
