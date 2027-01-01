@@ -363,7 +363,7 @@ export function Accounts({ account }) {
                 <td>
                   <strong>{a.username}</strong>
                   {account && account.id === a.id ? <Chip tone="info">вы</Chip> : null}
-                  {a.admin ? <Chip tone="admin">admin</Chip> : null}
+                  {a.admin ? <Chip tone="admin">администратор</Chip> : null}
                   {a.npc ? <Chip tone="npc">NPC</Chip> : null}
                   {a.banned ? <Chip tone="bad">заблокирован</Chip> : null}
                 </td>
