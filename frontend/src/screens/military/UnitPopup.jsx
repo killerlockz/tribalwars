@@ -133,7 +133,7 @@ export function UnitTemplate({ data, unitId }) {
                       <img src="/graphic/unit/def.png?1" alt="Защита от пехоты" />
                     </th>
                     <th width="30" style={{ textAlign: "center" }}>
-                      <img src="/graphic/unit/def_cav.png?1" alt="STRING game.unit.defense_sav NOT FOUND" />
+                      <img src="/graphic/unit/def_cav.png?1" alt="Защита от кавалерии" />
                     </th>
                     <th width="30" style={{ textAlign: "center" }}>
                       <img src="/graphic/unit/def_archer.png?1" alt="Защита от лучников" />
