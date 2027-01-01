@@ -247,7 +247,7 @@ export function MapConfig({
               <table cellSpacing="0">
                 <tbody>
                   <tr>
-                    <td width="80">Map:</td>
+                    <td width="80">Карта:</td>
                     <td>
                       <select
                         value={sizeSelectValue(mapW, mapH, MAP_SIZES)}
@@ -278,7 +278,7 @@ export function MapConfig({
               <table cellSpacing="0">
                 <tbody>
                   <tr>
-                    <td width="80">Minimap:</td>
+                    <td width="80">Мини-карта:</td>
                     <td colSpan={2}>
                       <select
                         value={sizeSelectValue(miniW, miniH, MINIMAP_SIZES)}
