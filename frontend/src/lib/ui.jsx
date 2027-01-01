@@ -80,7 +80,7 @@ export function controllerClassName(name) {
 }
 
 export function MissingScreen({ name }) {
-  return <PreErrorBox text={`The page "TWLan\\Controllers\\Game\\${controllerClassName(name)}" couldn't be found.`} />;
+  return <PreErrorBox text={`Страница «${controllerClassName(name)}» не найдена.`} />;
 }
 
 export const CLASS_NAMES = {
