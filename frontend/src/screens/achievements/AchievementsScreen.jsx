@@ -5,7 +5,8 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../../api";
 
-export const CATEGORIES = ["Ежедневные", "Боевые", "Общественные", "Развитие", "Другие"];
+export const CATEGORIES = ["Daily", "Combat", "Social", "Growth", "Other"];
+const CATEGORY_LABELS = { Daily: "Ежедневные", Combat: "Боевые", Social: "Общественные", Growth: "Развитие", Other: "Другие" };
 
 const fmt = (n) => Number(n).toLocaleString("de-DE"); // "10.000" like the knowledge-base page
 
@@ -99,7 +100,7 @@ export function AchievementsScreen() {
   }, [load]);
 
   if (error) return <div className="error_box">{error}</div>;
-  if (!list) return <p>Loading…</p>;
+  if (!list) return <p>Загрузка…</p>;
 
   const earned = list.reduce((n, e) => n + e.level, 0);
   const distinct = list.filter((e) => e.level > 0).length;
@@ -131,7 +132,7 @@ export function AchievementsScreen() {
                     <tr key={c}>
                       <td className={c === category ? "selected" : undefined} style={{ minWidth: 80 }}>
                         <a href="#" onClick={(ev) => { ev.preventDefault(); setCategory(c); }}>
-                          {c} {count(c) > 0 ? `(${count(c)})` : ""}
+                          {CATEGORY_LABELS[c] ?? c} {count(c) > 0 ? `(${count(c)})` : ""}
                         </a>
                       </td>
                     </tr>
