@@ -40,7 +40,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
   const [deleting, setDeleting] = useState(false);
   const [confirmingCompact, setConfirmingCompact] = useState(false);
   const [compacting, setCompacting] = useState(false);
-  const [roundName, setRoundName] = useState(`${world.name} (new round)`);
+  const [roundName, setRoundName] = useState(`${world.name} (новый раунд)`);
   const [copying, setCopying] = useState(false);
 
   const newRound = async () => {
@@ -402,7 +402,7 @@ export function CreateNpcs({ world, go }) {
           <Field label="Архетип" htmlFor="npc_arch" hint="Роль NPC (что он строит, кого нанимает и на кого нападает). При случайном выборе каждому NPC назначается своя роль.">
             <select id="npc_arch" className="inp" value={archetype} onChange={(e) => setArchetype(e.target.value)}>
               <option value="random">Случайно</option>
-              {["FARMER", "RAIDER", "TURTLE", "CONQUEROR", "TRADER", "BALANCED"].map((a) => <option key={a} value={a}>{a.charAt(0) + a.slice(1).toLowerCase()}</option>)}
+              {["FARMER", "RAIDER", "TURTLE", "CONQUEROR", "TRADER", "BALANCED"].map((a) => <option key={a} value={a}>{NPC_ARCHETYPE_LABELS[a]}</option>)}
             </select>
           </Field>
           <Field label="Навык" htmlFor="npc_skill" hint="От 0 до 100; влияет на сложность поведения NPC. Пустое значение — случайный навык для каждого NPC.">
@@ -439,7 +439,7 @@ export function CreateNpcs({ world, go }) {
 }
 
 // ---- Villages list -----------------------------------------------------------------------------------------------
-const PAGE = 100;
+const NPC_ARCHETYPE_LABELS = {\n  FARMER: "Фермер",\n  RAIDER: "Налётчик",\n  TURTLE: "Оборонительный",\n  CONQUEROR: "Завоеватель",\n  TRADER: "Торговец",\n  BALANCED: "Сбалансированный",\n};\n\nconst PAGE = 100;
 
 export function WorldVillages({ world, go }) {
   const { data, error, reload } = useLoad(() => A.worldVillages(world.id), [world.id]);
@@ -459,7 +459,7 @@ export function WorldVillages({ world, go }) {
     if (kind === "barbarian" && !isBarb(v)) return false;
     if (kind === "игрок" && (isBarb(v) || v.npc)) return false;
     if (kind === "npc" && !v.npc) return false;
-    return !f || `${v.id} ${v.name} ${v.x}|${v.y} ${v.ownerName ?? "barbarian"}`.toLowerCase().includes(f);
+    return !f || `${v.id} ${v.name} ${v.x}|${v.y} ${v.ownerName ?? "варварская деревня"}`.toLowerCase().includes(f);
   });
   const count = (fn) => data.filter(fn).length;
 
