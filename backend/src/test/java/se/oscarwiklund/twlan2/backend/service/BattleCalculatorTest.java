@@ -160,7 +160,7 @@ class BattleCalculatorTest {
     @Test
     void negativeWallNightAndBasicDefenceInputsAreClamped() {
         var ordinary = BattleCalculator.fight(army(UnitType.AXE, 10), army(UnitType.SPEAR, 10),
-                0, 1, 0, 1, 20);
+                0, 1, 0, 1, 0);
         var invalid = BattleCalculator.fight(army(UnitType.AXE, 10), army(UnitType.SPEAR, 10),
                 -5, 1, 0, 0, -20);
         assertEquals(ordinary.defensePower(), invalid.defensePower(), 1e-6);
