@@ -2,11 +2,11 @@ import { Fragment, useMemo, useRef, useState } from "react";
 import { WORLDMAP_SIZE, drawWorldMap, worldmapBias, loadSetting, saveSetting } from "../../lib/map";
 
 const FILTERS = [
-  ["barbarian", "worldmap_barbarian_toggle", "Barbarians"],
-  ["ally", "worldmap_ally_toggle", "Your tribe"],
-  ["partner", "worldmap_partner_toggle", "Allies"],
+  ["barbarian", "worldmap_barbarian_toggle", "Варвары"],
+  ["ally", "worldmap_ally_toggle", "Ваше племя"],
+  ["partner", "worldmap_partner_toggle", "Союзники"],
   ["nap", "worldmap_nap_toggle", "Non-Aggression-Pact (NAP)"],
-  ["enemy", "worldmap_enemy_toggle", "Enemies"],
+  ["enemy", "worldmap_enemy_toggle", "Враги"],
 ];
 
 /* #worldmap: the draggable overview popup (Worldmap.* in js/map.js). The picture is redrawn on a canvas
@@ -117,12 +117,12 @@ export function WorldMap({ open, infos, onClose, onPick }) {
           <table style={{ textAlign: "left", display: "inline" }}>
             <tbody>
               <tr>
-                <th>Villages</th>
-                <th>Barbarians</th>
+                <th>Деревни</th>
+                <th>Варвары</th>
                 <th>%</th>
-                <th>Your tribe</th>
+                <th>Ваше племя</th>
                 <th>%</th>
-                <th>Your own</th>
+                <th>Ваши</th>
                 <th>%</th>
               </tr>
               <tr>
