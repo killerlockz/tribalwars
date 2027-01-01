@@ -155,7 +155,7 @@ export function isNight(d = new Date()) {
 // Default widget layout of the original (`$order`): the widgets that render nothing are not part of the page.
 export const DEFAULT_ORDER = {
   leftcolumn: ["summary", "outgoingUnits", "incomingUnits"],
-  rightcolumn: ["newbie", "prod", "units", "loyalty", "belief", "flags", "buildqueue", "groups", "notes"],
+  rightcolumn: ["newbie", "prod", "units", "loyalty", "flags", "buildqueue", "groups", "notes"],
 };
 
 
@@ -167,7 +167,6 @@ export const WIDGET_TITLES = {
   prod: "Производство",
   units: "Войска",
   loyalty: "Лояльность",
-  belief: "Вера",
   flags: "Флаги",
   buildqueue: "Очередь строительства",
   groups: "Группы",
