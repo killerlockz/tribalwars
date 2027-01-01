@@ -7,19 +7,19 @@ import { PlayerLink, RIGHT_ROLES, thousands } from "./common";
 const HEADERS = [
   ["name", "name", 280],
   ["rank", "rank", 40],
-  ["points", "Points", 80],
-  ["globalRank", "Global Ranking", 60],
-  ["villages", "Villages", 40],
+  ["points", "Очки", 80],
+  ["globalRank", "Общий рейтинг", 60],
+  ["villages", "Деревни", 40],
 ];
 const ICONS = [
-  ["found", "Founder"],
-  ["lead", "Leader"],
-  ["invite", "Invite"],
-  ["diplomacy", "Cancel"],
-  ["mass_mail", "Mass Mail"],
-  ["forum_mod", "Moderator of internal forum"],
-  ["internal_forum", "Internal Forum"],
-  ["trusted_member", "Trusted Member"],
+  ["found", "Основатель"],
+  ["lead", "Лидер"],
+  ["invite", "Приглашения"],
+  ["diplomacy", "Дипломатия"],
+  ["mass_mail", "Рассылка"],
+  ["forum_mod", "Модератор внутреннего форума"],
+  ["internal_forum", "Внутренний форум"],
+  ["trusted_member", "Доверенный участник"],
 ];
 
 const rankCell = (n) => <>{n}</>;
@@ -92,7 +92,7 @@ export function Members({ state, run, go, onRights, setError }) {
     if (action === "rights") return onRights(selected);
     if (action === "kick") {
       const m = members.find((x) => x.id === selected);
-      if (window.confirm(`Dismiss ${m?.name}?`)) run(() => api.tribeKick(selected));
+      if (window.confirm(`Исключить игрока ${m?.name}?`)) run(() => api.tribeKick(selected));
     }
   };
 
@@ -167,13 +167,13 @@ export function Members({ state, run, go, onRights, setError }) {
                       </div>
                     ) : (
                       <>
-                        <input type="submit" className="hide_toggle btn" style={hideToggle} value="Save rights" />{" "}
-                        <a className="hide_toggle btn" style={hideToggle} href="#" onClick={(e) => { e.preventDefault(); setEditing(false); }}>Cancel</a>
+                        <input type="submit" className="hide_toggle btn" style={hideToggle} value="Сохранить права" />{" "}
+                        <a className="hide_toggle btn" style={hideToggle} href="#" onClick={(e) => { e.preventDefault(); setEditing(false); }}>Отмена</a>
                       </>
                     )}
                   </td>
                   <td className="no_bg align_right" colSpan="11">
-                    {!editing && <a className="show_toggle btn" href="#" onClick={startEdit}>» Edit Rights</a>}
+                    {!editing && <a className="show_toggle btn" href="#" onClick={startEdit}>» Изменить права</a>}
                   </td>
                 </>
               )}
@@ -184,10 +184,10 @@ export function Members({ state, run, go, onRights, setError }) {
       <br />
       <table className="vis">
         <tbody>
-          <tr><th>Status</th></tr>
-          <tr><td><img alt="" src="graphic/stat/green.png" />Active</td></tr>
-          <tr><td><img alt="" src="graphic/stat/birthday.png" />Birthday</td></tr>
-          <tr><td><img alt="" src="graphic/stat/banned.png" />Banned</td></tr>
+          <tr><th>Статус</th></tr>
+          <tr><td><img alt="" src="graphic/stat/green.png" />В сети</td></tr>
+          <tr><td><img alt="" src="graphic/stat/birthday.png" />День рождения</td></tr>
+          <tr><td><img alt="" src="graphic/stat/banned.png" />Заблокирован</td></tr>
         </tbody>
       </table>
     </>
