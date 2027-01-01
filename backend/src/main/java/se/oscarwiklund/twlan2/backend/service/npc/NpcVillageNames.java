@@ -35,7 +35,9 @@ public final class NpcVillageNames {
         String first = numbered(npc.getUsername(), 1);
         if (name.equals(first)) return true;
         if (!name.startsWith(PREFIX)) return false;
-        String suffix = name.substring(first.length() + 1);
+        int separator = name.lastIndexOf(' ');
+        if (separator < PREFIX.length()) return false;
+        String suffix = name.substring(separator + 1);
         if (!suffix.matches("\\d{1,6}")) return false;
         try {
             int number = Integer.parseInt(suffix);
