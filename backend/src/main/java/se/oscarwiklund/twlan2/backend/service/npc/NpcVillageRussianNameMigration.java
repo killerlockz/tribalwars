@@ -2,6 +2,7 @@ package se.oscarwiklund.twlan2.backend.service.npc;
 
 import se.oscarwiklund.twlan2.backend.domain.Account;
 import se.oscarwiklund.twlan2.backend.domain.MigrationMark;
+import se.oscarwiklund.twlan2.backend.domain.OwnerType;
 import se.oscarwiklund.twlan2.backend.domain.Village;
 import se.oscarwiklund.twlan2.backend.repo.AccountRepository;
 import se.oscarwiklund.twlan2.backend.repo.MigrationMarkRepository;
@@ -21,8 +22,8 @@ import java.util.Map;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-// One-time localization of generated NPC village names. Player-chosen names are never changed;
-// old "<player>'s village" names and abandoned camps are replaced with the Russian default.
+// One-time localization of generated village names. Player-chosen names are never changed;
+// legacy owner defaults are translated, NPC conquests are renamed, and barbarian villages get the official label.
 @Order(3)
 @Component
 public class NpcVillageRussianNameMigration implements CommandLineRunner {
@@ -49,17 +50,19 @@ public class NpcVillageRussianNameMigration implements CommandLineRunner {
         gameLock.holdForTransaction();
         if (marks.existsById(MARK)) return;
         int renamed = 0;
-        for (Account npc : accounts.findByNpc(true)) {
-            Map<Long, List<Village>> byWorld = villages.findByOwner(npc).stream()
+        for (Account owner : accounts.findAll()) {
+            Map<Long, List<Village>> byWorld = villages.findByOwner(owner).stream()
                     .sorted(Comparator.comparing(Village::getId))
                     .collect(Collectors.groupingBy(v -> v.getWorld() == null ? -1L : v.getWorld().getId()));
             for (List<Village> owned : byWorld.values()) {
                 Set<String> inUse = owned.stream().map(Village::getName)
                         .collect(Collectors.toCollection(HashSet::new));
                 for (Village village : owned) {
-                    if (NpcVillageNames.isRussianOwnName(npc, village.getName())
-                            || !NpcVillageNames.isDefaultName(village.getName())) continue;
-                    String name = NpcVillageNames.nextFor(npc, inUse);
+                    boolean alreadyLocalized = NpcVillageNames.isRussianOwnName(owner, village.getName());
+                    boolean ownLegacyDefault = NpcVillageNames.isLegacyOwnName(owner, village.getName());
+                    boolean npcConquestDefault = owner.isNpc() && NpcVillageNames.isDefaultName(village.getName());
+                    if (alreadyLocalized || (!ownLegacyDefault && !npcConquestDefault)) continue;
+                    String name = NpcVillageNames.nextFor(owner, inUse);
                     inUse.add(name);
                     village.setName(name);
                     villages.save(village);
@@ -67,7 +70,15 @@ public class NpcVillageRussianNameMigration implements CommandLineRunner {
                 }
             }
         }
+        for (Village village : villages.findAll()) {
+            if (village.getOwnerType() == OwnerType.BARBARIAN
+                    && ("Abandoned Camp".equals(village.getName()) || "Заброшенный лагерь".equals(village.getName()))) {
+                village.setName("Деревня варваров");
+                villages.save(village);
+                renamed++;
+            }
+        }
         marks.save(new MigrationMark(MARK));
-        if (renamed > 0) LOG.info("Localized {} generated NPC village names", renamed);
+        if (renamed > 0) LOG.info("Localized {} generated village names", renamed);
     }
 }
