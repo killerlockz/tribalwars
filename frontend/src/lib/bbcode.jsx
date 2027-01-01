@@ -217,7 +217,7 @@ export function BBToolbar({ area, onChange }) {
             ))}
             <br />
           </div>
-          <div id="bb_color_picker_preview" style={{ color }}>Text</div>
+          <div id="bb_color_picker_preview" style={{ color }}>Текст</div>
           <input type="text" id="bb_color_picker_tx" value={color} onChange={(e) => setColor(e.target.value)} />
           <input type="button" value="ОК" id="bb_color_picker_ok" onClick={() => { insert(`[color=${color}]`, "[/color]"); setPopup(null); }} />
         </div>
