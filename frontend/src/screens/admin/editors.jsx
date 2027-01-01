@@ -35,12 +35,12 @@ export function BuildingGrid({ catalog, levels, onChange }) {
                       <span>макс. {max}</span>
                     </div>
                   </div>
-                  <Stepper value={level} min={0} max={max} onChange={(n) => onChange(type, n)} ariaLabel={buildingName(type) + " level"} />
+                  <Stepper value={level} min={0} max={max} onChange={(n) => onChange(type, n)} ariaLabel={buildingName(type) + ": уровень"} />
                   {missing.length ? (
-                    <div className="bt-warn" title={"Missing: " + describeMissing(missing)}>
+                    <div className="bt-warn" title={"Не хватает: " + describeMissing(missing)}>
                       <Icon name="alert" size={13} />
                       <span>
-                        Needs {missing.map((m, i) => (
+                        Не хватает: {missing.map((m, i) => (
                           <span key={m.type}>{i ? ", " : ""}{buildingName(m.type)} <b>{m.need}</b></span>
                         ))}
                       </span>
