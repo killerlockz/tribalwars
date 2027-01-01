@@ -129,7 +129,7 @@ export function Members({ state, run, go, onRights, setError }) {
                     <input type="checkbox" className="hide_toggle" style={hideToggle} checked={on} disabled={disabled}
                       onChange={() => toggle(m.id, role)} id={`player_id[${m.id}][${role}]`} name={`player_id[${m.id}][${role}]`} />
                     <div className="show_toggle" style={editing ? { display: "none" } : undefined}>
-                      <img alt="Yes" src={`graphic/dots/${on ? "green" : "grey"}.png`} />
+                      <img alt="Да" src={`graphic/dots/${on ? "green" : "grey"}.png`} />
                     </div>
                   </td>
                 );
