@@ -197,6 +197,30 @@
 }
 
 
+/* On narrow phones the original two-column village overview becomes a single column.
+   Keep each widget at the available width; the village artwork itself is scaled independently. */
+@media (max-width: 600px) {
+  #overviewtable {
+    display: block;
+    width: 100%;
+  }
+  #overviewtable > tbody,
+  #overviewtable > tbody > tr {
+    display: block;
+    width: 100%;
+  }
+  #overviewtable > tbody > tr {
+    display: flex;
+    flex-direction: column;
+  }
+  #overviewtable > tbody > tr > td {
+    display: block;
+    width: 100% !important;
+    max-width: 620px;
+    box-sizing: border-box;
+  }
+}
+
 /* The original map tiles retain their native size; on phones the map gets its own horizontal viewport. */
 @media (max-width: 600px) {
   #map_whole {
