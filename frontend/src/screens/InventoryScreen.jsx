@@ -35,13 +35,13 @@ function ItemInfo({ item, amount }) {
           <img src={PLACEHOLDER} alt="" width={60} height={60} style={{ float: "right" }} />
           <b>{item.name}</b>
           <br />
-          Consumable
+          Расходуемый предмет
           <br />
           {item.category}
           {amount != null && (
             <>
               <br />
-              Owned: {amount}
+              В наличии: {amount}
             </>
           )}
         </td>
@@ -130,7 +130,7 @@ function Inventory({ onChanged }) {
                 </tr>
                 {changes.map((c, n) => (
                   <tr key={n}>
-                    <td>{new Date(c.at).toLocaleString()}</td>
+                    <td>{new Date(c.at).toLocaleString("ru-RU")}</td>
                     <td>{c.name}</td>
                     <td>{c.delta > 0 ? "+" + c.delta : c.delta}</td>
                     <td>{c.reason}</td>
