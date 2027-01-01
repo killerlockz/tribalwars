@@ -21,7 +21,7 @@ public class VillageNoteService {
 
     private static void checkOwner(Account account, Village village) {
         if (village.getOwner() == null || !village.getOwner().getId().equals(account.getId())) {
-            throw new IllegalArgumentException("This is not your village");
+            throw new IllegalArgumentException("Это не ваша деревня");
         }
     }
 
@@ -35,7 +35,7 @@ public class VillageNoteService {
     public String save(Account account, Village village, String raw) {
         checkOwner(account, village);
         String text = raw == null ? "" : raw.strip();
-        if (text.length() > MAX_LENGTH) throw new IllegalArgumentException("The note may have at most " + MAX_LENGTH + " characters");
+        if (text.length() > MAX_LENGTH) throw new IllegalArgumentException("Заметка не может быть длиннее " + MAX_LENGTH + " символов");
         var existing = notes.findByVillageIdAndAccountId(village.getId(), account.getId());
         if (text.isEmpty()) {
             existing.ifPresent(notes::delete);
