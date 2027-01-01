@@ -89,10 +89,10 @@ public class AttackController {
     private VillageStateDto send(AttackRequest request, boolean support) {
         Village origin = gameFacade.playerHomeVillage();
         Village target = villageRepository.findById(request.targetVillageId())
-                .orElseThrow(() -> new IllegalArgumentException("Unknown target village"));
+                .orElseThrow(() -> new IllegalArgumentException("Целевая деревня не найдена"));
 
         if (target.getWorld() == null || !target.getWorld().getId().equals(origin.getWorld().getId())) {
-            throw new IllegalArgumentException("Target village is in another world");
+            throw new IllegalArgumentException("Целевая деревня находится в другом мире");
         }
         Map<UnitType, Integer> units = new EnumMap<>(UnitType.class);
         if (request.units() != null) {
