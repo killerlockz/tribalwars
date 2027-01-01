@@ -188,7 +188,7 @@ export function InfoCommandScreen({ id, village, villages = [], go, onCancel }) 
           )}
           {loot > 0 && (
             <tr>
-              <td>Loot:</td>
+              <td>Добыча:</td>
               <td>
                 <span className="nowrap"><span className="icon header wood" /> {Math.round(m.wood)} </span>
                 <span className="nowrap"><span className="icon header stone" /> {Math.round(m.clay)} </span>
