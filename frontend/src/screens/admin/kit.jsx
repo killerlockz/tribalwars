@@ -194,7 +194,7 @@ export function Stepper({ value, onChange, min = 0, max = 999999, step = 1, id, 
   const commit = (n) => onChange(clampInt(n, min, max));
   return (
     <div className={cx("stp", disabled && "off", big && "big")} style={width ? { width } : undefined}>
-      <button type="button" tabIndex={-1} disabled={disabled || value <= min} onClick={() => commit(value - step)} aria-label="Decrease">
+      <button type="button" tabIndex={-1} disabled={disabled || value <= min} onClick={() => commit(value - step)} aria-label="Уменьшить">
         <Icon name="minus" size={14} />
       </button>
       <input
@@ -215,7 +215,7 @@ export function Stepper({ value, onChange, min = 0, max = 999999, step = 1, id, 
           if (e.key === "ArrowDown") { e.preventDefault(); commit(value - step); setDraft(null); }
         }}
       />
-      <button type="button" tabIndex={-1} disabled={disabled || value >= max} onClick={() => commit(value + step)} aria-label="Increase">
+      <button type="button" tabIndex={-1} disabled={disabled || value >= max} onClick={() => commit(value + step)} aria-label="Увеличить">
         <Icon name="plus" size={14} />
       </button>
     </div>
