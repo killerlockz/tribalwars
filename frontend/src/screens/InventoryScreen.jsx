@@ -29,7 +29,7 @@ const ITEM_ART = {
 function ItemImage({ item, size = 92 }) {
   const src = ITEM_ART[item?.code] ?? (item?.category === "Наборы ресурсов"
     ? "/graphic/resources.png"
-    : "/graphic/bonus/all.png");
+    : "/graphic/items/placeholder.png");
   return <img src={src} alt={item?.name ?? "Предмет"} width={size} height={size} style={{ objectFit: "contain" }} />;
 }
 
