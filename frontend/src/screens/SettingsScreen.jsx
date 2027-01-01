@@ -57,7 +57,7 @@ function ProfileForm({ go }) {
             <td><input type="date" value={form.birthday} onChange={set("birthday")} /></td>
           </tr>
           <tr>
-            <td>Location:</td>
+            <td>Местоположение:</td>
             <td><input type="text" maxLength="60" size="30" value={form.location} onChange={set("location")} /></td>
           </tr>
           <tr>
@@ -109,7 +109,7 @@ function PrefsForm() {
     <table className="vis" width="100%">
       <tbody>
         <tr>
-          <th>Settings</th>
+          <th>Настройки</th>
         </tr>
         {PREFS.map(([k, label]) => (
           <tr key={k}>
@@ -144,7 +144,7 @@ function QuickbarForm() {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Entry</th>
+            <th>Запись</th>
             <th colSpan="3" />
           </tr>
           {items.map((q, i) => (
@@ -166,7 +166,7 @@ function QuickbarForm() {
         <table className="vis">
           <tbody>
             <tr>
-              <th>Add entry:</th>
+              <th>Добавить запись:</th>
               <td>
                 <select value={pick} onChange={(e) => setPick(e.target.value)}>
                   {QUICKBAR_PRESETS.map(([name, screen]) => <option key={screen} value={screen}>{name}</option>)}
@@ -200,15 +200,15 @@ function PasswordForm({ onChanged }) {
             <th colSpan="2>Сменить пароль</th>
           </tr>
           <tr>
-            <td>Current password:</td>
+            <td>Текущий пароль:</td>
             <td><input type="password" autoComplete="current-password" value={f.current} onChange={set("current")} /></td>
           </tr>
           <tr>
-            <td>New password:</td>
+            <td>Новый пароль:</td>
             <td><input type="password" autoComplete="new-password" maxLength="50" value={f.password} onChange={set("password")} /></td>
           </tr>
           <tr>
-            <td>Repeat password:</td>
+            <td>Повторите пароль:</td>
             <td><input type="password" autoComplete="new-password" maxLength="50" value={f.confirm} onChange={set("confirm")} /></td>
           </tr>
           <tr>
@@ -238,7 +238,7 @@ function VacationForm() {
       <table className="vis">
         <tbody>
           <tr>
-            <th>Vacation mode</th>
+            <th>Режим отпуска</th>
           </tr>
           <tr>
             <td>
@@ -248,7 +248,7 @@ function VacationForm() {
             </td>
           </tr>
           <tr>
-            <td>{since ? <>Vacation mode is <b>on</b> since {new Date(since).toLocaleString()}.</> : <>Vacation mode is <b>off</b>.</>}</td>
+            <td>{since ? <>Режим отпуска is <b>включён</b> since {new Date(since).toLocaleString()}.</> : <>Режим отпуска is <b>выключен</b>.</>}</td>
           </tr>
           <tr>
             <td><input className="btn" type="submit" value={since ? "Выключить" : "Включить"} /></td>
@@ -282,7 +282,7 @@ function DeleteForm({ onDeleted }) {
             </td>
           </tr>
           <tr>
-            <td>Password:</td>
+            <td>Пароль:</td>
             <td><input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></td>
           </tr>
           <tr>
@@ -302,7 +302,7 @@ export function SettingsScreen({ mode, go, onPasswordChanged, onDeleted }) {
   const unavailable = mode && !known;
   return (
     <>
-      <h2>Settings</h2>
+      <h2>Настройки</h2>
       <table width="100%">
         <tbody>
           <tr>
