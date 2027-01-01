@@ -942,8 +942,8 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                           {!showDefenderTroops ? (
                             <tr>
                               <td colSpan="2">
-                                None of your troops have returned.
-                                <br /> No information about the strength of your enemy's army could be collected
+                                Ни один из ваших отрядов не вернулся.
+                                <br /> Не удалось получить сведения о численности войск противника.
                               </td>
                             </tr>
                           ) : (
@@ -1025,11 +1025,11 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                         <>
                           <br />
                           <a id="report_attack_same" href="#" onClick={(e) => attackFrom(e, from.id, beforeA)}>
-                            » Attack again with the same troops
+                            » Повторить атаку теми же войсками
                           </a>
                           <br />
                           <a id="report_attack_all" href="#" onClick={(e) => attackFrom(e, from.id, "all")}>
-                            » Attack again with all troops
+                            » Повторить атаку всеми войсками
                           </a>
                         </>
                       )}
