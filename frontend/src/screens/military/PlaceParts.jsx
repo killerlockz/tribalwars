@@ -96,8 +96,8 @@ export function CommandTables({ village, go, onCancel, onRename }) {
           <th width="52%">
             {title} (<span className="command-list-count">{rows.length}</span>)
           </th>
-          <th width="33%">Arrival</th>
-          <th width="15%">Arrival in</th>
+          <th width="33%">Прибытие</th>
+          <th width="15%">Прибудет через</th>
         </tr>
         {rows.map((m) => (
           <tr key={m.icon + m.id}>
@@ -108,7 +108,7 @@ export function CommandTables({ village, go, onCancel, onRename }) {
                 <a
                   className="float_right"
                   href="#"
-                  title="The troops turn round and walk home as long as they have walked so far"
+                  title="Войска развернутся и отправятся домой, пройдя такой же путь, как до этого"
                   onClick={(e) => {
                     e.preventDefault();
                     confirmBox("Cancel this command? The troops turn round and come home.", () => onCancel(m.id));
@@ -156,7 +156,7 @@ export function CommandName({ m, go, onRename }) {
             <a
               className="rename-icon"
               href="#"
-              title="Rename"
+              title="Переименовать"
               onClick={(e) => {
                 e.preventDefault();
                 setDraft(m.label ?? "");
@@ -180,7 +180,7 @@ export function CommandName({ m, go, onRename }) {
               } else if (e.key === "Escape") setDraft(null);
             }}
           />{" "}
-          <input type="button" className="btn" value="Rename" onClick={save} />
+          <input type="button" className="btn" value="Переименовать" onClick={save} />
         </span>
       )}
     </span>
@@ -208,10 +208,10 @@ function VillageItem({ v, village, from, onClick }) {
       <img className="village-picture" alt="" src={`/graphic/map/icon/${img}`} />
       <span className="village-name">{`${name} (${v.x}|${v.y})`}</span>
       <span className="village-info">
-        <strong>Owner:</strong> {owner} <strong>Points:</strong> {points}
+        <strong>Владелец:</strong> {owner} <strong>Очки:</strong> {points}
       </span>
       <span className="village-distance">
-        <strong>Distance:</strong> {dist === 1 ? `${dist} field` : `${dist} fields`}
+        <strong>Расстояние:</strong> {dist === 1 ? `${dist} клетка` : `${dist} клеток`}
       </span>
     </div>
   );
@@ -320,7 +320,7 @@ export function TargetField({ village, villages, type, setType, text, setText, c
 
   return (
     <div className="target-select clearfix vis float_left">
-      <h4>Target:</h4>
+      <h4>Цель:</h4>
 
       <table className="vis" style={{ width: "100%" }}>
         <tbody>
@@ -370,7 +370,7 @@ export function TargetField({ village, villages, type, setType, text, setText, c
               {history !== "market" && <a
                 href="#"
                 className="target-quickbutton target-last-attacked"
-                title="Last attacked"
+                title="Последняя атака"
                 onClick={(e) => {
                   e.preventDefault();
                   const id = lastAttacked(village.worldId);
@@ -383,8 +383,8 @@ export function TargetField({ village, villages, type, setType, text, setText, c
           <tr>
             <td>
               <div className="target-select-links" ref={linksRef}>
-                <a href="#" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setList(list?.kind === "favorites" ? null : { kind: "favorites", rect: linksRef.current.getBoundingClientRect() }); }}>» Favorites</a>
-                <a href="#" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setList(list?.kind === "recent" ? null : { kind: "recent", rect: linksRef.current.getBoundingClientRect() }); }}>» History</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setList(list?.kind === "favorites" ? null : { kind: "favorites", rect: linksRef.current.getBoundingClientRect() }); }}>» Избранное</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); e.stopPropagation(); setList(list?.kind === "recent" ? null : { kind: "recent", rect: linksRef.current.getBoundingClientRect() }); }}>» История</a>
                 <span />
                 <span />
               </div>
@@ -414,10 +414,10 @@ export function TargetField({ village, villages, type, setType, text, setText, c
                 <img className="village-picture" alt="" src={`/graphic/map/icon/${villageInfo(v, village, village).img}`} />
                 <span className="village-name">{`${v.name} (${v.x}|${v.y})`}</span>
                 <span className="village-info">
-                  <strong>Owner:</strong> {villageInfo(v, village, village).owner} <strong>Points:</strong> {villageInfo(v, village, village).points}
+                  <strong>Владелец:</strong> {villageInfo(v, village, village).owner} <strong>Очки:</strong> {villageInfo(v, village, village).points}
                 </span>
                 <span className="village-distance">
-                  <strong>Distance:</strong> {villageInfo(v, village, village).dist} fields
+                  <strong>Расстояние:</strong> {villageInfo(v, village, village).dist} fields
                 </span>
               </div>
             ))}
@@ -450,7 +450,7 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
 
   return (
     <>
-      <h3>Give commands</h3>
+      <h3>Отправить команду</h3>
       <link rel="stylesheet" type="text/css" href="/village_target.css" />
       <form
         id="units_form"
@@ -518,7 +518,7 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
         {target}
 
         <div className="target-select clearfix vis float_left">
-          <h4>Command:</h4>
+          <h4>Команда:</h4>
 
           <table className="vis" style={{ width: "100%" }}>
             <tbody>
@@ -550,7 +550,7 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
       </form>
       <div className="vis float_left" ref={rawStyle("margin: 4px 0 0 10px; min-width: 125px;")}>
         <h4>
-          <a href={hashOf("place:templates")} id="templates_link" onClick={(e) => go(e, "place:templates")}>Troop template</a>
+          <a href={hashOf("place:templates")} id="templates_link" onClick={(e) => go(e, "place:templates")}>Шаблон войск</a>
         </h4>
         <table className="vis" style={{ width: "100%" }}>
           <tbody>
@@ -598,7 +598,7 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
         </div>
       </div>
       {/* TODO */}
-      <h3 style={{ clear: "both" }}>Troop Movements</h3>
+      <h3 style={{ clear: "both" }}>Передвижение войск</h3>
       <CommandTables village={village} go={go} onCancel={onCancelCommand} onRename={onRenameCommand} />
     </>
   );
@@ -652,7 +652,7 @@ export function CommandConfirm({ target, units, isAttack, duration, morale = 100
                     setEditing(true);
                   }}
                 >
-                  <img alt="Rename" src="/graphic/rename.png?1" title="Rename" />
+                  <img alt="Переименовать" src="/graphic/rename.png?1" title="Переименовать" />
                 </a>
               </span>{" "}
               <span id="edit_name" style={{ display: editing ? "inline" : "none" }}>
@@ -684,7 +684,7 @@ export function CommandConfirm({ target, units, isAttack, duration, morale = 100
           </tr>
 
           <tr>
-            <td>Target:</td>
+            <td>Цель:</td>
 
             <td>
               <span className="village_anchor contexted" data-id={target.id} data-player="0">
@@ -697,12 +697,12 @@ export function CommandConfirm({ target, units, isAttack, duration, morale = 100
           </tr>
 
           <tr>
-            <td>Duration:</td>
+            <td>Длительность:</td>
             <td>{fmtBuildTime(duration * 1000)}</td>
           </tr>
 
           <tr>
-            <td>Arrival:</td>
+            <td>Прибытие:</td>
 
             <td id="date_arrival">
               <span className="relative_time" data-duration={duration}>
@@ -713,7 +713,7 @@ export function CommandConfirm({ target, units, isAttack, duration, morale = 100
 
           {isAttack && (
             <tr>
-              <td>Morale:</td>
+              <td>Боевой дух:</td>
               <td style={{ fontWeight: "bold" }}>{`${morale}%`}</td>
             </tr>
           )}
@@ -721,11 +721,11 @@ export function CommandConfirm({ target, units, isAttack, duration, morale = 100
           {isAttack && units.catapult > 0 && (
             <tr>
               <td className="nowrap">
-                <label htmlFor="building">Catapults aim at:</label>
+                <label htmlFor="building">Катапульты целятся в:</label>
               </td>
               <td>
                 <select id="building" name="building" value={aim} onChange={(e) => setAim(e.target.value)}>
-                  <option value="">Random building</option>
+                  <option value="">Случайное здание</option>
                   {Object.values(B)
                     .filter((b) => b.type)
                     .map((b) => (
@@ -741,7 +741,7 @@ export function CommandConfirm({ target, units, isAttack, duration, morale = 100
           {capacity > 0 && (
             <tr>
               <td colSpan="2">
-                <span className="icon header ressources" title="Carrying capacity" />
+                <span className="icon header ressources" title="Грузоподъёмность" />
                 {grouped(capacity)}
               </td>
             </tr>
@@ -821,12 +821,12 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
 
   return (
     <>
-      <h3>Troops</h3>
+      <h3>Войска</h3>
       <form method="post" onSubmit={(e) => { e.preventDefault(); runFor(pickGuests, onSendBack).then(() => setPickGuests({})); }}>
         <table id="units_home" className="vis" width="100%">
           <tbody>
             <tr>
-              <th>origin</th>
+              <th>Откуда</th>
               {UNIT_LIST.map((u) => (
                 <th style={{ textAlign: "center" }} width="40" key={u.id}>
                   <img src={`/graphic/unit/unit_${u.id}.png`} title={u.name} alt="" className="" />
@@ -834,7 +834,7 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
               ))}
             </tr>
             <tr>
-              <td>From this village</td>
+              <td>Из этой деревни</td>
               {UNIT_LIST.map((u) => cell(u.id, home[u.id], u.id))}
             </tr>
             {guests.map((g) => {
@@ -850,7 +850,7 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
               );
             })}
             <tr>
-              <th>Overall</th>
+              <th>Всего</th>
               {UNIT_LIST.map((u) => (
                 <th style={{ textAlign: "center" }} className={"unit-item" + (!total[u.id] ? " hidden" : "")} key={u.id}>
                   {total[u.id]}
@@ -871,19 +871,19 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
       </form>
       <br style={{ clear: "both" }} />
 
-      <h3>Troops in other villages</h3>
+      <h3>Войска в других деревнях</h3>
       <form method="post" onSubmit={(e) => { e.preventDefault(); runFor(pickAway, (id) => onWithdraw(id, null)).then(() => setPickAway({})); }}>
         <table id="units_away" className="vis groupcols">
           <tbody>
             <tr>
               <th />
-              <th width="320">Village</th>
+              <th width="320">Деревня</th>
               {UNIT_LIST.map((u) => (
                 <th style={{ textAlign: "center" }} width="auto" key={u.id}>
                   <img src={`/graphic/unit/unit_${u.id}.png`} title={u.name} alt="" className="" />
                 </th>
               ))}
-              <th>Withdraw</th>
+              <th>Отозвать</th>
             </tr>
             {away.map((a) => {
               const units = armyUnits(a);
@@ -897,9 +897,9 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
                   </td>
                   {UNIT_LIST.map((u) => cell(u.id, units[u.id], u.id))}
                   <td>
-                    <a href="#" onClick={(e) => { e.preventDefault(); setSome({ id: a.id, counts: Object.fromEntries(UNIT_LIST.map((u) => [u.id, 0])), max: units }); }}>Some</a>
+                    <a href="#" onClick={(e) => { e.preventDefault(); setSome({ id: a.id, counts: Object.fromEntries(UNIT_LIST.map((u) => [u.id, 0])), max: units }); }}>Часть</a>
                     {" - "}
-                    <a href="#" onClick={(e) => { e.preventDefault(); onWithdraw(a.id, null); }}>all</a>
+                    <a href="#" onClick={(e) => { e.preventDefault(); onWithdraw(a.id, null); }}>Все</a>
                   </td>
                 </tr>
               );
@@ -913,7 +913,7 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
                   className="selectAll"
                   onChange={(e) => setPickAway(e.target.checked ? Object.fromEntries(away.map((a) => [a.id, true])) : {})}
                 />
-                <label htmlFor="select_all">select all</label>
+                <label htmlFor="select_all">Выбрать все</label>
               </th>
               <th>
                 <input className="btn" type="submit" value="Withdraw" />
@@ -941,7 +941,7 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
                 ))}
                 <td>
                   <input className="btn" type="submit" value="Withdraw" />{" "}
-                  <a href="#" onClick={(e) => { e.preventDefault(); setSome(null); }}>Cancel</a>
+                  <a href="#" onClick={(e) => { e.preventDefault(); setSome(null); }}>Отмена</a>
                 </td>
               </tr>
             </tbody>
@@ -1002,7 +1002,7 @@ function SimArmyRows({ label, army }) {
     <>
       <tr>
         <td rowSpan="2">{label}</td>
-        <td>Unit:</td>
+        <td>Юнит:</td>
         {UNIT_LIST.map((u) => (
           <td className={"unit-item" + (army.before[u.id] === 0 ? " hidden" : "")} key={u.id}>
             {army.before[u.id]}
@@ -1010,7 +1010,7 @@ function SimArmyRows({ label, army }) {
         ))}
       </tr>
       <tr>
-        <td>Casualties:</td>
+        <td>Потери:</td>
         {UNIT_LIST.map((u) => {
           const loss = army.before[u.id] - army.after[u.id];
           return (
@@ -1029,7 +1029,7 @@ function MoraleCalc({ village, onUse }) {
   const own = (village?.myVillages ?? []).reduce((sum, v) => sum + (v.points ?? 0), 0);
   const [att, setAtt] = useState(String(own || ""));
   const [def, setDef] = useState("");
-  if (village && !village.moraleOn) return <span id="morale_calc">Morale is off in this world: every attack fights at 100%.</span>;
+  if (village && !village.moraleOn) return <span id="morale_calc">Боевой дух отключён в этом мире: каждая атака проходит с показателем 100%.</span>;
   const value = morale(Number(att) || 0, Number(def) || 0);
   return (
     <span id="morale_calc">
@@ -1040,7 +1040,7 @@ function MoraleCalc({ village, onUse }) {
         Defender's points <input id="morale_def_points" type="text" style={{ width: 60 }} value={def} onChange={(e) => setDef(e.target.value)} />
       </label>{" "}
       = <b>{value}%</b>{" "}
-      <input type="button" className="btn" value="Use" onClick={() => onUse(String(value))} />
+      <input type="button" className="btn" value="Использовать" onClick={() => onUse(String(value))} />
     </span>
   );
 }
@@ -1103,7 +1103,7 @@ export function SimMode({ popup, village }) {
   return (
     <>
       {result && <SimResult result={result} />}
-      <h3>Simulator</h3>
+      <h3>Симулятор</h3>
 
       <form
         method="post"
@@ -1119,14 +1119,14 @@ export function SimMode({ popup, village }) {
           <tbody>
             <tr>
               <th />
-              <th>Attacker</th>
-              <th>Defender</th>
+              <th>Атакующий</th>
+              <th>Защитник</th>
             </tr>
 
             <tr>
               <td />
-              <td>Unit</td>
-              <td>Unit</td>
+              <td>Юнит</td>
+              <td>Юнит</td>
             </tr>
 
             {UNIT_LIST.map((u) => (
@@ -1198,7 +1198,7 @@ export function SimMode({ popup, village }) {
             </tr>
 
             <tr>
-              <td>Wall</td>
+              <td>Стена</td>
               <td />
               <td colSpan="2">
                 <input name="def_wall" style={{ width: 50 }} type="text" value={f.def_wall ?? ""} onChange={(e) => set("def_wall", e.target.value)} />
@@ -1206,11 +1206,11 @@ export function SimMode({ popup, village }) {
             </tr>
 
             <tr>
-              <td>Items</td>
+              <td>Предметы</td>
 
               <td>
                 <select multiple="multiple" name="att_knight_items[]" size="6" defaultValue={[]}>
-                  <option value="0">No item</option>
+                  <option value="0">Нет предмета</option>
                   {KNIGHT_ITEMS.map(([v, label]) => (
                     <option key={v} value={v}>
                       {label}
@@ -1221,7 +1221,7 @@ export function SimMode({ popup, village }) {
 
               <td colSpan="2">
                 <select multiple="multiple" name="def_knight_items[]" size="6" defaultValue={[]}>
-                  <option value="none">No item</option>
+                  <option value="none">Нет предмета</option>
                   {KNIGHT_ITEMS.map(([v, label]) => (
                     <option key={v} value={v}>
                       {label}
@@ -1232,17 +1232,17 @@ export function SimMode({ popup, village }) {
             </tr>
 
             <tr>
-              <td>Level of catapult target</td>
+              <td>Уровень здания-цели катапульты</td>
               <td />
               <td colSpan="2">
                 <input name="def_building" style={{ width: 50 }} type="text" value={f.def_building ?? ""} onChange={(e) => set("def_building", e.target.value)} />{" "}
                 <input id="is_church" name="building" type="checkbox" value="church" checked={!!f.building} onChange={(e) => set("building", e.target.checked)} />{" "}
-                <label htmlFor="is_church">Church</label>
+                <label htmlFor="is_church">Церковь</label>
               </td>
             </tr>
 
             <tr>
-              <td>Morale</td>
+              <td>Боевой дух</td>
 
               <td colSpan="2">
                 <input id="moral" name="moral" style={{ width: 50 }} type="text" value={f.moral} onChange={(e) => set("moral", e.target.value)} />%{" "}
@@ -1272,7 +1272,7 @@ export function SimMode({ popup, village }) {
             </tr>
 
             <tr>
-              <td>Night</td>
+              <td>Ночь</td>
 
               <td />
 
@@ -1285,16 +1285,16 @@ export function SimMode({ popup, village }) {
             </tr>
 
             <tr>
-              <td>Luck (from negative 25% to positive 25%)</td>
+              <td>Удача (от −25% до +25%)</td>
               <td colSpan="2">
                 <input name="luck" size="5" type="text" value={f.luck} onChange={(e) => set("luck", e.target.value)} />%
                 <br />
-                <span className="grey">A real battle rolls its luck at random; its report shows the luck, morale and night bonus it was fought with.</span>
+                <span className="grey">В настоящем бою удача определяется случайно. В отчёте отображаются удача, боевой дух и ночной бонус, действовавшие во время сражения.</span>
               </td>
             </tr>
           </tbody>
         </table>
-        <input className="btn" type="submit" value="Calculate" />
+        <input className="btn" type="submit" value="Рассчитать" />
       </form>
     </>
   );
