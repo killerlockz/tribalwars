@@ -34,13 +34,13 @@ import { MassTrain } from "./military/MassTrain";
 import { hashOf } from "../lib/nav";
 
 const MODES = [
-  ["train", "Recruitment"],
-  ["decommission", "Decommissioning"],
-  ["mass", "Mass Recruitment"],
-  ["mass_decommission", "Mass Decommissioning"],
+  ["train", "Найм войск"],
+  ["decommission", "Роспуск войск"],
+  ["mass", "Массовый найм"],
+  ["mass_decommission", "Массовый роспуск"],
 ];
 const RES_KEYS = ["wood", "stone", "iron", "pop"];
-const DRAG_TITLE = "Here you can change the order of your queue by dragging them to the desired location with your mouse.";
+const DRAG_TITLE = "Здесь можно изменить порядок очереди, перетащив заказы на нужное место.";
 
 // `background: none !important` cannot be expressed in a React style object
 function ImportantNoBg({ as: Tag = "th", className, children }) {
@@ -144,9 +144,9 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
           <table className="vis">
             <tbody id={`trainqueue_${bid}`} className="ui-sortable">
               <tr>
-                <th width="150">Training</th>
-                <th width="120">Duration</th>
-                <th width="150">Completion</th>
+                <th width="150">Обучение</th>
+                <th width="120">Длительность</th>
+                <th width="150">Завершение</th>
                 <th width="100">Cancel *</th>
                 <ImportantNoBg />
               </tr>
@@ -305,10 +305,10 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                   <table className="vis" style={{ width: "100%" }}>
                     <tbody>
                       <tr>
-                        <th style={{ width: "25%" }}>Unit</th>
-                        <th style={{ width: "40%" }}>Requirements</th>
+                        <th style={{ width: "25%" }}>Войско</th>
+                        <th style={{ width: "40%" }}>Требования</th>
                         <th>In the village/total</th>
-                        <th style={{ width: 150 }}>Recruit</th>
+                        <th style={{ width: 150 }}>Нанять</th>
                       </tr>
                       {available.map((id) => {
                         const u = UNIT_BY_ID[id];
@@ -381,7 +381,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                             className="btn btn-recruit"
                             style={{ float: "inherit" }}
                             type="submit"
-                            value={isTrain ? "Recruit" : "Decomission"}
+                            value={isTrain ? "Нанять" : "Decomission"}
                             tabIndex="4"
                             disabled={sending || busy}
                           />
@@ -397,7 +397,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                   <tbody>
                     <tr>
                       <th style={{ width: "25%" }}>recruit</th>
-                      <th>Requirements</th>
+                      <th>Требования</th>
                     </tr>
                     {notAvailable.map((id) => {
                       const u = UNIT_BY_ID[id];
@@ -450,7 +450,7 @@ export function TrainScreen({ village, onTrain, onDecommission, onCancelTrain, o
 
   return (
     <>
-      <h2>Recruitment</h2>
+      <h2>Найм войск</h2>
       <p>
         In this overview you can recruit all types of units if you have constructed the required buildings and
         researched the needed technologies.
