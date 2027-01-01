@@ -11,11 +11,11 @@ import { QUICKBAR_PRESETS, saveQuickbar, useQuickbar } from "../lib/quickbar";
 export const ISSUES_URL = "https://github.com/wklnd/tribalwars/issues";
 
 const MODES = [
-  ["profile", "Profile"],
-  ["settings", "Settings"],
-  ["change_passwd", "Change password"],
-  ["vacation", "Vacation mode"],
-  ["delete", "Delete account"],
+  ["profile", "Профиль"],
+  ["settings", "Настройки"],
+  ["change_passwd", "Сменить пароль"],
+  ["vacation", "Режим отпуска"],
+  ["delete", "Удалить аккаунт"],
   ["block", "Block player"],
   ["quickbar", "Edit quick bar"],
 ];
@@ -37,7 +37,7 @@ function ProfileForm({ go }) {
     setMessage(null);
     try {
       await api.editProfile(form);
-      setMessage("Your profile was saved.");
+      setMessage("Профиль сохранён.");
     } catch (err) {
       setError(err.message);
     }
@@ -50,10 +50,10 @@ function ProfileForm({ go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th colSpan="2">Profile</th>
+            <th colSpan="2>Профиль</th>
           </tr>
           <tr>
-            <td width="130">Birthday:</td>
+            <td width="130>Дата рождения:</td>
             <td><input type="date" value={form.birthday} onChange={set("birthday")} /></td>
           </tr>
           <tr>
@@ -61,13 +61,13 @@ function ProfileForm({ go }) {
             <td><input type="text" maxLength="60" size="30" value={form.location} onChange={set("location")} /></td>
           </tr>
           <tr>
-            <td valign="top">Profile text:</td>
+            <td valign="top>Текст профиля:</td>
             <td><textarea rows="12" cols="60" maxLength="4000" value={form.description} onChange={set("description")} /></td>
           </tr>
           <tr>
             <td />
             <td>
-              <input className="btn" type="submit" value="Save" />{" "}
+              <input className="btn" type="submit" value="Сохранить" />{" "}
               <a href={hashOf("info_player")} onClick={(e) => go(e, "info_player")}>» View profile</a>
             </td>
           </tr>
@@ -157,7 +157,7 @@ function QuickbarForm() {
           ))}
           {items.length === 0 && (
             <tr>
-              <td colSpan="4">The quick bar is empty, so it is hidden.</td>
+              <td colSpan="4>Панель быстрого доступа пуста и скрыта.</td>
             </tr>
           )}
         </tbody>
@@ -185,11 +185,11 @@ function PasswordForm({ onChanged }) {
   const [f, setF] = useState({ current: "", password: "", confirm: "" });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const [submit, boxes] = useSubmit(async () => {
-    if (f.password !== f.confirm) throw new Error("The password must be entered twice, and be exactly the same.");
+    if (f.password !== f.confirm) throw new Error("Необходимо дважды ввести одинаковый пароль.");
     const { token } = await api.changePassword(f.current, f.password);
     onChanged?.(token);
     setF({ current: "", password: "", confirm: "" });
-    return "Your password was changed. Other browsers have been logged out.";
+    return "Пароль изменён. В остальных браузерах выполнен выход из аккаунта.";
   });
   return (
     <form onSubmit={submit}>
@@ -197,7 +197,7 @@ function PasswordForm({ onChanged }) {
       <table className="vis">
         <tbody>
           <tr>
-            <th colSpan="2">Change password</th>
+            <th colSpan="2>Сменить пароль</th>
           </tr>
           <tr>
             <td>Current password:</td>
@@ -213,7 +213,7 @@ function PasswordForm({ onChanged }) {
           </tr>
           <tr>
             <td />
-            <td><input className="btn" type="submit" value="Change" /></td>
+            <td><input className="btn" type="submit" value="Изменить" /></td>
           </tr>
         </tbody>
       </table>
@@ -229,7 +229,7 @@ function VacationForm() {
   const [submit, boxes] = useSubmit(async () => {
     const v = await api.setVacation(!since);
     setSince(v.since ?? null);
-    return v.on ? "Vacation mode is on." : "Vacation mode is off.";
+    return v.on ? "Режим отпуска включён." : "Режим отпуска выключен.";
   });
   if (since === undefined) return <p>Loading…</p>;
   return (
@@ -251,7 +251,7 @@ function VacationForm() {
             <td>{since ? <>Vacation mode is <b>on</b> since {new Date(since).toLocaleString()}.</> : <>Vacation mode is <b>off</b>.</>}</td>
           </tr>
           <tr>
-            <td><input className="btn" type="submit" value={since ? "Turn off" : "Turn on"} /></td>
+            <td><input className="btn" type="submit" value={since ? "Выключить" : "Включить"} /></td>
           </tr>
         </tbody>
       </table>
@@ -262,7 +262,7 @@ function VacationForm() {
 function DeleteForm({ onDeleted }) {
   const [password, setPassword] = useState("");
   const [submit, boxes] = useSubmit(async () => {
-    if (!window.confirm("Do you really want to delete your account? This cannot be undone.")) return null;
+    if (!window.confirm("Вы действительно хотите удалить аккаунт? Это действие нельзя отменить.")) return null;
     await api.deleteAccount(password);
     onDeleted?.();
     return null;
@@ -273,7 +273,7 @@ function DeleteForm({ onDeleted }) {
       <table className="vis">
         <tbody>
           <tr>
-            <th colSpan="2">Delete account</th>
+            <th colSpan="2>Удалить аккаунт</th>
           </tr>
           <tr>
             <td colSpan="2">
@@ -287,7 +287,7 @@ function DeleteForm({ onDeleted }) {
           </tr>
           <tr>
             <td />
-            <td><input className="btn" type="submit" value="Delete account" /></td>
+            <td><input className="btn" type="submit" value="Удалить аккаунт" /></td>
           </tr>
         </tbody>
       </table>
@@ -313,10 +313,10 @@ export function SettingsScreen({ mode, go, onPasswordChanged, onDeleted }) {
               {mode === "ticket" ? (
                 <div className="info_box">
                   Found a bug or have an idea? Report it on{" "}
-                  <a href={ISSUES_URL} target="_blank" rel="noreferrer">GitHub</a>.
+                  <a href={ISSUES_URL} target="_blank" rel="noreferrer>GitHub</a>.
                 </div>
               ) : unavailable ? (
-                <div className="error_box">This page is not available in this game.</div>
+                <div className="error_box>Эта страница недоступна в данной игре.</div>
               ) : current === "profile" ? (
                 <ProfileForm go={go} />
               ) : current === "block" ? (
