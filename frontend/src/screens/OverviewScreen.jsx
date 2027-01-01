@@ -134,7 +134,7 @@ function extraInfo(b, ctx) {
       [village.iron, village.ironPerHour],
     ];
     if (rows.some(([v]) => v >= cap)) {
-      return strong ? <strong className="warn">full</strong> : <span className="warn">заполнено</span>;
+      return strong ? <strong className="warn">заполнено</strong> : <span className="warn">заполнено</span>;
     }
     const secs = Math.min(...rows.filter(([, r]) => r > 0).map(([v, r]) => ((cap - v) / r) * 3600));
     if (!Number.isFinite(secs)) return null;
@@ -148,8 +148,8 @@ function upgradeLabelHtml(b, info, surcharge) {
   return (
     resSpan("wood", info.nextWood) + " " + resSpan("stone", info.nextClay) + " " + resSpan("iron", info.nextIron) +
     (surcharge > 0 ? ` <span style="color:#b40000;font-size:0.85em">(+${surcharge}%)</span>` : "") +
-    `<br />Villagers needed: ${popCost(b, next + (info.queuedLevels ?? 0))}` +
-    `<br />Building time: ${fmtDuration(info.nextSeconds * 1000)}`
+    `<br />Население: ${popCost(b, next + (info.queuedLevels ?? 0))}` +
+    `<br />Время строительства: ${fmtDuration(info.nextSeconds * 1000)}`
   );
 }
 
@@ -259,9 +259,9 @@ function ClassicalOverview({ ctx, levels, canUpgrade, go, onUpgrade }) {
           {built.map((b) => {
             const { level, queued, info } = levels[b.id];
             const html = canUpgrade[b.id]
-              ? `Wood: ${info.nextWood}, Clay: ${info.nextClay}, Iron: ${info.nextIron}` +
+              ? `Дерево: ${info.nextWood}, глина: ${info.nextClay}, железо: ${info.nextIron}` +
                 (ctx.village.buildQueueSurcharge > 0 ? ` <span style="color:#b40000">(+${ctx.village.buildQueueSurcharge}%)</span>` : "") +
-                `, <br/>Population: ${popCost(b, level + queued + 1)} <br/>Building time: ${info.nextSeconds}`
+                `, <br/>Население: ${popCost(b, level + queued + 1)} <br/>Время строительства: ${fmtDuration(info.nextSeconds * 1000)}`
               : "";
             return (
               <tr key={b.id} id={"l_" + b.id}>
@@ -285,7 +285,7 @@ function ClassicalOverview({ ctx, levels, canUpgrade, go, onUpgrade }) {
                     <img src={`/graphic/buildings/${b.id}.png`} alt="" />
                     {" " + b.name + " "}
                   </a>
-                  {`(Level ${level}`}
+                  {`(уровень ${level}`}
                   <small id={"order_level_" + b.id}>{absInt(queued)}</small>
                   {")"}
                 </td>
@@ -327,7 +327,7 @@ function Summary({ ctx, levels, go, onBuild, busy, visual, setVisual, showLevels
               setVisual(true);
             }}
           >
-            switch to graphical village overview
+            Переключиться на графический обзор деревни
           </a>
         </div>
       </>
@@ -359,7 +359,7 @@ function Summary({ ctx, levels, go, onBuild, busy, visual, setVisual, showLevels
                   setUpgradeMode(!upgradeMode);
                 }}
               >
-                Upgrade buildings
+                Режим улучшения зданий
               </a>
             </td>
             <td align="right">
@@ -370,7 +370,7 @@ function Summary({ ctx, levels, go, onBuild, busy, visual, setVisual, showLevels
                   setVisual(false);
                 }}
               >
-                to classical village overview
+                К классическому обзору деревни
               </a>
             </td>
           </tr>
@@ -413,7 +413,7 @@ function Prod({ village }) {
                     typeof p === "string" ? p : <span key={p.key} className="grey">.</span>,
                   )}
                 </strong>
-                {` per ${unit} `}
+                {` в ${unit === "second" ? "сек." : unit === "minute" ? "мин." : "час"} `}
               </td>
             </tr>
           );
