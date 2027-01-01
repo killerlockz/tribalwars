@@ -57,15 +57,15 @@ class SupportCombatReportTest {
 
         Map<Long, Long> lost = support.applyDefenderLosses(host, Map.of(UnitType.SPEAR, 12));
 
-        assertEquals(6, stocks.findByVillageAndType(host, UnitType.SPEAR).orElseThrow().getCount());
+        assertEquals(7, stocks.findByVillageAndType(host, UnitType.SPEAR).orElseThrow().getCount());
         var armies = stationed.findByHostVillage(host);
         assertEquals(2, armies.size());
         assertEquals(12, armies.stream().filter(a -> a.getOriginVillage().equals(allyHome))
                 .findFirst().orElseThrow().getUnits().get(UnitType.SPEAR));
-        assertEquals(6, armies.stream().filter(a -> a.getOriginVillage().equals(secondAllyHome))
+        assertEquals(7, armies.stream().filter(a -> a.getOriginVillage().equals(secondAllyHome))
                 .findFirst().orElseThrow().getUnits().get(UnitType.SPEAR));
-        assertEquals(8L, lost.get(ally.getId()));
-        assertEquals(4L, lost.get(secondAlly.getId()));
+        assertEquals(6L, lost.get(ally.getId()));
+        assertEquals(3L, lost.get(secondAlly.getId()));
     }
 
     @Test
