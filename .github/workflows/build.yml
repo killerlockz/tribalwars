@@ -144,10 +144,10 @@ jobs:
           curl -fsS -X POST -H "Origin: http://127.0.0.1:8092" -H "Authorization: Bearer $token" \
             -H "Content-Type: application/json" -d '{"type":"FARM"}' \
             http://127.0.0.1:8092/api/village/build > "$RUNNER_TEMP/twlan-compose-build.json"
-          build_id=$(jq -er '.buildQueue[] | select(.type == "FARM" and .targetLevel == 1) | .id' "$RUNNER_TEMP/twlan-compose-build.json")
+          build_id=$(jq -er '.buildQueue[] | select(.type == "FARM" and .targetLevel == 2) | .id' "$RUNNER_TEMP/twlan-compose-build.json")
           curl -fsS -X DELETE -H "Origin: http://127.0.0.1:8092" -H "Authorization: Bearer $token" \
             "http://127.0.0.1:8092/api/village/build/$build_id" > "$RUNNER_TEMP/twlan-compose-build-cancel.json"
-          jq -e '([.buildQueue[] | select(.type == "FARM" and .targetLevel == 1)] | length) == 0' "$RUNNER_TEMP/twlan-compose-build-cancel.json"
+          jq -e '([.buildQueue[] | select(.type == "FARM" and .targetLevel == 2)] | length) == 0' "$RUNNER_TEMP/twlan-compose-build-cancel.json"
           echo "Nginx, frontend, proxied API, registration, world join, starting village, build queue and cancellation passed."
 
       - name: GitHub release
