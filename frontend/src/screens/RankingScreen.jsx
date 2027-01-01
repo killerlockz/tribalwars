@@ -42,7 +42,7 @@ function RankSearchForm({ mode, label, name, inputProps, onSubmit, cellStyle, ch
         <input type="hidden" name="mode" value={mode} readOnly /> {label}
         {children}
         <input name={name} type="text" defaultValue="" {...inputProps} />
-        <input className="btn" type="submit" value="OK" />
+        <input className="btn" type="submit" value="ОК" />
       </form>
     </td>
   );
