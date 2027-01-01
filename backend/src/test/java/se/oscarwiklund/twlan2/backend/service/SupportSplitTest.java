@@ -69,4 +69,12 @@ class SupportSplitTest {
         var split = SupportSplit.split(units(), List.of(units(UnitType.SPEAR, 5)));
         assertTrue(split.get(0).isEmpty());
     }
+    @Test
+    void equalRemaindersGoToTheEarlierSource() {
+        var split = SupportSplit.split(units(UnitType.SPEAR, 1),
+                List.of(units(UnitType.SPEAR, 10), units(UnitType.SPEAR, 10)));
+        assertEquals(1, split.get(0).get(UnitType.SPEAR));
+        assertEquals(0, split.get(1).getOrDefault(UnitType.SPEAR, 0));
+    }
+
 }
