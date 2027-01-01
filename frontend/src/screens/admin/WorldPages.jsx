@@ -187,7 +187,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
           onCancel={() => setConfirming(false)}
           onConfirm={del}
         >
-          <p>{plural(world.villages, "village")} and {plural(world.players + world.npcs, "игрок")} will be removed for good.</p>
+          <p>{plural(world.villages, "village")} and {plural(world.players + world.npcs, "player")} will be removed for good.</p>
           <Field label={`Type "${world.name}" to confirm`} htmlFor="del_world_confirm">
             <input id="del_world_confirm" className="inp" autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} />
           </Field>
@@ -207,7 +207,7 @@ export function WorldPlayers({ world, go }) {
     <>
       <PageHead
         title="Игроки"
-        sub={`${plural(data.length, "игрок")} in ${world.name}.`}
+        sub={`${plural(data.length, "player")} in ${world.name}.`}
         actions={<NavLink go={go} to={`w/${world.id}/players/npcs`} className="btn primary"><Icon name="plus" /> NPC players</NavLink>}
       />
       <Card flush>
@@ -418,7 +418,7 @@ export function CreateNpcs({ world, go }) {
         </div>
       </Card>
       {created.length ? (
-        <Card title={`Created ${plural(created.length, "игрок")}`} flush>
+        <Card title={`Created ${plural(created.length, "player")}`} flush>
           <table className="tbl">
             <thead>
               <tr><th>Имя</th><th>Деревня</th></tr>
