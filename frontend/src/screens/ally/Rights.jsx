@@ -70,7 +70,7 @@ export function Rights({ state, memberId, run, back }) {
           </h5>
         </label>
         <p>
-          <input className="btn" type="submit" value="OK" />
+          <input className="btn" type="submit" value="ОК" />
         </p>
       </form>
     </div>
