@@ -9,7 +9,7 @@ export const SCENE = [
     shape: "373,187,417,129,407,72,329,65,306,99,311,150",
     tiers: { 1: "1", 5: "2", 15: "3" }, misc: { p_main_flag: { 1: "mainflag1.gif", 5: "mainflag2.gif", 15: "mainflag3.gif" } }, active: {},
     pop: [5, 1.17] },
-  { id: "barracks", name: "Казарма", type: "BARRACKS", screen: "barracks",
+  { id: "barracks", name: "Казармы", type: "BARRACKS", screen: "barracks",
     shape: "392,289,444,313,506,283,481,235,442,216,392,252",
     tiers: { 1: "1", 5: "2", 20: "3" }, misc: {}, active: {}, pop: [7, 1.17] },
   { id: "stable", name: "Конюшня", type: "STABLE", screen: "stable",
