@@ -195,3 +195,25 @@
     -webkit-overflow-scrolling: touch;
   }
 }
+
+
+/* The original map tiles retain their native size; on phones the map gets its own horizontal viewport. */
+@media (max-width: 600px) {
+  #map_whole {
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  #map_big {
+    max-width: calc(100vw - 12px);
+  }
+  #map_mover, #minimap_mover {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #map_config input, #map_config select {
+    min-height: 32px;
+  }
+}
