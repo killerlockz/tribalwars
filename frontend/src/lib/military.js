@@ -10,7 +10,7 @@ import { newTabClick } from "./nav";
 const UNIT_DATA = [
  {
   "name": "Spear fighter",
-  "desc": "The spear fighter is the most basic unit. It is good in defending against cavalry and to start plundering other villages.",
+  "desc": "Копейщик — базовый пехотинец. Он хорошо защищается от кавалерии и подходит для первых набегов на соседние деревни.",
   "wood": 50,
   "stone": 30,
   "iron": 10,
@@ -28,7 +28,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Swordsman",
-  "desc": "The swordsman is a relatively slow unit effective as defense especially against infantry.",
+  "desc": "Мечник — сравнительно медленный боец, особенно эффективный в обороне против пехоты.",
   "wood": 30,
   "stone": 30,
   "iron": 70,
@@ -46,7 +46,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Axeman",
-  "desc": "The axeman is a strong offensive unit. They easily forget to protect themselves though.",
+  "desc": "Топорщик — сильный атакующий боец, но его защита оставляет желать лучшего.",
   "wood": 60,
   "stone": 30,
   "iron": 40,
@@ -64,7 +64,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Archer",
-  "desc": "The archer is a very effective defensive unit. Their arrows destroy even the hardest armor.",
+  "desc": "Лучник — эффективный оборонительный боец. Его стрелы пробивают даже самую крепкую броню.",
   "wood": 100,
   "stone": 30,
   "iron": 60,
@@ -82,7 +82,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Scout",
-  "desc": "The scout creeps into your enemies' villages to get valuable information.",
+  "desc": "Разведчик проникает во вражеские деревни и добывает ценную информацию.",
   "wood": 50,
   "stone": 50,
   "iron": 20,
@@ -100,7 +100,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Light cavalry",
-  "desc": "The light cavalry is a good offensive unit. One of its advantages is its speed.",
+  "desc": "Лёгкая кавалерия — хороший атакующий отряд. Её главное преимущество — высокая скорость.",
   "wood": 125,
   "stone": 100,
   "iron": 250,
@@ -118,7 +118,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Mounted archer",
-  "desc": "The mounted archer is especially useful to disable your enemies archers on the Walls.",
+  "desc": "Конные лучники особенно полезны для борьбы с вражескими лучниками на стенах.",
   "wood": 250,
   "stone": 100,
   "iron": 150,
@@ -136,7 +136,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Heavy cavalry",
-  "desc": "The heavy cavalry are your elite troops. The noble knights have hardened weapons and strong armor.",
+  "desc": "Тяжёлая кавалерия — элитные войска. Рыцари вооружены прочным оружием и защищены крепкой бронёй.",
   "wood": 200,
   "stone": 150,
   "iron": 600,
@@ -154,7 +154,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Ram",
-  "desc": "Rams support your troops in your attacks as it damages your enemies' Wall.",
+  "desc": "Тараны поддерживают войска при атаке, разрушая вражескую стену.",
   "wood": 300,
   "stone": 200,
   "iron": 200,
@@ -172,7 +172,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Catapult",
-  "desc": "Catapults are especially good in destroying your enemies' buildings.",
+  "desc": "Катапульты особенно эффективны при разрушении вражеских зданий.",
   "wood": 320,
   "stone": 400,
   "iron": 100,
@@ -190,7 +190,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Paladin",
-  "desc": "The noble paladin protects you and your allies' villages from enemy attacks. Each player may only have one paladin.",
+  "desc": "Паладин защищает ваши деревни и деревни союзников от вражеских атак. У каждого игрока может быть только один паладин.",
   "wood": 20,
   "stone": 20,
   "iron": 20,
@@ -208,7 +208,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Nobleman",
-  "desc": "A nobleman will reduce the loyalty of your enemies' villages. If its loyalty falls under 0 you conquer that village. The costs for each nobleman increase with every conquered village and every nobleman that is available or in production.",
+  "desc": "Дворянин снижает лояльность вражеской деревни. Когда лояльность падает до нуля, деревня переходит под ваш контроль. Стоимость найма дворян растёт с каждой захваченной деревней и с каждым доступным или обучаемым дворянином.",
   "wood": 40000,
   "stone": 50000,
   "iron": 50000,
