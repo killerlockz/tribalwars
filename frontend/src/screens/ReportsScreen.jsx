@@ -33,7 +33,7 @@ export const REPORT_MODES = [
   ["forwarded", "forwarded"],
   ["public", "public"],
   ["filter", "Фильтр"],
-  ["groups", "Ordner"],
+  ["groups", "Папки"],
 ];
 
 /* Deleting goes to the server (/api/reports/delete). Before that existed, deleted reports were only hidden in the
@@ -770,7 +770,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
     go(e, "place:" + enemy.id);
   };
   const [exporting, setExporting] = useState(false);
-  const winner = won ? attackerName(r) : defenderOf(r, to) ?? "Defender";
+  const winner = won ? attackerName(r) : defenderOf(r, to) ?? "Защитник";
   const exportCode = exporting
     ? reportBBCode(r, {
         subject, time: fmtOnTime(r.occurredAt), winner, luck, showDefenderTroops, ids: toIdMap,
@@ -793,11 +793,11 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                   <tr>
                     <td align="center" width="20%" style={{ display: "none" }}>
                       {/* TODO */}
-                      <a href="#" onClick={(e) => e.preventDefault()}>Weiterleiten</a>
+                      <a href="#" onClick={(e) => e.preventDefault()}>Переслать</a>
                     </td>
                     <td align="center" width="20%" style={{ display: "none" }}>
                       {/* TODO */}
-                      <a href="#" onClick={(e) => e.preventDefault()}>Verschieben</a>
+                      <a href="#" onClick={(e) => e.preventDefault()}>Переместить</a>
                     </td>
                     <td align="center" width="20%">
                       <ReportStep r={r} reports={reports} mode={mode} go={go} dir={-1} />
@@ -834,9 +834,9 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                     <td align="center" colSpan="4">
                       <form method="POST" onSubmit={(e) => e.preventDefault()}>
                         <select name="group_id">
-                          <option value="127">Archiv</option>
+                          <option value="127">Архив</option>
                         </select>
-                        <input className="btn" type="submit" value="Verschieben" />
+                        <input className="btn" type="submit" value="Переместить" />
                       </form>
                     </td>
                   </tr>
@@ -982,7 +982,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                             <tr>
                               <th>Стена:</th>
                               <td colSpan="2">
-                                Уровень стены снижен с <b>{r.wallBefore}</b> to <b>{r.wallAfter}</b>
+                                Уровень стены снижен с <b>{r.wallBefore}</b> до <b>{r.wallAfter}</b>
                               </td>
                             </tr>
                           )}
@@ -1000,7 +1000,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                             <tr>
                               <th>Верность:</th>
                               <td colSpan="2">
-                                Верность снизилась с <b>{Math.ceil(r.loyaltyFrom)}</b> to <b>{Math.ceil(r.loyaltyTo)}</b>
+                                Верность снизилась с <b>{Math.ceil(r.loyaltyFrom)}</b> до <b>{Math.ceil(r.loyaltyTo)}</b>
                                 {r.conquered && (
                                   <>
                                     <br />
