@@ -155,7 +155,7 @@ export function Dashboard({ worlds, go }) {
     setBusy(true);
     try {
       const b = await A.restoreBackup(restoring);
-      toast(`Restore scheduled. Current state saved as ${b.name}. Restart the server to finish.`);
+      toast(`Восстановление запланировано. Текущее состояние сохранено в резервную копию ${b.name}. Для завершения перезапустите сервер.`);
       setRestoring(null);
       reload();
     } catch (err) {
@@ -177,7 +177,7 @@ export function Dashboard({ worlds, go }) {
     setBusy(true);
     try {
       const b = await A.backup();
-      toast(`Backup created: ${b.name} (${fmtBytes(b.sizeBytes)})`);
+      toast(`Резервная копия создана: ${b.name} (${fmtBytes(b.sizeBytes)})`);
       reload();
     } catch (err) {
       toast(err.message, "bad");
@@ -209,7 +209,7 @@ export function Dashboard({ worlds, go }) {
       </div>
 
       <div className="cols2">
-        <Card title="Деревни" sub={`${fmtInt(totalVillages)} across all worlds`}>
+        <Card title="Деревни" sub={`${fmtInt(totalVillages)} во всех мирах`}>
           <div className="bar" role="img" aria-label="Владельцы деревень">
             <span className="seg-player" style={{ width: share(v.player ?? 0) + "%" }} />
             <span className="seg-npc" style={{ width: share(v.npc ?? 0) + "%" }} />
@@ -264,7 +264,7 @@ export function Dashboard({ worlds, go }) {
       >
         {data.pendingRestore ? (
           <Notice tone="warn">
-            <strong>{data.pendingRestore}</strong> will be restored when the server restarts. Everything that happens
+            При перезапуске сервера будет восстановлена резервная копия <strong>{data.pendingRestore}</strong>. Все изменения,
             until then is lost. <Btn size="sm" onClick={cancelRestore}>Отменить восстановление</Btn>
           </Notice>
         ) : null}
@@ -300,8 +300,8 @@ export function Dashboard({ worlds, go }) {
         <ConfirmDialog title="Восстановление резервной копии" confirmLabel="Восстановить при следующем запуске" danger busy={busy}
           onCancel={() => setRestoring(null)} onConfirm={restore}>
           <p>
-            The save will be replaced by <strong>{restoring}</strong> the next time the server starts. The current state is
-            backed up first, so you can go back. Restart the server afterwards to finish.
+            Текущая база данных будет заменена резервной копией <strong>{restoring}</strong> при следующем запуске сервера. Текущее состояние
+            сначала будет сохранено отдельно, чтобы при необходимости можно было вернуться назад. После этого перезапустите сервер.
           </p>
         </ConfirmDialog>
       ) : null}
@@ -454,7 +454,7 @@ export function CreateWorld({ catalog, reloadWorlds, go }) {
     try {
       const w = await A.createWorld({ name: name.trim(), speed: sp, settings: values, victoryType: victory.type, victoryParams: victory.params });
       setCreated(w);
-      toast(`World "${w.name}" created.`);
+      toast(`Мир «${w.name}» создан.`);
       setName("");
       reloadWorlds();
     } catch (err) {
