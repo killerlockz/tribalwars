@@ -129,7 +129,7 @@ function Achievements({ world, data, reload }) {
   };
   const rows = data.achievements.filter((a) => a.available);
   return (
-    <Card flush title="Достижения" sub="Setting a level changes the counter behind it, so achievements that share a counter change too.">
+    <Card flush title="Достижения" sub="Изменение уровня меняет связанный с ним счётчик, поэтому также обновятся достижения, использующие тот же счётчик.">
       <table className="tbl">
         <thead>
           <tr><th>Достижение</th><th className="num">Значение</th><th>Уровень</th></tr>
