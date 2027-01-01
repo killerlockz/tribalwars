@@ -133,7 +133,7 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
           </div>
         </div>
       ) : (
-        <div className="pv-empty">{loading ? <><span className="spin" /> Rolling a sample village</> : "Предпросмотр недоступен."}</div>
+        <div className="pv-empty">{loading ? <><span className="spin" /> Создаём пример деревни</> : "Предпросмотр недоступен."}</div>
       )}
     </Card>
   );
@@ -158,7 +158,7 @@ function Randomized({ world, go }) {
     setError(null);
     setResult(null);
     const sp = parseSpread(spread);
-    if (Number.isNaN(sp) || (sp !== undefined && sp < 0)) return setError("Spread radius must be a positive number (or empty).");
+    if (Number.isNaN(sp) || (sp !== undefined && sp < 0)) return setError("Радиус распределения должен быть положительным числом или оставаться пустым.");
     setBusy(true);
     try {
       const body = { amount, minDevelopment: lo, maxDevelopment: hi };
@@ -175,7 +175,7 @@ function Randomized({ world, go }) {
   return (
     <div className="create-grid">
       <div className="col">
-        <Card title="Random barbarian villages" sub="Every village gets its own random level of development.">
+        <Card title="Случайные варварские деревни" sub="Для каждой деревни будет случайным образом выбран уровень развития.">
           <div className="stack">
             <Field label="Количество деревень" htmlFor="rnd_amount">
               <div className="amount">
@@ -190,13 +190,13 @@ function Randomized({ world, go }) {
               </div>
             </Field>
 
-            <Field label="How developed should they be?" className="devrange">
+            <Field label="Насколько развитыми должны быть деревни?" className="devrange">
               <div className="dev-read">
                 <span className="dev-pill">
                   <b>{lo}%</b>
                   <em>{stageOf(lo)}</em>
                 </span>
-                <span className="dev-to">to</span>
+                <span className="dev-to">до</span>
                 <span className="dev-pill">
                   <b>{hi}%</b>
                   <em>{stageOf(hi)}</em>
@@ -221,14 +221,14 @@ function Randomized({ world, go }) {
             <div className="rules">
               <Icon name="shield" />
               <p>
-                Layouts are random, but they always follow the game&apos;s rules: no Academy without Smithy 20, troops only with the buildings that train them,
+                Layouts are random, but they always follow the game&apos;s rules: no Academy without Smithy 20, воинов only with the buildings that train them,
                 population that fits the farm, and resources that fit the warehouse.
               </p>
             </div>
 
             {error ? <ErrorNote>{error}</ErrorNote> : null}
             <Btn variant="primary" className="big" icon="wand" busy={busy} onClick={create}>
-              Create {plural(amount, "village")}
+              Создать: {plural(amount, "village")}
             </Btn>
           </div>
         </Card>
@@ -280,7 +280,7 @@ function Custom({ world, catalog, go }) {
     setError(null);
     setCreated(null);
     const sp = parseSpread(spread);
-    if (Number.isNaN(sp) || (sp !== undefined && sp < 0)) return setError("Spread radius must be a positive number (or empty).");
+    if (Number.isNaN(sp) || (sp !== undefined && sp < 0)) return setError("Радиус распределения должен быть положительным числом или оставаться пустым.");
     const body = { amount, buildings: levels, units };
     if (Object.values(res).some((v) => v !== "")) {
       body.resources = { wood: Number(res.wood || 0), clay: Number(res.clay || 0), iron: Number(res.iron || 0) };
@@ -303,7 +303,7 @@ function Custom({ world, catalog, go }) {
       <div className="col">
         <Card
           title="Постройки"
-          sub="Set a level for every building. Requirements are checked as you type."
+          sub="Укажите уровень каждого здания. Требования проверяются по мере ввода."
           actions={
             <>
               <Btn size="sm" icon="reset" onClick={reset}>Сбросить</Btn>
@@ -316,11 +316,11 @@ function Custom({ world, catalog, go }) {
               {plural(problems, "entry", "entries")} with unmet requirements. <em>Исправить требования</em> raises the missing prerequisite levels for you.
             </Notice>
           ) : (
-            <Notice tone="ok">All requirements are met.</Notice>
+            <Notice tone="ok">Все требования выполнены.</Notice>
           )}
           <BuildingGrid catalog={catalog} levels={levels} onChange={(type, n) => setLevels((l) => ({ ...l, [type]: n }))} />
         </Card>
-        <Card title="Войска" sub="Units standing in every new village. Training buildings must be high enough.">
+        <Card title="Войска" sub="Войска, которые будут находиться в каждой новой деревне. Уровни зданий для найма должны быть достаточными.">
           <TroopList levels={levels} units={units} onChange={(type, n) => setUnits((u) => ({ ...u, [type]: n }))} />
         </Card>
       </div>
@@ -330,20 +330,20 @@ function Custom({ world, catalog, go }) {
             <Field label="Количество деревень" htmlFor="cus_amount">
               <Stepper id="cus_amount" big value={amount} min={1} max={500} onChange={setAmount} />
             </Field>
-            <Field label="Радиус распределения" htmlFor="cus_spread" hint="Optional, in fields. Empty = automatic.">
+            <Field label="Радиус распределения" htmlFor="cus_spread" hint="Необязательно, в полях. Пустое значение — автоматически.">
               <input id="cus_spread" className="inp" inputMode="numeric" placeholder="автоматически" value={spread} onChange={(e) => setSpread(e.target.value.replace(/[^\d.,]/g, ""))} />
             </Field>
-            <Field label="Ресурсы (необязательно)" hint="Leave empty to use the default stock.">
+            <Field label="Ресурсы (необязательно)" hint="Оставьте пустым, чтобы использовать стандартный запас.">
               <ResourceFields res={res} onChange={(k, v) => setRes((o) => ({ ...o, [k]: v }))} placeholder="default" />
             </Field>
             <div className="summary">
-              <span>{fmtInt(BUILDINGS.reduce((a, b) => a + (levels[b.type] ?? 0), 0))} building levels</span>
-              <span>{fmtInt(totalTroops)} troops</span>
+              <span>{fmtInt(BUILDINGS.reduce((a, b) => a + (levels[b.type] ?? 0), 0))} уровней зданий</span>
+              <span>{fmtInt(totalTroops)} воинов</span>
             </div>
-            {problems ? <Notice tone="warn">Some requirements are unmet. The villages are created as entered.</Notice> : null}
+            {problems ? <Notice tone="warn">Некоторые требования не выполнены. Деревни будут созданы с указанными параметрами.</Notice> : null}
             {error ? <ErrorNote>{error}</ErrorNote> : null}
             <Btn type="submit" variant="primary" className="big" icon="plus" busy={busy}>
-              Create {plural(amount, "village")}
+              Создать: {plural(amount, "village")}
             </Btn>
           </div>
         </Card>
