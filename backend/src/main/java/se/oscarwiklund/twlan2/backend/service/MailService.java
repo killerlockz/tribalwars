@@ -72,7 +72,7 @@ public class MailService {
     }
 
     private static String name(Map<Long, String> names, Long id) {
-        return id == null ? "System" : names.getOrDefault(id, "(deleted player)");
+        return id == null ? "Система" : names.getOrDefault(id, "(удалённый игрок)");
     }
 
     private Account player(World world, String name) {
@@ -268,7 +268,7 @@ public class MailService {
         List<MailParticipant> others = participants.findByThreadId(id).stream().filter(p -> !p.getAccountId().equals(sender.getId())).toList();
         List<Account> recipients = accounts.findAllById(others.stream().map(MailParticipant::getAccountId).toList());
         for (Account r : recipients) {
-            if (blocks(r, world, sender)) throw new IllegalArgumentException(r.getUsername() + " does not accept messages from you.");
+            if (blocks(r, world, sender)) throw new IllegalArgumentException(r.getUsername() + " не принимает от вас сообщения.");
         }
         MailMessage m = append(t, sender, text);
         join(t, sender, m.getId());
