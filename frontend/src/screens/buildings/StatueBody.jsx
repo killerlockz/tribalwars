@@ -34,8 +34,8 @@ export function StatueBody({ village, mode, onTrain, onCancelTrain, onRenameПа
   };
 
   const status = {
-    HOME: `${paladinName} is stationed in ${village.paladinVillageName}.`,
-    AWAY: `${paladinName} is away from ${village.paladinVillageName}.`,
+    HOME: `${paladinName} находится в деревне ${village.paladinVillageName}.`,
+    AWAY: `${paladinName} отсутствует в деревне ${village.paladinVillageName}.`,
     TRAINING: null,
   }[village.paladinState];
   const events = queueEvents(village, now).filter((e) => e.unit === "knight");
