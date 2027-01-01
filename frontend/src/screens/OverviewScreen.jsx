@@ -8,7 +8,7 @@ import { queueEvents } from "./TrainScreen";
 import { CommandName } from "./military/PlaceParts";
 import {
   DEFAULT_ORDER, SCENE, WIDGET_TITLES, absInt, bigImageFile, greyInt, isNight, lsGet, lsSet, popCost, prodUnit,
-  sceneLevels, visualImages,
+  sceneLevels, visualImages, normalizeWidgetOrder,
 } from "../lib/overview";
 import { hashOf } from "../lib/nav";
 import { setPref } from "../lib/prefs";
@@ -659,13 +659,13 @@ function Groups({ village, groups, go }) {
 export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRenameCommand, groups, fetchedAt }) {
   const [visual, setVisualState] = useState(() => lsGet("twlan_ov_visual", true));
   const [showLevels, setShowLevelsState] = useState(() => lsGet("twlan_ov_labels", true));
-  const [order, setOrder] = useState(() => lsGet("twlan_ov_order", DEFAULT_ORDER));
+  const [order, setOrder] = useState(() => normalizeWidgetOrder(lsGet("twlan_ov_order", DEFAULT_ORDER)));
   const [collapsed, setCollapsed] = useState(() => lsGet("twlan_ov_collapsed", {}));
   const [dragId, setDragId] = useState(null);
 
   const setVisual = (v) => { setPref("twlan_ov_visual", v); setVisualState(v); };
   const setShowLevels = (v) => { setPref("twlan_ov_labels", v); setShowLevelsState(v); };
-  const saveOrder = (o) => { lsSet("twlan_ov_order", o); setOrder(o); };
+  const saveOrder = (o) => { const next = normalizeWidgetOrder(o); lsSet("twlan_ov_order", next); setOrder(next); };
   const toggle = (id) => {
     const next = { ...collapsed, [id]: !collapsed[id] };
     lsSet("twlan_ov_collapsed", next);
