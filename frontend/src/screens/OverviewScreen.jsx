@@ -122,7 +122,7 @@ function extraInfo(b, ctx) {
       <>
         {show(ends[0])}
         <br />
-        <span title="Whole queue">{show(ends[1])}</span>
+        <span title="Вся очередь">{show(ends[1])}</span>
       </>
     );
   }
@@ -275,7 +275,7 @@ function ClassicalOverview({ ctx, levels, canUpgrade, go, onUpgrade }) {
                         {...tipProps(html)}
                         onClick={(e) => { e.preventDefault(); onUpgrade(b); }}
                       >
-                        <img src="/graphic/overview/build.png" alt="Construct" />
+                        <img src="/graphic/overview/build.png" alt="Построить" />
                       </a>
                     )}
                   </td>
@@ -346,7 +346,7 @@ function Summary({ ctx, levels, go, onBuild, busy, visual, setVisual, showLevels
                   setShowLevels(!showLevels);
                 }}
               >
-                {showLevels ? "Hide upgrade levels" : "Show upgrade levels"}
+                {showLevels ? "Скрыть уровни улучшений" : "Показать уровни улучшений"}
               </a>
             </td>
             <td style={{ textAlign: "center" }}>
@@ -396,9 +396,9 @@ function Prod({ village }) {
     <table width="100%">
       <tbody>
         {[
-          ["wood", "Wood", village.woodPerHour],
-          ["stone", "Clay", village.clayPerHour],
-          ["iron", "Iron", village.ironPerHour],
+          ["wood", "Дерево", village.woodPerHour],
+          ["stone", "Глина", village.clayPerHour],
+          ["iron", "Железо", village.ironPerHour],
         ].map(([icon, label, perHour]) => {
           const { unit, value } = prodUnit(perHour, village.prodToSeconds, village.prodToMinutes);
           return (
@@ -515,8 +515,8 @@ function Commands({ rows, go, title, onRename }) {
             <span className="command-list-count">{rows.length}</span>
             {")"}
           </th>
-          <th width="33%">Arrival</th>
-          <th width="15%">Arrival in</th>
+          <th width="33%">Прибытие</th>
+          <th width="15%">Прибудет через</th>
         </tr>
         {rows.map((m) => (
           <tr key={m.type + m.id}>
@@ -573,8 +573,8 @@ function Notes({ villageId }) {
               {error && <div className="error">{error}</div>}
               <textarea id="village_note_text" rows={6} style={{ width: "97%" }} maxLength={4000} autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} />
               <br />
-              <input type="button" className="btn" id="village_note_save" value="Save" onClick={save} />{" "}
-              <a href="#" onClick={(e) => { e.preventDefault(); setDraft(null); setError(null); }}>Cancel</a>
+              <input type="button" className="btn" id="village_note_save" value="Сохранить" onClick={save} />{" "}
+              <a href="#" onClick={(e) => { e.preventDefault(); setDraft(null); setError(null); }}>Отмена</a>
             </td>
           </tr>
         )}
@@ -605,14 +605,14 @@ function Groups({ village, groups, go }) {
         {draft == null ? (
           <tr>
             <td>
-              {mine.length ? mine.map((g) => g.name).join(", ") : <span className="grey">No groups</span>}
+              {mine.length ? mine.map((g) => g.name).join(", ") : <span className="grey">Нет групп</span>}
             </td>
           </tr>
         ) : (
           <tr>
             <td>
               {error && <div className="error">{error}</div>}
-              {all.length === 0 && <p className="small">You have no groups yet.</p>}
+              {all.length === 0 && <p className="small">У вас пока нет групп.</p>}
               {all.map((g) => (
                 <label key={g.id} style={{ display: "block" }}>
                   <input
@@ -623,8 +623,8 @@ function Groups({ village, groups, go }) {
                   {g.name}
                 </label>
               ))}
-              {all.length > 0 && <input type="button" className="btn" id="overview_groups_save" value="Save" onClick={save} />}{" "}
-              <a href="#" onClick={(e) => { e.preventDefault(); setDraft(null); setError(null); }}>Cancel</a>
+              {all.length > 0 && <input type="button" className="btn" id="overview_groups_save" value="Сохранить" onClick={save} />}{" "}
+              <a href="#" onClick={(e) => { e.preventDefault(); setDraft(null); setError(null); }}>Отмена</a>
             </td>
           </tr>
         )}
@@ -689,9 +689,9 @@ export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRe
           ),
         };
       case "outgoingUnits":
-        return own.length > 0 ? { active: true, body: <Commands rows={own} go={go} title="Own commands" onRename={onRenameCommand} /> } : null;
+        return own.length > 0 ? { active: true, body: <Commands rows={own} go={go} title="Свои команды" onRename={onRenameCommand} /> } : null;
       case "incomingUnits":
-        return incoming.length > 0 ? { active: true, body: <Commands rows={incoming} go={go} title="Incoming troops" onRename={onRenameCommand} /> } : null;
+        return incoming.length > 0 ? { active: true, body: <Commands rows={incoming} go={go} title="Входящие войска" onRename={onRenameCommand} /> } : null;
       case "prod":
         return { active: true, body: <Prod village={village} /> };
       case "units":
