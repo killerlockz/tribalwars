@@ -5,7 +5,7 @@ import { useEffect, useState } from "react";
 import { api } from "../../api";
 import { TribeLink, thousands } from "./common";
 
-const REL = { PARTNER: "Partner", NAP: "Non-aggression pact", ENEMY: "Enemy" };
+const REL = { PARTNER: "Союзник", NAP: "Пакт о ненападении", ENEMY: "Враг" };
 
 export function Wars({ own = false, go }) {
   const [wars, setWars] = useState(null);
@@ -20,11 +20,11 @@ export function Wars({ own = false, go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>{own ? "Your tribe" : "Tribe"}</th>
-            <th>Opponent</th>
-            <th>Opponents defeated</th>
-            <th>Losses</th>
-            <th>Relation</th>
+            <th>{own ? "Ваше племя" : "Племя"}</th>
+            <th>Противник</th>
+            <th>Уничтожено противников</th>
+            <th>Потери</th>
+            <th>Отношения</th>
           </tr>
           {(wars ?? []).map((w) => (
             <tr key={w.a.id + ":" + w.b.id}>
@@ -40,7 +40,7 @@ export function Wars({ own = false, go }) {
           ))}
         </tbody>
       </table>
-      {wars && wars.length === 0 && <p>There are no wars at the moment.</p>}
+      {wars && wars.length === 0 && <p>Сейчас войн нет.</p>}
     </>
   );
 }
