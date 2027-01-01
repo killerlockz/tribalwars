@@ -129,8 +129,8 @@ public class MovementService {
         Instant start = JoinTimes.of(owner.getId(), target.getWorld() == null ? null : target.getWorld().getId());
         if (start == null) start = owner.getCreatedAt();
         if (start == null) return false;
-        double минутуs = WorldSettings.number(target.getWorld(), "beginnerProtection");
-        return минутуs > 0 && java.time.Duration.between(start, Instant.now()).toMinutes() < минутуs;
+        double minutes = WorldSettings.number(target.getWorld(), "beginnerProtection");
+        return minutes > 0 && java.time.Duration.between(start, Instant.now()).toMinutes() < minutes;
     }
 
     // The troops stay stationed there, they do not return.
@@ -216,7 +216,7 @@ public class MovementService {
         return movementRepository.save(movement);
     }
 
-    // How long after sending an attack or support can still be called off: the original's 10 минутуs at speed 1,
+    // How long after sending an attack or support can still be called off: the original's 10 minutes at speed 1,
     // divided by the world speed like every other duration, but never under a минуту.
     public static final long CANCEL_SECONDS = 600;
     public static final long MIN_CANCEL_SECONDS = 60;
