@@ -344,11 +344,11 @@ function BuyMode({ village, market, go }) {
             <td>Запрашивается:</td>
             <td><ResPicker value={f.request} onChange={(r) => update({ request: r })} /></td>
             <td className="nowrap">
-              Max. distance: <input type="text" size="3" value={f.maxDistance} onChange={(e) => update({ maxDistance: e.target.value.replace(/\D/g, "") })} /> fields
+              Макс. расстояние: <input type="text" size="3" value={f.maxDistance} onChange={(e) => update({ maxDistance: e.target.value.replace(/\D/g, "") })} /> полей
             </td>
             <td className="nowrap">
               <label>
-                <input type="checkbox" checked={f.reachable} onChange={(e) => update({ reachable: e.target.checked })} /> Only offers I can accept
+                <input type="checkbox" checked={f.reachable} onChange={(e) => update({ reachable: e.target.checked })} /> Только предложения, которые я могу принять
               </label>
             </td>
           </tr>
