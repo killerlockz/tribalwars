@@ -27,6 +27,12 @@ class MovementOrderTest {
     @Autowired MovementRepository movements;
 
     @Test
+    void populationCalculationDoesNotOverflowForLargeUnitCounts() {
+        long expected = (long) UnitType.SNOB.popCost * Integer.MAX_VALUE;
+        assertEquals(expected, MovementService.totalPopulation(Map.of(UnitType.SNOB, Integer.MAX_VALUE)));
+    }
+
+    @Test
     void dueMovementsComeInArrivalOrder() {
         World world = worlds.createWorld("order-test", 1);
         Account player = new Account();
