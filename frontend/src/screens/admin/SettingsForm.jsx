@@ -35,7 +35,7 @@ function Control({ s, value, onChange, id }) {
       <select id={id} className="inp" value={value} onChange={(e) => onChange(e.target.value)}>
         {(s.options ?? []).map((o) => (
           <option key={optionLabel(s, o)} value={String(o)}>
-            {String(o)}
+            {optionLabel(s, o)}
           </option>
         ))}
       </select>
