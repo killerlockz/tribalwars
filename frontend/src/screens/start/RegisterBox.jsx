@@ -23,7 +23,7 @@ function validateField(type, value) {
 
 // which field does a backend message belong to (register.* language strings)
 function fieldOfMessage(msg) {
-  return /password/i.test(msg) && !/user ?name/i.test(msg) ? "password" : "name";
+  return /парол|password/i.test(msg) && !/имя пользователя|user ?name/i.test(msg) ? "password" : "name";
 }
 
 export function RegisterBox({ onRegister, onNotice }) {
