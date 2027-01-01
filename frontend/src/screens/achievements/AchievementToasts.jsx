@@ -73,7 +73,7 @@ export function AchievementToasts({ enabled, go }) {
           onClick={() => { setToasts([]); go?.(null, "info_player:awards"); }}
         >
           <div className="content">
-            <strong>{more === 1 ? "1 more achievement" : `${more} more achievements`} unlocked!</strong>
+            <strong>{more === 1 ? "Открыто ещё одно достижение!" : `Открыто ещё ${more} достижений!`}</strong>
           </div>
         </div>
       )}
