@@ -137,7 +137,7 @@ public class BuildService {
         long queuedDemolitions = queue.stream().filter(q -> q.getType() == type && q.isDemolish()).count();
         int targetLevel = villageService.levelOf(village, type) - (int) queuedDemolitions - 1;
         if (targetLevel < minLevel(type)) {
-            throw new BuildException(type.displayName() + " can't be demolished any further");
+            throw new BuildException(type.displayName() + " больше нельзя снести");
         }
         if (type == BuildingType.FARM) {
             int capacity = (int) Math.floor(BuildingType.farmCapacity(targetLevel) * BonusType.populationFactor(village));
