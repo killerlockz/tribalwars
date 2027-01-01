@@ -10,8 +10,8 @@ import { hashOf } from "../../lib/nav";
    The counters (coins, limit, existing/educating noblemen, conquered villages) come from the backend (village.nobles). */
 
 const MODES = [
-  ["train", "Create"],
-  ["coin", "Чеканить gold coins"],
+  ["train", "Найм дворянина"],
+  ["coin", "Чеканить монеты"],
 ];
 
 /* The template drops an <input type="hidden"> straight into the <tr>; the HTML parser keeps it there. */
