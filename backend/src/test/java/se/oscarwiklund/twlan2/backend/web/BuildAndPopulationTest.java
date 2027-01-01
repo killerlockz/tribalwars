@@ -177,6 +177,18 @@ class BuildAndPopulationTest {
     }
 
     @Test
+    void homeTroopPopulationDoesNotOverflowWhenUnitCountIsAtIntegerLimit() {
+        UnitStock spears = new UnitStock();
+        spears.setVillage(village);
+        spears.setType(UnitType.SPEAR);
+        spears.setCount(Integer.MAX_VALUE);
+        stocks.save(spears);
+
+        // Existing building population plus the troop count must not wrap into a negative value.
+        assertEquals(Integer.MAX_VALUE, villageService.populationUsed(village));
+    }
+
+    @Test
     void stationedTroopPopulationDoesNotOverflowWhenDatabaseSumExceedsIntegerRange() {
         Account firstHostOwner = new Account();
         firstHostOwner.setUsername("buildpophost1");
