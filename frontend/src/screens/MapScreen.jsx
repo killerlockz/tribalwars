@@ -442,11 +442,11 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
     const template = loadTemplates(village.worldId)[name];
     setCtx(null);
     const problem = templateProblem(template, unitsAtHome(village));
-    if (problem) return flash(`Template ${name}: ${problem.toLowerCase()}.`, true);
+    if (problem) return flash(`Шаблон ${name}: ${problem.toLowerCase()}.`, true);
     if (!onAttack) return;
     if (await onAttack(target.id, toBackendUnits(template))) {
       pushRecent(village.worldId, target.id, true);
-      flash(`Troops sent (template ${name}).`);
+      flash(`Войска отправлены по шаблону ${name}.`);
     }
   };
   // the farm buttons' hover text: what the template is and how long it would march
