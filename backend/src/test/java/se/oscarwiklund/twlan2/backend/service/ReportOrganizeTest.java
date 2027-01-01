@@ -75,6 +75,6 @@ class ReportOrganizeTest {
         Long otherFolder = state.createFolder(me.getId(), otherWorld.getId(), "Other world").folders().get(0).id();
         assertThrows(IllegalArgumentException.class, () -> state.deleteFolder(me.getId(), w, otherFolder));
         assertTrue(state.state(me.getId(), otherWorld.getId()).folders().stream()
-                .anyMatch(folder -> folder.id().equals(otherFolder)));
+                .anyMatch(folderEntry -> folderEntry.id().equals(otherFolder)));
     }
 }
