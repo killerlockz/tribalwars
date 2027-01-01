@@ -1,10 +1,10 @@
-import { fmtДлительность } from "../../lib/data";
+import { fmtDuration } from "../../lib/data";
 import { SMITH_TECH, levelOfId, researchOf, researchSeconds, showMessage, techState, techType, useLiveRes } from "../../lib/buildings";
 import { TYPE_TO_ID, UNIT_BY_ID, fmtBuildTime, fmtOnTime, useNowTick } from "../../lib/military";
 import { useUnitPopup } from "../military/UnitPopup";
 
-/* game/smith/{index,queue,main}.php: the research queue (queue.php) above the Технология table (main.php). */
-export function SmithBody({ village, onИсследовать, onCancelИсследовать }) {
+/* game/smith/{index,queue,main}.php: the research queue (queue.php) above the technology table (main.php). */
+export function SmithBody({ village, onResearch, onCancelResearch }) {
   const live = useLiveRes(village);
   const popup = useUnitPopup();
   const now = useNowTick();
@@ -19,7 +19,7 @@ export function SmithBody({ village, onИсследовать, onCancelИссл�
     if (live.wood < st.costs.wood || live.clay < st.costs.stone || live.iron < st.costs.iron) {
       return showMessage("Недостаточно ресурсов", "error");
     }
-    onИсследовать?.(techType(tech.id));
+    onResearch?.(techType(tech.id));
     return false;
   };
 
@@ -57,8 +57,8 @@ export function SmithBody({ village, onИсследовать, onCancelИссл�
                   </td>
                   <td className="lit-item" width="170">{fmtOnTime(e.finish)}</td>
                   <td className="lit-item">
-                    <a className="btn btn-cancel" href="#" onClick={(ev) => { ev.preventDefault(); onCancelИсследовать?.(e); }}>
-                      cancel
+                    <a className="btn btn-cancel" href="#" onClick={(ev) => { ev.preventDefault(); onCancelResearch?.(e); }}>
+                      Отменить
                     </a>
                   </td>
                   <td className="lit-item" style={{ backgroundColor: "transparent" }}></td>
@@ -115,7 +115,7 @@ export function SmithBody({ village, onИсследовать, onCancelИссл�
                     ))}
                     <td>
                       <span className="icon header time"></span>
-                      {fmtДлительность((researchOf(village, tech.id)?.seconds ?? Math.max(1, Math.round(researchSeconds(tech, smith) / speed))) * 1000)}
+                      {fmtDuration((researchOf(village, tech.id)?.seconds ?? Math.max(1, Math.round(researchSeconds(tech, smith) / speed))) * 1000)}
                     </td>
                     <td>
                       <a className="btn btn-research" href="#" onClick={(e) => research(e, tech)}>
