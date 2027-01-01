@@ -954,17 +954,17 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
 
 /* ---------------- simulator (sim.php + sim_result.php) ---------------- */
 const KNIGHT_ITEMS = [
-  ["spear", "Halberd of Guan Yu"],
-  ["sword", "Paracelsus' Longsword"],
-  ["axe", "Thorgard's battle axe"],
-  ["archer", "Nimrod's long-bow"],
-  ["spy", "Kalid's telescope"],
-  ["light", "Mieszko's lance"],
-  ["heavy", "Baptiste's Banner"],
-  ["marcher", "Nimrod's composite bow"],
-  ["ram", "Carol's morning star"],
-  ["catapult", "Aletheia's Bonfire"],
-  ["snob", "Vasco's Scepter"],
+  ["spear", "Алебарда Гуань Юя"],
+  ["sword", "Длинный меч Парацельса"],
+  ["axe", "Секира Торгарда"],
+  ["archer", "Длинный лук Нимрода"],
+  ["spy", "Телескоп Халида"],
+  ["light", "Пика Мешко"],
+  ["heavy", "Знамя Баптиста"],
+  ["marcher", "Составной лук Нимрода"],
+  ["ram", "Утренняя звезда Кэрол"],
+  ["catapult", "Маяк Алетеи"],
+  ["snob", "Скипетр Васко"],
 ];
 
 function SimResult({ result }) {
