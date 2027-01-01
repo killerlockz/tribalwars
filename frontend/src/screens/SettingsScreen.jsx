@@ -61,7 +61,7 @@ function ProfileForm({ go }) {
             <td><input type="text" maxLength="60" size="30" value={form.location} onChange={set("location")} /></td>
           </tr>
           <tr>
-            <td valign="top>Текст профиля:</td>
+            <td valign="top">Текст профиля:</td>
             <td><textarea rows="12" cols="60" maxLength="4000" value={form.description} onChange={set("description")} /></td>
           </tr>
           <tr>
