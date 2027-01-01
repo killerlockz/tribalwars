@@ -510,7 +510,7 @@ export function MarketScreen({ village, villages = [], go }) {
             </td>
             <td width="100%">
               <h2>{`Рынок (уровень ${level})`}</h2>
-              On the market you can trade with other players.
+              На рынке можно обмениваться ресурсами с другими игроками.
             </td>
           </tr>
         </tbody>
