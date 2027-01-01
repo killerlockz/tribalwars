@@ -113,7 +113,10 @@
 .daily-state { position: absolute; bottom: 4px; right: 6px; color: #f4e4bc; font-weight: bold; }
 .daily-open { position: absolute; bottom: 4px; right: 4px; }
 .daily-tip { display: none; position: absolute; top: 0%; left: 30%; width: 280px; z-index: 10; text-align: left; }
-.daily-chest:hover .daily-tip { display: table; }
+.daily-chest:hover .daily-tip,
+.daily-chest:focus .daily-tip,
+.daily-chest:focus-within .daily-tip { display: table; }
+.daily-chest:focus-visible { outline: 2px solid #7d1a1a; outline-offset: 2px; }
 
 
 /* Mobile layout: preserve the original 900px game canvas and allow touch-friendly horizontal scrolling. */
