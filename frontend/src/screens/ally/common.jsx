@@ -14,21 +14,21 @@ export const TribeLink = ({ id, tag, go, children }) => (
 
 // event texts of the original (game.ally.events.N); {fromPlayer}/{toPlayer}/{toTribe} become links
 const EVENT_TEXT = {
-  1: "The tribe was founded by {fromPlayer}.",
-  2: "{fromPlayer} has changed the internal announcement.",
-  3: "The tribe is now allied with {toTribe}.",
-  4: "The tribe now has a NAP with {toTribe}.",
-  5: "The tribe is now enemies with {toTribe}.",
-  6: "{toPlayer} has been invited by {fromPlayer}.",
-  7: "{fromPlayer} changed the tribal attributes.",
-  8: "The invitation to {toPlayer} has been withdrawn by {fromPlayer}.",
-  9: "{fromPlayer} changed the privileges and title of {toPlayer}.",
-  10: "{fromPlayer} left the tribe.",
-  11: "{toPlayer} has been dismissed by {fromPlayer}.",
-  12: "{fromPlayer} changed the description of the tribe.",
-  13: "{fromPlayer} joined the tribe.",
-  14: "{fromPlayer} rejected the invitation.",
-  666: "The tribe has canceled their relationship with {toTribe}.",
+  1: "Племя основано игроком {fromPlayer}.",
+  2: "{fromPlayer} изменил внутреннее объявление.",
+  3: "Племя заключило союз с {toTribe}.",
+  4: "Племя заключило пакт о ненападении с {toTribe}.",
+  5: "Племя объявило племя {toTribe} врагом.",
+  6: "{fromPlayer} пригласил игрока {toPlayer} в племя.",
+  7: "{fromPlayer} изменил настройки племени.",
+  8: "{fromPlayer} отозвал приглашение для игрока {toPlayer}.",
+  9: "{fromPlayer} изменил права и звание игрока {toPlayer}.",
+  10: "{fromPlayer} покинул племя.",
+  11: "{fromPlayer} исключил игрока {toPlayer} из племени.",
+  12: "{fromPlayer} изменил описание племени.",
+  13: "{fromPlayer} вступил в племя.",
+  14: "{fromPlayer} отклонил приглашение.",
+  666: "Племя прекратило отношения с {toTribe}.",
 };
 
 export function EventMessage({ event, go }) {
