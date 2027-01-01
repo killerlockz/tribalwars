@@ -6,8 +6,8 @@ import { hashOf } from "../lib/nav";
    the live game (item grid with a detail panel; 9 daily chests) using game.css classes; item art is a placeholder for now. */
 
 const MODES = [
-  ["inventory", "Inventory"],
-  ["daily", "Daily Bonus"],
+  ["inventory", "Инвентарь"],
+  ["daily", "Ежедневный бонус"],
 ];
 const PLACEHOLDER = "/graphic/items/placeholder.png";
 const SLOTS = 20;
@@ -88,12 +88,12 @@ function Inventory({ onChanged }) {
           <tr>
             <td>
               <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                <option value="">All items</option>
+                <option value="">Все предметы</option>
                 {data.categories.map((c) => (
                   <option key={c} value={c}>{c}</option>
                 ))}
               </select>{" "}
-              <input type="text" placeholder="Start typing to search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+              <input type="text" placeholder="Начните вводить текст для поиска..." value={search} onChange={(e) => setSearch(e.target.value)} />
             </td>
           </tr>
         </tbody>
@@ -108,7 +108,7 @@ function Inventory({ onChanged }) {
                   {i && (
                     <>
                       <ItemIcon item={i} />
-                      {i.fresh && <span className="inv-new">New</span>}
+                      {i.fresh && <span className="inv-new">Новое</span>}
                       {i.amount > 1 && <span className="inv-amount">{i.amount}</span>}
                     </>
                   )}
@@ -117,16 +117,16 @@ function Inventory({ onChanged }) {
             })}
           </div>
           <a href={hashOf("inventory")} onClick={toggleChanges}>
-            <b>View recent changes</b>
+            <b>Посмотреть последние изменения</b>
           </a>
           {changes && (
             <table className="vis" style={{ marginTop: 4 }}>
               <tbody>
                 <tr>
-                  <th>Date</th>
-                  <th>Item</th>
-                  <th>Change</th>
-                  <th>Reason</th>
+                  <th>Дата</th>
+                  <th>Предмет</th>
+                  <th>Изменение</th>
+                  <th>Причина</th>
                 </tr>
                 {changes.map((c, n) => (
                   <tr key={n}>
@@ -138,7 +138,7 @@ function Inventory({ onChanged }) {
                 ))}
                 {changes.length === 0 && (
                   <tr>
-                    <td colSpan={4}>No changes yet.</td>
+                    <td colSpan={4}>Пока нет изменений.</td>
                   </tr>
                 )}
               </tbody>
@@ -178,7 +178,7 @@ function DailyBonus({ onChanged }) {
   const [y, m, d] = data.resetsOn.split("-");
   return (
     <div style={{ textAlign: "center" }}>
-      <h3>Daily Login Bonus</h3>
+      <h3>Ежедневная награда за вход</h3>
       <p>Rewards reset: on {d}.{m}.{y}</p>
       {error && <div className="error_box">{error}</div>}
       {got && (
@@ -191,7 +191,7 @@ function DailyBonus({ onChanged }) {
           <div key={c.day} className={"daily-chest" + (c.day === 9 ? " gold" : "") + (c.opened ? " opened" : "")}>
             <span className="daily-day">{c.day}</span>
             <img src={PLACEHOLDER} alt="" width={92} height={92} />
-            {c.opened && <span className="daily-state">Opened</span>}
+            {c.opened && <span className="daily-state">Получено</span>}
             {!c.opened && c.unlocked && (
               <a href="#" className="btn daily-open" onClick={(e) => { e.preventDefault(); open(c.day); }}>
                 Open
@@ -213,7 +213,7 @@ export function InventoryScreen({ mode, go, onChanged }) {
   const current = mode === "daily" ? "daily" : "inventory";
   return (
     <>
-      <h2>Profile</h2>
+      <h2>Профиль</h2>
       <table className="vis modemenu" style={{ marginBottom: 10 }}>
         <tbody>
           <tr>
