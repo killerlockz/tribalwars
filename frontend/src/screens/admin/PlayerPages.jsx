@@ -1,4 +1,4 @@
-// A player's отчётs, mail and achievements in one world, and the announcement mail to every player of a world.
+// A player's reports, mail and achievements in one world, and the announcement mail to every player of a world.
 import { useState } from "react";
 import { api } from "../../api";
 import { Btn, Card, Chip, ConfirmDialog, Empty, ErrorNote, Field, Loading, Modal, Notice, PageHead, Tabs, useToast } from "./kit.jsx";
@@ -6,13 +6,13 @@ import { fmtDate, plural, useLoad } from "./util.jsx";
 
 const A = api.admin;
 
-function Отчёты({ world, data, reload }) {
+function Reports({ world, data, reload }) {
   const toast = useToast();
   const [confirm, setConfirm] = useState(null); // [ids] or "all"
   const del = async () => {
     try {
-      const r = await A.deletePlayerОтчёты(world.id, data.accountId, confirm === "all" ? [] : confirm);
-      toast(`${plural(r.deleted, "отчёт")} удалён.`);
+      const r = await A.deletePlayerReports(world.id, data.accountId, confirm === "all" ? [] : confirm);
+      toast(`${plural(r.deleted, "report")} deleted.`);
       setConfirm(null);
       reload();
     } catch (e) {
@@ -20,46 +20,46 @@ function Отчёты({ world, data, reload }) {
     }
   };
   return (
-    <Card flush title="Отчёты" sub={plural(data.отчётs.length, "отчёт")} actions={data.отчётs.length ? <Btn size="sm" variant="danger-ghost" icon="trash" onClick={() => setConfirm("all")}>Удалить все</Btn> : null}>
-      {data.отчётs.length ? (
+    <Card flush title="Отчёты" sub={plural(data.reports.length, "report")} actions={data.reports.length ? <Btn size="sm" variant="danger-ghost" icon="trash" onClick={() => setConfirm("all")}>Удалить все</Btn> : null}>
+      {data.reports.length ? (
         <table className="tbl">
           <thead>
             <tr><th>Когда</th><th>Тип</th><th>Атакующий</th><th>Защитник</th><th /></tr>
           </thead>
           <tbody>
-            {data.отчётs.map((r) => (
+            {data.reports.map((r) => (
               <tr key={r.id}>
                 <td className="dim">{fmtDate(r.at)}</td>
-                <td>{r.category}{r.защитникView ? <Chip>защитник</Chip> : null}{r.outcome ? <Chip tone={r.outcome === "ATTACKER_WIN" ? "ok" : "bad"}>{r.outcome === "ATTACKER_WIN" ? "победа" : "поражение"}</Chip> : null}</td>
+                <td>{r.category}{r.defenderView ? <Chip>защитник</Chip> : null}{r.outcome ? <Chip tone={r.outcome === "ATTACKER_WIN" ? "ok" : "bad"}>{r.outcome === "ATTACKER_WIN" ? "победа" : "поражение"}</Chip> : null}</td>
                 <td>{r.attacker}</td>
-                <td>{r.защитник}</td>
+                <td>{r.defender}</td>
                 <td className="acts"><Btn size="sm" variant="danger-ghost" icon="trash" onClick={() => setConfirm([r.id])}>Удалить</Btn></td>
               </tr>
             ))}
           </tbody>
         </table>
       ) : (
-        <Empty title="No отчётs" />
+        <Empty title="Нет отчётов" />
       )}
       {confirm ? (
-        <ConfirmDialog title={confirm === "all" ? "Delete every отчёт?" : "Delete this отчёт?"} danger confirmLabel="Delete" onCancel={() => setConfirm(null)} onConfirm={del}>
-          {confirm === "all" ? `All ${data.отчётs.length} отчётs of ${data.name} in ${world.name} are удалён.` : "The отчёт is deleted for this player."}
+        <ConfirmDialog title={confirm === "all" ? "Удалить все отчёты?" : "Удалить этот отчёт?"} danger confirmLabel="Удалить" onCancel={() => setConfirm(null)} onConfirm={del}>
+          {confirm === "all" ? `All ${data.reports.length} reports of ${data.name} in ${world.name} are deleted.` : "The report is deleted for this player."}
         </ConfirmDialog>
       ) : null}
     </Card>
   );
 }
 
-function Почта({ world, data, reload }) {
+function Mail({ world, data, reload }) {
   const toast = useToast();
   const [open, setOpen] = useState(null); // thread row
-  const [messages, setСообщениеs] = useState(null);
+  const [messages, setMessages] = useState(null);
   const [confirm, setConfirm] = useState(null);
   const show = async (t) => {
     setOpen(t);
-    setСообщениеs(null);
+    setMessages(null);
     try {
-      setСообщениеs(await A.playerПочта(world.id, data.accountId, t.id));
+      setMessages(await A.playerMail(world.id, data.accountId, t.id));
     } catch (e) {
       toast(e.message, "bad");
       setOpen(null);
@@ -67,7 +67,7 @@ function Почта({ world, data, reload }) {
   };
   const del = async () => {
     try {
-      await A.deletePlayerПочта(world.id, data.accountId, confirm.id);
+      await A.deletePlayerMail(world.id, data.accountId, confirm.id);
       toast("Диалог удалён.");
       setConfirm(null);
       reload();
@@ -108,15 +108,15 @@ function Почта({ world, data, reload }) {
         </Modal>
       ) : null}
       {confirm ? (
-        <ConfirmDialog title="Remove this диалог?" danger confirmLabel="Remove" onCancel={() => setConfirm(null)} onConfirm={del}>
-          “{confirm.subject}” удалён из почты игрока {data.name} . У остальных игроков копия сохранится.
+        <ConfirmDialog title="Удалить этот диалог?" danger confirmLabel="Удалить" onCancel={() => setConfirm(null)} onConfirm={del}>
+          “{confirm.subject}” is removed from {data.name}’s mail. The other players keep their copy.
         </ConfirmDialog>
       ) : null}
     </Card>
   );
 }
 
-function Достижения({ world, data, reload }) {
+function Achievements({ world, data, reload }) {
   const toast = useToast();
   const set = async (a, level) => {
     try {
@@ -129,7 +129,7 @@ function Достижения({ world, data, reload }) {
   };
   const rows = data.achievements.filter((a) => a.available);
   return (
-    <Card flush title="Достижения" sub="Изменение уровня меняет соответствующий счётчик, поэтому изменятся и достижения, использующие тот же счётчик.">
+    <Card flush title="Достижения" sub="Setting a level changes the counter behind it, so achievements that share a counter change too.">
       <table className="tbl">
         <thead>
           <tr><th>Достижение</th><th className="num">Значение</th><th>Уровень</th></tr>
@@ -140,7 +140,7 @@ function Достижения({ world, data, reload }) {
               <td><strong>{a.name}</strong><div className="dim">{a.description}</div></td>
               <td className="num">{a.value}</td>
               <td>
-                <select className="inp" value={a.level} disabled={!a.editable} title={a.editable ? undefined : "Вычисляется игрой (очки, рейтинги, цели, годы, дни в племени)"} aria-label={"Уровень достижения " + a.name} onChange={(e) => set(a, Number(e.target.value))}>
+                <select className="inp" value={a.level} disabled={!a.editable} title={a.editable ? undefined : "Computed by the game (points, ranks, targets, years, tribe days)"} aria-label={"Level of " + a.name} onChange={(e) => set(a, Number(e.target.value))}>
                   {Array.from({ length: a.maxLevel + 1 }, (_, l) => <option key={l} value={l}>{l === 0 ? "нет" : `${l} / ${a.maxLevel}`}</option>)}
                 </select>
               </td>
@@ -154,30 +154,30 @@ function Достижения({ world, data, reload }) {
 
 export function PlayerData({ world, accountId, go }) {
   const { data, error, reload } = useLoad(() => A.playerData(world.id, accountId), [world.id, accountId]);
-  const [tab, setTab] = useState("отчётs");
+  const [tab, setTab] = useState("reports");
   if (error) return <ErrorNote>{error}</ErrorNote>;
   if (!data) return <Loading />;
   const back = { href: `#admin/w/${world.id}/players`, label: "Игроки", onClick: (e) => { e.preventDefault(); go(`w/${world.id}/players`); } };
   return (
     <>
-      <PageHead title={data.name} sub={`Отчёты, mail and achievements in ${world.name}.`} back={back} />
+      <PageHead title={data.name} sub={`Reports, mail and achievements in ${world.name}.`} back={back} />
       <Tabs
         value={tab}
         onChange={setTab}
         tabs={[
-          { value: "отчётs", label: "Отчёты", badge: data.отчётs.length || null },
+          { value: "reports", label: "Отчёты", badge: data.reports.length || null },
           { value: "mail", label: "Почта", badge: data.mail.length || null },
           { value: "achievements", label: "Достижения" },
         ]}
       />
-      {tab === "отчётs" ? <Отчёты world={world} data={data} reload={reload} /> : tab === "mail" ? <Почта world={world} data={data} reload={reload} /> : <Достижения world={world} data={data} reload={reload} />}
+      {tab === "reports" ? <Reports world={world} data={data} reload={reload} /> : tab === "mail" ? <Mail world={world} data={data} reload={reload} /> : <Achievements world={world} data={data} reload={reload} />}
     </>
   );
 }
 
-export function WorldПочта({ world }) {
+export function WorldMail({ world }) {
   const toast = useToast();
-  const [subject, setТема] = useState("");
+  const [subject, setSubject] = useState("");
   const [body, setBody] = useState("");
   const [busy, setBusy] = useState(false);
   const [sent, setSent] = useState(null);
@@ -186,9 +186,9 @@ export function WorldПочта({ world }) {
     try {
       const r = await A.mailAll(world.id, { subject, body });
       setSent(r.recipients);
-      setТема("");
+      setSubject("");
       setBody("");
-      toast(`Отправлено игрокам: ${plural(r.recipients, "player")}.`);
+      toast(`Sent to ${plural(r.recipients, "player")}.`);
     } catch (e) {
       toast(e.message, "bad");
     } finally {
@@ -197,14 +197,14 @@ export function WorldПочта({ world }) {
   };
   return (
     <>
-      <PageHead title="Почта all players" sub={`One рассылка mail to every real player in ${world.name} (NPC не читают почту). Отправитель — ваша учётная запись.`} />
-      {sent != null ? <Notice tone="ok">Последнее письмо отправлено игрокам: {plural(sent, "player")}.</Notice> : null}
+      <PageHead title="Отправить письмо всем игрокам" sub={`One circular mail to every real player in ${world.name} (NPCs never read mail). It comes from your account.`} />
+      {sent != null ? <Notice tone="ok">The last mail went to {plural(sent, "player")}.</Notice> : null}
       <Card>
         <div className="stack">
         <Field label="Тема" htmlFor="mail_subject">
-          <input id="mail_subject" className="inp" type="text" maxLength={120} value={subject} onChange={(e) => setТема(e.target.value)} />
+          <input id="mail_subject" className="inp" type="text" maxLength={120} value={subject} onChange={(e) => setSubject(e.target.value)} />
         </Field>
-        <Field label="Сообщение" hint="Поддерживается BBCode, как и в игровой почте." htmlFor="mail_body">
+        <Field label="Сообщение" hint="BBCode works like in the game's mail." htmlFor="mail_body">
           <textarea id="mail_body" className="inp" rows={10} style={{ height: "auto", padding: "8px 11px", resize: "vertical" }} maxLength={8000} value={body} onChange={(e) => setBody(e.target.value)} />
         </Field>
         <div><Btn variant="primary" icon="mail" busy={busy} disabled={!subject.trim() || !body.trim()} onClick={send}>Отправить всем</Btn></div>
@@ -214,7 +214,7 @@ export function WorldПочта({ world }) {
   );
 }
 
-// ---- Передвижение войск of a world -------------------------------------------------------------------------------
+// ---- Troop movements of a world -------------------------------------------------------------------------------
 export function WorldMovements({ world }) {
   const { data, error, reload } = useLoad(() => A.movements(world.id), [world.id]);
   const toast = useToast();
@@ -228,7 +228,7 @@ export function WorldMovements({ world }) {
   const recall = async (m) => {
     try {
       await A.recallMovement(m.id);
-      toast(m.type === "RETURN" ? "Войска вернулись." : "Войска повернули обратно.");
+      toast(m.type === "RETURN" ? "The troops are home." : "The troops turned round.");
       reload();
     } catch (err) {
       toast(err.message, "bad");
@@ -236,7 +236,7 @@ export function WorldMovements({ world }) {
   };
   return (
     <>
-      <PageHead title="Передвижение войск" sub={`Команды в пути в мире ${world.name}, сначала ближайшие к прибытию (не более 1000).`}
+      <PageHead title="Передвижение войск" sub={`Commands on the road in ${world.name}, the soonest first (at most 1000).`}
         actions={<Btn icon="refresh" onClick={reload}>Обновить</Btn>} />
       <Card flush actions={<input className="inp" placeholder="Фильтр по деревне, игроку или типу" value={q} onChange={(e) => setQ(e.target.value)} />}>
         {rows.length ? (
@@ -250,7 +250,7 @@ export function WorldMovements({ world }) {
                   <td><Chip tone={m.type === "ATTACK" ? "bad" : m.type === "SUPPORT" ? "info" : "neutral"}>{m.type.toLowerCase()}</Chip></td>
                   <td>{m.origin}<div className="dim">{m.originOwner ?? "варварская деревня"}</div></td>
                   <td>{m.target}<div className="dim">{m.targetOwner ?? "варварская деревня"}</div></td>
-                  <td className="dim">{Object.entries(m.юнитов).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</td>
+                  <td className="dim">{Object.entries(m.units).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</td>
                   <td style={{ whiteSpace: "nowrap" }}>{fmtDate(m.arrivesAt)}</td>
                   <td className="acts">
                     <Btn size="sm" onClick={() => recall(m)}>{m.type === "RETURN" ? "Прибыть сейчас" : "Развернуть"}</Btn>
