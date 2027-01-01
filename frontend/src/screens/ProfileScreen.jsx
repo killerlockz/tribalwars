@@ -29,7 +29,7 @@ export function ProfileScreen({ name, go }) {
   }, [name]);
 
   if (error) return <div className="error_box">{error}</div>;
-  if (!profile) return <p>Loading…</p>;
+  if (!profile) return <p>Загрузка…</p>;
 
   const p = profile;
   const paragraphs = (p.description || "").split(/\n/);
@@ -70,9 +70,9 @@ export function ProfileScreen({ name, go }) {
               <table className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th>Villages</th>
+                    <th>Деревни</th>
                     <th>Координаты</th>
-                    <th>Points</th>
+                    <th>Очки</th>
                   </tr>
                   {(p.villages ?? []).map((v) => (
                     <tr key={v.id}>
@@ -84,17 +84,17 @@ export function ProfileScreen({ name, go }) {
                 </tbody>
               </table>
               <p>
-                <a href={hashOf(p.own ? "info_player:stats_own" : "info_player:s_" + p.name)} onClick={(e) => go(e, p.own ? "info_player:stats_own" : "info_player:s_" + p.name)}>» Statistics</a>
+                <a href={hashOf(p.own ? "info_player:stats_own" : "info_player:s_" + p.name)} onClick={(e) => go(e, p.own ? "info_player:stats_own" : "info_player:s_" + p.name)}>» Статистика</a>
                 {!p.own && (
                   <>
                     <br />
-                    <a href={hashOf("mail:new_" + p.name)} onClick={(e) => go(e, "mail:new_" + p.name)}>» Send message</a>
+                    <a href={hashOf("mail:new_" + p.name)} onClick={(e) => go(e, "mail:new_" + p.name)}>» Отправить сообщение</a>
                   </>
                 )}
                 {p.own && (
                   <>
                     <br />
-                    <a href={hashOf("settings:profile")} onClick={(e) => go(e, "settings:profile")}>» Edit profile</a>
+                    <a href={hashOf("settings:profile")} onClick={(e) => go(e, "settings:profile")}>» Изменить профиль</a>
                   </>
                 )}
               </p>
@@ -116,7 +116,7 @@ export function ProfileScreen({ name, go }) {
               <table className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th>Achievements ({p.achievements.reduce((n, a) => n + a.level, 0)} levels)</th>
+                    <th>Достижения ({p.achievements.reduce((n, a) => n + a.level, 0)} уровней)</th>
                   </tr>
                   <tr>
                     <td>
@@ -132,7 +132,7 @@ export function ProfileScreen({ name, go }) {
                   </tr>
                   {p.own && (
                     <tr>
-                      <td><a href={hashOf("info_player:awards")} onClick={(e) => go(e, "info_player:awards")}>» All achievements</a></td>
+                      <td><a href={hashOf("info_player:awards")} onClick={(e) => go(e, "info_player:awards")}>» Все достижения</a></td>
                     </tr>
                   )}
                 </tbody>
