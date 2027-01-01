@@ -147,7 +147,7 @@ public class VictoryService {
         } catch (IllegalArgumentException rethrow) {
             throw rethrow;
         } catch (Exception e) {
-            throw new IllegalArgumentException("Invalid victory condition parameters: " + e.getMessage());
+            throw new IllegalArgumentException("Некорректные параметры условия победы: " + e.getMessage());
         }
         if (type != previousType) {
             // starting over: the evaluator's working state/outcome and every tribe's streak no longer apply
@@ -194,17 +194,32 @@ public class VictoryService {
         try {
             v = (raw == null || raw.isBlank()) ? fallback : Double.parseDouble(raw.trim());
         } catch (NumberFormatException e) {
-            throw new IllegalArgumentException(key + " must be a number");
+            throw new IllegalArgumentException(victoryParameterLabel(key) + " должно быть числом");
         }
-        if (v < min || v > max) throw new IllegalArgumentException(key + " must be between " + min + " and " + max);
+        if (v < min || v > max) throw new IllegalArgumentException(victoryParameterLabel(key) + " должно быть в диапазоне от " + min + " до " + max);
         return v;
+    }
+
+    private String victoryParameterLabel(String key) {
+        return switch (key) {
+            case "thresholdPercent" -> "Порог захвата территории (%)";
+            case "afterDays" -> "Дней до начала проверки";
+            case "holdDays" -> "Дней удержания условия";
+            case "rosterSize" -> "Размер списка племён";
+            case "selectAfterDays" -> "Дней до формирования списка";
+            case "prepDays" -> "Дней подготовки";
+            case "bonusAmount" -> "Размер награды";
+            case "totalTarget" -> "Количество рунических деревень";
+            case "spawnShare" -> "Доля появления рунических деревень";
+            default -> "Параметр";
+        };
     }
 
     private Resource parseResource(String raw) {
         try {
             return Resource.valueOf(raw.trim().toUpperCase(Locale.ROOT));
         } catch (RuntimeException e) {
-            throw new IllegalArgumentException("Unknown resource: " + raw);
+            throw new IllegalArgumentException("Неизвестный ресурс: " + raw);
         }
     }
 
