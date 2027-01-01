@@ -72,7 +72,7 @@ export function UnitTemplate({ data, unitId }) {
                   <tr>
                     <td align="left">Сила атаки</td>
                     <td width="20px">
-                      <img src="/graphic/unit/att.png?1" alt="Attack strength" />
+                      <img src="/graphic/unit/att.png?1" alt="Сила атаки" />
                     </td>
                     <td>
                       <span className="unit_attack">{d?.attack}</span>
