@@ -161,7 +161,7 @@ function SendMode({ village, villages, market, go, presetId }) {
   const check = (e) => {
     e.preventDefault();
     market.setError(null);
-    if (!target) return market.setError("You need to enter the x and y coordinates of the destination");
+    if (!target) return market.setError("Введите координаты назначения (X и Y)");
     if (sum <= 0) return market.setError("Укажите количество ресурсов для отправки");
     if (RESOURCES.some(([r]) => num(r) > have[r])) return market.setError("Недостаточно ресурсов");
     if (needed > merchants.available) return market.setError(`Недостаточно купцов (требуется ${needed}, доступно ${merchants.available})`);
