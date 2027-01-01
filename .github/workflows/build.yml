@@ -109,6 +109,37 @@ jobs:
       - name: Docker Compose build
         run: docker compose build
 
+      - name: Docker Compose startup and browser API smoke test
+        env:
+          TWLAN_BIND_ADDRESS: 127.0.0.1
+        run: |
+          docker compose up -d
+          cleanup() {
+            docker compose down
+          }
+          trap cleanup EXIT
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8092/ -o "$RUNNER_TEMP/twlan-index.html" &&
+               curl -fsS http://127.0.0.1:8092/api/worlds -o "$RUNNER_TEMP/twlan-compose-worlds.json"; then
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" != true ]; then
+            docker compose logs
+            echo "Docker Compose application did not become ready within 120 seconds."
+            exit 1
+          fi
+          auth_response=$(curl -fsS -H "Origin: http://127.0.0.1:8092" -H "Content-Type: application/json" -d '{"username":"compose-smoke","password":"SmokeOnly-123!"}' http://127.0.0.1:8092/api/auth/register)
+          token=$(printf '%s' "$auth_response" | jq -er '.token')
+          world_id=$(jq -er '.[0].id' "$RUNNER_TEMP/twlan-compose-worlds.json")
+          curl -fsS -X POST -H "Origin: http://127.0.0.1:8092" -H "Authorization: Bearer $token" "http://127.0.0.1:8092/api/worlds/$world_id/join" > /dev/null
+          curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8092/api/village > "$RUNNER_TEMP/twlan-compose-village.json"
+          jq -e '.name == "Деревня compose-smoke" and .id != null and .x != null and .y != null' "$RUNNER_TEMP/twlan-compose-village.json"
+          echo "Nginx, frontend, proxied API, registration, world join and starting village passed."
+
       - name: GitHub release
         if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
