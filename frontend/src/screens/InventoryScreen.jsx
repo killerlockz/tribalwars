@@ -2,27 +2,41 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { hashOf } from "../lib/nav";
 
-/* Profile > Inventory and Daily Bonus. The original TWLan only has the menu entry (screen=inventory), so the layout follows
-   the live game (item grid with a detail panel; 9 daily chests) using game.css classes; item art is a placeholder for now. */
+/* Profile > Inventory and Daily Bonus. Uses the original TWLan item and village-bonus artwork where it matches the item. */
 
 const MODES = [
   ["inventory", "Инвентарь"],
   ["daily", "Ежедневный бонус"],
 ];
-const PLACEHOLDER = "/graphic/items/placeholder.png";
 const SLOTS = 20;
+const ITEM_ART = {
+  WELCOME: "/graphic/items/3006.png",
+  RES_1: "/graphic/resources.png",
+  RES_5: "/graphic/resources.png",
+  RES_10: "/graphic/resources.png",
+  RES_25: "/graphic/resources.png",
+  BOOST_POP: "/graphic/bonus/farm.png",
+  BOOST_WOOD: "/graphic/bonus/wood.png",
+  BOOST_CLAY: "/graphic/bonus/stone.png",
+  BOOST_IRON: "/graphic/bonus/iron.png",
+  BOOST_ALL: "/graphic/bonus/all.png",
+  BOOST_BARRACKS: "/graphic/bonus/barracks.png",
+  BOOST_STABLE: "/graphic/bonus/stable.png",
+  BOOST_WORKSHOP: "/graphic/bonus/garage.png",
+  BOOST_STORAGE: "/graphic/bonus/storage.png",
+};
 
-// what to print over the placeholder so items can be told apart: "+10%" for packages, "Wood" etc. for boosts
-function tag(item) {
-  const pct = item.name.match(/\((\d+%)\)/)?.[1];
-  return pct ? "+" + pct : item.code === "WELCOME" ? "+10%" : item.name.split(" ")[0];
+function ItemImage({ item, size = 92 }) {
+  const src = ITEM_ART[item?.code] ?? (item?.category === "Наборы ресурсов"
+    ? "/graphic/resources.png"
+    : "/graphic/bonus/all.png");
+  return <img src={src} alt={item?.name ?? "Предмет"} width={size} height={size} style={{ objectFit: "contain" }} />;
 }
 
 function ItemIcon({ item, size = 92 }) {
   return (
-    <span className="inv-icon" style={{ width: size, height: size }}>
-      <img src={PLACEHOLDER} alt="" width={size} height={size} />
-      <span className="inv-tag">{tag(item)}</span>
+    <span className="inv-icon" style={{ width: size, height: size, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+      <ItemImage item={item} size={size - 8} />
     </span>
   );
 }
@@ -32,7 +46,7 @@ function ItemInfo({ item, amount }) {
     <>
       <tr>
         <td>
-          <img src={PLACEHOLDER} alt="" width={60} height={60} style={{ float: "right" }} />
+          <span style={{ float: "right" }}><ItemImage item={item} size={60} /></span>
           <b>{item.name}</b>
           <br />
           Расходуемый предмет
