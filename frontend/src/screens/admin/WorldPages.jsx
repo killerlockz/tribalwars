@@ -439,7 +439,16 @@ export function CreateNpcs({ world, go }) {
 }
 
 // ---- Villages list -----------------------------------------------------------------------------------------------
-const NPC_ARCHETYPE_LABELS = {\n  FARMER: "Фермер",\n  RAIDER: "Налётчик",\n  TURTLE: "Оборонительный",\n  CONQUEROR: "Завоеватель",\n  TRADER: "Торговец",\n  BALANCED: "Сбалансированный",\n};\n\nconst PAGE = 100;
+const NPC_ARCHETYPE_LABELS = {
+  FARMER: "Фермер",
+  RAIDER: "Налётчик",
+  TURTLE: "Оборонительный",
+  CONQUEROR: "Завоеватель",
+  TRADER: "Торговец",
+  BALANCED: "Сбалансированный",
+};
+
+const PAGE = 100;
 
 export function WorldVillages({ world, go }) {
   const { data, error, reload } = useLoad(() => A.worldVillages(world.id), [world.id]);
