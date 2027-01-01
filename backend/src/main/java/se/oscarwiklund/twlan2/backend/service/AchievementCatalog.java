@@ -82,7 +82,7 @@ public final class AchievementCatalog {
         a(GROWTH, "master_of_quests", "Мастер заданий", "Выполните {n} заданий", "dummy", null, 40);
         a(GROWTH, "out_of_time", "Вне времени", "Используйте мгновенное завершение {n} раз", "award7", "instant", 15, 100, 2000, 8000);
         a(GROWTH, "architect", "Архитектор", "Постройте в общей сложности {n} уровней зданий", "award13", "levels", 10, 150, 5000, 100000);
-        a(GROWTH, "recruitment_drive", "Массовый набор", "Нанимите в общей сложности {n} воинов", "recruit", "recruited", 20, 5000, 50000, 1000000);
+        a(GROWTH, "recruitment_drive", "Массовый набор", "Наймите в общей сложности {n} воинов", "recruit", "recruited", 20, 5000, 50000, 1000000);
         a(GROWTH, "librarian", "Библиотекарь", "Найдите {n} уникальных книг навыков", "dummy", null, 3, 6, 9, 12);
         a(GROWTH, "gatherer", "Собиратель", "Добудьте {n} ресурсов при сборе припасов", "award2", null, 1000, 10000, 10000000, 100000000);
         a(GROWTH, "score_champion", "Чемпион по очкам", "Поднимитесь в рейтинге и наберите {n} очков", "award1", "points", 100, 5000, 100000, 10000000);
@@ -101,46 +101,46 @@ public final class AchievementCatalog {
         add(OTHER, "Общие", "years_of_service", "Выслуга лет", "Играйте в Войны племён {n} лет", "years_of_service_1", "years", false,
                 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20);
         other("Общие", "bigger_and_better", "Больше и лучше", "Улучшите крепость племени до {n} уровня", "award20", 1, 4, 7, 10);
-        other("Общие", "hat_experimenter", "Tribal Wars Wizardry: Hat experimenter", "Получите одну из загадочных шляп у Волшебника или других игроков", "wizard1", 1);
-        other("Общие", "hat_connoisseur", "Tribal Wars Wizardry: Hat connoisseur", "Получите десять загадочных шляп у Волшебника или других игроков", "wizard2", 1);
-        other("Общие", "repeat_customer", "Tribal Wars Wizardry: Repeat customer", "Посетите лавку Волшебника 5 раз", "wizard1", 1);
+        other("Общие", "hat_experimenter", "Чудеса Войн племён: охотник за шляпами", "Получите одну из загадочных шляп у Волшебника или других игроков", "wizard1", 1);
+        other("Общие", "hat_connoisseur", "Чудеса Войн племён: знаток шляп", "Получите десять загадочных шляп у Волшебника или других игроков", "wizard2", 1);
+        other("Общие", "repeat_customer", "Чудеса Войн племён: постоянный посетитель", "Посетите лавку Волшебника 5 раз", "wizard1", 1);
 
-        other("Событие «Штурм замка»", "castle_siegelord", "Castle Assault: Siegelord", "Participate in the destruction of {n} castles", "fall2014_aggressor", 2, 4, 6, 8);
-        other("Событие «Штурм замка»", "castle_front_line", "Castle Assault: On the Front Line!", "Lead the Assault action gauge when it triggers", "fall2014_aggressor", 1);
-        other("Событие «Штурм замка»", "castle_boom", "Castle Assault: It Goes Boom!", "Lead the Bombardment action gauge when it triggers", "fall2014_aggressor", 1);
-        other("Событие «Штурм замка»", "castle_row", "Castle Assault: Row Faster!", "Lead the Naval Supply action gauge when it triggers", "fall2014_aggressor", 1);
-        other("Событие «Штурм замка»", "castle_join", "Castle Assault: Join the fun!", "Contribute {n} medals to help the tribe", "fall2014_aggressor", 3000, 5000, 8000, 15000);
+        other("Событие «Штурм замка»", "castle_siegelord", "Штурм замка: повелитель осады", "Примите участие в разрушении {n} замков", "fall2014_aggressor", 2, 4, 6, 8);
+        other("Событие «Штурм замка»", "castle_front_line", "Штурм замка: на передовой!", "Возглавьте шкалу штурма во время её активации", "fall2014_aggressor", 1);
+        other("Событие «Штурм замка»", "castle_boom", "Штурм замка: громкий взрыв!", "Возглавьте шкалу обстрела во время её активации", "fall2014_aggressor", 1);
+        other("Событие «Штурм замка»", "castle_row", "Штурм замка: гребите быстрее!", "Возглавьте шкалу морского снабжения во время её активации", "fall2014_aggressor", 1);
+        other("Событие «Штурм замка»", "castle_join", "Штурм замка: присоединяйтесь!", "Внесите {n} медалей в помощь племени", "fall2014_aggressor", 3000, 5000, 8000, 15000);
 
-        other("Событие «Ярмарка дворян»", "fair_wheel", "Noble's Fair: The wheel keeps spinning", "Spin the wheel {n} times", "fall2014_spinner", 5, 10, 25, 50);
-        other("Событие «Ярмарка дворян»", "fair_enjoying", "Noble's Fair: Enjoying the Fair", "Finish {n} activity mini-games in the Noble's fair", "fall2014_spinner", 2, 5, 10, 13);
-        other("Событие «Ярмарка дворян»", "fair_master", "Noble's Fair: Master of the Fair", "Finish all the different activity mini-games of the Noble's Fair", "fall2014_spinner", 1);
+        other("Событие «Ярмарка дворян»", "fair_wheel", "Ярмарка дворян: колесо продолжает вращаться", "Прокрутите колесо {n} раз", "fall2014_spinner", 5, 10, 25, 50);
+        other("Событие «Ярмарка дворян»", "fair_enjoying", "Ярмарка дворян: праздник продолжается", "Завершите {n} мини-игр на ярмарке дворян", "fall2014_spinner", 2, 5, 10, 13);
+        other("Событие «Ярмарка дворян»", "fair_master", "Ярмарка дворян: мастер праздника", "Завершите все виды мини-игр на ярмарке дворян", "fall2014_spinner", 1);
 
-        other("Событие «Битва за башню»", "tower_conqueror", "Battle of the Tower: New World Conqueror", "Help your group to annex {n} sectors in the Battle of the Tower", "bday1", 3, 8, 15, 25);
-        other("Событие «Битва за башню»", "tower_general", "Battle of the Tower: Superior General!", "Lead the attack ranking at the end of a battle", "bday1", 1);
-        other("Событие «Битва за башню»", "tower_ice_wall", "Battle of the Tower: Ice Wall!", "Lead the defense ranking at the end of a battle", "bday1", 1);
+        other("Событие «Битва за башню»", "tower_conqueror", "Битва за башню: покоритель нового мира", "Помогите своей группе присоединить {n} секторов в битве за башню", "bday1", 3, 8, 15, 25);
+        other("Событие «Битва за башню»", "tower_general", "Битва за башню: великий полководец!", "Займите первое место в рейтинге атакующих по итогам битвы", "bday1", 1);
+        other("Событие «Битва за башню»", "tower_ice_wall", "Битва за башню: ледяная стена!", "Займите первое место в рейтинге защитников по итогам битвы", "bday1", 1);
 
-        other("Событие «Гора чудовищ»", "beast_hunter", "Beast Mountain: Hunter", "Defeat {n} beast in the Beast of the Black Mountain event", "royalty_monster_hunter", 1, 2, 3, 5);
-        other("Событие «Гора чудовищ»", "beast_equip", "Beast Mountain: Equip your hero", "Equip your hero with all pieces of equipment", "royalty_monster_hunter", 1);
-        other("Событие «Гора чудовищ»", "beast_legendary", "Beast Mountain: Legendary equipment", "Equip your hero with at least one legendary equipment", "royalty_monster_hunter", 1);
+        other("Событие «Гора чудовищ»", "beast_hunter", "Гора чудовищ: охотник", "Победите {n} чудовищ в событии «Чудовище Чёрной горы»", "royalty_monster_hunter", 1, 2, 3, 5);
+        other("Событие «Гора чудовищ»", "beast_equip", "Гора чудовищ: экипируйте героя", "Экипируйте героя всеми предметами снаряжения", "royalty_monster_hunter", 1);
+        other("Событие «Гора чудовищ»", "beast_legendary", "Гора чудовищ: легендарное снаряжение", "Экипируйте героя хотя бы одним легендарным предметом", "royalty_monster_hunter", 1);
 
-        other("Событие «Битва у баррикад»", "barricade_detective", "Barricade Battle: Detective", "Clear {n}% of the stages", "bday2", 17, 25, 33);
-        other("Событие «Битва у баррикад»", "barricade_predator", "Barricade Battle: Predator", "Defeat {n} enemy units in the Barricade Battle", "bday2", 10000, 50000, 100000, 180000);
-        other("Событие «Битва у баррикад»", "barricade_find", "Barricade Battle: Did you find him yet?", "Lead the daily ranking at the end of the event day", "bday2", 1);
+        other("Событие «Битва у баррикад»", "barricade_detective", "Битва у баррикад: сыщик", "Пройдите {n}% этапов", "bday2", 17, 25, 33);
+        other("Событие «Битва у баррикад»", "barricade_predator", "Битва у баррикад: хищник", "Победите {n} вражеских воинов в битве у баррикад", "bday2", 10000, 50000, 100000, 180000);
+        other("Событие «Битва у баррикад»", "barricade_find", "Битва у баррикад: вы уже нашли его?", "Займите первое место в ежедневном рейтинге по итогам дня события", "bday2", 1);
 
-        other("Событие «Древняя кузница»", "forge_recipes", "Ancient Forge: Collector of Recipes", "Find {n} unique recipes", "royalty_tinkerer", 10, 20, 30, 40);
-        other("Событие «Древняя кузница»", "forge_smith", "Ancient Forge: Master Smith", "Craft {n} items", "royalty_tinkerer", 10, 20, 30, 40);
+        other("Событие «Древняя кузница»", "forge_recipes", "Древняя кузница: коллекционер рецептов", "Найдите {n} уникальных рецептов", "royalty_tinkerer", 10, 20, 30, 40);
+        other("Событие «Древняя кузница»", "forge_smith", "Древняя кузница: мастер-кузнец", "Создайте {n} предметов", "royalty_tinkerer", 10, 20, 30, 40);
 
-        other("Событие «Моря удачи»", "seas_explorer", "Seas of Fortune: Explorer", "Explore {n} regions", "bday3", 10, 20, 30, 40);
-        other("Событие «Моря удачи»", "seas_discovery", "Seas of Fortune: Great Discovery", "Explore {n} island", "bday3", 1, 2, 3, 4);
+        other("Событие «Моря удачи»", "seas_explorer", "Моря удачи: исследователь", "Исследуйте {n} регионов", "bday3", 10, 20, 30, 40);
+        other("Событие «Моря удачи»", "seas_discovery", "Моря удачи: великое открытие", "Исследуйте {n} островов", "bday3", 1, 2, 3, 4);
 
-        other("События «Календарь и карточная игра»", "calendar_door", "20 days and 20 years", "Open {n} door in the Gift Calendar", "beloved_friends", 1, 5, 10, 20);
-        other("События «Календарь и карточная игра»", "card_master", "Card Master", "Win {n} rounds", "beloved_friends", 20, 40, 60, 80);
-        other("События «Календарь и карточная игра»", "strategist", "The Strategist", "Perform {n} double, triple or quadruple changes", "beloved_friends", 5, 10, 20, 30);
+        other("События «Календарь и карточная игра»", "calendar_door", "20 дней и 20 лет", "Откройте {n} дверей в праздничном календаре", "beloved_friends", 1, 5, 10, 20);
+        other("События «Календарь и карточная игра»", "card_master", "Мастер карточной игры", "Выиграйте {n} раундов", "beloved_friends", 20, 40, 60, 80);
+        other("События «Календарь и карточная игра»", "strategist", "Стратег", "Выполните {n} двойных, тройных или четверных замен", "beloved_friends", 5, 10, 20, 30);
 
-        add(OTHER, "Повторные ежедневные достижения", "vanquisher", "Победитель", "Be the first who defeats the most units in this world as the attacker on 2 different days", "award10", "won_attacker_day", false, 1);
-        add(OTHER, "Повторные ежедневные достижения", "protector", "Защитник", "Be the first who defeats the most units in this world as the defender on 2 different days", "award11", "won_defender_day", false, 1);
-        add(OTHER, "Повторные ежедневные достижения", "stalwart", "Стойкий воин", "Be the first who defeats the most units in this world as the supporter on 2 different days", "award13", "won_supporter_day", false, 1);
-        add(OTHER, "Повторные ежедневные достижения", "affluent", "Богач", "Be the first who loots the most resources in this world on 2 different days", "farmer_of_the_day", "won_looter_day", false, 1);
+        add(OTHER, "Повторные ежедневные достижения", "vanquisher", "Победитель", "Дважды в разные дни первым уничтожьте больше всего войск в этом мире в роли нападающего", "award10", "won_attacker_day", false, 1);
+        add(OTHER, "Повторные ежедневные достижения", "protector", "Защитник", "Дважды в разные дни первым уничтожьте больше всего войск в этом мире в роли защитника", "award11", "won_defender_day", false, 1);
+        add(OTHER, "Повторные ежедневные достижения", "stalwart", "Стойкий воин", "Дважды в разные дни первым уничтожьте больше всего войск в этом мире, оказывая поддержку", "award13", "won_supporter_day", false, 1);
+        add(OTHER, "Повторные ежедневные достижения", "affluent", "Богач", "Дважды в разные дни первым награбьте больше всего ресурсов в этом мире", "farmer_of_the_day", "won_looter_day", false, 1);
     }
 
     public static List<Def> all() { return ALL; }
