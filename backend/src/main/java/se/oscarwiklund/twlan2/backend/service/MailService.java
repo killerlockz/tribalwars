@@ -237,7 +237,7 @@ public class MailService {
         if (recipients.isEmpty()) throw new IllegalArgumentException("Укажите получателя.");
         if (recipients.size() > MAX_RECIPIENTS) throw new IllegalArgumentException("В сообщении может быть не более " + MAX_RECIPIENTS + " получателей.");
         for (Account r : recipients.values()) {
-            if (blocks(r, world, sender)) throw new IllegalArgumentException(r.getUsername() + " does not accept messages from you.");
+            if (blocks(r, world, sender)) throw new IllegalArgumentException(r.getUsername() + " не принимает от вас сообщения.");
         }
         MailThread t = new MailThread();
         t.setWorldId(world.getId());
@@ -388,7 +388,7 @@ public class MailService {
         Account other = player(world, name);
         if (other.getId().equals(account.getId())) throw new IllegalArgumentException(blocked ? "Нельзя заблокировать самого себя." : "Нельзя добавить самого себя в адресную книгу.");
         if (contacts.existsByAccountIdAndWorldIdAndContactIdAndBlocked(account.getId(), world.getId(), other.getId(), blocked)) {
-            throw new IllegalArgumentException(other.getUsername() + (blocked ? " is already blocked." : " is already in your address book."));
+            throw new IllegalArgumentException(other.getUsername() + (blocked ? " уже заблокирован." : " уже есть в вашей адресной книге."));
         }
         MailContact c = new MailContact();
         c.setAccountId(account.getId());
