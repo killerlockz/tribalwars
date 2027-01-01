@@ -26,13 +26,13 @@ import { hashOf, newTabClick } from "../lib/nav";
 export const REPORT_MODES = [
   ["all", "all"],
   ["attack", "attacks"],
-  ["defense", "Defenses"],
+  ["defense", "Оборона"],
   ["support", "support"],
   ["trade", "trade"],
   ["other", "other"],
   ["forwarded", "forwarded"],
   ["public", "public"],
-  ["filter", "Filter"],
+  ["filter", "Фильтр"],
   ["groups", "Ordner"],
 ];
 
@@ -42,7 +42,7 @@ export const REPORT_MODES = [
 const LS_PAGE_SIZE = "twlan_reports_page_size";
 const LS_DELETED = "twlan2.reports.deleted";
 const LS_READ = "twlan2.reports.read";
-const LS_HIDDEN_DOTS = "twlan2.reports.hiddenDots"; // dot colours unticked in the list's "Show:" filter
+const LS_HIDDEN_DOTS = "twlan2.reports.hiddenDots"; // dot colours unticked in the list's "Показать:" filter
 const loadSet = (key) => {
   try {
     return new Set(JSON.parse(window.localStorage.getItem(key) || "[]"));
@@ -104,13 +104,13 @@ function ReportMetaRows({ r }) {
     <>
       {from && (
         <tr>
-          <td>Forwarded by</td>
+          <td>Переслано игроком</td>
           <td>{from}</td>
         </tr>
       )}
       {token && (
         <tr>
-          <td>Public link</td>
+          <td>Публичная ссылка</td>
           <td><input type="text" readOnly size={40} value={`${location.origin}${location.pathname}#report_public:${token}`} onFocus={(e) => e.target.select()} /></td>
         </tr>
       )}
@@ -210,13 +210,13 @@ const DOTS = [
   ["blue", "support, trade"],
 ];
 
-// "Show:" row above the list: one checkbox per report dot colour
+// "Показать:" row above the list: one checkbox per report dot colour
 function DotFilter({ hidden, onToggle }) {
   return (
     <table className="vis" style={{ marginBottom: 4 }}>
       <tbody>
         <tr>
-          <td>Show:</td>
+          <td>Показать:</td>
           {DOTS.map(([color, label]) => (
             <td key={color} className="nowrap">
               <label>
@@ -284,7 +284,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
         <table className="vis" style={{ marginBottom: 4 }}>
           <tbody>
             <tr>
-              <td>Subject or player:</td>
+              <td>Тема или игрок:</td>
               <td><input type="text" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} /></td>
             </tr>
           </tbody>
@@ -304,8 +304,8 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
         <table id="report_list" className="vis" width="100%">
           <tbody>
             <tr>
-              <th colSpan="2">Subject</th>
-              <th>Received</th>
+              <th colSpan="2">Тема</th>
+              <th>Получено</th>
             </tr>
             {reports.map((r) => {
               const fromName = reportVillage(r, "attacker", villages).label;
@@ -343,12 +343,12 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
             })}
             {all.length === 0 && (
               <tr>
-                <td colSpan="3">No reports.</td>
+                <td colSpan="3">Нет отчётов.</td>
               </tr>
             )}
             {matching.length === 0 && all.length > 0 && (
               <tr>
-                <td colSpan="3">No reports match the filter. Tick a colour above to show its reports.</td>
+                <td colSpan="3">Нет отчётов, соответствующих фильтру. Выберите цвет выше, чтобы показать отчёты.</td>
               </tr>
             )}
             <tr>
@@ -394,10 +394,10 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
                 <input type="hidden" value="0" name="from" readOnly />
                 <input type="hidden" value={String(reports.length)} name="num_reports" readOnly />
                 <input type="hidden" value="0" name="current_group_id" readOnly />
-                <input className="btn btn-cancel" type="submit" value="Delete" name="del" />{" "}
-                <input className="btn" type="button" value={mode === "public" ? "Unpublish" : "Publish"} name="forward"
+                <input className="btn btn-cancel" type="submit" value="Удалить" name="del" />{" "}
+                <input className="btn" type="button" value={mode === "public" ? "Снять публикацию" : "Опубликовать"} name="forward"
                   onClick={() => { const ids = picked(); if (ids.length) act(() => api.publishReports(ids, mode !== "public")).then(() => setSel({})); }} />{" "}
-                <input className="btn" type="button" value="Forward" name="real_forward" onClick={() => setForwardTo(forwardTo == null ? "" : null)} />
+                <input className="btn" type="button" value="Переслать" name="real_forward" onClick={() => setForwardTo(forwardTo == null ? "" : null)} />
                 {forwardTo != null && (
                   <>
                     {" "}to <input type="text" size={14} value={forwardTo} placeholder="player" onChange={(e) => setForwardTo(e.target.value)} />{" "}
@@ -410,10 +410,10 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
               </td>
               <td>
                 <select name="group_id" value={moveTo} onChange={(e) => setMoveTo(e.target.value)}>
-                  <option value="">No folder</option>
+                  <option value="">Без папки</option>
                   {folders.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
                 </select>{" "}
-                <input className="btn" type="button" value="Move" name="arch"
+                <input className="btn" type="button" value="Переместить" name="arch"
                   onClick={() => { const ids = picked(); if (ids.length) act(() => api.moveReports(ids, moveTo === "" ? null : Number(moveTo))).then(() => setSel({})); }} />
               </td>
             </tr>
@@ -435,7 +435,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
         <table className="vis nowrap" align="left" style={{ float: "left" }}>
           <tbody>
             <tr>
-              <th colSpan="2">Reports per page:</th>
+              <th colSpan="2">Отчётов на странице:</th>
               <td>
                 <input name="page_size" type="text" style={{ width: 50 }} value={pageSize} onChange={(e) => setPageSize(e.target.value)} />
               </td>
@@ -468,7 +468,7 @@ function UnitRows({ id, before, after, popup }) {
           ))}
         </tr>
         <tr>
-          <td width="20%">Amount:</td>
+          <td width="20%">Количество:</td>
           {UNIT_LIST.map((u) => (
             <td style={{ textAlign: "center" }} className={"unit-item" + (before[u.id] === 0 ? " hidden" : "")} key={u.id}>
               {before[u.id]}
@@ -530,10 +530,10 @@ function SpyInfo({ spy, popup }) {
       <table id="attack_spy" width="100%" style={{ border: "1px solid #DED3B9" }}>
         <tbody>
           <tr>
-            <th colSpan="3">Espionage</th>
+            <th colSpan="3">Разведка</th>
           </tr>
           <tr>
-            <th>Resources:</th>
+            <th>Ресурсы:</th>
             <td colSpan="2">
               {[["wood", spy.wood], ["stone", spy.clay], ["iron", spy.iron]].map(([k, n]) => (
                 <span className="nowrap" key={k}>
@@ -545,7 +545,7 @@ function SpyInfo({ spy, popup }) {
           </tr>
           {spy.level >= 2 && (
             <tr>
-              <th>Buildings:</th>
+              <th>Здания:</th>
               <td colSpan="2">
                 {Object.entries(spy.buildings ?? {}).map(([type, level]) => (
                   <div key={type}>{`${buildingTypeName(type)} (Level ${level})`}</div>
@@ -553,8 +553,8 @@ function SpyInfo({ spy, popup }) {
               </td>
             </tr>
           )}
-          {spy.level >= 3 && troopRow("Troops in the village:", "spy_units_home", spy.unitsHome ?? {})}
-          {spy.level >= 4 && troopRow("Troops outside:", "spy_units_away", spy.unitsAway ?? {})}
+          {spy.level >= 3 && troopRow("Войска в деревне:", "spy_units_home", spy.unitsHome ?? {})}
+          {spy.level >= 4 && troopRow("Войска за пределами деревни:", "spy_units_away", spy.unitsAway ?? {})}
         </tbody>
       </table>
     </>
@@ -566,7 +566,7 @@ function ReportStep({ r, reports, mode, go, dir }) {
   const idx = reports.findIndex((x) => x.id === r.id);
   const to = idx < 0 ? null : reports[idx + dir];
   const newer = dir < 0;
-  const label = newer ? "Newer report" : "Older report";
+  const label = newer ? "Более новый отчёт" : "Более старый отчёт";
   const img = <img src={`/graphic/arrow_${newer ? "left" : "right"}.png`} style={{ verticalAlign: -2 }} alt="" />;
   if (!to) return <span className="grey" id={newer ? "report-prev" : "report-next"}>{newer ? <>{img} {label}</> : <>{label} {img}</>}</span>;
   return (
@@ -576,7 +576,7 @@ function ReportStep({ r, reports, mode, go, dir }) {
   );
 }
 
-// "Delete" and newer / older report above a single report
+// "Удалить" and newer / older report above a single report
 function ReportActions({ r, reports, mode, go, onDelete }) {
   return (
     <table align="center" className="vis" width="100%" style={{ marginTop: -2 }}>
@@ -647,7 +647,7 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
             <table className="vis" width="100%">
               <tbody>
                 <tr>
-                  <th width="140">Subject</th>
+                  <th width="140">Тема</th>
                   <th>
                     <img src={`/graphic/dots/${dotColor(r)}.png`} alt="" />{" "}
                     <img src={reportIcon(r)} alt="" /> <ReportTitle r={r} label={r.title ?? reportSubject(r, from.label, to.label)} />
@@ -663,7 +663,7 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
                     <table width="100%" style={{ border: "1px solid #DED3B9" }}>
                       <tbody>
                         <tr>
-                          <th style={{ width: "20%" }}>{trade ? "Sender:" : "Supporter:"}</th>
+                          <th style={{ width: "20%" }}>{trade ? "Отправитель:" : "Поддерживающий:"}</th>
                           <th><PlayerCell name={r.attackerPlayer} go={go} /></th>
                         </tr>
                         <tr>
@@ -671,7 +671,7 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
                           <td><VillageCell side={from} go={go} /></td>
                         </tr>
                         <tr>
-                          <th>{trade ? "Recipient:" : "Supported:"}</th>
+                          <th>{trade ? "Получатель:" : "Поддерживаемый:"}</th>
                           <th><PlayerCell name={r.defenderPlayer} go={go} /></th>
                         </tr>
                         <tr>
@@ -685,12 +685,12 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
                       <table width="100%" style={{ border: "1px solid #DED3B9" }}>
                         <tbody>
                           <tr>
-                            <th style={{ width: "20%" }}>Delivered:</th>
+                            <th style={{ width: "20%" }}>Доставлено:</th>
                             <td><Resources wood={r.lootWood} clay={r.lootClay} iron={r.lootIron} /></td>
                           </tr>
                           {hasBack && (
                             <tr>
-                              <th>Bringing back:</th>
+                              <th>Возвращается:</th>
                               <td><Resources wood={back.wood} clay={back.clay} iron={back.iron} /></td>
                             </tr>
                           )}
@@ -710,7 +710,7 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
                             ))}
                           </tr>
                           <tr>
-                            <td width="20%">Units:</td>
+                            <td width="20%">Войска:</td>
                             {UNIT_LIST.map((u) => (
                               <td style={{ textAlign: "center" }} className={"unit-item" + (units[u.id] === 0 ? " hidden" : "")} key={u.id}>
                                 {units[u.id]}
@@ -847,7 +847,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
               <table className="vis">
                 <tbody>
                   <tr>
-                    <th width="140">Subject</th>
+                    <th width="140">Тема</th>
                     <th width="400">
                       <img src={`/graphic/dots/${dotColor(r)}.png`} className="" />{" "}
                       <ReportTitle r={r} label={<span className="quickedit-label">{subject}</span>} />
@@ -1090,7 +1090,7 @@ export function ReportsScreen({ reports = [], mode = "all", go, onReportsChanged
   // "report:<mode>:<id>" -> single report view (original: &mode=all&view=<id>)
   const parts = hashParts();
   const viewId = parts[0] === "report" && parts[2] ? Number(parts[2]) : null;
-  // "attacks" / "Defenses" split the battles by the side the viewer was on; "support" / "trade" by kind
+  // "attacks" / "Оборона" split the battles by the side the viewer was on; "support" / "trade" by kind
   const visible = reports
     .filter((r) => !deleted.has(r.id) && inMode(r, mode, meta))
     .map((r) => (meta?.titles?.[r.id] ? { ...r, title: meta.titles[r.id] } : r));
