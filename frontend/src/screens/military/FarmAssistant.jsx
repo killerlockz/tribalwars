@@ -266,7 +266,7 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
                   <a href={hashOf("place:" + t.id)} title="Отдать приказ на площади" onClick={(e) => go(e, "place:" + t.id)}>Площадь</a>
                   {" "}
                   <a href="#" title="Скрыть эту деревню" onClick={(e) => { e.preventDefault(); setHiddenIds([...hidden, t.id]); }}>
-                    <img src="/graphic/delete_small.png" alt="Hide" />
+                    <img src="/graphic/delete_small.png" alt="Скрыть" />
                   </a>
                 </td>
               </tr>
