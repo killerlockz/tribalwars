@@ -307,7 +307,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                       <tr>
                         <th style={{ width: "25%" }}>Войско</th>
                         <th style={{ width: "40%" }}>Требования</th>
-                        <th>In the village/total</th>
+                        <th>В деревне/всего</th>
                         <th style={{ width: 150 }}>Нанять</th>
                       </tr>
                       {available.map((id) => {
