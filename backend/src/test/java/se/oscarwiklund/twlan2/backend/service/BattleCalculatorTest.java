@@ -144,7 +144,7 @@ class BattleCalculatorTest {
     @Test
     void archerAttackUsesTheArchersDefenceColumn() {
         var b = fight(army(UnitType.ARCHER, 100), army(UnitType.SPEAR, 100), 0, 1);
-        assertEquals(100 * 5 + 20, b.defensePower(), 1e-6);
+        assertEquals(100 * 20 + 20, b.defensePower(), 1e-6);
     }
 
     @Test
