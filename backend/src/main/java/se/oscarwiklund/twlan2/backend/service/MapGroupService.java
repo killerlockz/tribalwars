@@ -77,16 +77,16 @@ public class MapGroupService {
 
     static String cleanColor(String raw) {
         String c = raw == null ? "" : raw.trim();
-        if (!COLOR.matcher(c).matches()) throw new IllegalArgumentException("Please choose a colour");
+        if (!COLOR.matcher(c).matches()) throw new IllegalArgumentException("Выберите цвет");
         return c.toLowerCase();
     }
 
     private String cleanName(String raw, Account account, World world, Long ownId) {
         String name = raw == null ? "" : raw.trim();
-        if (name.isEmpty()) throw new IllegalArgumentException("Please enter a group name");
-        if (name.length() > MAX_NAME) throw new IllegalArgumentException("The group name may have at most " + MAX_NAME + " characters");
+        if (name.isEmpty()) throw new IllegalArgumentException("Укажите название группы");
+        if (name.length() > MAX_NAME) throw new IllegalArgumentException("Название группы не может быть длиннее " + MAX_NAME + " символов");
         for (MapGroup g : groups.findByWorldIdAndAccountIdOrderByIdAsc(world.getId(), account.getId())) {
-            if (!g.getId().equals(ownId) && g.getName().equalsIgnoreCase(name)) throw new IllegalArgumentException("A group with this name already exists");
+            if (!g.getId().equals(ownId) && g.getName().equalsIgnoreCase(name)) throw new IllegalArgumentException("Группа с таким названием уже существует");
         }
         return name;
     }
@@ -94,14 +94,14 @@ public class MapGroupService {
     private MapGroup own(Long id, Account account, World world) {
         return groups.findById(id)
                 .filter(g -> g.getAccountId().equals(account.getId()) && g.getWorldId().equals(world.getId()))
-                .orElseThrow(() -> new IllegalArgumentException("Group not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Группа не найдена"));
     }
 
     @Transactional
     public List<Group> create(Account account, World world, String name, String color) {
         String clean = cleanName(name, account, world, null);
         if (groups.findByWorldIdAndAccountIdOrderByIdAsc(world.getId(), account.getId()).size() >= MAX_GROUPS) {
-            throw new IllegalArgumentException("You cannot have more than " + MAX_GROUPS + " groups");
+            throw new IllegalArgumentException("Нельзя создать более " + MAX_GROUPS + " групп");
         }
         MapGroup g = new MapGroup();
         g.setWorldId(world.getId());
@@ -135,34 +135,34 @@ public class MapGroupService {
     @Transactional
     public List<Group> addEntry(Account account, World world, Long groupId, MapGroupEntry.Kind kind, String query) {
         MapGroup g = own(groupId, account, world);
-        if (kind == null) throw new IllegalArgumentException("Please choose player, tribe or village");
+        if (kind == null) throw new IllegalArgumentException("Выберите игрока, племя или деревню");
         String q = query == null ? "" : query.trim();
-        if (q.isEmpty()) throw new IllegalArgumentException("Please enter a name");
+        if (q.isEmpty()) throw new IllegalArgumentException("Укажите имя");
         Long target = switch (kind) {
             case PLAYER -> {
                 Account a = accounts.findByUsernameLower(q.toLowerCase())
                         .filter(p -> !villages.findByWorldAndOwner(world, p).isEmpty())
-                        .orElseThrow(() -> new IllegalArgumentException("There is no player with this name in this world"));
-                if (a.getId().equals(account.getId())) throw new IllegalArgumentException("Your own villages always have their own colour");
+                        .orElseThrow(() -> new IllegalArgumentException("В этом мире нет игрока с таким именем"));
+                if (a.getId().equals(account.getId())) throw new IllegalArgumentException("Ваши деревни всегда имеют собственный цвет");
                 yield a.getId();
             }
             case TRIBE -> tribes.findByWorldIdAndTagLower(world.getId(), q.toLowerCase())
                     .or(() -> tribes.findByWorldIdAndNameLower(world.getId(), q.toLowerCase()))
-                    .orElseThrow(() -> new IllegalArgumentException("There is no tribe with this tag or name"))
+                    .orElseThrow(() -> new IllegalArgumentException("Племя с таким тегом или названием не найдено"))
                     .getId();
             case VILLAGE -> {
                 Matcher m = COORDS.matcher(q);
-                if (!m.matches()) throw new IllegalArgumentException("Please enter the village's coordinates, e.g. 500|500");
+                if (!m.matches()) throw new IllegalArgumentException("Укажите координаты деревни, например 500|500");
                 yield villages.findFirstByWorldAndXAndY(world, Integer.parseInt(m.group(1)), Integer.parseInt(m.group(2)))
-                        .orElseThrow(() -> new IllegalArgumentException("There is no village at these coordinates"))
+                        .orElseThrow(() -> new IllegalArgumentException("По этим координатам нет деревни"))
                         .getId();
             }
         };
         List<MapGroupEntry> here = entries.findByGroupId(g.getId());
         if (here.stream().anyMatch(e -> e.getKind() == kind && e.getTargetId().equals(target))) {
-            throw new IllegalArgumentException("This is already in the group");
+            throw new IllegalArgumentException("Этот объект уже добавлен в группу");
         }
-        if (here.size() >= MAX_ENTRIES) throw new IllegalArgumentException("A group may have at most " + MAX_ENTRIES + " entries");
+        if (here.size() >= MAX_ENTRIES) throw new IllegalArgumentException("В группе может быть не более " + MAX_ENTRIES + " объектов");
         MapGroupEntry e = new MapGroupEntry();
         e.setGroupId(g.getId());
         e.setKind(kind);
@@ -175,7 +175,7 @@ public class MapGroupService {
     public List<Group> removeEntry(Account account, World world, Long groupId, Long entryId) {
         MapGroup g = own(groupId, account, world);
         MapGroupEntry e = entries.findById(entryId).filter(x -> x.getGroupId().equals(g.getId()))
-                .orElseThrow(() -> new IllegalArgumentException("Entry not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Объект не найден"));
         entries.delete(e);
         return list(account, world);
     }
