@@ -86,10 +86,10 @@ function BuildQueue({ village, hq, onCancel, onMove, onFinish }) {
       <table id="build_queue" className="vis">
         <tbody id="buildqueue">
           <tr>
-            <th width="250">Construction assignment</th>
-            <th width="100">Duration</th>
-            <th width="150">Completion</th>
-            <th>Cancellation</th>
+            <th width="250">Задание на строительство</th>
+            <th width="100">Длительность</th>
+            <th width="150">Завершение</th>
+            <th>Отмена</th>
             <th ref={important("background", "none")} />
           </tr>
           {rows.map((r) => {
@@ -176,7 +176,7 @@ function QueueSurcharge({ village }) {
   const pct = village.buildQueueSurcharge ?? 0;
   if (pct <= 0) return null;
   return (
-    <span className="queue_surcharge" title="Extra cost for ordering behind a long build queue" style={{ color: "#b40000", fontSize: "0.85em", marginLeft: 3 }}>
+    <span className="queue_surcharge" title="Дополнительная стоимость за постановку в длинную очередь строительства" style={{ color: "#b40000", fontSize: "0.85em", marginLeft: 3 }}>
       {`(+${pct}%)`}
     </span>
   );
@@ -259,7 +259,7 @@ function BuildRow({ village, id, live, go, onBuild }) {
             onBuild(id);
           }}
         >
-          {info.lvl === 0 ? "Construct" : `Expansion to level ${target}`}
+          {info.lvl === 0 ? "Построить" : `Expansion to level ${target}`}
         </a>
         <span className="inactive" style={state.ok ? { display: "none" } : undefined}>
           {state.ok ? "1" : state.timer != null ? (
@@ -332,12 +332,12 @@ function BuildingWrapper({ village, live, go, onBuild }) {
       <table id="buildings" className="vis nowrap" width="100%">
         <tbody>
           <tr>
-            <th width="220">Buildings</th>
-            <th colSpan="4">Requirements</th>
+            <th width="220">Здания</th>
+            <th colSpan="4">Требования</th>
             <th width="100">
               Building time <img src="/graphic/questionmark.png" className="tooltip" title="hh:mm:ss" width="13" height="13" alt="" />
             </th>
-            <th style={{ width: 200 }}>Construct</th>
+            <th style={{ width: 200 }}>Построить</th>
           </tr>
           {active.map((id) => (
             <BuildRow key={id} village={village} id={id} live={live} go={go} onBuild={onBuild} />
@@ -350,8 +350,8 @@ function BuildingWrapper({ village, live, go, onBuild }) {
           <table id="buildings_unmet" className="vis nowrap tall" style={{ width: "100%" }}>
             <tbody>
               <tr>
-                <th style={{ width: "23%" }}>Not available</th>
-                <th>Requirements</th>
+                <th style={{ width: "23%" }}>Недоступно</th>
+                <th>Требования</th>
               </tr>
               {inactive.map((id) => (
                 <UnmetRow key={id} village={village} id={id} go={go} />
@@ -382,10 +382,10 @@ function DemolishTable({ village, onDemolish }) {
       <table id="demolish" className="vis nowrap" width="100%">
         <tbody>
           <tr>
-            <th width="220">Demolish</th>
-            <th width="100">Duration</th>
-            <th width="100">Farm space</th>
-            <th>Lower one level, no resources are refunded</th>
+            <th width="220">Снести</th>
+            <th width="100">Длительность</th>
+            <th width="100">Места в усадьбе</th>
+            <th>Понизить на один уровень; ресурсы не возвращаются</th>
           </tr>
           {rows.map((r) => (
             <tr key={r.id}>
@@ -408,7 +408,7 @@ function DemolishTable({ village, onDemolish }) {
           ))}
           {rows.length === 0 && (
             <tr>
-              <td colSpan="4" className="inactive">No building can be demolished right now.</td>
+              <td colSpan="4" className="inactive">Сейчас нельзя снести ни одно здание.</td>
             </tr>
           )}
         </tbody>
@@ -429,20 +429,20 @@ function MainBody({ village, go, onBuild, onCancelBuild, onDemolish, onMoveBuild
   useEffect(() => {
     if (pending.current && qlen > pending.current.n) {
       pending.current = null;
-      showMessage("The building order was successfully queued.", "success");
+      showMessage("Здание добавлено в очередь строительства.", "success");
     }
   }, [qlen]);
 
   const build = (id) => {
     const type = B[id].type;
-    if (!type) return showMessage("Can't be built in this village", "error");
+    if (!type) return showMessage("Нельзя построить в этой деревне", "error");
     pending.current = { n: qlen };
     Promise.resolve(onBuild(type)).finally(() => setTimeout(() => (pending.current = null), 3000));
   };
 
   const cancel = (e, q) => {
     e.preventDefault();
-    confirmBox("Are you sure you want to cancel this building order?", () => onCancelBuild?.(q));
+    confirmBox("Вы действительно хотите отменить это строительство?", () => onCancelBuild?.(q));
   };
 
   const rename = (e) => {
@@ -469,14 +469,14 @@ function MainBody({ village, go, onBuild, onCancelBuild, onDemolish, onMoveBuild
         <table className="vis" style={{ marginLeft: 5 }}>
           <tbody>
             <tr>
-              <th colSpan="3">Change village name</th>
+              <th colSpan="3">Изменить название деревни</th>
             </tr>
             <tr>
               <td>
                 <input type="text" name="name" defaultValue={village.name} maxLength="32" size="32" />
               </td>
               <td>
-                <input type="submit" className="btn" value="Change" />
+                <input type="submit" className="btn" value="Изменить" />
               </td>
             </tr>
           </tbody>
@@ -488,7 +488,7 @@ function MainBody({ village, go, onBuild, onCancelBuild, onDemolish, onMoveBuild
 
 /* -------------------------------------------------------- resource pits */
 
-const PIT_RES = { wood: ["wood", "Wood", "woodPerHour"], stone: ["stone", "Clay", "clayPerHour"], iron: ["iron", "Iron", "ironPerHour"] };
+const PIT_RES = { wood: ["wood", "Дерево", "woodPerHour"], stone: ["stone", "Глина", "clayPerHour"], iron: ["iron", "Железо", "ironPerHour"] };
 
 /* game/res.php */
 function PitBody({ village, id, level }) {
@@ -503,8 +503,8 @@ function PitBody({ village, id, level }) {
     <table className="vis" cellSpacing="1" cellPadding="3">
       <tbody>
         <tr>
-          <th>Production</th>
-          <th>Units per hour</th>
+          <th>Производство</th>
+          <th>Единиц в час</th>
           {hasNext && <th>{`Units per hour at level ${level + 1}`}</th>}
         </tr>
         <tr>
@@ -554,11 +554,11 @@ function FarmBody({ village, level }) {
       <table className="vis " width="600px">
         <tbody>
           <tr>
-            <th>Population</th>
-            <th>Farmers</th>
+            <th>Население</th>
+            <th>Население</th>
           </tr>
           <tr>
-            <td>Current maximum population</td>
+            <td>Текущий максимум населения</td>
             <td width="160px">
               <b>
                 <GreyNum n={cap} />
@@ -581,8 +581,8 @@ function FarmBody({ village, level }) {
       <table className="vis " width="600px">
         <tbody>
           <tr>
-            <th>Farmers in use</th>
-            <th>Farmers</th>
+            <th>Занято населения</th>
+            <th>Население</th>
           </tr>
           <tr>
             <td>Buildings and troops (at home, on the road, as support and being recruited)</td>
@@ -591,7 +591,7 @@ function FarmBody({ village, level }) {
             </td>
           </tr>
           <tr>
-            <td>Free</td>
+            <td>Свободно</td>
             <td>
               <b>
                 <GreyNum n={Math.max(0, cap - used)} />
@@ -613,11 +613,11 @@ function StorageBody({ village, level }) {
       <table className="vis " width="600px">
         <tbody>
           <tr>
-            <th>Storage capacity</th>
-            <th>Units per resource</th>
+            <th>Вместимость склада</th>
+            <th>Единиц ресурса</th>
           </tr>
           <tr>
-            <td>Current storage capacity</td>
+            <td>Текущая вместимость склада</td>
             <td width="160px">
               <b>
                 <GreyNum n={cap} />
@@ -643,7 +643,7 @@ function StorageBody({ village, level }) {
             <th width="150" colSpan="2">
               Storage full
             </th>
-            <th>Time (hh:mm:ss)</th>
+            <th>Время (чч:мм:сс)</th>
           </tr>
           {Object.values(PIT_RES).map(([res, title]) => {
             const seconds = ((cap - live[res]) * 3600) / live.rate[res];
@@ -685,10 +685,10 @@ function HideBody({ village, level }) {
     <table className="vis">
       <tbody>
         <tr>
-          <th colSpan="2">Current size</th>
+          <th colSpan="2">Текущий размер</th>
         </tr>
         <tr>
-          <td width="200">Current capacity</td>
+          <td width="200">Текущая вместимость</td>
           <td>
             <b>
               <GreyNum n={cap} />
@@ -709,7 +709,7 @@ function HideBody({ village, level }) {
         )}
         <tr>
           <td>
-            <span>Plunderable resources</span>
+            <span>Ресурсы для грабежа</span>
           </td>
           <td>
             <span>
@@ -740,12 +740,12 @@ function WallBody({ village, level }) {
     <table className="vis">
       <tbody>
         <tr>
-          <th>Level </th>
-          <th>Basic defense</th>
-          <th>Defensive bonus</th>
+          <th>Уровень </th>
+          <th>Базовая защита</th>
+          <th>Бонус к защите</th>
         </tr>
         <tr>
-          <td width="160">Current</td>
+          <td width="160">Сейчас</td>
           <td width="160">
             <strong>{cur.basic}</strong>
           </td>
@@ -773,8 +773,8 @@ function WallBody({ village, level }) {
 
 /* layouts/building.php: mode menu shown above the content when a building has two or more modes. */
 const STATUE_MODES = [
-  ["index", "Paladin"],
-  ["inventory", "Inventory"],
+  ["index", "Паладин"],
+  ["inventory", "Инвентарь"],
 ];
 
 function LayoutModes({ id, modes, mode, go }) {
