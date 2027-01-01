@@ -40,7 +40,7 @@ export function WorldTribes({ world }) {
       {data.length ? (
         data.map((t) => (
           <Card key={t.tribe.id} title={`[${t.tribe.tag}] ${t.tribe.name}`}
-            sub={`${fmtInt(t.tribe.points)} points · rank ${t.tribe.rank} · ${plural(t.tribe.members, "member")} · ${plural(t.tribe.villages, "village")}`}
+            sub={`${fmtInt(t.tribe.points)} очков · место ${t.tribe.rank} · ${plural(t.tribe.members, "member")} · ${plural(t.tribe.villages, "village")}`}
             actions={<Btn size="sm" variant="danger-ghost" onClick={() => setDisband(t)}><Icon name="trash" size={14} /> Распустить</Btn>}>
             <table className="tbl">
               <tbody>
