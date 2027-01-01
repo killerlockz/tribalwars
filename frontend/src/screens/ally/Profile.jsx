@@ -69,7 +69,7 @@ export function TribeProfile({ tribe, description, members, own, go, homepage, i
                     <td align="center" colSpan="2">
                       <a href={hashOf("ally:members")} onClick={(e) => (own ? go(e, "ally:members") : e.preventDefault())}>
                         {" "}
-                        Members{" "}
+                        Участники{" "}
                       </a>
                     </td>
                   </tr>
