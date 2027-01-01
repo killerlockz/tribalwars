@@ -233,7 +233,7 @@ function MapГруппаRow({ g, open, onToggle, run, entry, setEntry, onДоб�
               if (window.confirm(`Удалить группу "${g.name}"?`)) run(() => api.deleteMapГруппа(g.id));
             }}
           >
-            <img src="/graphic/delete_small.png" alt="Delete" />
+            <img src="/graphic/delete_small.png" alt="Удалить" />
           </a>
         </td>
       </tr>
