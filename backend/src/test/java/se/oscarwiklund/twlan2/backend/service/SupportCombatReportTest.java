@@ -1,0 +1,87 @@
+package se.oscarwiklund.twlan2.backend.service;
+
+import org.junit.jupiter.api.Test;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.test.context.SpringBootTest;
+import org.springframework.transaction.annotation.Transactional;
+import se.oscarwiklund.twlan2.backend.domain.*;
+import se.oscarwiklund.twlan2.backend.repo.AccountRepository;
+import se.oscarwiklund.twlan2.backend.repo.CombatReportRepository;
+import se.oscarwiklund.twlan2.backend.repo.MovementRepository;
+import se.oscarwiklund.twlan2.backend.repo.StationedTroopsRepository;
+import se.oscarwiklund.twlan2.backend.repo.UnitStockRepository;
+
+import java.time.Instant;
+import java.util.Map;
+
+import static org.junit.jupiter.api.Assertions.*;
+
+@SpringBootTest
+@Transactional
+class SupportCombatReportTest {
+
+    @Autowired WorldService worlds;
+    @Autowired AccountRepository accounts;
+    @Autowired CombatReportRepository reports;
+    @Autowired MovementRepository movements;
+    @Autowired StationedTroopsRepository stationed;
+    @Autowired UnitStockRepository stocks;
+    @Autowired SupportService support;
+    @Autowired TickService tick;
+
+    private Account account(String name) {
+        Account a = new Account();
+        a.setUsername(name + "-" + System.nanoTime());
+        a.setPasswordHash("x");
+        return accounts.save(a);
+    }
+
+    @Test
+    void battleLossesIncludeStationedAlliesAndEachDefenderGetsAReport() {
+        World world = worlds.createWorld("support-combat-report-test", 1);
+        Account attacker = account("attacker");
+        Account defender = account("defender");
+        Account ally = account("ally");
+        Village origin = worlds.joinWorld(world, attacker);
+        Village host = worlds.joinWorld(world, defender);
+        Village allyHome = worlds.joinWorld(world, ally);
+
+        stocks.deleteAll(stocks.findByVillage(host));
+        UnitStock garrison = new UnitStock();
+        garrison.setVillage(host);
+        garrison.setType(UnitType.SPEAR);
+        garrison.setCount(10);
+        stocks.save(garrison);
+        support.station(allyHome, host, Map.of(UnitType.SPEAR, 20));
+
+        Movement attack = new Movement();
+        attack.setOriginVillage(origin);
+        attack.setTargetVillage(host);
+        attack.setType(MovementType.ATTACK);
+        attack.getUnits().put(UnitType.AXE, 10_000);
+        attack.setDepartedAt(Instant.now().minusSeconds(600));
+        attack.setArrivesAt(Instant.now().minusSeconds(1));
+        movements.save(attack);
+
+        tick.tick();
+
+        assertEquals(0, stocks.findByVillageAndType(host, UnitType.SPEAR).orElseThrow().getCount(),
+                "The host garrison must receive its share of the battle losses");
+        assertTrue(stationed.findByHostVillage(host).isEmpty(),
+                "A support army wiped out in battle must be removed");
+
+        var attackerReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), attacker.getId());
+        var defenderReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), defender.getId());
+        var allyReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), ally.getId());
+        assertEquals(1, attackerReports.size());
+        assertEquals(1, defenderReports.size());
+        assertEquals(1, allyReports.size());
+        assertFalse(attackerReports.get(0).isDefenderView());
+        assertTrue(defenderReports.get(0).isDefenderView());
+        assertTrue(allyReports.get(0).isDefenderView());
+        assertEquals(BattleOutcome.ATTACKER_WIN, attackerReports.get(0).getOutcome());
+        assertEquals(30, attackerReports.get(0).getDefenderLosses().get(UnitType.SPEAR),
+                "The battle report must include losses from both the garrison and stationed support");
+        assertEquals(30, allyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
+    }
+}
