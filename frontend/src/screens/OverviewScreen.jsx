@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api } from "../api";
 import { UNITS, fmtDuration, onTime } from "../lib/data";
@@ -158,11 +158,22 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
   const [tipProps, tipNode] = useTip();
   const night = village.night ?? isNight();
   const [sceneScale, setSceneScale] = useState(1);
+  const sceneViewport = useRef(null);
   useEffect(() => {
-    const resize = () => setSceneScale(Math.min(1, Math.max(0.45, (window.innerWidth - 24) / 610)));
-    resize();
-    window.addEventListener("resize", resize);
-    return () => window.removeEventListener("resize", resize);
+    const viewport = sceneViewport.current;
+    if (!viewport) return;
+    const measure = () => {
+      const available = viewport.getBoundingClientRect().width;
+      if (available > 0) setSceneScale(Math.min(1, Math.max(0.45, (available - 10) / 610)));
+    };
+    measure();
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(measure);
+      observer.observe(viewport);
+      return () => observer.disconnect();
+    }
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
   }, []);
   // at night the village scene uses the original's graphic/visual_night set (two files only exist by day)
   const dir = night ? "visual_night" : "visual";
@@ -173,7 +184,7 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
   const christmas = d.getMonth() === 11 && d.getDate() >= 23;
   return (
     <div className="widget_content" style={{ display: "block" }}>
-      <div className="village-scene-fit" style={{ width: "100%", height: 428 * sceneScale, overflow: "hidden" }}>
+      <div ref={sceneViewport} className="village-scene-fit" style={{ width: "100%", height: 428 * sceneScale, overflow: "hidden" }}>
         <div
           id="buildings_visual"
           ref={(el) => rawStyle("position:relative; margin:5px; width:600px; transform:scale(" + sceneScale + "); transform-origin:top left;")(el)}
