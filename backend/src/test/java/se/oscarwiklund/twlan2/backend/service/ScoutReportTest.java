@@ -170,4 +170,50 @@ class ScoutReportTest {
         assertFalse(report.getDetail().containsKey("spy_away:AXE"));
     }
 
+
+    @Test
+    void defeatedScoutsDoNotRevealAnyIntelligence() {
+        World world = worlds.createWorld("scout-report-defeat-test", 1);
+        Account attacker = account("scout-defeated-attacker");
+        Account defender = account("scout-defeated-defender");
+        Village origin = worlds.joinWorld(world, attacker);
+        Village target = worlds.joinWorld(world, defender);
+
+        UnitStock attackingScouts = stocks.findByVillageAndType(origin, UnitType.SCOUT).orElseGet(() -> {
+            UnitStock stock = new UnitStock();
+            stock.setVillage(origin);
+            stock.setType(UnitType.SCOUT);
+            return stock;
+        });
+        attackingScouts.setCount(3);
+        stocks.save(attackingScouts);
+
+        UnitStock defendingScouts = stocks.findByVillageAndType(target, UnitType.SCOUT).orElseGet(() -> {
+            UnitStock stock = new UnitStock();
+            stock.setVillage(target);
+            stock.setType(UnitType.SCOUT);
+            return stock;
+        });
+        defendingScouts.setCount(8);
+        stocks.save(defendingScouts);
+
+        Movement attack = new Movement();
+        attack.setOriginVillage(origin);
+        attack.setTargetVillage(target);
+        attack.setType(MovementType.ATTACK);
+        attack.getUnits().put(UnitType.SCOUT, 3);
+        attack.setDepartedAt(Instant.now().minusSeconds(600));
+        attack.setArrivesAt(Instant.now().minusSeconds(1));
+        movements.save(attack);
+        tick.tick();
+
+        CombatReport report = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), attacker.getId())
+                .stream().findFirst().orElseThrow();
+
+        assertEquals(BattleOutcome.DEFENDER_WIN, report.getOutcome());
+        assertEquals(3, report.getAttackerLosses().get(UnitType.SCOUT));
+        assertFalse(report.getDetail().containsKey("spy_level"));
+        assertFalse(report.getDetail().keySet().stream().anyMatch(k -> k.startsWith("spy_")));
+    }
+
 }
