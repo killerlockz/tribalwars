@@ -59,9 +59,9 @@ export function AchievementToasts({ enabled, go }) {
             <strong>Получено достижение!</strong>
             <p>
               {t.name}
-              {t.level > 1 || t.level === 1 ? ` (Level ${t.level})` : ""}
+              {t.level > 1 || t.level === 1 ? ` (уровень ${t.level})` : ""}
               <br />
-              {(t.description ?? "").replace("{n}", Number(t.threshold).toLocaleString("de-DE"))}
+              {(t.description ?? "").replace("{n}", Number(t.threshold).toLocaleString("ru-RU"))}
             </p>
           </div>
         </div>
