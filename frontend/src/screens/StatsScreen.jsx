@@ -6,10 +6,10 @@ import { api } from "../api";
 import { hashOf } from "../lib/nav";
 
 const RANGES = [
-  ["hour", "Last hour"],
+  ["hour", "Последний час"],
   ["day", "Last 24 hours"],
   ["week", "Last 7 days"],
-  ["all", "Whole world"],
+  ["all", "Весь мир"],
 ];
 const fmt = (n) => Number(n).toLocaleString("de-DE");
 
@@ -84,7 +84,7 @@ export function StatsScreen({ name, go }) {
   if (error) {
     return (
       <>
-        <h2>Statistics</h2>
+        <h2>Статистика</h2>
         <div className="error_box">{error}</div>
       </>
     );
@@ -95,10 +95,10 @@ export function StatsScreen({ name, go }) {
   const from = range === "all" ? s.series[0].t : s.from;
   const series = (pick) => s.series.map((p) => ({ t: p.t, v: pick(p) }));
   const charts = [
-    ["Points", (p) => p.points, false, "#7d510f", "points"],
-    ["Rank", (p) => p.rank, true, "#2f5f9f", "rank"],
-    ["Villages", (p) => p.villages, false, "#2f7f2f", "villages"],
-    ["Opponents defeated", (p) => p.kills, false, "#a02020", "kills"],
+    ["Очки", (p) => p.points, false, "#7d510f", "points"],
+    ["Место", (p) => p.rank, true, "#2f5f9f", "rank"],
+    ["Деревни", (p) => p.villages, false, "#2f7f2f", "villages"],
+    ["Побеждённые противники", (p) => p.kills, false, "#a02020", "kills"],
   ];
 
   return (
@@ -116,7 +116,7 @@ export function StatsScreen({ name, go }) {
         <tbody>
           <tr>
             <th />
-            <th>Now</th>
+            <th>Сейчас</th>
             <th>Change ({RANGES.find(([r]) => r === range)[1].toLowerCase()})</th>
           </tr>
           {charts.map(([label, pick, invert, , key]) => (
