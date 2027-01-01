@@ -37,6 +37,38 @@ class SupportCombatReportTest {
     }
 
     @Test
+    void partialBattleLossesLeaveCorrectSurvivorsWithEachOwner() {
+        World world = worlds.createWorld("support-partial-loss-test", 1);
+        Account defender = account("defender");
+        Account ally = account("ally");
+        Account secondAlly = account("second-ally");
+        Village host = worlds.joinWorld(world, defender);
+        Village allyHome = worlds.joinWorld(world, ally);
+        Village secondAllyHome = worlds.joinWorld(world, secondAlly);
+
+        stocks.deleteAll(stocks.findByVillage(host));
+        UnitStock garrison = new UnitStock();
+        garrison.setVillage(host);
+        garrison.setType(UnitType.SPEAR);
+        garrison.setCount(10);
+        stocks.save(garrison);
+        support.station(allyHome, host, Map.of(UnitType.SPEAR, 20));
+        support.station(secondAllyHome, host, Map.of(UnitType.SPEAR, 10));
+
+        Map<Long, Long> lost = support.applyDefenderLosses(host, Map.of(UnitType.SPEAR, 12));
+
+        assertEquals(6, stocks.findByVillageAndType(host, UnitType.SPEAR).orElseThrow().getCount());
+        var armies = stationed.findByHostVillage(host);
+        assertEquals(2, armies.size());
+        assertEquals(12, armies.stream().filter(a -> a.getOriginVillage().equals(allyHome))
+                .findFirst().orElseThrow().getUnits().get(UnitType.SPEAR));
+        assertEquals(6, armies.stream().filter(a -> a.getOriginVillage().equals(secondAllyHome))
+                .findFirst().orElseThrow().getUnits().get(UnitType.SPEAR));
+        assertEquals(8L, lost.get(ally.getId()));
+        assertEquals(4L, lost.get(secondAlly.getId()));
+    }
+
+    @Test
     void battleLossesIncludeStationedAlliesAndEachDefenderGetsAReport() {
         World world = worlds.createWorld("support-combat-report-test", 1);
         Account attacker = account("attacker");
