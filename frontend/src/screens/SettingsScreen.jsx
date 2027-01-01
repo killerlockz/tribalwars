@@ -231,7 +231,7 @@ function VacationForm() {
     setSince(v.since ?? null);
     return v.on ? "Режим отпуска включён." : "Режим отпуска выключен.";
   });
-  if (since === undefined) return <p>Loading…</p>;
+  if (since === undefined) return <p>Загрузка…</p>;
   return (
     <form onSubmit={submit}>
       {boxes}
