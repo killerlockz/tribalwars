@@ -48,7 +48,6 @@ export function useMover(api) {
       setTimeout(() => {
         s.dirty = false;
       }, 50);
-      if (e.cancelable) e.preventDefault();
     }
 
     function onPointerDown(e) {
