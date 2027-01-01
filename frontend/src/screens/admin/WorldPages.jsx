@@ -61,7 +61,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     setCompacting(true);
     try {
       const r = await A.compactWorld(world.id);
-      toast(`${plural(r.villages, "деревня")} размещены в круге радиусом ${r.radius}.`);
+      toast(`${plural(r.villages, "village")} размещены в круге радиусом ${r.radius}.`);
     } catch (err) {
       toast(err.message, "bad");
     } finally {
