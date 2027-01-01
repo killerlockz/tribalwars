@@ -11,13 +11,13 @@ const RANGES = [
   ["week", "Последние 7 дней"],
   ["all", "Весь мир"],
 ];
-const fmt = (n) => Number(n).toLocaleString("de-DE");
+const fmt = (n) => Number(n).toLocaleString("ru-RU");
 
 function timeLabel(ms, span) {
   const d = new Date(ms);
-  if (span <= 10 * 60e3) return d.toLocaleTimeString("en-GB");
-  if (span <= 36 * 3600e3) return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  if (span <= 10 * 60e3) return d.toLocaleTimeString("ru-RU");
+  if (span <= 36 * 3600e3) return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
 }
 
 /** A step line chart. `invert` draws small numbers at the top (ranks: 1 is best). */
