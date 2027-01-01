@@ -48,7 +48,7 @@ public class ProfileService {
     @Transactional(readOnly = true)
     public Profile profile(String name, Account viewer, World world) {
         Account account = accounts.findByUsernameLower(name == null ? "" : name.trim().toLowerCase())
-                .orElseThrow(() -> new IllegalArgumentException("Player not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Игрок не найден"));
         Map<Long, Integer> villagePoints = worldPoints.byVillage(world);
         Map<Long, Integer> totals = new HashMap<>();
         List<VillageRow> mine = new ArrayList<>();
@@ -58,7 +58,7 @@ public class ProfileService {
             totals.merge(v.getOwner().getId(), p, Integer::sum);
             if (v.getOwner().getId().equals(account.getId())) mine.add(new VillageRow(v.getId(), v.getName(), v.getX(), v.getY(), p));
         }
-        if (mine.isEmpty()) throw new IllegalArgumentException("Player not found");
+        if (mine.isEmpty()) throw new IllegalArgumentException("Игрок не найден");
         mine.sort(Comparator.comparing(VillageRow::name));
         int points = totals.get(account.getId());
         int rank = 1 + (int) totals.values().stream().filter(p -> p > points).count();
@@ -88,13 +88,13 @@ public class ProfileService {
         String description = edit.description() == null ? "" : edit.description().trim();
         String location = edit.location() == null ? "" : edit.location().trim();
         String birthday = edit.birthday() == null ? "" : edit.birthday().trim();
-        if (description.length() > 4000) throw new IllegalArgumentException("The description may have at most 4000 characters.");
-        if (location.length() > 60) throw new IllegalArgumentException("The location may have at most 60 characters.");
+        if (description.length() > 4000) throw new IllegalArgumentException("Описание не может быть длиннее 4000 символов.");
+        if (location.length() > 60) throw new IllegalArgumentException("Местоположение не может быть длиннее 60 символов.");
         if (!birthday.isEmpty()) {
             try {
-                if (LocalDate.parse(birthday).isAfter(LocalDate.now())) throw new IllegalArgumentException("The birthday cannot be in the future.");
+                if (LocalDate.parse(birthday).isAfter(LocalDate.now())) throw new IllegalArgumentException("Дата рождения не может быть в будущем.");
             } catch (DateTimeParseException e) {
-                throw new IllegalArgumentException("The birthday must be a date like 1990-04-23.");
+                throw new IllegalArgumentException("Дата рождения должна быть указана в формате ГГГГ-ММ-ДД, например 1990-04-23.");
             }
         }
         PlayerProfile p = profiles.findById(account.getId()).orElseGet(() -> {
