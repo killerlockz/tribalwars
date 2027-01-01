@@ -319,7 +319,7 @@ async function adminRequest(path, method = "GET", body) {
     data = null;
   }
   if (!res.ok) {
-    const err = new Error((data && data.error) || `Request failed: ${res.status}`);
+    const err = new Error((data && data.error) || `Ошибка запроса: ${res.status}`);
     err.status = res.status;
     throw err;
   }
