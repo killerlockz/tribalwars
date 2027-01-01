@@ -72,15 +72,15 @@ function WorldNav({ world, route, go }) {
   const b = "w/" + world.id;
   const open = String(route.worldId) === String(world.id);
   const items = [
-    ["Settings", b],
-    ["Players", b + "/players"],
-    ["NPC players", b + "/players/npcs"],
-    ["NPC AI", b + "/npc-ai"],
-    ["Tribes", b + "/tribes"],
-    ["Mail all players", b + "/mail"],
-    ["Troop movements", b + "/movements"],
-    ["Villages", b + "/villages"],
-    ["Create villages", b + "/villages/create"],
+    ["Настройки", b],
+    ["Игроки", b + "/players"],
+    ["Игроки NPC", b + "/players/npcs"],
+    ["ИИ NPC", b + "/npc-ai"],
+    ["Племена", b + "/tribes"],
+    ["Рассылка игрокам", b + "/mail"],
+    ["Передвижение войск", b + "/movements"],
+    ["Деревни", b + "/villages"],
+    ["Создать деревни", b + "/villages/create"],
   ];
   return (
     <div className={"nav-w" + (open ? " open" : "")}>
@@ -103,30 +103,30 @@ function WorldNav({ world, route, go }) {
 }
 
 function crumbs(route, world) {
-  const home = ["Dashboard"];
+  const home = ["Главная"];
   switch (route.page) {
-    case "accounts": return ["Accounts"];
-    case "health": return ["Health"];
-    case "admin_log": return ["Admin log"];
-    case "create_world": return ["Worlds", "New world"];
+    case "accounts": return ["Учётные записи"];
+    case "health": return ["Состояние сервера"];
+    case "admin_log": return ["Журнал администратора"];
+    case "create_world": return ["Миры", "Новый мир"];
     case "dashboard": return home;
     default: {
       const w = world ? world.name : "World";
       const t = {
-        world: ["Settings"],
-        w_players: ["Players"],
-        delete_player: ["Players", "Remove"],
-        player_data: ["Players", "Data"],
-        w_mail: ["Mail all players"],
-        w_movements: ["Troop movements"],
-        npcs: ["NPC players"],
-        npc_ai: ["NPC AI"],
-        w_tribes: ["Tribes"],
-        w_villages: ["Villages"],
-        v_create: ["Villages", "Create"],
-        v_edit: ["Villages", "Edit"],
+        world: ["Настройки"],
+        w_players: ["Игроки"],
+        delete_player: ["Игроки", "Удаление"],
+        player_data: ["Игроки", "Данные"],
+        w_mail: ["Рассылка игрокам"],
+        w_movements: ["Передвижение войск"],
+        npcs: ["Игроки NPC"],
+        npc_ai: ["ИИ NPC"],
+        w_tribes: ["Племена"],
+        w_villages: ["Деревни"],
+        v_create: ["Деревни", "Создание"],
+        v_edit: ["Деревни", "Редактирование"],
       }[route.page] ?? [];
-      return ["Worlds", w, ...t];
+      return ["Миры", w, ...t];
     }
   }
 }
