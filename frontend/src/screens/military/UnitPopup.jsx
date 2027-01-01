@@ -29,10 +29,10 @@ export function UnitTemplate({ data, unitId }) {
               <table ref={rawStyle("border: 1px solid #DED3B9;")} className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th width="180">Costs</th>
-                    <th>Population</th>
-                    <th>Speed</th>
-                    <th>Loot</th>
+                    <th width="180">Стоимость</th>
+                    <th>Население</th>
+                    <th>Скорость</th>
+                    <th>Добыча</th>
                   </tr>
                   <tr className="center">
                     <td>
@@ -67,10 +67,10 @@ export function UnitTemplate({ data, unitId }) {
               >
                 <tbody>
                   <tr>
-                    <th colSpan="3">Battle statistics</th>
+                    <th colSpan="3">Боевые характеристики</th>
                   </tr>
                   <tr>
-                    <td align="left">Attack Power</td>
+                    <td align="left">Сила атаки</td>
                     <td width="20px">
                       <img src="/graphic/unit/att.png?1" alt="Attack strength" />
                     </td>
@@ -79,27 +79,27 @@ export function UnitTemplate({ data, unitId }) {
                     </td>
                   </tr>
                   <tr>
-                    <td align="left">General Defense</td>
+                    <td align="left">Защита от пехоты</td>
                     <td>
-                      <img src="/graphic/unit/def.png?1" alt="General Defense" />
+                      <img src="/graphic/unit/def.png?1" alt="Защита от пехоты" />
                     </td>
                     <td>
                       <span className="unit_defense">{d?.defense}</span>
                     </td>
                   </tr>
                   <tr>
-                    <td align="left">Cavalry Defense</td>
+                    <td align="left">Защита от кавалерии</td>
                     <td>
-                      <img src="/graphic/unit/def_cav.png?1" alt="Cavalry Defense" />
+                      <img src="/graphic/unit/def_cav.png?1" alt="Защита от кавалерии" />
                     </td>
                     <td>
                       <span className="unit_defense_cavalry">{d?.defense_cavalry}</span>
                     </td>
                   </tr>
                   <tr>
-                    <td align="left">Archer Defense</td>
+                    <td align="left">Защита от лучников</td>
                     <td>
-                      <img src="/graphic/unit/def_archer.png?1" alt="Archer Defense" />
+                      <img src="/graphic/unit/def_archer.png?1" alt="Защита от лучников" />
                     </td>
                     <td>
                       <span className="unit_defense_archer">{d?.defense_archer}</span>
@@ -113,7 +113,7 @@ export function UnitTemplate({ data, unitId }) {
                 <table className="vis" width="100%">
                   <tbody>
                     <tr>
-                      <th id="reqs_count" colSpan="1">Requirements</th>
+                      <th id="reqs_count" colSpan="1">Требования</th>
                     </tr>
                     <tr id="reqs" />
                   </tbody>
@@ -124,25 +124,25 @@ export function UnitTemplate({ data, unitId }) {
               <table className="unit_tech vis unit_tech_levels" width="100%" style={d ? HIDDEN : undefined}>
                 <tbody>
                   <tr style={{ textAlign: "center" }}>
-                    <th>Tech-level</th>
-                    <th width="350">Research costs</th>
+                    <th>Уровень исследования</th>
+                    <th width="350">Стоимость исследования</th>
                     <th width="30" style={{ textAlign: "center" }}>
-                      <img src="/graphic/unit/att.png?1" alt="Attack Power" />
+                      <img src="/graphic/unit/att.png?1" alt="Сила атаки" />
                     </th>
                     <th width="30" style={{ textAlign: "center" }}>
-                      <img src="/graphic/unit/def.png?1" alt="General Defense" />
+                      <img src="/graphic/unit/def.png?1" alt="Защита от пехоты" />
                     </th>
                     <th width="30" style={{ textAlign: "center" }}>
                       <img src="/graphic/unit/def_cav.png?1" alt="STRING game.unit.defense_sav NOT FOUND" />
                     </th>
                     <th width="30" style={{ textAlign: "center" }}>
-                      <img src="/graphic/unit/def_archer.png?1" alt="Archer Defense" />
+                      <img src="/graphic/unit/def_archer.png?1" alt="Защита от лучников" />
                     </th>
                   </tr>
                   <tr id="unit_tech_prototype" style={{ display: "none", textAlign: "center" }}>
                     <td className="tech_level" />
                     <td>
-                      <span className="grey tech_researched" style={d ? HIDDEN : undefined}>already researched</span>
+                      <span className="grey tech_researched" style={d ? HIDDEN : undefined}>уже исследовано</span>
                       <span className="tech_res_list" style={d ? HIDDEN : undefined}>
                         <span className="icon header wood" />
                         <span className="tech_wood" />
@@ -162,7 +162,7 @@ export function UnitTemplate({ data, unitId }) {
               <table className="vis unit_tech unit_tech_cost" width="100%" style={d ? HIDDEN : undefined}>
                 <tbody>
                   <tr>
-                    <th>Research costs</th>
+                    <th>Стоимость исследования</th>
                   </tr>
                   <tr>
                     <td>
@@ -254,7 +254,7 @@ export function useUnitPopup() {
       <div className="popup_helper">
         <div id="inline_popup" className={cls} style={style}>
           <div id="inline_popup_menu" onMouseDown={onMenuDown}>
-            <a href="#" onClick={close}>close</a>
+            <a href="#" onClick={close}>закрыть</a>
           </div>
           <div id="inline_popup_main" style={{ height: "auto", ...(active ? { maxHeight: 950 } : null) }}>
             <div id="inline_popup_content">
