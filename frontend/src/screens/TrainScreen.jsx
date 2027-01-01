@@ -222,16 +222,16 @@ function affordability(village, cost, now) {
   const have = { wood: village.wood, stone: village.clay, iron: village.iron };
   if (have.wood >= cost.wood && have.stone >= cost.stone && have.iron >= cost.iron) return { ok: true };
   const storage = village.warehouseCapacity;
-  if (cost.wood > storage || cost.stone > storage || cost.iron > storage) return { ok: false, text: "Warehouse too small" };
+  if (cost.wood > storage || cost.stone > storage || cost.iron > storage) return { ok: false, text: "Склад переполнен" };
   const prod = { wood: village.woodPerHour, stone: village.clayPerHour, iron: village.ironPerHour };
   let maxTime = 0;
   for (const k of ["wood", "stone", "iron"]) {
     const missing = cost[k] - have[k];
     if (missing > 0) maxTime = Math.max(maxTime, prod[k] > 0 ? (missing / prod[k]) * 3600 : Infinity);
   }
-  if (!isFinite(maxTime)) return { ok: false, text: "Warehouse too small" };
+  if (!isFinite(maxTime)) return { ok: false, text: "Склад переполнен" };
   if (maxTime <= 120)
-    return { ok: false, timer: fmtBuildTime(Math.round(maxTime) * 1000), text: "Resources available " };
+    return { ok: false, timer: fmtBuildTime(Math.round(maxTime) * 1000), text: "Доступные ресурсы: " };
   return { ok: false, text: `Resources available ${fmtOnTime(now + maxTime * 1000, false)}` };
 }
 
@@ -287,7 +287,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
       let ok = true;
       for (const [id, n] of orders) ok = (await send(ID_TO_TYPE[id], n)) === true && ok;
       setCounts({});
-      if (ok) showMessage(isTrain ? "Recruitment started" : "Decommissioning started", "success");
+      if (ok) showMessage(isTrain ? "Обучение началось" : "Роспуск войск начался", "success");
     } finally {
       setTimeout(() => setSending(false), 500);
     }
@@ -381,7 +381,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                             className="btn btn-recruit"
                             style={{ float: "inherit" }}
                             type="submit"
-                            value={isTrain ? "Нанять" : "Decomission"}
+                            value={isTrain ? "Нанять" : "Распустить"}
                             tabIndex="4"
                             disabled={sending || busy}
                           />
