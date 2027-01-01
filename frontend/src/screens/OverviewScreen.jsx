@@ -117,7 +117,7 @@ function extraInfo(b, ctx) {
   const end = queueEnd(b, village, now);
   const ends = [buildEnd, end].filter((t, i, all) => t != null && all.indexOf(t) === i);
   if (ends.length) {
-    const show = (t) => (t <= now ? <span className="warn">overdue</span> : <Timer target={new Date(t).toISOString()} />);
+    const show = (t) => (t <= now ? <span className="warn">просрочено</span> : <Timer target={new Date(t).toISOString()} />);
     return ends.length === 1 ? show(ends[0]) : (
       <>
         {show(ends[0])}
@@ -134,7 +134,7 @@ function extraInfo(b, ctx) {
       [village.iron, village.ironPerHour],
     ];
     if (rows.some(([v]) => v >= cap)) {
-      return strong ? <strong className="warn">full</strong> : <span className="warn">full</span>;
+      return strong ? <strong className="warn">full</strong> : <span className="warn">заполнено</span>;
     }
     const secs = Math.min(...rows.filter(([, r]) => r > 0).map(([v, r]) => ((cap - v) / r) * 3600));
     if (!Number.isFinite(secs)) return null;
@@ -455,7 +455,7 @@ function Units({ village, go }) {
           ))}
         <tr>
           <td>
-            <a href={hashOf("train")} onClick={(e) => go(e, "train")}>» recruit</a>
+            <a href={hashOf("train")} onClick={(e) => go(e, "train")}>» Нанять</a>
           </td>
         </tr>
       </tbody>
@@ -564,7 +564,7 @@ function Notes({ villageId }) {
         {draft == null ? (
           <tr>
             <td>
-              <a id="edit_notes_link" href="#" onClick={(e) => { e.preventDefault(); setDraft(text); }}>» edit</a>
+              <a id="edit_notes_link" href="#" onClick={(e) => { e.preventDefault(); setDraft(text); }}>» Изменить</a>
             </td>
           </tr>
         ) : (
@@ -632,10 +632,10 @@ function Groups({ village, groups, go }) {
           <td>
             {draft == null && (
               <>
-                <a id="overview_groups_edit" href="#" onClick={(e) => { e.preventDefault(); setDraft(mine.map((g) => g.id)); }}>» edit</a>{" "}
+                <a id="overview_groups_edit" href="#" onClick={(e) => { e.preventDefault(); setDraft(mine.map((g) => g.id)); }}>» Изменить</a>{" "}
               </>
             )}
-            <a id="overview_groups_manage" href={hashOf("overview_villages:groups")} onClick={(e) => go(e, "overview_villages:groups")}>» manage groups</a>
+            <a id="overview_groups_manage" href={hashOf("overview_villages:groups")} onClick={(e) => go(e, "overview_villages:groups")}>» Управление группами</a>
           </td>
         </tr>
       </tbody>
