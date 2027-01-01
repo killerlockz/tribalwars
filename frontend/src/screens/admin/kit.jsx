@@ -24,7 +24,7 @@ export function ToastHost({ children }) {
           <div key={t.id} className={cx("toast", t.tone)} role="status">
             <Icon name={t.tone === "bad" ? "alert" : "check"} />
             <span>{t.text}</span>
-            <button type="button" className="toast-x" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))} aria-label="Dismiss">
+            <button type="button" className="toast-x" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))} aria-label="Закрыть уведомление">
               &times;
             </button>
           </div>
