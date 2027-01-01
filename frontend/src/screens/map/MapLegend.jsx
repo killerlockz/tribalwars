@@ -155,7 +155,7 @@ function MapГруппаs({ groups, onChange }) {
                   <input
                     type="text"
                     name="new_group_name"
-                    placeholder="Группа name"
+                    placeholder="Название группы"
                     maxLength={30}
                     autoFocus
                     value={newГруппа.name}
