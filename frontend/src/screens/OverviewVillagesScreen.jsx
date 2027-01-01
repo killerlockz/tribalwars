@@ -38,7 +38,7 @@ export const COMBINED_UNITS = [
   ["light", "LIGHT", "Лёгкая кавалерия"],
   ["marcher", "MARCHER", "Конный лучник"],
   ["heavy", "HEAVY", "Тяжёлая кавалерия"],
-  ["ram", "RAM", "Ram"],
+  ["ram", "RAM", "Таран"],
   ["catapult", "CATAPULT", "Катапульта"],
   ["knight", "PALADIN", "Паладин"],
   ["snob", "SNOB", "Дворянин"],
@@ -231,7 +231,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
   const [error, setError] = useState(null);
   const [newName, setNewName] = useState("");
 
-  const list = [{ id: 0, name: "all" }, ...groups.groups];
+  const list = [{ id: 0, name: "Все" }, ...groups.groups];
   const shown = showAll ? list : list.slice(0, 5);
   const attempt = async (fn) => {
     setError(null);
@@ -272,7 +272,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
           }}
         >
           <input type="hidden" name="mode" value="groups" readOnly />
-          Create group:<input name="group_name" id="add_new_group_name" value={newName} onChange={(e) => setNewName(e.target.value)} />{" "}
+          Создать группу:<input name="group_name" id="add_new_group_name" value={newName} onChange={(e) => setNewName(e.target.value)} />{" "}
           <input className="btn" type="submit" value="OK" />
         </form>
 
@@ -280,7 +280,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
         <input type="hidden" value="OK" id="group_submit_text" readOnly />
         <input type="hidden" value="Переименовать группу" id="group_title_rename" readOnly />
         <input type="hidden" value="Удалить группу" id="group_title_delete" readOnly />
-        <input type="hidden" value={'Are you sure you want to delete group "%1"?'} id="group_msg_confirm_delete" readOnly />
+        <input type="hidden" value={'Вы действительно хотите удалить группу «%1»?'} id="group_msg_confirm_delete" readOnly />
         <input type="hidden" value={`${base}&mode=groups&type=static&group=0&partial=1&screen=overview_villages`} id="start_edit_group_link" readOnly />
         <input type="hidden" value={`${base}&ajaxaction=delete_group&h=fa5a&screen=groups`} id="delete_group_link" readOnly />
         <input type="hidden" value={`${base}&ajaxaction=rename_group&h=fa5a&screen=groups`} id="rename_group_link" readOnly />
@@ -303,7 +303,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
                           className="float_right"
                           onClick={async (e) => {
                             e.preventDefault();
-                            if (window.confirm(`Are you sure you want to delete group "${g.name}"?`)) await attempt(() => groups.actions.remove(g.id));
+                            if (window.confirm(`Вы действительно хотите удалить группу «${g.name}»?`)) await attempt(() => groups.actions.remove(g.id));
                           }}
                         >
                           <img src="/graphic/delete_14.png" title="Удалить группу" alt="" />
@@ -337,7 +337,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
                 <tr>
                   <td>
                     <a href="#" onClick={(e) => { e.preventDefault(); setShowAll(true); }}>
-                      {list.length - 5 === 1 ? "Show 1 more group" : `Show ${list.length - 5} more groups`}
+                      {list.length - 5 === 1 ? "Показать ещё 1 группу" : `Показать ещё ${list.length - 5} групп`}
                     </a>
                   </td>
                 </tr>
@@ -439,7 +439,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
           </tbody>
         </table>
       </form>
-      <p>Sorting: {sorting.key} {sorting.desc ? "descending" : "ascending"}</p>
+      <p>Сортировка: {({ village: "по деревням", amount: "по количеству групп", points: "по очкам", farm: "по населению" })[sorting.key] ?? sorting.key}, {sorting.desc ? "по убыванию" : "по возрастанию"}</p>
       <p><small>Нажмите «Деревня», «Количество» или «Очки», чтобы изменить сортировку.</small></p>
     </>
   );
@@ -456,7 +456,7 @@ function TransportsView({ village, go, rows }) {
       <table className="vis overview_table" width="100%">
         <tbody>
           <tr>
-            <th>Village ({rows.length})</th>
+            <th>Деревня ({rows.length})</th>
             <th>Купцы</th>
             <th><span className="icon header wood" /></th>
             <th><span className="icon header stone" /></th>
@@ -516,7 +516,7 @@ export function OverviewVillagesScreen({ village, mode, go, onRename, onSelectVi
       <div id="paged_view_content">
         <div className="vis_item" align="center">
           <strong title={`Villages: ${inGroup.length}`} className="group_tooltip">
-            &gt;{groups?.group?.name ?? "all"}&lt;
+            &gt;{groups?.group?.name ?? "Все"}&lt;
           </strong>
         </div>
         <table className="vis" width="100%">
