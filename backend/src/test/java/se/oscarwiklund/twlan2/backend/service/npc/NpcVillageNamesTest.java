@@ -34,6 +34,7 @@ class NpcVillageNamesTest {
         assertTrue(NpcVillageNames.isDefaultName("Aldric's village 2"));
         assertTrue(NpcVillageNames.isDefaultName("Abandoned Camp"));
         assertTrue(NpcVillageNames.isDefaultName("Заброшенный лагерь"));
+        assertTrue(NpcVillageNames.isDefaultName("Деревня варваров"));
         assertFalse(NpcVillageNames.isDefaultName("Старая крепость"));
     }
 
