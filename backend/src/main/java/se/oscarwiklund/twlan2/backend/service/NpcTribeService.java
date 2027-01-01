@@ -18,10 +18,10 @@ import java.util.*;
 @Service
 public class NpcTribeService {
 
-    private static final String[] FIRST = {"Iron", "Black", "Red", "Silver", "Golden", "Grey", "Northern", "Wild", "Free", "Stone", "Storm",
-            "Crimson", "Ancient", "Shadow", "Bold", "Frost", "Ember", "Thunder", "Royal", "Hollow"};
-    private static final String[] SECOND = {"Wolves", "Ravens", "Legion", "Order", "Company", "Clan", "Guard", "Riders", "Hawks", "Bears",
-            "Wardens", "Brotherhood", "Lions", "Vanguard", "Pact", "Hand", "Foxes", "Crown", "Pilgrims", "Banner"};
+    private static final String[] FIRST = {"Железный", "Чёрный", "Красный", "Серебряный", "Золотой", "Серый", "Северный", "Дикий", "Свободный", "Каменный", "Штормовой",
+            "Алый", "Древний", "Теневой", "Отважный", "Морозный", "Угольный", "Грозовой", "Королевский", "Туманный"};
+    private static final String[] SECOND = {"Волк", "Ворон", "Легион", "Орден", "Отряд", "Клан", "Страж", "Всадник", "Ястреб", "Медведь",
+            "Хранитель", "Брат", "Лев", "Авангард", "Союз", "Клинок", "Лис", "Знак", "Пилигрим", "Знамёнщик"};
 
     private final TribeService tribes;
     private final TribeRepository tribeRepository;
@@ -210,11 +210,11 @@ public class NpcTribeService {
     // ---- applications: the NPCs ask to join, and NPC leaders answer ----------------------------------------------
 
     private static final String[] APPLICATION_TEXTS = {
-            "Greetings! I would like to join your tribe.",
-            "Hello, I am looking for a tribe and yours caught my eye. May I join?",
-            "I am active, build steadily and defend my allies. Please let me in.",
-            "Request to join your tribe. I will pull my weight.",
-            "Good day! Do you have room for another player?"};
+            "Здравствуйте! Хочу вступить в ваше племя.",
+            "Привет! Ищу племя, и ваше мне понравилось. Можно к вам?",
+            "Я активно развиваю деревню и готов защищать союзников. Примите меня, пожалуйста.",
+            "Прошу принять меня в племя. Буду вносить свой вклад.",
+            "Добрый день! У вас найдётся место для ещё одного игрока?"};
     // An NPC's application that nobody answered in this long (real time) is taken back, so it can ask someone else.
     private static final long NPC_APPLICATION_TTL_MS = 12L * 3_600_000L;
     private static final int MAX_NPC_APPLICATIONS = 2;
@@ -253,7 +253,7 @@ public class NpcTribeService {
             Long founder = founderOf(byTribe.get(t.getId()));
             Account leader = founder == null ? null : awake.get(founder);
             if (leader == null) continue; // led by a player (their own choice), or the NPC duke is asleep
-            tribes.editRecruitment(leader, world, true, "Applications are welcome. The leader answers them when online.");
+            tribes.editRecruitment(leader, world, true, "Заявки принимаются. Лидер рассмотрит их, когда появится в игре.");
         }
     }
 
