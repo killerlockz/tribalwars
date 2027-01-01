@@ -103,8 +103,8 @@ function cancelText(list, village) {
     }
   }
   if (units === 0) return "";
-  const fmtRes = (o) => `${o.wood} wood, ${o.stone} clay, ${o.iron} iron`;
-  let text = ` You get back 90% of the resources for the ${units} ${units === 1 ? "unit" : "units"} not yet recruited: ${fmtRes(back)}. Lost: ${fmtRes(lost)}.`;
+  const fmtRes = (o) => `${o.wood} дерева, ${o.stone} глины, ${o.iron} железа`;
+  let text = ` Вы получите обратно 90% ресурсов за ещё не обученные войска (${units}): ${fmtRes(back)}. Потеряно: ${fmtRes(lost)}.`;
   const have = village && { wood: village.wood, stone: village.clay, iron: village.iron };
   if (have && ["wood", "stone", "iron"].some((r) => have[r] + back[r] > village.warehouseCapacity)) {
     text += " Your warehouse can't hold all of it; the rest is lost too.";
@@ -131,7 +131,7 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
             <tr>
               {next && (
                 <>
-                  <th width="250">{`Completion of the next unit (${UNIT_BY_ID[next.unit].name}):`}</th>
+                  <th width="250">{`Завершение обучения следующего войска (${UNIT_BY_ID[next.unit].name}):`}</th>
                   <th>
                     <span className="timer">{fmtBuildTime(Math.max(1000, next.nextAt - now))}</span>
                   </th>
@@ -147,7 +147,7 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
                 <th width="150">Обучение</th>
                 <th width="120">Длительность</th>
                 <th width="150">Завершение</th>
-                <th width="100">Cancel *</th>
+                <th width="100">Отмена *</th>
                 <ImportantNoBg />
               </tr>
               {events.map((e, i) => {
@@ -232,7 +232,7 @@ function affordability(village, cost, now) {
   if (!isFinite(maxTime)) return { ok: false, text: "Склад переполнен" };
   if (maxTime <= 120)
     return { ok: false, timer: fmtBuildTime(Math.round(maxTime) * 1000), text: "Доступные ресурсы: " };
-  return { ok: false, text: `Resources available ${fmtOnTime(now + maxTime * 1000, false)}` };
+  return { ok: false, text: `Ресурсы будут доступны ${fmtOnTime(now + maxTime * 1000, false)}` };
 }
 
 /* ---- train/building.php: queue + recruit form + "not available" table for the units of `buildings` ---- */
@@ -396,7 +396,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                 <table className="vis" style={{ width: "100%" }}>
                   <tbody>
                     <tr>
-                      <th style={{ width: "25%" }}>recruit</th>
+                      <th style={{ width: "25%" }}>Нанять</th>
                       <th>Требования</th>
                     </tr>
                     {notAvailable.map((id) => {
@@ -452,8 +452,8 @@ export function TrainScreen({ village, onTrain, onDecommission, onCancelTrain, o
     <>
       <h2>Найм войск</h2>
       <p>
-        In this overview you can recruit all types of units if you have constructed the required buildings and
-        researched the needed technologies.
+        В этом обзоре можно нанимать все типы войск, если построены необходимые здания и
+        изучены нужные технологии.
       </p>
 
       <table className="vis">
@@ -550,7 +550,7 @@ export function TrainBuildingScreen({ village, id, onTrain, onDecommission, onCa
               <img src={bigImg(id, level)} alt={b.name} />
             </td>
             <td width="100%">
-              <h2>{`${b.name} (${level > 0 ? `Level ${level}` : "not constructed"})`}</h2>
+              <h2>{`${b.name} (${level > 0 ? `уровень ${level}` : "не построено"})`}</h2>
               {b.text}
             </td>
           </tr>
