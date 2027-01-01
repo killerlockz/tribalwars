@@ -51,4 +51,24 @@ export function toNum(s) {
   return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
 }
 
-export const plural = (n, one, many) => `${fmtInt(n)} ${n === 1 ? one : many ?? one + "s"}`;
+const RU_NOUNS = {
+  village: ["деревня", "деревни", "деревень"],
+  player: ["игрок", "игрока", "игроков"],
+  "NPC player": ["NPC-игрок", "NPC-игрока", "NPC-игроков"],
+  account: ["учётная запись", "учётные записи", "учётных записей"],
+  tribe: ["племя", "племени", "племён"],
+  member: ["участник", "участника", "участников"],
+  report: ["отчёт", "отчёта", "отчётов"],
+  dialog: ["диалог", "диалога", "диалогов"],
+  warning: ["предупреждение", "предупреждения", "предупреждений"],
+  entry: ["запись", "записи", "записей"],
+};
+export const plural = (n, one, many) => {
+  const forms = RU_NOUNS[one];
+  if (forms) {
+    const form = new Intl.PluralRules("ru").select(Number(n));
+    const index = form === "one" ? 0 : form === "few" ? 1 : 2;
+    return `${fmtInt(n)} ${forms[index]}`;
+  }
+  return `${fmtInt(n)} ${n === 1 ? one : many ?? one + "s"}`;
+};
