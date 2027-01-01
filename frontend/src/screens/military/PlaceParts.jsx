@@ -863,7 +863,7 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
           <table align="left">
             <tbody>
               <tr>
-                <td><input className="btn" type="submit" name="back" value="Send back" /></td>
+                <td><input className="btn" type="submit" name="back" value="Отправить обратно" /></td>
               </tr>
             </tbody>
           </table>
@@ -916,7 +916,7 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
                 <label htmlFor="select_all">Выбрать все</label>
               </th>
               <th>
-                <input className="btn" type="submit" value="Withdraw" />
+                <input className="btn" type="submit" value="Отозвать" />
               </th>
             </tr>
           </tbody>
@@ -940,7 +940,7 @@ export function UnitsMode({ home, village, onWithdraw, onSendBack, go }) {
                   </td>
                 ))}
                 <td>
-                  <input className="btn" type="submit" value="Withdraw" />{" "}
+                  <input className="btn" type="submit" value="Отозвать" />{" "}
                   <a href="#" onClick={(e) => { e.preventDefault(); setSome(null); }}>Отмена</a>
                 </td>
               </tr>
@@ -1161,10 +1161,10 @@ export function SimMode({ popup, village }) {
               <tr>
                 <td />
                 <td>
-                  <a href="#" id="sim_insert_home" onClick={insertHome}>» Insert troops at home</a>
+                  <a href="#" id="sim_insert_home" onClick={insertHome}>» Добавить войска из деревни</a>
                 </td>
                 <td>
-                  <a href="#" id="sim_insert_defence" onClick={insertDefence}>» Insert this village's defence</a>
+                  <a href="#" id="sim_insert_defence" onClick={insertDefence}>» Добавить оборону этой деревни</a>
                 </td>
               </tr>
             )}
@@ -1173,11 +1173,11 @@ export function SimMode({ popup, village }) {
               <td />
 
               <td>
-                <input type="button" value="Reset attacker" onClick={() => resetSide("att_")} />
+                <input type="button" value="Сбросить атакующего" onClick={() => resetSide("att_")} />
               </td>
 
               <td>
-                <input type="button" value="Reset defender" onClick={() => resetSide("def_")} />
+                <input type="button" value="Сбросить защитника" onClick={() => resetSide("def_")} />
               </td>
             </tr>
 
