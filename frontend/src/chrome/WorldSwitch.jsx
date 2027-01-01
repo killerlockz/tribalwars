@@ -15,7 +15,7 @@ export function WorldSwitch({ open, worlds, currentId, onClose, onSelect }) {
               key={w.id}
               href="#"
               className={w.id === currentId ? "world_button_inactive" : "world_button_active"}
-              title={w.speed > 1 ? `Speed x${w.speed}` : undefined}
+              title={w.speed > 1 ? `Скорость x${w.speed}` : undefined}
               onClick={(e) => {
                 e.preventDefault();
                 if (w.id !== currentId) onSelect(w);
@@ -23,7 +23,7 @@ export function WorldSwitch({ open, worlds, currentId, onClose, onSelect }) {
               }}
             >
               {w.name}
-              {w.closed ? " (closed)" : ""}
+              {w.closed ? " (закрыт)" : ""}
             </a>
           ))}
           <div style={{ clear: "both" }} />
