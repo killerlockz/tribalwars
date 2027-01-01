@@ -144,7 +144,7 @@ public class BuildService {
             int needed = villageService.populationUsed(village) + pendingPop(queue);
             if (capacity < needed) {
                 throw new BuildException("Нельзя снести усадьбу: уровень " + targetLevel + " обеспечивает питанием только " + capacity
-                        + " and the village needs " + needed);
+                        + ", а деревне требуется " + needed);
             }
         }
 
