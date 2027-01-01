@@ -24,14 +24,14 @@ import { VillageContext } from "./VillageContext";
 import { hashOf, newTabClick } from "../lib/nav";
 
 export const REPORT_MODES = [
-  ["all", "all"],
-  ["attack", "attacks"],
+  ["all", "Все"],
+  ["attack", "Атаки"],
   ["defense", "Оборона"],
-  ["support", "support"],
-  ["trade", "trade"],
-  ["other", "other"],
-  ["forwarded", "forwarded"],
-  ["public", "public"],
+  ["support", "Подкрепления"],
+  ["trade", "Торговля"],
+  ["other", "Прочее"],
+  ["forwarded", "Пересланные"],
+  ["public", "Опубликованные"],
   ["filter", "Фильтр"],
   ["groups", "Папки"],
 ];
@@ -89,7 +89,7 @@ function ReportTitle({ r, label }) {
     <span className="quickedit" data-id={r.id}>
       <span className="quickedit-content">
         {label}
-        {ctx && <> <a className="rename-icon" href="#" title="rename" onClick={(e) => { e.preventDefault(); setEditing(r.title ?? ""); }} /></>}
+        {ctx && <> <a className="rename-icon" href="#" title="Переименовать" onClick={(e) => { e.preventDefault(); setEditing(r.title ?? ""); }} /></>}
       </span>
     </span>
   );
@@ -139,16 +139,16 @@ function inMode(r, mode, meta) {
 
 // "conquers" for the battle that took the village, as in the original (#121)
 function battleVerb(r) {
-  return r.conquered ? "conquers" : "attacks";
+  return r.conquered ? "захватывает" : "атакует";
 }
 
 // support and trade reports: the "from" village is the attacker side, the "to" village the defender side
 function reportSubject(r, fromName, toName) {
   switch (r.event) {
-    case "SUPPORT_ARRIVED": return `${attackerName(r)} (${fromName}) supports ${toName}`;
-    case "SUPPORT_SENT_BACK": return `${toName} sent the support from ${fromName} back`;
-    case "SUPPORT_WITHDRAWN": return `${attackerName(r)} (${fromName}) withdrew the support from ${toName}`;
-    case "TRADE_DELIVERED": return `${fromName} delivers resources to ${toName}`;
+    case "SUPPORT_ARRIVED": return `${attackerName(r)} (${fromName}) оказывает поддержку деревне ${toName}`;
+    case "SUPPORT_SENT_BACK": return `${toName} вернула подкрепление из деревни ${fromName}`;
+    case "SUPPORT_WITHDRAWN": return `${attackerName(r)} (${fromName}) отозвал подкрепление из деревни ${toName}`;
+    case "TRADE_DELIVERED": return `${fromName} доставляет ресурсы в деревню ${toName}`;
     default: return isBattle(r) ? `${attackerName(r)} (${fromName}) ${battleVerb(r)} ${toName}` : `${fromName} - ${toName}`;
   }
 }
@@ -204,10 +204,10 @@ const toIdMap = (byType) => {
 
 /* ---------------- list (overview.php) ---------------- */
 const DOTS = [
-  ["green", "no losses"],
-  ["yellow", "won with losses"],
-  ["red", "lost"],
-  ["blue", "support, trade"],
+  ["green", "Без потерь"],
+  ["yellow", "Победа с потерями"],
+  ["red", "Поражение"],
+  ["blue", "Подкрепление, торговля"],
 ];
 
 // "Показать:" row above the list: one checkbox per report dot colour
@@ -332,7 +332,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
                           <a href={hashOf(`report:${mode}:${r.id}`)} onClick={(e) => go(e, `report:${mode}:${r.id}`)}>
                             <span className="quickedit-label">{r.title ?? reportSubject(r, fromName, toName)}</span>
                           </a>
-                          {!readIds.has(r.id) && "(new)"}
+                          {!readIds.has(r.id) && "(новый)"}
                         </>
                       }
                     />
@@ -403,7 +403,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
                     {" "}to <input type="text" size={14} value={forwardTo} placeholder="player" onChange={(e) => setForwardTo(e.target.value)} />{" "}
                     <input className="btn" type="button" value="OK" onClick={() => {
                       const ids = picked();
-                      if (ids.length && forwardTo.trim()) act(() => api.forwardReports(ids, forwardTo.trim()).then(() => api.reportState()), `Forwarded to ${forwardTo.trim()}.`).then((ok) => { if (ok) { setSel({}); setForwardTo(null); } });
+                      if (ids.length && forwardTo.trim()) act(() => api.forwardReports(ids, forwardTo.trim()).then(() => api.reportState()), `Отчёт отправлен игроку ${forwardTo.trim()}.`).then((ok) => { if (ok) { setSel({}); setForwardTo(null); } });
                     }} />
                   </>
                 )}
@@ -860,7 +860,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                   <ReportMetaRows r={r} />
                   <tr>
                     <td colSpan="2" valign="top" height="160" style={{ border: "solid 1px black", padding: 4 }}>
-                      <h3>{`${winner} has won`}</h3>
+                      <h3>{`${winner} одержал победу`}</h3>
                       <div className="report_image image_attack_won">
                         <div className="report_transparent_overlay">
                           <h4>Удача атакующего</h4>
@@ -868,7 +868,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                             <tbody>
                               <tr>
                                 <td className="nobg">
-                                  <img src={`/graphic/rabe${luck < 0 ? "" : "_grau"}.png`} alt="bad luck" className="" />
+                                  <img src={`/graphic/rabe${luck < 0 ? "" : "_grau"}.png`} alt="неудача" className="" />
                                 </td>
                                 <td className="nobg">
                                   <table className="luck" cellSpacing="0" cellPadding="0">
@@ -889,7 +889,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                                   </table>
                                 </td>
                                 <td className="nobg">
-                                  <img src={`/graphic/klee${luck > 0 ? "" : "_grau"}.png`} alt="luck" className="" />
+                                  <img src={`/graphic/klee${luck > 0 ? "" : "_grau"}.png`} alt="удача" className="" />
                                 </td>
                                 <td className="nobg">
                                   <b>{`${luck}%`}</b>
@@ -897,9 +897,9 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                               </tr>
                             </tbody>
                           </table>
-                          {r.morale != null && <h4>{`Morale: ${r.morale}%`}</h4>}
+                          {r.morale != null && <h4>{`Боевой дух: ${r.morale}%`}</h4>}
                           {r.nightBonus != null && r.nightBonus > 100 && (
-                            <h4>{`Night bonus: defence x${r.nightBonus / 100}`}</h4>
+                            <h4>{`Ночной бонус: защита ×${r.nightBonus / 100}`}</h4>
                           )}
                         </div>
                       </div>
@@ -1135,7 +1135,7 @@ export function ReportsScreen({ reports = [], mode = "all", go, onReportsChanged
       if (done) setNotice(done);
       return true;
     } catch (err) {
-      setDeleteError(err?.message ?? "That did not work.");
+      setDeleteError(err?.message ?? "Не удалось выполнить действие.");
       return false;
     }
   };
@@ -1147,7 +1147,7 @@ export function ReportsScreen({ reports = [], mode = "all", go, onReportsChanged
       .then(() => onReportsChanged?.())
       .catch((err) => {
         setDeleted((d) => new Set([...d].filter((i) => !ids.includes(i))));
-        setDeleteError(err?.message ?? "The reports could not be deleted.");
+        setDeleteError(err?.message ?? "Не удалось удалить отчёты.");
       });
   };
   // reports only hidden by an older version of this page: delete the ones of this world's list on the server
