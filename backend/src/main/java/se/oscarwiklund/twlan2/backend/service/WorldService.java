@@ -141,7 +141,7 @@ public class WorldService implements CommandLineRunner {
             throw new IllegalArgumentException("Регистрация в мире «" + world.getName() + "» закрыта.");
         }
         if (!account.isNpc() && victoryService.isClosed(world)) {
-            throw new IllegalArgumentException(world.getName() + " has ended. Join another world.");
+            throw new IllegalArgumentException("Мир «" + world.getName() + "» завершён. Выберите другой мир.");
         }
         Village v = createStartVillages(world, account);
         if (!account.isNpc()) joinTimes.joined(account.getId(), world.getId(), java.time.Instant.now());
