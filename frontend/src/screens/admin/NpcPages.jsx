@@ -93,7 +93,7 @@ export function NpcAi({ world, go }) {
             </tbody>
           </table>
         ) : (
-          <Empty title="No NPC-игрокs">Create some on the NPC-игрокs page.</Empty>
+          <Empty title="NPC-игроков пока нет">Создайте NPC-игроков на странице управления NPC.</Empty>
         )}
       </Card>
       <Card title="Активность" sub="Последние 100 действий (в журнале хранится до 1500 последних записей мира)"
