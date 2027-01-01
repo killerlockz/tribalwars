@@ -78,7 +78,7 @@ export function Invite({ state, run, go }) {
                     <tr>
                       <td>Имя игрока:</td>
                       <td><input type="text" value={name} name="name" className="input-text" onChange={(e) => setName(e.target.value)} /></td>
-                      <td><input className="btn" type="submit" value="OK" /></td>
+                      <td><input className="btn" type="submit" value="ОК" /></td>
                     </tr>
                   </tbody>
                 </table>
