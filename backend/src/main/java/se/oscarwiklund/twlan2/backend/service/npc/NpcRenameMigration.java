@@ -9,6 +9,7 @@ import se.oscarwiklund.twlan2.backend.repo.VillageRepository;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
@@ -21,6 +22,7 @@ import java.util.regex.Pattern;
 // One-time: NPCs that were created with the old naming scheme ("Aldric_30": one of twenty first names plus a running number)
 // get a name from NpcNames. Their default village names ("Aldric_30's village") and the player names written into
 // old battle reports follow. NPCs with a name the admin chose (a custom prefix) are left alone.
+@Order(1)
 @Component
 public class NpcRenameMigration implements CommandLineRunner {
 
