@@ -210,7 +210,7 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
             </tbody>
           </table>
         </div>
-        <div style={{ fontSize: "7pt" }}>* (ninety percent of the used resources are refunded to your storage unit)</div>
+        <div style={{ fontSize: "7pt" }}>* При отмене на склад возвращается 90% потраченных ресурсов.</div>
         <br />
       </div>
     </div>
