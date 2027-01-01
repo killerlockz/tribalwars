@@ -319,20 +319,20 @@ export function homeIndicator(home, center, sizePx) {
 
 /* ---- TWMap.context: village context menu ---- */
 export const CTX_TITLES = {
-  mp_res: "Send resources",
-  mp_att: "Send troops",
-  mp_lock: "Make a noble claim for the village",
-  mp_unlock: "Delete noble claim",
-  mp_fav: "Add to favorites",
-  mp_unfav: "Delete from favorites",
-  mp_msg: "Write message",
-  mp_profile: "Show player profile",
-  mp_overview: "Village overview",
-  mp_recruit: "Mass recruitment",
-  mp_tab: "Show in new tab",
-  mp_info: "Village information",
-  mp_farm_a: "Send farm template A",
-  mp_farm_b: "Send farm template B",
+  mp_res: "Отправить ресурсы",
+  mp_att: "Отправить войска",
+  mp_lock: "Зарезервировать деревню для захвата",
+  mp_unlock: "Снять резервирование деревни",
+  mp_fav: "Добавить в избранное",
+  mp_unfav: "Убрать из избранного",
+  mp_msg: "Написать сообщение",
+  mp_profile: "Профиль игрока",
+  mp_overview: "Обзор деревни",
+  mp_recruit: "Массовый наём",
+  mp_tab: "Открыть в новой вкладке",
+  mp_info: "Информация о деревне",
+  mp_farm_a: "Отправить войска по шаблону фарма A",
+  mp_farm_b: "Отправить войска по шаблону фарма B",
 };
 const CIRCLE_POS = [[-12, -12], [-12, -49], [20, -30], [20, 6], [-11, 25], [-44, 6], [-44, -30], [20, -30], [20, 6]];
 const OTHER_ORDER = ["mp_info", "mp_lock", "mp_profile", "mp_msg", "mp_fav", "mp_res", "mp_att", "mp_farm_a", "mp_farm_b"];
