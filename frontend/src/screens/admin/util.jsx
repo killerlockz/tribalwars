@@ -1,4 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+import { plural } from "./plural.js";
+
+export { plural } from "./plural.js";
 
 // load once (and again on reload()); `deps` restart the load
 export function useLoad(fn, deps) {
@@ -51,27 +54,3 @@ export function toNum(s) {
   return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
 }
 
-const RU_NOUNS = {
-  village: ["деревня", "деревни", "деревень"],
-  player: ["игрок", "игрока", "игроков"],
-  "NPC-игрок": ["NPC-игрок", "NPC-игрока", "NPC-игроков"],
-  "NPC player": ["NPC-игрок", "NPC-игрока", "NPC-игроков"],
-  account: ["учётная запись", "учётные записи", "учётных записей"],
-  tribe: ["племя", "племени", "племён"],
-  member: ["участник", "участника", "участников"],
-  report: ["отчёт", "отчёта", "отчётов"],
-  dialog: ["диалог", "диалога", "диалогов"],
-  "диалог": ["диалог", "диалога", "диалогов"],
-  warning: ["предупреждение", "предупреждения", "предупреждений"],
-  "предупреждение": ["предупреждение", "предупреждения", "предупреждений"],
-  entry: ["запись", "записи", "записей"],
-};
-export const plural = (n, one, many) => {
-  const forms = RU_NOUNS[one];
-  if (forms) {
-    const form = new Intl.PluralRules("ru").select(Number(n));
-    const index = form === "one" ? 0 : form === "few" ? 1 : 2;
-    return `${fmtInt(n)} ${forms[index]}`;
-  }
-  return `${fmtInt(n)} ${n === 1 ? one : many ?? one + "s"}`;
-};
