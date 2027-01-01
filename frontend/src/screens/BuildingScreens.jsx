@@ -35,7 +35,7 @@ import {
    (templates/twlan/controllers/game/{main,storage,hide,wall,res}/*.php and
    templates/layouts/building.php) so the original game.css styles it. */
 
-const levelText = (level) => (level > 0 ? `Level ${level}` : "not constructed");
+const levelText = (level) => (level > 0 ? `Уровень ${level}` : "не построено");
 
 /* `style="... !important"` cannot be expressed through React's style prop. */
 const important = (prop, value) => (el) => el && el.style.setProperty(prop, value, "important");
@@ -106,7 +106,7 @@ function BuildQueue({ village, hq, onCancel, onMove, onFinish }) {
                   <img src={midImg(r.id, r.q.targetLevel)} title="" alt="" className="bmain_list_img" />
                   {B[r.id].name}
                   <br />
-                  {r.q.demolish ? `Demolish to level ${r.q.targetLevel}` : `Level ${r.q.targetLevel}`}
+                  {r.q.demolish ? `Снос до уровня ${r.q.targetLevel}` : `Уровень ${r.q.targetLevel}`}
                 </td>
                 <td width="100" className="nowrap lit-item">
                   {r.active ? <Timer target={r.finish} /> : <span>{fmtDuration(r.seconds * 1000)}</span>}
@@ -121,7 +121,7 @@ function BuildQueue({ village, hq, onCancel, onMove, onFinish }) {
                   {r.active && r.finish - Date.now() <= FREE_FINISH_MS && (
                     <>
                       {" "}
-                      <a className="btn btn-instant-free" href="#" title="Complete this order for free (less than 3 minutes left)" onClick={(e) => { e.preventDefault(); onFinish?.(r.q); }}>
+                      <a className="btn btn-instant-free" href="#" title="Завершить заказ бесплатно (осталось меньше 3 минут)" onClick={(e) => { e.preventDefault(); onFinish?.(r.q); }}>
                         Complete
                       </a>
                     </>
@@ -163,7 +163,7 @@ function OrderProgress({ start, finish }) {
     <div className="order-progress">
       <div
         style={{ width: pct * 100 + "%", backgroundColor: "#92c200" }}
-        title={`${Math.round(pct * 100)}% done after ${fmtDuration(elapsed * 1000)}`}
+        title={`${Math.round(pct * 100)}% выполнено за ${fmtDuration(elapsed * 1000)}`}
       />
     </div>
   );
@@ -204,7 +204,7 @@ function BuildRow({ village, id, live, go, onBuild }) {
       <tr id={`main_buildrow_${id}`}>
         {head}
         <td colSpan="6" align="center" className="inactive">
-          Being demolished
+          Выполняется снос
         </td>
       </tr>
     );
@@ -214,7 +214,7 @@ function BuildRow({ village, id, live, go, onBuild }) {
       <tr id={`main_buildrow_${id}`} className="completed">
         {head}
         <td colSpan="6" align="center" className="inactive">
-          Building fully constructed
+          Здание достигло максимального уровня
         </td>
       </tr>
     );
@@ -259,7 +259,7 @@ function BuildRow({ village, id, live, go, onBuild }) {
             onBuild(id);
           }}
         >
-          {info.lvl === 0 ? "Построить" : `Expansion to level ${target}`}
+          {info.lvl === 0 ? "Построить" : `Улучшить до уровня ${target}`}
         </a>
         <span className="inactive" style={state.ok ? { display: "none" } : undefined}>
           {state.ok ? "1" : state.timer != null ? (
@@ -335,7 +335,7 @@ function BuildingWrapper({ village, live, go, onBuild }) {
             <th width="220">Здания</th>
             <th colSpan="4">Требования</th>
             <th width="100">
-              Building time <img src="/graphic/questionmark.png" className="tooltip" title="hh:mm:ss" width="13" height="13" alt="" />
+              Время строительства <img src="/graphic/questionmark.png" className="tooltip" title="hh:mm:ss" width="13" height="13" alt="" />
             </th>
             <th style={{ width: 200 }}>Построить</th>
           </tr>
@@ -375,7 +375,7 @@ function DemolishTable({ village, onDemolish }) {
   const demolish = (e, r) => {
     e.preventDefault();
     const pop = r.dto.demolishPop > 0 ? ` Frees ${r.dto.demolishPop} farm space; no resources are refunded.` : " No resources are refunded.";
-    confirmBox(`Demolish ${B[r.id].name} to level ${r.down - 1}?${pop}`, () => onDemolish?.(B[r.id].type));
+    confirmBox(`Снести здание «${B[r.id].name}» до ${r.down - 1}-го уровня?${pop}`, () => onDemolish?.(B[r.id].type));
   };
   return (
     <>
@@ -391,18 +391,18 @@ function DemolishTable({ village, onDemolish }) {
             <tr key={r.id}>
               <td>
                 <img src={midImg(r.id, r.down)} title={B[r.id].name} alt="" className="bmain_list_img" />
-                {B[r.id].name} <span style={{ fontSize: "0.9em" }}>{`(Level ${r.down})`}</span>
+                {B[r.id].name} <span style={{ fontSize: "0.9em" }}>{`(уровень ${r.down})`}</span>
               </td>
               <td>
                 <span className="icon header time"></span>
                 {fmtDuration(r.dto.demolishSeconds * 1000)}
               </td>
-              <td title="Farm space freed when the demolition is done">
+              <td title="Количество мест в усадьбе, которое освободится после сноса">
                 <span className="icon header population"></span>
                 {r.dto.demolishPop > 0 ? `+${r.dto.demolishPop}` : "0"}
               </td>
               <td>
-                <a href="#" className="btn" onClick={(e) => demolish(e, r)}>{`Demolish to level ${r.down - 1}`}</a>
+                <a href="#" className="btn" onClick={(e) => demolish(e, r)}>{`Снести до уровня ${r.down - 1}`}</a>
               </td>
             </tr>
           ))}
@@ -505,11 +505,11 @@ function PitBody({ village, id, level }) {
         <tr>
           <th>Производство</th>
           <th>Единиц в час</th>
-          {hasNext && <th>{`Units per hour at level ${level + 1}`}</th>}
+          {hasNext && <th>{`Единиц в час на уровне ${level + 1}`}</th>}
         </tr>
         <tr>
           <td>
-            <img src={`/graphic/${res}.png`} title={title} alt="" className="" /> Base production
+            <img src={`/graphic/${res}.png`} title={title} alt="" className="" /> Базовое производство
           </td>
           <td>
             <GreyNum n={local} />
@@ -522,7 +522,7 @@ function PitBody({ village, id, level }) {
         </tr>
         <tr>
           <td>
-            <img src={`/graphic/${res}.png`} title={title} alt="" className="" /> Current production
+            <img src={`/graphic/${res}.png`} title={title} alt="" className="" /> Текущее производство
           </td>
           <td>
             <b>
@@ -567,7 +567,7 @@ function FarmBody({ village, level }) {
           </tr>
           {level < B.farm.max && (
             <tr>
-              <td>{`Maximum population on level ${level + 1} `}</td>
+              <td>{`Максимальное население на уровне ${level + 1} `}</td>
               <td>
                 <b>
                   <GreyNum n={Math.floor(farmCapacityAt(level + 1) * populationFactor(village))} />
@@ -626,7 +626,7 @@ function StorageBody({ village, level }) {
           </tr>
           {level < B.storage.max && (
             <tr>
-              <td>{`Storage capacity on level ${level + 1} `}</td>
+              <td>{`Вместимость склада на уровне ${level + 1} `}</td>
               <td>
                 <b>
                   <GreyNum n={Math.round(warehouseCapacityAt(level + 1) * capacityFactor(village))} />
@@ -698,7 +698,7 @@ function HideBody({ village, level }) {
         </tr>
         {level < B.hide.max && (
           <tr>
-            <td>{`Size on level ${level + 1}`}</td>
+            <td>{`Размер на уровне ${level + 1}`}</td>
             <td>
               <b>
                 <GreyNum n={hideCapacity(level + 1)} />
@@ -755,7 +755,7 @@ function WallBody({ village, level }) {
         </tr>
         {level < B.wall.max && (
           <tr>
-            <td>{`At level ${level + 1}`}</td>
+            <td>{`На уровне ${level + 1}`}</td>
             <td>
               <strong>{next.basic}</strong>
             </td>
