@@ -340,7 +340,7 @@ export function Accounts({ account }) {
 
   return (
     <>
-      <PageHead title="Учётные записи" sub={`${plural(data.length, "account")} on this server, including NPC players.`} />
+      <PageHead title="Учётные записи" sub={`${plural(data.length, "account")} на сервере, включая NPC-игроков.`} />
       <Card
         flush
         title="Все учётные записи"
