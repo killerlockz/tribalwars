@@ -138,7 +138,7 @@ public class WorldService implements CommandLineRunner {
             return existing.get(0);
         }
         if (!WorldSettings.bool(world, "register") && !account.isNpc() && !account.isAdmin()) {
-            throw new IllegalArgumentException("Registration is closed in " + world.getName() + ".");
+            throw new IllegalArgumentException("Регистрация в мире «" + world.getName() + ".");
         }
         if (!account.isNpc() && victoryService.isClosed(world)) {
             throw new IllegalArgumentException(world.getName() + " has ended. Join another world.");
@@ -151,10 +151,10 @@ public class WorldService implements CommandLineRunner {
     @Transactional
     public World createWorld(String name, double speed) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("A world needs a name");
+            throw new IllegalArgumentException("У мира должно быть название");
         }
         if (!(speed >= 1 && speed <= 100_000)) {
-            throw new IllegalArgumentException("Speed must be between 1 and 100000");
+            throw new IllegalArgumentException("Скорость должна быть в диапазоне от 1 до 100000");
         }
         return newWorld(name.trim(), speed);
     }
@@ -226,7 +226,7 @@ public class WorldService implements CommandLineRunner {
             taken.add(x + "|" + y);
             return new int[]{x, y};
         }
-        throw new IllegalArgumentException("No free spot left near the centre of the world");
+        throw new IllegalArgumentException("Рядом с центром мира не осталось свободных мест");
     }
 
     // A free field 2-5 fields from (x, y): where a barbarian village next to a fresh player goes.
