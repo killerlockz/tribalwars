@@ -78,8 +78,8 @@ public class ForumService {
         List<ForumBoard> all = boards.findByTribeIdOrderByPositionAscIdAsc(m.getTribeId());
         if (all.isEmpty()) {
             all = new ArrayList<>();
-            all.add(newBoard(m.getTribeId(), "General", ForumBoard.Kind.PUBLIC, 0));
-            all.add(newBoard(m.getTribeId(), "Internal", ForumBoard.Kind.PRIVATE, 1));
+            all.add(newBoard(m.getTribeId(), "Общий", ForumBoard.Kind.PUBLIC, 0));
+            all.add(newBoard(m.getTribeId(), "Внутренний", ForumBoard.Kind.PRIVATE, 1));
         }
         return all.stream().filter(b -> canSee(b, m)).toList();
     }
@@ -229,14 +229,14 @@ public class ForumService {
         ForumBoard b = board(boardId, m);
         ForumThread t = new ForumThread();
         t.setBoardId(b.getId());
-        t.setTitle(text(req.title(), 120, "a title"));
+        t.setTitle(text(req.title(), 120, "название темы"));
         t.setAuthorId(account.getId());
-        String body = text(req.body(), 8000, "a message");
+        String body = text(req.body(), 8000, "сообщение");
         PollRequest poll = req.poll();
         List<String> opts = new ArrayList<>();
         if (poll != null && poll.question() != null && !poll.question().isBlank()) {
-            t.setPollQuestion(text(poll.question(), 200, "a question"));
-            for (String o : poll.options() == null ? List.<String>of() : poll.options()) if (o != null && !o.isBlank()) opts.add(text(o, 120, "an option"));
+            t.setPollQuestion(text(poll.question(), 200, "вопрос"));
+            for (String o : poll.options() == null ? List.<String>of() : poll.options()) if (o != null && !o.isBlank()) opts.add(text(o, 120, "вариант ответа"));
             if (opts.size() < 2 || opts.size() > 10) throw new TribeService.TribeException("В опросе должно быть от 2 до 10 вариантов ответа");
             if (poll.days() != null && poll.days() > 0) t.setPollEndsAt(Instant.now().plus(Duration.ofDays(Math.min(poll.days(), 365))));
             t.setPollShowResults(Boolean.TRUE.equals(poll.showResults()));
@@ -271,7 +271,7 @@ public class ForumService {
         TribeMember m = member(account, world);
         ForumThread t = thread(threadId, m);
         if (t.isClosed() && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("Эта тема закрыта");
-        addPost(t, account, text(body, 8000, "a message"));
+        addPost(t, account, text(body, 8000, "сообщение"));
     }
 
     @Transactional
@@ -281,7 +281,7 @@ public class ForumService {
         ForumThread t = thread(p.getThreadId(), m);
         if (!p.getAuthorId().equals(account.getId()) && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("У вас нет прав на изменение этого сообщения");
         if (t.isClosed() && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("Эта тема закрыта");
-        p.setBody(text(body, 8000, "a message"));
+        p.setBody(text(body, 8000, "сообщение"));
         p.setEditedBy(account.getId());
         p.setEditedAt(Instant.now());
         posts.save(p);
@@ -383,7 +383,7 @@ public class ForumService {
     public void createBoard(Account account, World world, BoardRequest req) {
         TribeMember m = admin(account, world);
         visibleBoards(m); // makes sure the defaults exist first
-        String name = text(req.name(), 60, "a name");
+        String name = text(req.name(), 60, "название форума");
         List<ForumBoard> all = boards.findByTribeIdOrderByPositionAscIdAsc(m.getTribeId());
         if (all.stream().anyMatch(b -> b.getName().equalsIgnoreCase(name))) throw new TribeService.TribeException("Форум с таким названием уже существует");
         newBoard(m.getTribeId(), name, kind(req.kind()), all.size());
@@ -393,7 +393,7 @@ public class ForumService {
     public void editBoard(Account account, World world, Long boardId, BoardRequest req) {
         TribeMember m = admin(account, world);
         ForumBoard b = boards.findById(boardId).filter(x -> x.getTribeId().equals(m.getTribeId())).orElseThrow(() -> new TribeService.TribeException("Форум не найден"));
-        String name = text(req.name(), 60, "a name");
+        String name = text(req.name(), 60, "название форума");
         if (boards.findByTribeIdOrderByPositionAscIdAsc(m.getTribeId()).stream().anyMatch(o -> !o.getId().equals(b.getId()) && o.getName().equalsIgnoreCase(name))) {
             throw new TribeService.TribeException("Форум с таким названием уже существует");
         }
