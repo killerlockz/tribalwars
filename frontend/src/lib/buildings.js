@@ -1,6 +1,5 @@
 import { useRef } from "react";
 import { useNow } from "./ui";
-import { BUILDING_NAMES } from "./ru";
 
 /* Per-building metadata for the screens that mirror the original's
    screen=main / screen=<building> pages. Names, descriptions, requirements and
@@ -11,7 +10,7 @@ import { BUILDING_NAMES } from "./ru";
 
 export const B = {
   main: {
-    name: "Village Headquarters",
+    name: "Ратуша",
     text: "In the village headquarters you can construct new buildings or upgrade existing ones. The higher the level of your headquarters, the faster the constructions will be finished. As soon as your Village Headquarters are upgraded to level 15, you will be able to demolish buildings in this village.",
     max: 30, start: 5, type: "HEADQUARTERS",
     req: {},
@@ -20,7 +19,7 @@ export const B = {
     tiers: [[1, 1], [5, 2], [15, 3]],
   },
   barracks: {
-    name: "Barracks",
+    name: "Казармы",
     text: "In the barracks you can recruit infantry. The higher its level the faster the recruitment of troops will be finished.",
     max: 25, start: 0, type: "BARRACKS",
     req: { main: 3 },
@@ -29,7 +28,7 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [20, 3]],
   },
   stable: {
-    name: "Stable",
+    name: "Конюшня",
     text: "In the stables you can recruit cavalry. The higher its level the faster the recruitment of the troops will be finished.",
     max: 20, start: 0, type: "STABLE",
     req: { main: 10, barracks: 5, smith: 5 },
@@ -38,7 +37,7 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [10, 3]],
   },
   garage: {
-    name: "Workshop",
+    name: "Мастерская",
     text: "In the workshop you can produce rams and catapults. The higher its level the faster the recruitment will be finished.",
     max: 15, start: 0, type: "WORKSHOP",
     req: { main: 10, smith: 10 },
@@ -47,7 +46,7 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [10, 3]],
   },
   snob: {
-    name: "Academy",
+    name: "Особняк",
     text: "In the academy you can educate noblemen. They will help you conquer other villages.",
     max: 1, start: 0, type: "ACADEMY",
     req: { main: 20, smith: 20, market: 10 },
@@ -56,7 +55,7 @@ export const B = {
     tiers: [[0, 1], [1, 1]],
   },
   smith: {
-    name: "Smithy",
+    name: "Кузница",
     text: "In the smithy you can research and improve weapons. Upgrading the smithy allows the research of better weapons and decreases the research time.",
     max: 20, start: 0, type: "SMITHY",
     req: { main: 5, barracks: 1 },
@@ -65,7 +64,7 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [15, 3]],
   },
   place: {
-    name: "Rally point",
+    name: "Площадь",
     text: "On the rally point your fighters meet. Here you can command your armies.",
     max: 1, start: 1, type: "RALLY_POINT",
     req: {},
@@ -74,7 +73,7 @@ export const B = {
     tiers: [[0, 1], [1, 1]],
   },
   statue: {
-    name: "Statue",
+    name: "Статуя",
     text: "At the statue the villagers render homage to your paladin. If your paladin dies you can appoint one of your fighters to become the new paladin.",
     max: 1, start: 0, type: "STATUE",
     req: {},
@@ -83,7 +82,7 @@ export const B = {
     tiers: [[0, 1], [1, 1]],
   },
   market: {
-    name: "Market",
+    name: "Рынок",
     text: "On the market you can trade with other players.",
     max: 25, start: 0, type: "MARKET",
     req: { main: 3, storage: 2 },
@@ -92,7 +91,7 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [20, 3]],
   },
   wood: {
-    name: "Timber camp",
+    name: "Лесопилка",
     text: "Outside of your village in the dark forests your lumberjacks cut massive trees to produce wood in the timber camp, which is needed for buildings and weapons. The higher its level the more wood is produced.",
     max: 30, start: 5, type: "TIMBER_CAMP",
     req: {},
@@ -101,7 +100,7 @@ export const B = {
     tiers: [[0, 1], [1, 1], [10, 2], [20, 3]],
   },
   stone: {
-    name: "Clay pit",
+    name: "Глиняный карьер",
     text: "In the clay pit your workers extract clay, which is important for new buildings. The higher its level the more clay is produced.",
     max: 30, start: 5, type: "CLAY_PIT",
     req: {},
@@ -110,7 +109,7 @@ export const B = {
     tiers: [[0, 1], [1, 1], [10, 2], [20, 3]],
   },
   iron: {
-    name: "Iron mine",
+    name: "Железная шахта",
     text: "In the iron mine your workers dig the war-crucial iron. The higher its level the more iron is produced.",
     max: 30, start: 5, type: "IRON_MINE",
     req: {},
@@ -119,7 +118,7 @@ export const B = {
     tiers: [[0, 1], [1, 1], [10, 2], [20, 3]],
   },
   farm: {
-    name: "Farm",
+    name: "Усадьба",
     text: "The farm supplies your workers and troops with food. Without extending your farm your village cannot grow. The higher its level the more villagers can be supplied.",
     max: 30, start: 5, type: "FARM",
     req: {},
@@ -128,7 +127,7 @@ export const B = {
     tiers: [[1, 1], [10, 2], [20, 3]],
   },
   storage: {
-    name: "Warehouse",
+    name: "Склад",
     text: "The warehouse stores your resources. The higher its level the more resources can be stored.",
     max: 30, start: 5, type: "WAREHOUSE",
     req: {},
@@ -137,7 +136,7 @@ export const B = {
     tiers: [[1, 1], [10, 2], [20, 3]],
   },
   hide: {
-    name: "Hiding place",
+    name: "Тайник",
     text: "Resources in your hiding place cannot be plundered by your enemies. The bigger it is, the more it can hold. There is no place to hide your troops though. Even your enemies' scouts cannot spot the resources hidden in your hiding place.",
     max: 10, start: 1, type: "HIDING_PLACE",
     req: {},
@@ -146,7 +145,7 @@ export const B = {
     tiers: [[0, 1], [1, 1]],
   },
   wall: {
-    name: "Wall",
+    name: "Стена",
     text: "The wall defends your village against your enemies' troops. The higher its level the better the basic defense of your village. It also increases the defensive strength the troops stationed in the village.",
     max: 20, start: 0, type: "WALL",
     req: { barracks: 1 },
@@ -165,10 +164,6 @@ export const ID_BY_TYPE = Object.fromEntries(ORDER.filter((id) => B[id].type).ma
 export const MISSING_CLASS = { market: "Market", church: "Church", watchtower: "Watchtower" };
 
 /* Accepts a backend type ("HEADQUARTERS") or an original screen id ("main"). */
-for (const [id, name] of Object.entries(BUILDING_NAMES)) {
-  if (B[id]) B[id].name = name;
-}
-
 export function resolveId(t) {
   if (!t) return null;
   if (ID_BY_TYPE[t]) return ID_BY_TYPE[t];
