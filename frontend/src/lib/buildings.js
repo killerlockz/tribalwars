@@ -11,7 +11,7 @@ import { useNow } from "./ui";
 export const B = {
   main: {
     name: "Ратуша",
-    text: "In the village headquarters you can construct new buildings or upgrade existing ones. The higher the level of your headquarters, the faster the constructions will be finished. As soon as your Village Headquarters are upgraded to level 15, you will be able to demolish buildings in this village.",
+    text: "В Ратуше можно строить новые здания и улучшать существующие. Чем выше уровень Ратуши, тем быстрее завершается строительство. При достижении 15-го уровня становится доступен снос зданий в этой деревне.",
     max: 30, start: 5, type: "HEADQUARTERS",
     req: {},
     wood: [90, 1.26], stone: [80, 1.275], iron: [70, 1.26],
@@ -20,7 +20,7 @@ export const B = {
   },
   barracks: {
     name: "Казармы",
-    text: "In the barracks you can recruit infantry. The higher its level the faster the recruitment of troops will be finished.",
+    text: "В Казармах можно нанимать пехоту. Чем выше уровень здания, тем быстрее обучаются войска.",
     max: 25, start: 0, type: "BARRACKS",
     req: { main: 3 },
     wood: [200, 1.26], stone: [170, 1.28], iron: [90, 1.26],
@@ -29,7 +29,7 @@ export const B = {
   },
   stable: {
     name: "Конюшня",
-    text: "In the stables you can recruit cavalry. The higher its level the faster the recruitment of the troops will be finished.",
+    text: "В Конюшне можно нанимать кавалерию. Чем выше уровень здания, тем быстрее обучаются всадники.",
     max: 20, start: 0, type: "STABLE",
     req: { main: 10, barracks: 5, smith: 5 },
     wood: [270, 1.26], stone: [240, 1.28], iron: [260, 1.26],
@@ -38,7 +38,7 @@ export const B = {
   },
   garage: {
     name: "Мастерская",
-    text: "In the workshop you can produce rams and catapults. The higher its level the faster the recruitment will be finished.",
+    text: "В Мастерской можно производить тараны и катапульты. Чем выше уровень здания, тем быстрее они создаются.",
     max: 15, start: 0, type: "WORKSHOP",
     req: { main: 10, smith: 10 },
     wood: [300, 1.26], stone: [240, 1.28], iron: [260, 1.26],
@@ -47,7 +47,7 @@ export const B = {
   },
   snob: {
     name: "Особняк",
-    text: "In the academy you can educate noblemen. They will help you conquer other villages.",
+    text: "В Особняке можно обучать дворян, которые помогут захватывать другие деревни.",
     max: 1, start: 0, type: "ACADEMY",
     req: { main: 20, smith: 20, market: 10 },
     wood: [15000, 2], stone: [25000, 2], iron: [10000, 2],
@@ -56,7 +56,7 @@ export const B = {
   },
   smith: {
     name: "Кузница",
-    text: "In the smithy you can research and improve weapons. Upgrading the smithy allows the research of better weapons and decreases the research time.",
+    text: "В Кузнице можно исследовать и улучшать оружие. Повышение уровня открывает более совершенные исследования и сокращает время их изучения.",
     max: 20, start: 0, type: "SMITHY",
     req: { main: 5, barracks: 1 },
     wood: [220, 1.26], stone: [180, 1.275], iron: [240, 1.26],
@@ -65,7 +65,7 @@ export const B = {
   },
   place: {
     name: "Площадь",
-    text: "On the rally point your fighters meet. Here you can command your armies.",
+    text: "На Площади собираются ваши воины. Здесь можно отдавать приказы армиям.",
     max: 1, start: 1, type: "RALLY_POINT",
     req: {},
     wood: [10, 1.26], stone: [40, 1.275], iron: [30, 1.26],
@@ -74,7 +74,7 @@ export const B = {
   },
   statue: {
     name: "Статуя",
-    text: "At the statue the villagers render homage to your paladin. If your paladin dies you can appoint one of your fighters to become the new paladin.",
+    text: "У Статуи жители чтят вашего паладина. Если паладин погибнет, можно назначить нового из числа своих воинов.",
     max: 1, start: 0, type: "STATUE",
     req: {},
     wood: [220, 1.26], stone: [220, 1.275], iron: [220, 1.26],
@@ -83,7 +83,7 @@ export const B = {
   },
   market: {
     name: "Рынок",
-    text: "On the market you can trade with other players.",
+    text: "На Рынке можно торговать с другими игроками.",
     max: 25, start: 0, type: "MARKET",
     req: { main: 3, storage: 2 },
     wood: [100, 1.26], stone: [100, 1.275], iron: [100, 1.26],
@@ -92,7 +92,7 @@ export const B = {
   },
   wood: {
     name: "Лесопилка",
-    text: "Outside of your village in the dark forests your lumberjacks cut massive trees to produce wood in the timber camp, which is needed for buildings and weapons. The higher its level the more wood is produced.",
+    text: "За пределами деревни лесорубы заготавливают древесину для строительства и производства оружия. Чем выше уровень Лесопилки, тем больше дерева она производит.",
     max: 30, start: 5, type: "TIMBER_CAMP",
     req: {},
     wood: [50, 1.25], stone: [60, 1.275], iron: [40, 1.245],
@@ -101,7 +101,7 @@ export const B = {
   },
   stone: {
     name: "Глиняный карьер",
-    text: "In the clay pit your workers extract clay, which is important for new buildings. The higher its level the more clay is produced.",
+    text: "В Глиняном карьере добывают глину, необходимую для строительства. Чем выше его уровень, тем больше глины производится.",
     max: 30, start: 5, type: "CLAY_PIT",
     req: {},
     wood: [65, 1.27], stone: [50, 1.265], iron: [40, 1.24],
@@ -110,7 +110,7 @@ export const B = {
   },
   iron: {
     name: "Железная шахта",
-    text: "In the iron mine your workers dig the war-crucial iron. The higher its level the more iron is produced.",
+    text: "В Железной шахте добывают железо, необходимое для развития и армии. Чем выше уровень шахты, тем больше железа она производит.",
     max: 30, start: 5, type: "IRON_MINE",
     req: {},
     wood: [75, 1.252], stone: [65, 1.275], iron: [70, 1.24],
@@ -119,7 +119,7 @@ export const B = {
   },
   farm: {
     name: "Усадьба",
-    text: "The farm supplies your workers and troops with food. Without extending your farm your village cannot grow. The higher its level the more villagers can be supplied.",
+    text: "Усадьба обеспечивает жителей и войска продовольствием. Без её расширения деревня не сможет расти. Чем выше уровень Усадьбы, тем больше населения она обеспечивает.",
     max: 30, start: 5, type: "FARM",
     req: {},
     wood: [45, 1.3], stone: [40, 1.32], iron: [30, 1.29],
@@ -128,7 +128,7 @@ export const B = {
   },
   storage: {
     name: "Склад",
-    text: "The warehouse stores your resources. The higher its level the more resources can be stored.",
+    text: "Склад хранит ваши ресурсы. Чем выше его уровень, тем больше ресурсов можно разместить.",
     max: 30, start: 5, type: "WAREHOUSE",
     req: {},
     wood: [60, 1.265], stone: [50, 1.27], iron: [40, 1.245],
@@ -137,7 +137,7 @@ export const B = {
   },
   hide: {
     name: "Тайник",
-    text: "Resources in your hiding place cannot be plundered by your enemies. The bigger it is, the more it can hold. There is no place to hide your troops though. Even your enemies' scouts cannot spot the resources hidden in your hiding place.",
+    text: "Ресурсы в Тайнике защищены от разграбления. Чем выше его уровень, тем больше ресурсов можно спрятать. Войска в нём укрыть нельзя, но разведчики противника не обнаружат спрятанные запасы.",
     max: 10, start: 1, type: "HIDING_PLACE",
     req: {},
     wood: [50, 1.25], stone: [60, 1.25], iron: [50, 1.25],
@@ -146,7 +146,7 @@ export const B = {
   },
   wall: {
     name: "Стена",
-    text: "The wall defends your village against your enemies' troops. The higher its level the better the basic defense of your village. It also increases the defensive strength the troops stationed in the village.",
+    text: "Стена защищает деревню от вражеских войск. Чем выше её уровень, тем сильнее базовая защита деревни и оборона находящихся в ней войск.",
     max: 20, start: 0, type: "WALL",
     req: { barracks: 1 },
     wood: [50, 1.26], stone: [100, 1.275], iron: [20, 1.26],
@@ -418,7 +418,7 @@ export function techState(village, tech) {
 }
 
 /* ---- Statue (world knightActive / knightItems "simple") ---- */
-export const KNIGHT = { name: "Paladin", wood: 20, stone: 20, iron: 20, pop: 10, time: 21600 };
+export const KNIGHT = { name: "Паладин", wood: 20, stone: 20, iron: 20, pop: 10, time: 21600 };
 
 /* ---- Academy (world noblemanSystem "coins") ---- */
 /* Cost of one gold coin (world noblemanRes) and of the nobleman unit (units.json). */
