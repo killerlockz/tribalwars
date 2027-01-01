@@ -44,7 +44,7 @@ public class MarketController {
         try {
             return Resource.valueOf(name == null ? "" : name.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new MarketService.MarketException("Unknown resource");
+            throw new MarketService.MarketException("Неизвестный ресурс");
         }
     }
 
