@@ -2,10 +2,10 @@
    couldn't be found"), so this is built from game.css classes only (the building header like the rally point's,
    `vis` tables, the target field of the rally point, `icon header` resource icons); nothing here is a copy.
      market:send (default)   send resources to a village (own or other players'), with a confirm step
-     market:other_offer      "Buy": offers of other villages (NPCs and players) you can accept
-     market:own_offer        "Sell": make an offer, cancel your own
-     market:traders          "Transports": merchants on the road
-     market:<villageId>      the send page with that village as target (info_village -> "Send resources") */
+     market:other_offer      "Купить": offers of other villages (NPCs and players) you can accept
+     market:own_offer        "Продать": make an offer, cancel your own
+     market:traders          "Транспорт": merchants on the road
+     market:<villageId>      the send page with that village as target (info_village -> "Отправить ресурсы") */
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { useLiveTopic, usePollMs } from "../lib/live";
@@ -17,16 +17,16 @@ import { pushRecent } from "../lib/targets";
 import { hashOf } from "../lib/nav";
 
 export const RESOURCES = [
-  ["WOOD", "wood", "Wood", "wood"],
-  ["CLAY", "stone", "Clay", "clay"],
-  ["IRON", "iron", "Iron", "iron"],
+  ["WOOD", "wood", "Дерево", "wood"],
+  ["CLAY", "stone", "Глина", "clay"],
+  ["IRON", "iron", "Железо", "iron"],
 ];
 const RES_BY = Object.fromEntries(RESOURCES.map((r) => [r[0], r]));
 const MODES = [
-  ["send", "Send resources"],
-  ["other_offer", "Buy"],
-  ["own_offer", "Sell"],
-  ["traders", "Transports"],
+  ["send", "Отправить ресурсы"],
+  ["other_offer", "Купить"],
+  ["own_offer", "Продать"],
+  ["traders", "Транспорт"],
 ];
 const fmt = (n) => String(Math.floor(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
 const ResIcon = ({ r }) => <span className={"icon header " + RES_BY[r][1]} title={RES_BY[r][2]} />;
@@ -68,7 +68,7 @@ const Cargo = ({ wood, clay, iron }) => (
     market pages) only that village's are shown, seen from it: its own merchants out and back, and others' coming to it
     (a delivery from another of your villages included); the "available" count next to them is that village's too.
     Without it (the villages overview) every shipment is listed with the own village it belongs to. */
-export function ShipmentsTable({ shipments, go, title = "Merchants on the way", villageId = null, act = null }) {
+export function ShipmentsTable({ shipments, go, title = "Купцы в пути", villageId = null, act = null }) {
   const rows = (shipments ?? [])
     .map((s) => (villageId == null ? s : { ...s, outgoing: s.originVillageId === villageId }))
     .filter((s) => villageId == null || ((s.originVillageId === villageId || s.targetVillageId === villageId) && (s.outgoing || !s.returning)));
@@ -81,12 +81,12 @@ export function ShipmentsTable({ shipments, go, title = "Merchants on the way", 
           <th colSpan={perVillage ? 6 : 5}>{title}</th>
         </tr>
         <tr>
-          {perVillage && <th>Own village</th>}
-          <th>Village</th>
-          <th>Cargo</th>
-          <th>Merchants</th>
-          <th>Arrival</th>
-          <th>Arrival in</th>
+          {perVillage && <th>Своя деревня</th>}
+          <th>Деревня</th>
+          <th>Груз</th>
+          <th>Купцы</th>
+          <th>Прибытие</th>
+          <th>Прибудут через</th>
         </tr>
         {rows.map((s) => {
           const otherId = s.outgoing ? s.targetVillageId : s.originVillageId;
@@ -188,7 +188,7 @@ function SendMode({ village, villages, market, go, presetId }) {
     const secs = seconds(confirm.target);
     return (
       <form onSubmit={(e) => { e.preventDefault(); send(); }}>
-        <h3>Send resources</h3>
+        <h3>Отправить ресурсы</h3>
         <table className="vis">
           <tbody>
             <tr>
@@ -214,7 +214,7 @@ function SendMode({ village, villages, market, go, presetId }) {
           </tbody>
         </table>
         <input type="submit" className="btn" value="OK" />{" "}
-        <a href="#" onClick={(e) => { e.preventDefault(); setConfirm(null); }}>Cancel</a>
+        <a href="#" onClick={(e) => { e.preventDefault(); setConfirm(null); }}>Отмена</a>
       </form>
     );
   }
@@ -225,7 +225,7 @@ function SendMode({ village, villages, market, go, presetId }) {
         <table className="vis" style={{ marginBottom: 8 }}>
           <tbody>
             <tr>
-              <th colSpan="3">Send resources</th>
+              <th colSpan="3">Отправить ресурсы</th>
             </tr>
             {RESOURCES.map(([r, , name]) => (
               <tr key={r}>
@@ -357,14 +357,14 @@ function BuyMode({ village, market, go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Village</th>
-            {head("offer", "Offer")}
-            {head("request", "Request")}
+            <th>Деревня</th>
+            {head("offer", "Предложение")}
+            {head("request", "Запрос")}
             {head("ratio", "Ratio")}
             {head("distance", "Distance")}
-            <th>Merchants</th>
+            <th>Купцы</th>
             {head("remaining", "Available")}
-            <th>Accept</th>
+            <th>Принять</th>
           </tr>
           {offers.map((o) => {
             const n = Math.min(o.remaining, Math.max(1, parseInt(times[o.id], 10) || 1));
@@ -432,7 +432,7 @@ function SellMode({ market, go }) {
         <table className="vis">
           <tbody>
             <tr>
-              <th colSpan="2">Make an offer</th>
+              <th colSpan="2">Создать предложение</th>
             </tr>
             <tr>
               <td>I offer:</td>
@@ -459,14 +459,14 @@ function SellMode({ market, go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th colSpan="6">Your offers</th>
+            <th colSpan="6">Ваши предложения</th>
           </tr>
           <tr>
-            <th>Village</th>
-            <th>Offer</th>
-            <th>Request</th>
-            <th>Left</th>
-            <th>Max distance</th>
+            <th>Деревня</th>
+            <th>Предложение</th>
+            <th>Запрос</th>
+            <th>Осталось</th>
+            <th>Максимальное расстояние</th>
             <th />
           </tr>
           {own.map((o) => (
@@ -535,7 +535,7 @@ export function MarketScreen({ village, villages = [], go }) {
           {mode === "send" && <SendMode key={presetId ?? "none"} village={village} villages={villages} market={market} go={go} presetId={presetId} />}
           {mode === "other_offer" && <BuyMode village={village} market={market} go={go} />}
           {mode === "own_offer" && <SellMode market={market} go={go} />}
-          {mode === "traders" && <ShipmentsTable shipments={market.state?.shipments} go={go} title="Transports" villageId={village.id} act={market.act} />}
+          {mode === "traders" && <ShipmentsTable shipments={market.state?.shipments} go={go} title="Транспорт" villageId={village.id} act={market.act} />}
           {mode === "traders" && market.state && !market.state.shipments.some((s) => s.originVillageId === village.id || (s.targetVillageId === village.id && !s.returning)) && <p>No merchants are on the road.</p>}
         </>
       )}
