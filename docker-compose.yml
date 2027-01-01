@@ -16,7 +16,7 @@ services:
     build:
       context: ./frontend
     ports:
-      - "127.0.0.1:8092:80"
+      - "${TWLAN_BIND_ADDRESS:-127.0.0.1}:8092:80"
     depends_on:
       - backend
     restart: unless-stopped
