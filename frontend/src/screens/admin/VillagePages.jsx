@@ -12,12 +12,12 @@ const fromVillage = (v) => ({
   name: v.name ?? "",
   res: { wood: String(Math.floor(v.wood ?? 0)), clay: String(Math.floor(v.clay ?? 0)), iron: String(Math.floor(v.iron ?? 0)) },
   levels: Object.fromEntries(BUILDINGS.map((b) => [b.type, v.buildings?.[b.type] ?? 0])),
-  юнитов: Object.fromEntries(UNITS.map((u) => [u.type, v.юнитов?.[u.type] ?? 0])),
+  units: Object.fromEntries(UNITS.map((u) => [u.type, v.units?.[u.type] ?? 0])),
   bonus: String(v.bonus ?? 0),
 });
 
-// ---- деревню editor -----------------------------------------------------------------------------------------------
-export function VillageEdit({ world, деревнюId, catalog, go }) {
+// ---- village editor -----------------------------------------------------------------------------------------------
+export function VillageEdit({ world, villageId, catalog, go }) {
   const { data, error, reload } = useLoad(() => A.village(villageId), [villageId]);
   if (error) return <ErrorNote>{error}</ErrorNote>;
   if (!data) return <Loading />;
@@ -30,8 +30,8 @@ function VillageEditForm({ v, world, catalog, go }) {
   const [name, setName] = useState(init.name);
   const [res, setRes] = useState(init.res);
   const [levels, setLevels] = useState(init.levels);
-  const [юнитов, setUnits] = useState(init.юнитов);
-  const [bonus, setБонус] = useState(init.bonus);
+  const [units, setUnits] = useState(init.units);
+  const [bonus, setBonus] = useState(init.bonus);
   const [q, setQ] = useState(v);
   const [error, setError] = useState(null);
   const [saving, setSaving] = useState(false);
@@ -44,14 +44,14 @@ function VillageEditForm({ v, world, catalog, go }) {
     setName(f.name);
     setRes(f.res);
     setLevels(f.levels);
-    setUnits(f.юнитов);
-    setБонус(f.bonus);
+    setUnits(f.units);
+    setBonus(f.bonus);
   };
 
   const save = async (e) => {
     e.preventDefault();
     setError(null);
-    if (!name.trim()) return setError("Please give the деревню a name.");
+    if (!name.trim()) return setError("Укажите название деревни.");
     setSaving(true);
     try {
       const nv = await A.updateVillage(v.id, {
@@ -60,7 +60,7 @@ function VillageEditForm({ v, world, catalog, go }) {
         clay: Number(res.clay || 0),
         iron: Number(res.iron || 0),
         buildings: levels,
-        юнитов,
+        units,
         bonus: Number(bonus),
       });
       apply(nv);
@@ -76,7 +76,7 @@ function VillageEditForm({ v, world, catalog, go }) {
     setError(null);
     setFinishing(true);
     try {
-      const r = await A.finishОчереди(v.id);
+      const r = await A.finishQueues(v.id);
       apply(await A.village(v.id));
       toast(`Finished ${r?.finishedBuilds ?? 0} construction(s) and ${r?.finishedTrainings ?? 0} recruitment(s).`);
     } catch (err) {
@@ -88,7 +88,7 @@ function VillageEditForm({ v, world, catalog, go }) {
 
   const buildQueue = q.buildQueue ?? [];
   const trainQueue = q.trainQueue ?? [];
-  const problems = countProblems(catalog, levels, юнитов);
+  const problems = countProblems(catalog, levels, units);
   const barb = q.ownerType === "BARBARIAN" || !q.ownerName;
 
   return (
@@ -99,8 +99,8 @@ function VillageEditForm({ v, world, catalog, go }) {
           <span className="subline">
             <span className="mono">{q.x}|{q.y}</span>
             <span>{q.worldName ?? world.name}</span>
-            {barb ? <Chip tone="barb">варварская</Chip> : <strong>{q.ownerName}</strong>}
-            <span className="dim">деревня №{q.id}</span>
+            {barb ? <Chip tone="barb">barbarian</Chip> : <strong>{q.ownerName}</strong>}
+            <span className="dim">village #{q.id}</span>
           </span>
         }
         back={{ href: "#admin/" + listPath, onClick: (e) => { e.preventDefault(); go(listPath); }, label: "Деревни" }}
@@ -110,13 +110,13 @@ function VillageEditForm({ v, world, catalog, go }) {
         <div className="col">
           <Card
             title="Постройки"
-            actions={<Btn size="sm" icon="wand" disabled={!problems} onClick={() => setLevels((l) => fixRequirements(catalog, l, юнитов))}>Исправить требования</Btn>}
+            actions={<Btn size="sm" icon="wand" disabled={!problems} onClick={() => setLevels((l) => fixRequirements(catalog, l, units))}>Fix requirements</Btn>}
           >
-            {problems ? <Notice tone="warn">{problems} {problems === 1 ? "запись не выполняет" : "записей не выполняют"} unmet требования.</Notice> : null}
+            {problems ? <Notice tone="warn">{problems} {problems === 1 ? "запись не выполняет" : "записей не выполняют"} unmet requirements.</Notice> : null}
             <BuildingGrid catalog={catalog} levels={levels} onChange={(type, n) => setLevels((l) => ({ ...l, [type]: n }))} />
           </Card>
           <Card title="Войска">
-            <TroopList levels={levels} юнитов={юнитов} onChange={(type, n) => setUnits((u) => ({ ...u, [type]: n }))} />
+            <TroopList levels={levels} units={units} onChange={(type, n) => setUnits((u) => ({ ...u, [type]: n }))} />
           </Card>
         </div>
         <div className="col sticky">
@@ -125,13 +125,13 @@ function VillageEditForm({ v, world, catalog, go }) {
               <Field label="Название деревни" htmlFor="village_name">
                 <input id="village_name" className="inp" value={name} onChange={(e) => setName(e.target.value)} />
               </Field>
-              <Field label="Бонус" hint="Бонус деревнюs keep their bonus when conquered. It has no effect in worlds whose Бонус деревнюs setting is off.">
-                <select id="village_bonus" className="inp" value={bonus} onChange={(e) => setБонус(e.target.value)}>
+              <Field label="Бонус" hint="Bonus villages keep their bonus when conquered. It has no effect in worlds whose Bonus villages setting is off.">
+                <select id="village_bonus" className="inp" value={bonus} onChange={(e) => setBonus(e.target.value)}>
                   <option value="0">нет</option>
                   {Object.entries(BONUS).map(([code, b]) => <option key={code} value={code}>{b.text}</option>)}
                 </select>
               </Field>
-              <Field label="Ресурсы">
+              <Field label="Resources">
                 <ResourceFields res={res} onChange={(k, val) => setRes((o) => ({ ...o, [k]: val }))} />
               </Field>
             </div>
@@ -140,7 +140,7 @@ function VillageEditForm({ v, world, catalog, go }) {
             title="Очереди"
             actions={
               <Btn size="sm" icon="bolt" busy={finishing} disabled={!buildQueue.length && !trainQueue.length} onClick={finish}>
-                Завершить всё сейчас
+                Finish all now
               </Btn>
             }
           >
@@ -151,7 +151,7 @@ function VillageEditForm({ v, world, catalog, go }) {
                   <li key={i}>
                     <img src={buildingImg(x.type, x.targetLevel)} alt="" width="35" height="24" />
                     <span>{buildingName(x.type)}</span>
-                    <b>до уровня {x.targetLevel}</b>
+                    <b>to level {x.targetLevel}</b>
                   </li>
                 ))}
               </ul>
@@ -165,7 +165,7 @@ function VillageEditForm({ v, world, catalog, go }) {
                   <li key={i}>
                     <img src={UNIT_BY_TYPE[x.type]?.icon} alt="" width="18" height="18" />
                     <span>{unitName(x.type)}</span>
-                    <b>{fmtInt(x.count)} юнитов</b>
+                    <b>{fmtInt(x.count)} units</b>
                   </li>
                 ))}
               </ul>
@@ -177,7 +177,7 @@ function VillageEditForm({ v, world, catalog, go }) {
       </div>
       <div className="formbar sticky-bar">
         <NavLink go={go} to={listPath} className="btn">Отмена</NavLink>
-        <Btn type="submit" variant="primary" icon="save" busy={saving}>Save деревню</Btn>
+        <Btn type="submit" variant="primary" icon="save" busy={saving}>Сохранить деревню</Btn>
       </div>
     </form>
   );
