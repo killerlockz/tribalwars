@@ -10,6 +10,7 @@ import se.oscarwiklund.twlan2.backend.repo.AccountRepository;
 import se.oscarwiklund.twlan2.backend.repo.MigrationMarkRepository;
 import se.oscarwiklund.twlan2.backend.repo.VillageRepository;
 import se.oscarwiklund.twlan2.backend.service.npc.NpcConquestNameMigration;
+import se.oscarwiklund.twlan2.backend.service.npc.NpcVillageNames;
 
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertTrue;
