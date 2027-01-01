@@ -360,7 +360,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
               <th><a href="#" onClick={sortBy("points")}>Очки</a></th>
               <th><a href="#" onClick={sortBy("farm")}>Усадьба</a></th>
               <th>Группы</th>
-              <th width="100">edit</th>
+              <th width="100">Изменить</th>
             </tr>
             {villages.map((v, i) => {
               const cid = v.id;
@@ -384,10 +384,10 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
                   <td id={`assigned_groups_${cid}_points`}>{v.points ?? villagePoints(village)}</td>
                   <td id={`assigned_groups_${cid}_pop`}>{`${isCurrent ? village.populationUsed : v.populationUsed}/${isCurrent ? village.populationCapacity : v.populationCapacity}`}</td>
                   <td id={`assigned_groups_${cid}_names`}>
-                    {mine.length ? mine.map((g) => g.name).join(", ") : <span className="grey" style={{ fontStyle: "italic" }}>no groups present</span>}
+                    {mine.length ? mine.map((g) => g.name).join(", ") : <span className="grey" style={{ fontStyle: "italic" }}>групп нет</span>}
                   </td>
                   <td>
-                    <a href="#" onClick={(e) => toggleEdit(e, cid)}>» edit</a>
+                    <a href="#" onClick={(e) => toggleEdit(e, cid)}>» изменить</a>
                   </td>
                 </tr>,
                 <tr key={"e" + cid} id={`group_edit_tr_${cid}`} className="nohover" style={editing === cid ? undefined : { display: "none" }}>
@@ -416,7 +416,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
                                 </tr>
                               ))}
                               {groups.groups.length === 0 && (
-                                <tr><td><span className="grey" style={{ fontStyle: "italic" }}>no groups present</span></td></tr>
+                                <tr><td><span className="grey" style={{ fontStyle: "italic" }}>групп нет</span></td></tr>
                               )}
                             </tbody>
                           </table>
@@ -457,7 +457,7 @@ function TransportsView({ village, go, rows }) {
         <tbody>
           <tr>
             <th>Village ({rows.length})</th>
-            <th>Merchants</th>
+            <th>Купцы</th>
             <th><span className="icon header wood" /></th>
             <th><span className="icon header stone" /></th>
             <th><span className="icon header iron" /></th>
@@ -480,7 +480,7 @@ function TransportsView({ village, go, rows }) {
         </tbody>
       </table>
       <br />
-      <ShipmentsTable shipments={state?.shipments} go={go} title="Merchants on the way" act={market.act} />
+      <ShipmentsTable shipments={state?.shipments} go={go} title="Купцы в пути" act={market.act} />
     </>
   );
 }
@@ -547,7 +547,7 @@ export function OverviewVillagesScreen({ village, mode, go, onRename, onSelectVi
         <table className="vis">
           <tbody>
             <tr>
-              <th colSpan="2"> Villages per page </th>
+              <th colSpan="2"> Деревень на странице </th>
               <td><input name="page_size" type="text" size="5" value={sizeInput} onChange={(e) => setSizeInput(e.target.value)} /></td>
               <td><input type="submit" value="OK" /></td>
             </tr>
