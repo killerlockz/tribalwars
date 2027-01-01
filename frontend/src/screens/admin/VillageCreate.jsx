@@ -313,7 +313,7 @@ function Custom({ world, catalog, go }) {
         >
           {problems ? (
             <Notice tone="warn">
-              {plural(problems, "entry", "entries")} with unmet requirements. <em>Исправить требования</em> raises the missing prerequisite levels for you.
+              {plural(problems, "entry", "entries")} не соответствуют требованиям. Кнопка <em>Исправить требования</em> автоматически повысит уровни необходимых зданий.
             </Notice>
           ) : (
             <Notice tone="ok">Все требования выполнены.</Notice>
