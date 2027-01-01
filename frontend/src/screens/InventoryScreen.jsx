@@ -202,7 +202,7 @@ function DailyBonus({ onChanged }) {
       )}
       <div className="daily-grid">
         {data.chests.map((c) => (
-          <div key={c.day} className={"daily-chest" + (c.day === 9 ? " gold" : "") + (c.opened ? " opened" : "")}>
+          <div key={c.day} className={"daily-chest" + (c.day === 9 ? " gold" : "") + (c.opened ? " opened" : "")} tabIndex={0} role="group" aria-label={`Награда за день ${c.day}: ${c.item.name}`}>
             <span className="daily-day">{c.day}</span>
             <img src="/graphic/items/3006.png" alt="Сундук с наградой" width={92} height={92} />
             {c.opened && <span className="daily-state">Получено</span>}
