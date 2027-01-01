@@ -4,24 +4,24 @@ package se.oscarwiklund.twlan2.backend.domain;
 // (forum list "Inventory items"): resource packages for all villages, and permanent boosts of one village. A village
 // can carry each boost once; they are stored as bits in Village.itemBoosts (bit = boost) and multiply with its BonusType.
 public enum ItemType {
-    WELCOME("Inventory welcome package", Category.RESOURCES, 0.10, -1,
-            "Welcome to your inventory! This is where you'll find items such as giftable premium features and event buffs.\n\n"),
-    RES_1("Resource package (1%)", Category.RESOURCES, 0.01, -1, ""),
-    RES_5("Resource package (5%)", Category.RESOURCES, 0.05, -1, ""),
-    RES_10("Resource package (10%)", Category.RESOURCES, 0.10, -1, ""),
-    RES_25("Resource package (25%)", Category.RESOURCES, 0.25, -1, ""),
-    BOOST_POP("Farm expansion", Category.BOOSTS, 0, 0, "Permanently increase the maximum population of the current village by 10%."),
-    BOOST_WOOD("Wood production", Category.BOOSTS, 0, 1, "Permanently increase the wood production of the current village by 10%."),
-    BOOST_CLAY("Clay production", Category.BOOSTS, 0, 2, "Permanently increase the clay production of the current village by 10%."),
-    BOOST_IRON("Iron production", Category.BOOSTS, 0, 3, "Permanently increase the iron production of the current village by 10%."),
-    BOOST_ALL("Resource production", Category.BOOSTS, 0, 4, "Permanently increase wood, clay, and iron production of the current village by 3%."),
-    BOOST_BARRACKS("Barracks drill", Category.BOOSTS, 0, 5, "Permanently increase recruitment speed in the Barracks by 10% at the current village."),
-    BOOST_STABLE("Stable drill", Category.BOOSTS, 0, 6, "Permanently increase recruitment speed in the Stable by 10% at the current village."),
-    BOOST_WORKSHOP("Workshop drill", Category.BOOSTS, 0, 7, "Permanently increase recruitment speed in the Workshop by 10% at the current village."),
-    BOOST_STORAGE("Storage expansion", Category.BOOSTS, 0, 8, "Permanently increase storage capacity and merchants by 25% at the current village.");
+    WELCOME("Приветственный набор", Category.RESOURCES, 0.10, -1,
+            "Добро пожаловать в инвентарь! Здесь хранятся полученные вами предметы и бонусы.\n\n"),
+    RES_1("Набор ресурсов (1%)", Category.RESOURCES, 0.01, -1, ""),
+    RES_5("Набор ресурсов (5%)", Category.RESOURCES, 0.05, -1, ""),
+    RES_10("Набор ресурсов (10%)", Category.RESOURCES, 0.10, -1, ""),
+    RES_25("Набор ресурсов (25%)", Category.RESOURCES, 0.25, -1, ""),
+    BOOST_POP("Расширение фермы", Category.BOOSTS, 0, 0, "Permanently increase the maximum population of the current village by 10%."),
+    BOOST_WOOD("Производство дерева", Category.BOOSTS, 0, 1, "Навсегда увеличивает производство дерева в текущей деревне на 10%."),
+    BOOST_CLAY("Производство глины", Category.BOOSTS, 0, 2, "Навсегда увеличивает производство глины в текущей деревне на 10%."),
+    BOOST_IRON("Производство железа", Category.BOOSTS, 0, 3, "Навсегда увеличивает производство железа в текущей деревне на 10%."),
+    BOOST_ALL("Производство ресурсов", Category.BOOSTS, 0, 4, "Навсегда увеличивает производство дерева, глины и железа в текущей деревне на 3%."),
+    BOOST_BARRACKS("Ускорение казармы", Category.BOOSTS, 0, 5, "Навсегда ускоряет набор войск в казарме текущей деревни на 10%."),
+    BOOST_STABLE("Ускорение конюшни", Category.BOOSTS, 0, 6, "Навсегда ускоряет набор войск в конюшне текущей деревни на 10%."),
+    BOOST_WORKSHOP("Ускорение мастерской", Category.BOOSTS, 0, 7, "Навсегда ускоряет производство осадных орудий в мастерской текущей деревни на 10%."),
+    BOOST_STORAGE("Расширение склада", Category.BOOSTS, 0, 8, "Навсегда увеличивает вместимость склада и количество купцов в текущей деревне на 25%.");
 
     public enum Category {
-        RESOURCES("Resource packages"), BOOSTS("Village boosts");
+        RESOURCES("Наборы ресурсов"), BOOSTS("Бонусы деревни");
         public final String label;
         Category(String label) { this.label = label; }
     }
@@ -38,12 +38,12 @@ public enum ItemType {
         this.share = share;
         this.bit = bit;
         this.text = category == Category.RESOURCES
-                ? text + "Adds " + Math.round(share * 100) + "% of your Warehouse capacity in resources to all of your villages."
+                ? text + "Добавляет " + Math.round(share * 100) + "%% вместимости склада в виде ресурсов в каждую вашу деревню."
                 : text;
     }
 
     public static ItemType parse(String code) {
-        try { return valueOf(code); } catch (RuntimeException e) { throw new IllegalArgumentException("Unknown item."); }
+        try { return valueOf(code); } catch (RuntimeException e) { throw new IllegalArgumentException("Неизвестный предмет."); }
     }
 
     public static boolean has(Village v, ItemType boost) {
