@@ -121,7 +121,10 @@ class BattleCalculatorTest {
         assertEquals(3, lost.attackerLosses().get(UnitType.SCOUT));
 
         assertEquals(0, BattleCalculator.spyLevel(0));
+        assertEquals(1, BattleCalculator.spyLevel(1));
         assertEquals(2, BattleCalculator.spyLevel(2));
+        assertEquals(3, BattleCalculator.spyLevel(3));
+        assertEquals(4, BattleCalculator.spyLevel(4));
         assertEquals(4, BattleCalculator.spyLevel(50));
     }
 
