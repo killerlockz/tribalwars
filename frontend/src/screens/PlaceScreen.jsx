@@ -92,7 +92,7 @@ export function PlaceScreen({ village, villages = [], reports = [], onAttack, on
     // (the tribe of a village's owner comes with the village list). Same rule as MovementService.canSupport.
     const myTribe = villages.find((v) => v.id === village.id)?.ownerTribeId;
     const sameTribe = !!myTribe && target.ownerTribeId === myTribe;
-    if (button === "support" && !isOwn && village.supportTribeOnly && !sameTribe) return setError("You can only send support to your own villages and to villages of your tribe members");
+    if (button === "support" && !isOwn && village.supportTribeOnly && !sameTribe) return setError("Поддержку можно отправлять только в свои деревни и деревни участников вашего племени");
     if (button === "support" && !isOwn && units.snob > 0) return setError("Дворян нельзя отправлять в поддержку в чужую деревню");
     if (button !== "support" && isOwn && !village.attackSelf) return setError("Нельзя атаковать собственную деревню");
     setError(null);
