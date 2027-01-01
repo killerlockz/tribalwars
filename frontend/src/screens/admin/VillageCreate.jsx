@@ -56,10 +56,10 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
     <Card
       className="preview"
       title="Предварительный просмотр"
-      sub={`One sample village at ${dev}% development (${stageOf(dev).toLowerCase()})`}
+      sub={`Один пример деревни при развитии ${dev}% (${stageOf(dev).toLowerCase()})`}
       actions={
         <Btn size="sm" icon="dice" onClick={onRoll} busy={loading && !data}>
-          Roll another
+          Сгенерировать ещё
         </Btn>
       }
     >
@@ -70,9 +70,9 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
           value={at}
           onChange={setAt}
           options={[
-            { value: "min", label: `Low · ${lo}%` },
-            { value: "mid", label: `Middle · ${Math.round((lo + hi) / 2)}%` },
-            { value: "max", label: `High · ${hi}%` },
+            { value: "min", label: `Низкий · ${lo}%` },
+            { value: "mid", label: `Средний · ${Math.round((lo + hi) / 2)}%` },
+            { value: "max", label: `Высокий · ${hi}%` },
           ]}
         />
       </div>
@@ -101,7 +101,7 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
             {BUILDINGS.map((b) => {
               const level = data.buildings[b.type] ?? 0;
               return (
-                <div key={b.type} className={cx("mt", level === 0 && "dim")} title={`${b.name}: level ${level}`}>
+                <div key={b.type} className={cx("mt", level === 0 && "dim")} title={`${b.name}: уровень ${level}`}>
                   <img src={buildingImg(b.type, level)} alt="" width="35" height="24" />
                   <span className="mt-n">{b.name}</span>
                   <b>{level}</b>
