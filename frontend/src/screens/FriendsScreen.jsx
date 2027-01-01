@@ -78,7 +78,7 @@ export function FriendsScreen({ go, onChanged }) {
           ))}
           {section("friend", "Друзья", (f) => (
             <>
-              <a href={hashOf("mail:new_" + f.name)} onClick={(e) => go(e, "mail:new_" + f.name)}>Send message</a> |{" "}
+              <a href={hashOf("mail:new_" + f.name)} onClick={(e) => go(e, "mail:new_" + f.name)}>Написать сообщение</a> |{" "}
               {link("Удалить", () => window.confirm("Удалить игрока " + f.name + " из друзей?") && run(api.removeFriend(f.id)))}
             </>
           ))}
