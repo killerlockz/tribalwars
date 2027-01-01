@@ -381,7 +381,7 @@ export function Accounts({ account }) {
                 <td className="dim">{fmtDate(a.createdAt)}</td>
                 <td className="acts">
                   {a.npc ? null : (
-                    <Btn size="sm" icon="shield" onClick={() => run(() => A.setAdmin(a.id, !a.admin), a.admin ? `${a.username} is no longer an admin.` : `${a.username} is now an admin.`)}>
+                    <Btn size="sm" icon="shield" onClick={() => run(() => A.setAdmin(a.id, !a.admin), a.admin ? `У ${a.username} отозваны права администратора.` : `${a.username} назначен администратором.`)}>
                       {a.admin ? "Снять права администратора" : "Сделать администратором"}
                     </Btn>
                   )}
@@ -389,11 +389,11 @@ export function Accounts({ account }) {
                     <Btn size="sm" icon="key" onClick={() => { setPassword(""); setDlg({ kind: "password", acc: a }); }}>Пароль</Btn>
                   )}
                   {a.npc || (account && account.id === a.id) ? null : (
-                    <Btn size="sm" icon="lock" onClick={() => run(() => A.setBanned(a.id, !a.banned), a.banned ? `${a.username} may log in again.` : `${a.username} is banned and logged out.`)}>
+                    <Btn size="sm" icon="lock" onClick={() => run(() => A.setBanned(a.id, !a.banned), a.banned ? `${a.username} снова может войти в игру.` : `${a.username} заблокирован, выполнен выход из игры.`)}>
                       {a.banned ? "Разблокировать" : "Заблокировать"}
                     </Btn>
                   )}
-                  <Btn size="sm" variant="danger-ghost" icon="trash" onClick={() => setDlg({ kind: "delete", acc: a })} aria-label={"Delete " + a.username} />
+                  <Btn size="sm" variant="danger-ghost" icon="trash" onClick={() => setDlg({ kind: "delete", acc: a })} aria-label={"Удалить учётную запись " + a.username} />
                 </td>
               </tr>
             ))}
