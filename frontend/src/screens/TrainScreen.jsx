@@ -423,7 +423,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                               <img src="/graphic/overview/research.png?79f5f" style={{ verticalAlign: "middle" }} alt="" />
                               &nbsp;
                               <a href={hashOf("smith")} style={{ float: "right" }} onClick={(e) => navigateTo(e, "smith", go)}>
-                                Research
+                                Исследовать
                               </a>
                             </span>
                           </td>
