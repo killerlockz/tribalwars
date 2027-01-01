@@ -6,17 +6,17 @@ import java.util.Locale;
 // NPC builds, recruits and attacks, how it reacts and whether it expands (later phases read the fields below).
 public enum NpcArchetype {
     // Economy first, light cavalry, raids barbarians in a loop, avoids real fights.
-    FARMER("Farmer"),
+    FARMER("Фермер"),
     // Offence early, targets weak players and enemy tribes, retaliates.
-    RAIDER("Raider"),
+    RAIDER("Налётчик"),
     // Wall and defence, keeps a home reserve, sends and asks support.
-    TURTLE("Turtle"),
+    TURTLE("Оборонительный"),
     // Builds toward the Academy and conquers villages with noblemen.
-    CONQUEROR("Conqueror"),
+    CONQUEROR("Завоеватель"),
     // Market early, balances resources through offers, big storage.
-    TRADER("Trader"),
+    TRADER("Торговец"),
     // The mix.
-    BALANCED("Balanced");
+    BALANCED("Сбалансированный");
 
     public final String label;
 
