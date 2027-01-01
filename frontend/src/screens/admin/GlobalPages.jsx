@@ -37,12 +37,12 @@ export function AdminLog() {
   if (!data) return <Loading />;
   return (
     <>
-      <PageHead title="Admin log" sub="Every change made in the admin panel, newest first (last 300)." actions={<Btn icon="refresh" onClick={reload}>Refresh</Btn>} />
+      <PageHead title="Журнал администратора" sub="Последние 300 изменений в панели администратора, начиная с самых новых." actions={<Btn icon="refresh" onClick={reload}>Обновить</Btn>} />
       <Card flush>
         {data.length ? (
           <table className="tbl">
             <thead>
-              <tr><th>Time</th><th>Admin</th><th>Action</th><th className="num">Result</th></tr>
+              <tr><th>Время</th><th>Администратор</th><th>Действие</th><th className="num">Результат</th></tr>
             </thead>
             <tbody>
               {data.map((e) => (
@@ -56,7 +56,7 @@ export function AdminLog() {
             </tbody>
           </table>
         ) : (
-          <Empty title="Nothing yet">Changes made in the admin panel show up here.</Empty>
+          <Empty title="Пока пусто">Изменения в панели администратора будут отображаться здесь.</Empty>
         )}
       </Card>
     </>
@@ -89,20 +89,20 @@ export function Health() {
   const errors = logs.filter((l) => l.level === "ERROR").length;
   return (
     <>
-      <PageHead title="Health" sub="Tick times and recent warnings since the server started (kept in memory only)."
-        actions={<Btn icon="refresh" onClick={reload}>Refresh</Btn>} />
+      <PageHead title="Состояние сервера" sub="Время игровых тиков и последние предупреждения с момента запуска сервера (хранятся только в памяти)."
+        actions={<Btn icon="refresh" onClick={reload}>Обновить</Btn>} />
       <div className="stats">
         <TickStat label="Game tick" t={data.gameTick} />
         <TickStat label="NPC tick" t={data.npcTick} />
         <Stat label="Memory" value={fmtBytes(data.memoryUsedBytes)} sub={`of ${fmtBytes(data.memoryMaxBytes)} max`} />
         <Stat label="Errors" value={fmtInt(errors)} sub={plural(logs.length - errors, "warning")} tone={errors ? "bad" : ""} />
       </div>
-      <Card title="Recent warnings and errors" sub={`Newest first, last ${logs.length}.`} flush
-        actions={logs.length ? <Btn size="sm" icon="trash" onClick={clear}>Clear</Btn> : null}>
+      <Card title="Последние предупреждения и ошибки" sub={`Newest first, last ${logs.length}.`} flush
+        actions={logs.length ? <Btn size="sm" icon="trash" onClick={clear}>Очистить</Btn> : null}>
         {logs.length ? (
           <table className="tbl">
             <thead>
-              <tr><th>Time</th><th>Level</th><th>Source</th><th>Message</th></tr>
+              <tr><th>Время</th><th>Уровень</th><th>Источник</th><th>Сообщение</th></tr>
             </thead>
             <tbody>
               {logs.map((l, i) => (
@@ -116,7 +116,7 @@ export function Health() {
             </tbody>
           </table>
         ) : (
-          <Empty title="Nothing logged">No warnings or errors since the server started.</Empty>
+          <Empty title="Записей нет">С момента запуска сервера предупреждений и ошибок не было.</Empty>
         )}
       </Card>
     </>
@@ -196,9 +196,9 @@ export function Dashboard({ worlds, go }) {
   return (
     <>
       <PageHead
-        title="Dashboard"
+        title="Главная"
         sub="Live overview of the running server."
-        actions={<Btn icon="refresh" onClick={reload}>Refresh</Btn>}
+        actions={<Btn icon="refresh" onClick={reload}>Обновить</Btn>}
       />
       <div className="stats">
         <Stat label="Accounts" value={fmtInt(data.accounts)} sub={`plus ${fmtInt(data.npcs)} NPCs`} />
@@ -209,33 +209,33 @@ export function Dashboard({ worlds, go }) {
       </div>
 
       <div className="cols2">
-        <Card title="Villages" sub={`${fmtInt(totalVillages)} across all worlds`}>
+        <Card title="Деревни" sub={`${fmtInt(totalVillages)} across all worlds`}>
           <div className="bar" role="img" aria-label="Village ownership">
             <span className="seg-player" style={{ width: share(v.player ?? 0) + "%" }} />
             <span className="seg-npc" style={{ width: share(v.npc ?? 0) + "%" }} />
             <span className="seg-barb" style={{ width: share(v.barbarian ?? 0) + "%" }} />
           </div>
           <ul className="legend">
-            <li><i className="seg-player" /> Player villages <strong>{fmtInt(v.player)}</strong></li>
-            <li><i className="seg-npc" /> NPC villages <strong>{fmtInt(v.npc)}</strong></li>
-            <li><i className="seg-barb" /> Barbarian villages <strong>{fmtInt(v.barbarian)}</strong></li>
+            <li><i className="seg-player" /> Деревни игроков <strong>{fmtInt(v.player)}</strong></li>
+            <li><i className="seg-npc" /> Деревни NPC <strong>{fmtInt(v.npc)}</strong></li>
+            <li><i className="seg-barb" /> Деревни варваров <strong>{fmtInt(v.barbarian)}</strong></li>
           </ul>
         </Card>
-        <Card title="Server">
+        <Card title="Сервер">
           <KV rows={[["Uptime", fmtUptime(data.uptimeSeconds)], ["Java", data.javaVersion ?? "-"], ["Database size", fmtBytes(data.dbSizeBytes)]]} />
           <RegistrationSwitch />
         </Card>
       </div>
 
-      <Card title="Worlds" flush actions={<Btn size="sm" icon="plus" onClick={() => go("create_world")}>New world</Btn>}>
+      <Card title="Миры" flush actions={<Btn size="sm" icon="plus" onClick={() => go("create_world")}>Создать мир</Btn>}>
         <table className="tbl">
           <thead>
             <tr>
-              <th>World</th>
-              <th className="num">Speed</th>
-              <th className="num">Players</th>
-              <th className="num">Villages</th>
-              <th className="num">Barbarian</th>
+              <th>Мир</th>
+              <th className="num">Скорость</th>
+              <th className="num">Игроки</th>
+              <th className="num">Деревни</th>
+              <th className="num">Варвары</th>
               <th />
             </tr>
           </thead>
@@ -248,7 +248,7 @@ export function Dashboard({ worlds, go }) {
                 <td className="num">{fmtInt(w.villages)}</td>
                 <td className="num">{fmtInt(w.barbarians)}</td>
                 <td className="acts">
-                  <NavLink go={go} to={`w/${w.id}/villages/create`} className="btn sm">Create villages</NavLink>
+                  <NavLink go={go} to={`w/${w.id}/villages/create`} className="btn sm">Создать деревни</NavLink>
                 </td>
               </tr>
             ))}
@@ -257,24 +257,24 @@ export function Dashboard({ worlds, go }) {
       </Card>
 
       <Card
-        title="Backups"
+        title="Резервные копии"
         sub="Snapshots of the whole save, stored on the server. A restore replaces the save at the next server start."
         flush
-        actions={<Btn variant="primary" size="sm" icon="db" busy={busy} onClick={backup}>Create backup</Btn>}
+        actions={<Btn variant="primary" size="sm" icon="db" busy={busy} onClick={backup}>Создать копию</Btn>}
       >
         {data.pendingRestore ? (
           <Notice tone="warn">
             <strong>{data.pendingRestore}</strong> will be restored when the server restarts. Everything that happens
-            until then is lost. <Btn size="sm" onClick={cancelRestore}>Cancel restore</Btn>
+            until then is lost. <Btn size="sm" onClick={cancelRestore}>Отменить восстановление</Btn>
           </Notice>
         ) : null}
         {backups.length ? (
           <table className="tbl">
             <thead>
               <tr>
-                <th>File</th>
-                <th className="num">Size</th>
-                <th>Created</th>
+                <th>Файл</th>
+                <th className="num">Размер</th>
+                <th>Создана</th>
                 <th />
               </tr>
             </thead>
@@ -285,19 +285,19 @@ export function Dashboard({ worlds, go }) {
                   <td className="num">{fmtBytes(b.sizeBytes)}</td>
                   <td>{fmtDate(b.createdAt)}</td>
                   <td className="acts">
-                    <Btn size="sm" onClick={() => A.downloadBackup(b.name).catch((err) => toast(err.message, "bad"))}>Download</Btn>
-                    <Btn size="sm" onClick={() => setRestoring(b.name)}>Restore</Btn>
+                    <Btn size="sm" onClick={() => A.downloadBackup(b.name).catch((err) => toast(err.message, "bad"))}>Скачать</Btn>
+                    <Btn size="sm" onClick={() => setRestoring(b.name)}>Восстановить</Btn>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         ) : (
-          <Empty title="No backups yet">Create one before you try something risky.</Empty>
+          <Empty title="Резервных копий пока нет">Создайте копию перед выполнением потенциально рискованных действий.</Empty>
         )}
       </Card>
       {restoring ? (
-        <ConfirmDialog title="Restore backup" confirmLabel="Restore at next start" danger busy={busy}
+        <ConfirmDialog title="Восстановление резервной копии" confirmLabel="Восстановить при следующем запуске" danger busy={busy}
           onCancel={() => setRestoring(null)} onConfirm={restore}>
           <p>
             The save will be replaced by <strong>{restoring}</strong> the next time the server starts. The current state is
@@ -340,19 +340,19 @@ export function Accounts({ account }) {
 
   return (
     <>
-      <PageHead title="Accounts" sub={`${plural(data.length, "account")} on this server, including NPC players.`} />
+      <PageHead title="Учётные записи" sub={`${plural(data.length, "account")} on this server, including NPC players.`} />
       <Card
         flush
-        title="All accounts"
-        actions={<input className="inp search" placeholder="Search accounts" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Search accounts" />}
+        title="Все учётные записи"
+        actions={<input className="inp search" placeholder="Поиск учётных записей" value={q} onChange={(e) => setQ(e.target.value)} aria-label="Поиск учётных записей" />}
       >
         <table className="tbl">
           <thead>
             <tr>
               <th className="num">ID</th>
-              <th>Account</th>
-              <th>Worlds</th>
-              <th>Created</th>
+              <th>Учётная запись</th>
+              <th>Миры</th>
+              <th>Создана</th>
               <th />
             </tr>
           </thead>
@@ -362,10 +362,10 @@ export function Accounts({ account }) {
                 <td className="num dim">{a.id}</td>
                 <td>
                   <strong>{a.username}</strong>
-                  {account && account.id === a.id ? <Chip tone="info">you</Chip> : null}
+                  {account && account.id === a.id ? <Chip tone="info">вы</Chip> : null}
                   {a.admin ? <Chip tone="admin">admin</Chip> : null}
                   {a.npc ? <Chip tone="npc">NPC</Chip> : null}
-                  {a.banned ? <Chip tone="bad">banned</Chip> : null}
+                  {a.banned ? <Chip tone="bad">заблокирован</Chip> : null}
                 </td>
                 <td>
                   {(a.worlds ?? []).length ? (
@@ -386,7 +386,7 @@ export function Accounts({ account }) {
                     </Btn>
                   )}
                   {a.npc ? null : (
-                    <Btn size="sm" icon="key" onClick={() => { setPassword(""); setDlg({ kind: "password", acc: a }); }}>Password</Btn>
+                    <Btn size="sm" icon="key" onClick={() => { setPassword(""); setDlg({ kind: "password", acc: a }); }}>Пароль</Btn>
                   )}
                   {a.npc || (account && account.id === a.id) ? null : (
                     <Btn size="sm" icon="lock" onClick={() => run(() => A.setBanned(a.id, !a.banned), a.banned ? `${a.username} may log in again.` : `${a.username} is banned and logged out.`)}>
@@ -399,7 +399,7 @@ export function Accounts({ account }) {
             ))}
           </tbody>
         </table>
-        {!rows.length ? <Empty title="No accounts match" /> : null}
+        {!rows.length ? <Empty title="Учётные записи не найдены" /> : null}
       </Card>
 
       {dlg?.kind === "delete" ? (
@@ -466,17 +466,17 @@ export function CreateWorld({ catalog, reloadWorlds, go }) {
 
   return (
     <form onSubmit={submit} className="narrow">
-      <PageHead title="New world" sub="Configure a fresh world. Every setting can be changed later." />
+      <PageHead title="Новый мир" sub="Настройте новый мир. Все параметры можно будет изменить позже." />
       {created ? (
         <Notice tone="ok" action={<NavLink go={go} to={"w/" + created.id} className="btn sm">Open {created.name}</NavLink>}>
           The world <strong>{created.name}</strong> has been created.
         </Notice>
       ) : null}
       {error ? <ErrorNote>{error}</ErrorNote> : null}
-      <Card title="Basics">
+      <Card title="Основные параметры">
         <div className="fgrid">
           <Field label="World name" htmlFor="world_name_new">
-            <input id="world_name_new" className="inp" type="text" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. World 6" />
+            <input id="world_name_new" className="inp" type="text" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="например, Мир 6" />
           </Field>
           <Field label="Game speed" htmlFor="world_speed_new" hint="1 = normal, 100 = a hundred times faster.">
             <input id="world_speed_new" className="inp" type="text" inputMode="decimal" value={speed} onChange={(e) => setSpeed(e.target.value)} />
@@ -486,7 +486,7 @@ export function CreateWorld({ catalog, reloadWorlds, go }) {
       <SettingsGroups catalog={catalog} values={values} onChange={(k, v) => setValues((o) => ({ ...o, [k]: v }))} />
       <VictorySettings value={victory} onChange={setVictory} />
       <div className="formbar">
-        <Btn type="submit" variant="primary" busy={busy} icon="plus">Create world</Btn>
+        <Btn type="submit" variant="primary" busy={busy} icon="plus">Создать мир</Btn>
       </div>
     </form>
   );
