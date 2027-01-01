@@ -23,7 +23,7 @@ function unitTable(rows) {
  *          ids: unit type map ({SPEAR: n}) -> unit id map ({spear: n}) for the scouted troops
  */
 export function reportBBCode(r, o) {
-  const out = [`[b]${o.subject}[/b]`, `Время: ${o.time}`, `[b]${o.winner} has won[/b]`, ""];
+  const out = [`[b]${o.subject}[/b]`, `Время: ${o.time}`, `[b]${o.winner} одержал победу[/b]`, ""];
   const luck = `Удача атакующего: ${o.luck > 0 ? "+" : ""}${o.luck}%`;
   out.push([luck, r.morale != null ? `Мораль: ${r.morale}%` : null, r.nightBonus > 100 ? `Ночной бонус: защита x${r.nightBonus / 100}` : null]
     .filter(Boolean).join("  "));
@@ -45,7 +45,7 @@ export function reportBBCode(r, o) {
   if (spy) {
     out.push("", "[b]Разведка[/b]", `Разведанные ресурсы: дерево ${spy.wood ?? 0}, глина ${spy.clay ?? 0}, железо ${spy.iron ?? 0}`);
     if (spy.level >= 2 && spy.buildings)
-      out.push(`Buildings: ${Object.entries(spy.buildings).map(([t, l]) => `${buildingTypeName(t)} ${l}`).join(", ")}`);
+      out.push(`Здания: ${Object.entries(spy.buildings).map(([t, l]) => `${buildingTypeName(t)} ${l}`).join(", ")}`);
     if (spy.level >= 3) out.push("Войска в деревне:", unitTable({ "Количество:": o.ids(spy.unitsHome) }));
     if (spy.level >= 4) out.push("Войска за пределами деревни:", unitTable({ "Количество:": o.ids(spy.unitsAway) }));
   }
