@@ -515,7 +515,7 @@ export function OverviewVillagesScreen({ village, mode, go, onRename, onSelectVi
       <br />
       <div id="paged_view_content">
         <div className="vis_item" align="center">
-          <strong title={`Villages: ${inGroup.length}`} className="group_tooltip">
+          <strong title={`Деревень: ${inGroup.length}`} className="group_tooltip">
             &gt;{groups?.group?.name ?? "Все"}&lt;
           </strong>
         </div>
