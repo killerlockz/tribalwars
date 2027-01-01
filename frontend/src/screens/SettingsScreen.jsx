@@ -50,10 +50,10 @@ function ProfileForm({ go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th colSpan="2>Профиль</th>
+            <th colSpan="2">Профиль</th>
           </tr>
           <tr>
-            <td width="130>Дата рождения:</td>
+            <td width="130px">Дата рождения:</td>
             <td><input type="date" value={form.birthday} onChange={set("birthday")} /></td>
           </tr>
           <tr>
@@ -157,7 +157,7 @@ function QuickbarForm() {
           ))}
           {items.length === 0 && (
             <tr>
-              <td colSpan="4>Панель быстрого доступа пуста и скрыта.</td>
+              <td colSpan="4">Панель быстрого доступа пуста и скрыта.</td>
             </tr>
           )}
         </tbody>
@@ -197,7 +197,7 @@ function PasswordForm({ onChanged }) {
       <table className="vis">
         <tbody>
           <tr>
-            <th colSpan="2>Сменить пароль</th>
+            <th colSpan="2">Сменить пароль</th>
           </tr>
           <tr>
             <td>Текущий пароль:</td>
@@ -242,13 +242,13 @@ function VacationForm() {
           </tr>
           <tr>
             <td>
-              While vacation mode is on, nobody can attack your villages and they are never taken over as abandoned.
-              Production and queues keep running, but you can't send attacks or support yourself. It can't be turned on
-              while attacks are on the way to you.
+              Во время отпуска никто не сможет атаковать ваши деревни, и они не будут заброшены.
+              Производство и очереди продолжают работать, но вы не сможете отправлять атаки и поддержку.
+              Режим нельзя включить, если к вам уже направляются атаки.
             </td>
           </tr>
           <tr>
-            <td>{since ? <>Режим отпуска is <b>включён</b> since {new Date(since).toLocaleString()}.</> : <>Режим отпуска is <b>выключен</b>.</>}</td>
+            <td>{since ? <>Режим отпуска <b>включён</b> с {new Date(since).toLocaleString()}.</> : <>Режим отпуска is <b>выключен</b>.</>}</td>
           </tr>
           <tr>
             <td><input className="btn" type="submit" value={since ? "Выключить" : "Включить"} /></td>
@@ -273,12 +273,12 @@ function DeleteForm({ onDeleted }) {
       <table className="vis">
         <tbody>
           <tr>
-            <th colSpan="2>Удалить аккаунт</th>
+            <th colSpan="2">Удалить аккаунт</th>
           </tr>
           <tr>
             <td colSpan="2">
-              Your account is deleted in every world. Your villages stay on the map as barbarian villages; you leave your
-              tribes, and your mail, reports and friends are removed.
+              Ваш аккаунт будет удалён во всех мирах. Ваши деревни останутся на карте как деревни варваров; вы покинете
+              племена, а почта, отчёты и список друзей будут удалены.
             </td>
           </tr>
           <tr>
@@ -313,10 +313,10 @@ export function SettingsScreen({ mode, go, onPasswordChanged, onDeleted }) {
               {mode === "ticket" ? (
                 <div className="info_box">
                   Found a bug or have an idea? Report it on{" "}
-                  <a href={ISSUES_URL} target="_blank" rel="noreferrer>GitHub</a>.
+                  <a href={ISSUES_URL} target="_blank" rel="noreferrer">GitHub</a>.
                 </div>
               ) : unavailable ? (
-                <div className="error_box>Эта страница недоступна в данной игре.</div>
+                <div className="error_box">Эта страница недоступна в данной игре.</div>
               ) : current === "profile" ? (
                 <ProfileForm go={go} />
               ) : current === "block" ? (
