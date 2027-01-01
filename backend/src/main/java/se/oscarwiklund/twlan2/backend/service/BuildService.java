@@ -58,7 +58,7 @@ public class BuildService {
 
         for (var req : type.requirements().entrySet()) {
             if (villageService.levelOf(village, req.getKey()) < req.getValue()) {
-                throw new BuildException(type.displayName() + " requires " + req.getKey().displayName() + " level " + req.getValue());
+                throw new BuildException(type.displayName() + " requires " + req.getKey().displayName() + "», уровень " + req.getValue());
             }
         }
 
@@ -69,19 +69,19 @@ public class BuildService {
 
         int capacity = villageService.warehouseCapacity(village);
         if (wood > capacity || clay > capacity || iron > capacity) {
-            throw new BuildException("Warehouse too small for " + type.displayName() + " level " + targetLevel);
+            throw new BuildException("Недостаточно места на складе для здания «" + type.displayName() + "», уровень " + targetLevel);
         }
 
         int pendingPop = pendingPop(queue);
         int freePop = villageService.populationCapacity(village) - villageService.populationUsed(village) - pendingPop;
         // a level that takes no farm space (farm, warehouse) is always allowed, even with the village over its limit
         if (type.popIncrease(targetLevel) > 0 && type.popIncrease(targetLevel) > freePop) {
-            throw new BuildException("Farm too small for " + type.displayName() + " level " + targetLevel
+            throw new BuildException("Недостаточно места в усадьбе для здания «" + type.displayName() + "», уровень " + targetLevel
                     + " (needs " + type.popIncrease(targetLevel) + " free population, only " + Math.max(0, freePop) + " left)");
         }
 
         if (village.getWood() < wood || village.getClay() < clay || village.getIron() < iron) {
-            throw new BuildException("Not enough resources for " + type.displayName() + " level " + targetLevel);
+            throw new BuildException("Недостаточно ресурсов для здания «" + type.displayName() + "», уровень " + targetLevel);
         }
 
         village.setWood(village.getWood() - wood);
@@ -128,7 +128,7 @@ public class BuildService {
     public BuildQueueItem demolish(Village village, BuildingType type) {
         villageService.settleResources(village);
         if (villageService.levelOf(village, BuildingType.HEADQUARTERS) < DEMOLISH_HQ_LEVEL) {
-            throw new BuildException("Buildings can be demolished from Headquarters level " + DEMOLISH_HQ_LEVEL);
+            throw new BuildException("Снос зданий доступен с уровня Ратуши " + DEMOLISH_HQ_LEVEL);
         }
         List<BuildQueueItem> queue = buildQueueItemRepository.findByVillageOrderByPositionAsc(village);
         if (queue.stream().anyMatch(q -> q.getType() == type && !q.isDemolish())) {
@@ -143,7 +143,7 @@ public class BuildService {
             int capacity = (int) Math.floor(BuildingType.farmCapacity(targetLevel) * BonusType.populationFactor(village));
             int needed = villageService.populationUsed(village) + pendingPop(queue);
             if (capacity < needed) {
-                throw new BuildException("The farm can't be demolished: level " + targetLevel + " only feeds " + capacity
+                throw new BuildException("Нельзя снести усадьбу: уровень " + targetLevel + " обеспечивает питанием только " + capacity
                         + " and the village needs " + needed);
             }
         }
@@ -176,14 +176,14 @@ public class BuildService {
     public void finishFree(Village village, Long itemId) {
         BuildQueueItem item = buildQueueItemRepository.findByVillageOrderByPositionAsc(village).stream()
                 .filter(q -> q.getId().equals(itemId)).findFirst()
-                .orElseThrow(() -> new BuildException("No such construction order"));
+                .orElseThrow(() -> new BuildException("Такого строительного задания не существует"));
         Instant now = Instant.now();
         if (item.getCompletesAt() == null) {
-            throw new BuildException("Only the order that is currently being built can be completed");
+            throw new BuildException("Можно завершить только задание, которое строится в данный момент");
         }
         long left = item.getCompletesAt().getEpochSecond() - now.getEpochSecond();
         if (left > FREE_FINISH_SECONDS) {
-            throw new BuildException("Orders can only be completed for free when less than 3 minutes remain");
+            throw new BuildException("Бесплатно завершить задание можно, только если до окончания осталось менее 3 минут");
         }
         item.setCompletesAt(now);
         buildQueueItemRepository.save(item);
@@ -201,7 +201,7 @@ public class BuildService {
         villageService.settleResources(village);
         List<BuildQueueItem> queue = buildQueueItemRepository.findByVillageOrderByPositionAsc(village);
         BuildQueueItem target = queue.stream().filter(q -> q.getId().equals(itemId)).findFirst()
-                .orElseThrow(() -> new BuildException("No such construction order"));
+                .orElseThrow(() -> new BuildException("Такого строительного задания не существует"));
 
         int capacity = villageService.warehouseCapacity(village);
         // a demolition takes the later demolitions of that building with it (they go further down)
@@ -240,10 +240,10 @@ public class BuildService {
     public void move(Village village, Long itemId, int toPosition) {
         List<BuildQueueItem> queue = new ArrayList<>(buildQueueItemRepository.findByVillageOrderByPositionAsc(village));
         BuildQueueItem item = queue.stream().filter(q -> q.getId().equals(itemId)).findFirst()
-                .orElseThrow(() -> new BuildException("No such construction order"));
+                .orElseThrow(() -> new BuildException("Такого строительного задания не существует"));
         int first = !queue.isEmpty() && queue.get(0).getStartedAt() != null ? 1 : 0;
         if (queue.indexOf(item) < first) {
-            throw new BuildException("The order that is being built can't be moved");
+            throw new BuildException("Нельзя переместить задание, которое уже выполняется");
         }
         queue.remove(item);
         queue.add(Math.max(first, Math.min(queue.size(), toPosition)), item);
