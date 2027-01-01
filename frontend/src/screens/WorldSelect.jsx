@@ -99,7 +99,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
             )}
             {account && (
               <a id="headerlink-logout" href="/page/logout" onClick={logout}>
-                Logout
+                Выйти
               </a>
             )}
           </div>
@@ -107,7 +107,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
 
         <div className="tw2-banner">
           <h1>
-            Tribal Wars Lan
+            Войны племён LAN
           </h1>
         </div>
 
