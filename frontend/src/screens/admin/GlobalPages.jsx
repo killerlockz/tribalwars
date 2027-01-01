@@ -265,7 +265,7 @@ export function Dashboard({ worlds, go }) {
         {data.pendingRestore ? (
           <Notice tone="warn">
             При перезапуске сервера будет восстановлена резервная копия <strong>{data.pendingRestore}</strong>. Все изменения,
-            until then is lost. <Btn size="sm" onClick={cancelRestore}>Отменить восстановление</Btn>
+            до этого момента будут потеряны. <Btn size="sm" onClick={cancelRestore}>Отменить восстановление</Btn>
           </Notice>
         ) : null}
         {backups.length ? (
