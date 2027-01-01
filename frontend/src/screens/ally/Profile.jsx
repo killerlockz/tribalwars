@@ -132,7 +132,7 @@ function ApplyBox({ profile, reload }) {
     );
   }
   const asks = profile.requiredPoints > 0 && (
-    <p>This tribe asks for at least {thousands(profile.requiredPoints)} points to join. You have {thousands(profile.yourPoints)}.</p>
+    <p>Для вступления в это племя требуется не менее {thousands(profile.requiredPoints)} очков. У вас {thousands(profile.yourPoints)} очков.</p>
   );
   if (!profile.canApply) return asks || null;
   return (
