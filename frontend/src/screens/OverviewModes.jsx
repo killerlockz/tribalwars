@@ -93,14 +93,14 @@ export function ProductionView({ rows, open }) {
     <table className="vis overview_table" width="100%">
       <tbody>
         <tr>
-          <th>Village ({rows.length})</th>
-          <th>Points</th>
-          <th>Resources</th>
-          <th>Warehouse</th>
-          <th>Merchants</th>
-          <th>Farm</th>
-          <th>Construction</th>
-          <th>Recruitment</th>
+          <th>Деревня ({rows.length})</th>
+          <th>Очки</th>
+          <th>Ресурсы</th>
+          <th>Склад</th>
+          <th>Торговцы</th>
+          <th>Усадьба</th>
+          <th>Строительство</th>
+          <th>Вербовка</th>
         </tr>
         {rows.map((v, i) => (
           <tr key={v.id} className={i % 2 ? "row_b" : "row_a"}>
@@ -117,7 +117,7 @@ export function ProductionView({ rows, open }) {
             <td className="nowrap">
               {v.buildQueue.map((q, j) => {
                 const id = ORDER.find((b) => B[b].type === q.type);
-                const what = `${B[id]?.name ?? q.type} ${q.demolish ? "demolished to" : "to"} level ${q.targetLevel}`;
+                const what = `${B[id]?.name ?? q.type} ${q.demolish ? "снесено до уровня" : "до уровня"} level ${q.targetLevel}`;
                 return (
                   <a key={j} href={villageHref(v.id, "building:HEADQUARTERS")} onClick={open(v.id, "building:HEADQUARTERS")} title={`${what}, ${fmtOnTime(q.completesAt)}`}>
                     <img src={`/graphic/buildings/${id}.png`} alt={what} /> {q.targetLevel}{" "}
@@ -140,11 +140,11 @@ export function ProductionView({ rows, open }) {
 }
 
 const TROOP_ROWS = [
-  ["your own", (v) => v.home],
-  ["in the village", (v) => sum(v.home, v.support)],
-  ["outwards", (v) => v.away],
-  ["in transit", (v) => v.moving],
-  ["total", (v) => sum(v.home, v.away, v.moving)],
+  ["Свои", (v) => v.home],
+  ["В деревне", (v) => sum(v.home, v.support)],
+  ["Вне деревни", (v) => v.away],
+  ["В пути", (v) => v.moving],
+  ["Всего", (v) => sum(v.home, v.away, v.moving)],
 ];
 
 export function TroopsView({ rows, open }) {
@@ -152,7 +152,7 @@ export function TroopsView({ rows, open }) {
     <table className="vis overview_table" width="100%">
       <tbody>
         <tr>
-          <th>Village ({rows.length})</th>
+          <th>Деревня ({rows.length})</th>
           <th />
           <UnitHeads />
         </tr>
@@ -163,7 +163,7 @@ export function TroopsView({ rows, open }) {
                 <td rowSpan={TROOP_ROWS.length} valign="top">
                   <VillageLink v={v} open={open} />
                   <br />
-                  <a href={villageHref(v.id, "place:units")} onClick={open(v.id, "place:units")}>» Troops</a>
+                  <a href={villageHref(v.id, "place:units")} onClick={open(v.id, "place:units")}>» Войска</a>
                 </td>
               )}
               <td className="nowrap">{what}</td>
@@ -177,11 +177,11 @@ export function TroopsView({ rows, open }) {
 }
 
 const COMMAND = {
-  ATTACKING: ["attack", "Attack on"],
-  SUPPORTING: ["support", "Support for"],
-  RETURNING: ["return", "Return from"],
-  INCOMING_ATTACK: ["attack", "Attack from"],
-  SUPPORT_IN: ["support", "Support from"],
+  ATTACKING: ["attack", "Атака на"],
+  SUPPORTING: ["support", "Подкрепление для"],
+  RETURNING: ["return", "Возвращение из"],
+  INCOMING_ATTACK: ["attack", "Атака из"],
+  SUPPORT_IN: ["support", "Подкрепление из"],
 };
 
 function CommandCell({ m }) {
@@ -201,10 +201,10 @@ export function CommandsView({ rows, open }) {
     <table className="vis overview_table" width="100%">
       <tbody>
         <tr>
-          <th>Command ({all.length})</th>
-          <th>Village</th>
-          <th>Arrival</th>
-          <th>Arrives in</th>
+          <th>Команда ({all.length})</th>
+          <th>Деревня</th>
+          <th>Прибытие</th>
+          <th>Прибудет через</th>
           <UnitHeads />
         </tr>
         {all.map(({ v, m }, i) => (
@@ -218,7 +218,7 @@ export function CommandsView({ rows, open }) {
         ))}
         {all.length === 0 && (
           <tr>
-            <td colSpan={4 + COMBINED_UNITS.length}>No commands.</td>
+            <td colSpan={4 + COMBINED_UNITS.length}>Нет команд.</td>
           </tr>
         )}
       </tbody>
@@ -232,10 +232,10 @@ export function IncomingView({ rows, open }) {
     <table className="vis overview_table" width="100%">
       <tbody>
         <tr>
-          <th>Command ({all.length})</th>
-          <th>Destination</th>
-          <th>Arrival</th>
-          <th>Arrives in</th>
+          <th>Команда ({all.length})</th>
+          <th>Назначение</th>
+          <th>Прибытие</th>
+          <th>Прибудет через</th>
         </tr>
         {all.map(({ v, m }, i) => (
           <tr key={`${m.type}-${m.id}`} className={i % 2 ? "row_b" : "row_a"}>
@@ -247,7 +247,7 @@ export function IncomingView({ rows, open }) {
         ))}
         {all.length === 0 && (
           <tr>
-            <td colSpan="4">No incoming troops.</td>
+            <td colSpan="4">Нет входящих войск.</td>
           </tr>
         )}
       </tbody>
@@ -260,8 +260,8 @@ export function BuildingsView({ rows, open }) {
     <table className="vis overview_table" width="100%">
       <tbody>
         <tr>
-          <th>Village ({rows.length})</th>
-          <th>Points</th>
+          <th>Деревня ({rows.length})</th>
+          <th>Очки</th>
           {ORDER.map((id) => (
             <th key={id} style={{ textAlign: "center" }}>
               <img src={`/graphic/buildings/${id}.png`} alt={B[id].name} title={B[id].name} />
@@ -279,7 +279,7 @@ export function BuildingsView({ rows, open }) {
               return (
                 <td key={id} style={{ textAlign: "center" }} className={level || target != null ? undefined : "hidden"}>
                   {level}
-                  {target != null && <span className="grey" title="queued">{` →${target}`}</span>}
+                  {target != null && <span className="grey" title="в очереди">{` →${target}`}</span>}
                 </td>
               );
             })}
@@ -297,7 +297,7 @@ export function ResearchView({ rows, open }) {
       <table className="vis overview_table" width="100%">
         <tbody>
           <tr>
-            <th>Village ({rows.length})</th>
+            <th>Деревня ({rows.length})</th>
             {TECH_UNITS.map(([id, , name]) => (
               <th key={id} style={{ textAlign: "center" }}>
                 <img src={`/graphic/unit/unit_${id}.png`} alt={name} title={name} />
@@ -308,7 +308,7 @@ export function ResearchView({ rows, open }) {
             <tr key={v.id} className={i % 2 ? "row_b" : "row_a"}>
               <td className="nowrap"><VillageLink v={v} open={open} screen="smith" /></td>
               {TECH_UNITS.map(([id, type, name]) => {
-                const state = v.researched.includes(type) ? ["green", "researched"] : v.researching.includes(type) ? ["yellow", "being researched"] : ["grey", "not researched"];
+                const state = v.researched.includes(type) ? ["green", "исследовано"] : v.researching.includes(type) ? ["yellow", "исследуется"] : ["grey", "не исследовано"];
                 return (
                   <td key={id} style={{ textAlign: "center" }}>
                     <img src={`/graphic/dots/${state[0]}.png`} alt={state[1]} title={`${name}: ${state[1]}`} />
@@ -320,9 +320,9 @@ export function ResearchView({ rows, open }) {
         </tbody>
       </table>
       <p>
-        <img src="/graphic/dots/green.png" alt="" /> researched{" "}
-        <img src="/graphic/dots/yellow.png" alt="" /> being researched{" "}
-        <img src="/graphic/dots/grey.png" alt="" /> not researched
+        <img src="/graphic/dots/green.png" alt="" /> исследовано{" "}
+        <img src="/graphic/dots/yellow.png" alt="" /> исследуется{" "}
+        <img src="/graphic/dots/grey.png" alt="" /> не исследовано
       </p>
     </>
   );
