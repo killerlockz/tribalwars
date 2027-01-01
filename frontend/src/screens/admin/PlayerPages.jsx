@@ -188,7 +188,7 @@ export function WorldMail({ world }) {
       setSent(r.recipients);
       setSubject("");
       setBody("");
-      toast(`Sent to ${plural(r.recipients, "player")}.`);
+      toast(`Отправлено: ${plural(r.recipients, "player")}.`);
     } catch (e) {
       toast(e.message, "bad");
     } finally {
@@ -197,8 +197,8 @@ export function WorldMail({ world }) {
   };
   return (
     <>
-      <PageHead title="Отправить письмо всем игрокам" sub={`One circular mail to every real player in ${world.name} (NPCs never read mail). It comes from your account.`} />
-      {sent != null ? <Notice tone="ok">The last mail went to {plural(sent, "player")}.</Notice> : null}
+      <PageHead title="Отправить письмо всем игрокам" sub={`Одно массовое сообщение всем реальным игрокам мира ${world.name} (NPC не читают почту). Сообщение будет отправлено от имени вашей учётной записи.`} />
+      {sent != null ? <Notice tone="ok">Последнее сообщение отправлено: {plural(sent, "player")}.</Notice> : null}
       <Card>
         <div className="stack">
         <Field label="Тема" htmlFor="mail_subject">
