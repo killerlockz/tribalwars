@@ -8,7 +8,7 @@ export function WorldSwitch({ open, worlds, currentId, onClose, onSelect }) {
         <div className="servers-list-top" />
         <div id="servers-list-block">
           <div id="active_server">
-            <span className="pseudo-heading">Active worlds</span>
+            <span className="pseudo-heading">Активные миры</span>
           </div>
           {worlds.map((w) => (
             <a
