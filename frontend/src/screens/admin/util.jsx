@@ -1,6 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react";
-import { plural } from "./plural.js";
-
 export { plural } from "./plural.js";
 
 // load once (and again on reload()); `deps` restart the load
