@@ -129,10 +129,10 @@ export const clampInt = (v, lo, hi) => {
 
 // development percentage -> plain-language stage (the five ticks of the slider)
 export const STAGES = [
-  [0, "Только основана"],,
-  [25, "Небольшая"],,
-  [50, "Развитая"],,
-  [75, "Хорошо развита"],,
-  [100, "Полностью развита"],,
+  [0, "Только основана"],
+  [25, "Небольшая"],
+  [50, "Развитая"],
+  [75, "Хорошо развита"],
+  [100, "Полностью развита"],
 ];
 export const stageOf = (pct) => STAGES[Math.max(0, Math.min(4, Math.round(pct / 25)))][1];
