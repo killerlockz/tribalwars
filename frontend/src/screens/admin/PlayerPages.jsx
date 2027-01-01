@@ -1,10 +1,13 @@
 // A player's reports, mail and achievements in one world, and the announcement mail to every player of a world.
 import { useState } from "react";
 import { api } from "../../api";
+import { TYPE_TO_ID, UNIT_BY_ID } from "../../lib/military";
 import { Btn, Card, Chip, ConfirmDialog, Empty, ErrorNote, Field, Loading, Modal, Notice, PageHead, Tabs, useToast } from "./kit.jsx";
 import { fmtDate, plural, useLoad } from "./util.jsx";
 
 const A = api.admin;
+
+const MOVEMENT_LABELS = { ATTACK: "Атака", SUPPORT: "Поддержка", RETURN: "Возвращение" };
 
 function Reports({ world, data, reload }) {
   const toast = useToast();
@@ -247,10 +250,10 @@ export function WorldMovements({ world }) {
             <tbody>
               {rows.map((m) => (
                 <tr key={m.id}>
-                  <td><Chip tone={m.type === "ATTACK" ? "bad" : m.type === "SUPPORT" ? "info" : "neutral"}>{m.type.toLowerCase()}</Chip></td>
+                  <td><Chip tone={m.type === "ATTACK" ? "bad" : m.type === "SUPPORT" ? "info" : "neutral"}>{MOVEMENT_LABELS[m.type] ?? m.type}</Chip></td>
                   <td>{m.origin}<div className="dim">{m.originOwner ?? "варварская деревня"}</div></td>
                   <td>{m.target}<div className="dim">{m.targetOwner ?? "варварская деревня"}</div></td>
-                  <td className="dim">{Object.entries(m.units).map(([k, n]) => `${n} ${k.toLowerCase()}`).join(", ")}</td>
+                  <td className="dim">{Object.entries(m.units).map(([k, n]) => `${n} ${UNIT_BY_ID[TYPE_TO_ID[k]]?.name ?? k}`).join(", ")}</td>
                   <td style={{ whiteSpace: "nowrap" }}>{fmtDate(m.arrivesAt)}</td>
                   <td className="acts">
                     <Btn size="sm" onClick={() => recall(m)}>{m.type === "RETURN" ? "Прибыть сейчас" : "Развернуть"}</Btn>
