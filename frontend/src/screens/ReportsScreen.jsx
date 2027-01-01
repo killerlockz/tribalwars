@@ -592,9 +592,7 @@ function ReportActions({ r, reports, mode, go, onDelete }) {
                 onDelete([r.id]);
                 go(e, "report:" + mode);
               }}
-            >
-              Delete
-            </a>
+            >Удалить</a>
           </td>
           <td align="center" width="33%">
             <ReportStep r={r} reports={reports} mode={mode} go={go} dir={1} />
@@ -809,9 +807,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                           onDelete([r.id]);
                           go(e, "report:" + mode);
                         }}
-                      >
-                        Delete
-                      </a>
+                      >Удалить</a>
                     </td>
                     <td align="center" width="20%">
                       <a
@@ -821,9 +817,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                           e.preventDefault();
                           setExporting((x) => !x);
                         }}
-                      >
-                        Export
-                      </a>
+                      >Экспорт</a>
                     </td>
                     <td align="center" width="20%">
                       <ReportStep r={r} reports={reports} mode={mode} go={go} dir={1} />
