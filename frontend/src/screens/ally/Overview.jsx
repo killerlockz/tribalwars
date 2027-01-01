@@ -16,7 +16,7 @@ export function Overview({ state, run, go, start, setStart, village }) {
 
   const leave = (e) => {
     e.preventDefault();
-    if (window.confirm("Are you sure you want to leave your tribe?")) run(() => api.tribeLeave());
+    if (window.confirm("Вы действительно хотите покинуть племя?")) run(() => api.tribeLeave());
   };
   const save = (e) => {
     e.preventDefault();
@@ -54,8 +54,8 @@ export function Overview({ state, run, go, start, setStart, village }) {
               <table width="100%" className="vis">
                 <tbody>
                   <tr>
-                    <th>Date</th>
-                    <th>Event</th>
+                    <th>Дата</th>
+                    <th>Событие</th>
                   </tr>
                   {events.map((ev) => {
                     const [day, time] = eventDate(ev.at);
@@ -74,7 +74,7 @@ export function Overview({ state, run, go, start, setStart, village }) {
                 <tbody>
                   <tr>
                     <td>
-                      <a className="evt-confirm btn" href={`game.php?village=${village.id}&screen=ally&action=exit&`} onClick={leave}>Leave tribe</a>
+                      <a className="evt-confirm btn" href={`game.php?village=${village.id}&screen=ally&action=exit&`} onClick={leave}>Покинуть племя</a>
                     </td>
                   </tr>
                 </tbody>
@@ -83,7 +83,7 @@ export function Overview({ state, run, go, start, setStart, village }) {
                 <table width="100%" className="vis">
                   <tbody style={{ display: editing ? undefined : "none" }} id="tribe_announcement_edit">
                     <tr>
-                      <th width="100%" colSpan="2">Internal Announcements</th>
+                      <th width="100%" colSpan="2">Внутренние объявления</th>
                     </tr>
                     <tr align="center" id="bb_row">
                       <td colSpan="2"><BBToolbar area={area} onChange={setText} /></td>
@@ -96,14 +96,14 @@ export function Overview({ state, run, go, start, setStart, village }) {
                     </tr>
                     <tr id="submit_row">
                       <td>
-                        <input type="submit" value="Save" name="edit" /> <input type="submit" value="Preview" name="preview" />
+                        <input type="submit" value="Сохранить" name="edit" /> <input type="submit" value="Предпросмотр" name="preview" />
                       </td>
-                      <td align="right"><a target="_blank" rel="noreferrer" href="http://help.die-staemme.de/wiki/BB-Codes">BB-Codes</a></td>
+                      <td align="right"><a target="_blank" rel="noreferrer" href="http://help.die-staemme.de/wiki/BB-Codes">BB-коды</a></td>
                     </tr>
                   </tbody>
                   <tbody id="tribe_announcement_show" style={{ display: editing && preview === null ? "none" : undefined }}>
                     <tr>
-                      <th width="100%" colSpan="2">Internal Announcements</th>
+                      <th width="100%" colSpan="2">Внутренние объявления</th>
                     </tr>
                     <tr align="center" id="show_row">
                       <td colSpan="2"><BB text={preview ?? tribe.announcement} go={go} /></td>
@@ -113,7 +113,7 @@ export function Overview({ state, run, go, start, setStart, village }) {
               </form>
               {canEdit && !editing && (
                 <>
-                  <a className="btn" href="#" id="tribe_announcement_edit_link" onClick={(e) => { e.preventDefault(); setText(tribe.announcement); setEditing(true); }}>edit</a>
+                  <a className="btn" href="#" id="tribe_announcement_edit_link" onClick={(e) => { e.preventDefault(); setText(tribe.announcement); setEditing(true); }}>изменить</a>
                   <br />
                 </>
               )}
