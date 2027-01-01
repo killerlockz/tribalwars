@@ -582,7 +582,7 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
   return (
     <>
       <h2>
-        Kontinent <span id="continent_id">{continentByXY(center[0], center[1])}</span>
+        Континент <span id="continent_id">{continentByXY(center[0], center[1])}</span>
       </h2>
       <table cellSpacing="0" cellPadding="0">
         <tbody>
@@ -666,9 +666,10 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
                                 backgroundImage: "url('graphic/map/empty.png')",
                                 cursor: overVillage ? "pointer" : "move",
                                 MozUserSelect: "none",
+                                touchAction: "none",
                               }}
                               id="map_mover"
-                              onMouseDown={mover.onMouseDown}
+                              onPointerDown={mover.onPointerDown}
                             ></div>
                             <div
                               style={{ height: "100%", width: "100%", zIndex: 10, backgroundImage: "url('graphic/map/empty.png')", position: "absolute", left: 0, top: 0, display: "none" }}
