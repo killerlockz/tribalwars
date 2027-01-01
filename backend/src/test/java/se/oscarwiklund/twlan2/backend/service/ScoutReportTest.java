@@ -114,4 +114,60 @@ class ScoutReportTest {
                 .findFirst().orElseThrow(() -> new AssertionError("Surviving scouts must return home"));
         assertEquals(4, returning.getUnits().get(UnitType.SCOUT));
     }
+
+    @Test
+    void threeSurvivingScoutsRevealHomeTroopsButNotTroopsOutsideTheVillage() {
+        World world = worlds.createWorld("scout-report-level-three-test", 1);
+        Account attacker = account("scout-level-three-attacker");
+        Account defender = account("scout-level-three-defender");
+        Village origin = worlds.joinWorld(world, attacker);
+        Village target = worlds.joinWorld(world, defender);
+        Village remote = worlds.joinWorld(world, account("scout-level-three-remote"));
+
+        UnitStock scouts = stocks.findByVillageAndType(origin, UnitType.SCOUT).orElseGet(() -> {
+            UnitStock stock = new UnitStock();
+            stock.setVillage(origin);
+            stock.setType(UnitType.SCOUT);
+            return stock;
+        });
+        scouts.setCount(3);
+        stocks.save(scouts);
+
+        UnitStock spears = stocks.findByVillageAndType(target, UnitType.SPEAR).orElseGet(() -> {
+            UnitStock stock = new UnitStock();
+            stock.setVillage(target);
+            stock.setType(UnitType.SPEAR);
+            return stock;
+        });
+        spears.setCount(8);
+        stocks.save(spears);
+
+        Movement away = new Movement();
+        away.setOriginVillage(target);
+        away.setTargetVillage(remote);
+        away.setType(MovementType.ATTACK);
+        away.getUnits().put(UnitType.AXE, 5);
+        away.setDepartedAt(Instant.now());
+        away.setArrivesAt(Instant.now().plusSeconds(300));
+        movements.save(away);
+
+        Movement attack = new Movement();
+        attack.setOriginVillage(origin);
+        attack.setTargetVillage(target);
+        attack.setType(MovementType.ATTACK);
+        attack.getUnits().put(UnitType.SCOUT, 3);
+        attack.setDepartedAt(Instant.now().minusSeconds(600));
+        attack.setArrivesAt(Instant.now().minusSeconds(1));
+        movements.save(attack);
+        tick.tick();
+
+        CombatReport report = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), attacker.getId())
+                .stream().findFirst().orElseThrow();
+
+        assertEquals(BattleOutcome.ATTACKER_WIN, report.getOutcome());
+        assertEquals(3, report.getDetail().get("spy_level"));
+        assertEquals(8, report.getDetail().get("spy_home:SPEAR"));
+        assertFalse(report.getDetail().containsKey("spy_away:AXE"));
+    }
+
 }
