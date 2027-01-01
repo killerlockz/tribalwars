@@ -140,7 +140,7 @@ function Achievements({ world, data, reload }) {
               <td><strong>{a.name}</strong><div className="dim">{a.description}</div></td>
               <td className="num">{a.value}</td>
               <td>
-                <select className="inp" value={a.level} disabled={!a.editable} title={a.editable ? undefined : "Рассчитывается игрой автоматически (очки, рейтинг, цели, стаж и дни в племени)."} aria-label={"Level of " + a.name} onChange={(e) => set(a, Number(e.target.value))}>
+                <select className="inp" value={a.level} disabled={!a.editable} title={a.editable ? undefined : "Рассчитывается игрой автоматически (очки, рейтинг, цели, стаж и дни в племени)."} aria-label={"Уровень достижения «" + a.name + "»"} onChange={(e) => set(a, Number(e.target.value))}>
                   {Array.from({ length: a.maxLevel + 1 }, (_, l) => <option key={l} value={l}>{l === 0 ? "нет" : `${l} / ${a.maxLevel}`}</option>)}
                 </select>
               </td>
