@@ -29,6 +29,34 @@ jobs:
         working-directory: backend
         run: ./gradlew --no-daemon test
 
+      - name: Backend startup smoke test
+        working-directory: backend
+        env:
+          SPRING_DATASOURCE_URL: jdbc:h2:mem:twlan-smoke;DB_CLOSE_DELAY=-1
+          SPRING_H2_CONSOLE_ENABLED: "false"
+        run: |
+          ./gradlew --no-daemon bootRun > "$RUNNER_TEMP/twlan-backend.log" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/api/worlds -o "$RUNNER_TEMP/twlan-worlds.json"; then
+              cat "$RUNNER_TEMP/twlan-worlds.json"
+              exit 0
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              cat "$RUNNER_TEMP/twlan-backend.log"
+              exit 1
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/twlan-backend.log"
+          echo "Backend did not become ready within 120 seconds."
+          exit 1
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
