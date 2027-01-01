@@ -126,7 +126,7 @@ function ApplyBox({ profile, reload }) {
   if (profile.applied) {
     return (
       <p>
-        You have applied to this tribe and are waiting for an answer.{" "}
+        Вы подали заявку в это племя и ожидаете ответа.{" "}
         <a href="#" onClick={(e) => { e.preventDefault(); act(() => api.tribeWithdrawApplication(profile.tribe.id)); }}>Отозвать заявку</a>
       </p>
     );
