@@ -304,7 +304,7 @@ export function homeIndicator(home, center, sizePx) {
     const mod = side === "right" ? 1 : -1;
     top = sizePx[1] / 2 - mod * (Math.tan(angle) * (sizePx[0] / 2));
     if (home.y > center[1]) top -= 50;
-    top = mod > 0 ? Math.min(top, bound.right) : Math.max(top, bound.left);
+    top = mod > 0 ? Math.min(top, bound.bottom) : Math.max(top, bound.top);
   }
   if (side === "top" || side === "bottom") {
     const mod = side === "top" ? 1 : -1;
