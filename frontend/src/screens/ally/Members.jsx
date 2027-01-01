@@ -163,7 +163,7 @@ export function Members({ state, run, go, onRights, setError }) {
                           <option value="rights">Права и звания</option>
                           <option value="kick">Исключить</option>
                         </select>{" "}
-                        <input className="btn" type="submit" value="OK" />
+                        <input className="btn" type="submit" value="ОК" />
                       </div>
                     ) : (
                       <>
