@@ -13,7 +13,7 @@ const HIDDEN = { display: "none" };
 export function UnitTemplate({ data, unitId }) {
   const d = data;
   const speed = d ? Math.round(1 / (d.speed * 60)) : null;
-  const speedText = d ? (speed === 1 ? "1 minute per field" : `${speed} minutes per field`) : null;
+  const speedText = d ? (speed === 1 ? "1 минута на поле" : `${speed} мин. на поле`) : null;
   return (
     <div className="inner-border main content-border" ref={rawStyle("border: none; font-weight: normal")}>
       <table style={{ float: "left", width: 380 }}>
