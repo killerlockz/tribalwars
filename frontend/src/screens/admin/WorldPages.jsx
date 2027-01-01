@@ -47,7 +47,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     setCopying(true);
     try {
       const w = await A.copyWorld(world.id, roundName);
-      toast(`"${w.name}" is open. Players join it from the world list.`);
+      toast(`Мир «${w.name}» открыт. Игроки могут присоединиться к нему из списка миров.`);
       await reloadWorlds?.();
       go("w/" + w.id);
     } catch (err) {
@@ -61,7 +61,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     setCompacting(true);
     try {
       const r = await A.compactWorld(world.id);
-      toast(`${plural(r.villages, "village")} moved into a disc of radius ${r.radius}.`);
+      toast(`${plural(r.villages, "village")} размещены в круге радиусом ${r.radius}.`);
     } catch (err) {
       toast(err.message, "bad");
     } finally {
@@ -92,7 +92,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     setDeleting(true);
     try {
       await A.deleteWorld(world.id);
-      toast(`World "${world.name}" deleted.`);
+      toast(`Мир «${world.name}» удалён.`);
       await reloadWorlds();
       go("");
     } catch (err) {
@@ -108,7 +108,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     <form onSubmit={save} className="narrow">
       <PageHead
         title={<>{world.name} {world.victoryWonAt ? <Chip tone="muted">закрыт</Chip> : null} <VictoryBadge world={world} /></>}
-        sub={`World #${world.id}, created ${fmtDate(world.createdAt)}`}
+        sub={`Мир №${world.id}, создан ${fmtDate(world.createdAt)}`}
         actions={
           <>
             <NavLink go={go} to={b + "/players"} className="btn">Игроки</NavLink>
@@ -251,9 +251,9 @@ export function WorldPlayers({ world, go }) {
 
 // ---- Remove a player -----------------------------------------------------------------------------------------
 const HANDLING = [
-  ["delete", "Delete their villages", "The villages disappear from the map."],
-  ["move", "Transfer to another player", "Everything stays as it is, under a new owner."],
-  ["barbarian", "Make them barbarian villages", "The villages stay on the map without an owner."],
+  ["delete", "Удалить деревни", "Деревни исчезнут с карты."],
+  ["move", "Передать другому игроку", "Все деревни останутся на карте, но сменят владельца."],
+  ["barbarian", "Сделать варварскими деревнями", "Деревни останутся на карте без владельца."],
 ];
 
 export function DeletePlayer({ world, accountId, go }) {
@@ -274,7 +274,7 @@ export function DeletePlayer({ world, accountId, go }) {
   const ask = (e) => {
     e.preventDefault();
     setProblem(null);
-    if (handle === "move" && !moveUser.trim()) return setProblem("Enter the name of the player who receives the villages.");
+    if (handle === "move" && !moveUser.trim()) return setProblem("Введите имя игрока, которому будут переданы деревни.");
     setAsking(true);
   };
 
@@ -284,7 +284,7 @@ export function DeletePlayer({ world, accountId, go }) {
       const body = { villageHandling: handle === "move" ? "transfer" : handle };
       if (handle === "move") body.transferTo = moveUser.trim();
       const r = await A.removePlayer(world.id, accountId, body);
-      setDone({ text: `${player ? player.name : accountId} was removed from ${world.name}; ${plural(r?.removedVillages ?? 0, "village")} handled.` });
+      setDone({ text: `${player ? player.name : accountId} удалён из мира ${world.name}; обработано деревень: ${plural(r?.removedVillages ?? 0, "village")}.` });
       toast("Игрок удалён.");
     } catch (err) {
       setProblem(err.message);
@@ -467,7 +467,7 @@ export function WorldVillages({ world, go }) {
     setBusy(true);
     try {
       await A.deleteVillage(confirm.id);
-      toast(`Village ${confirm.name} (${confirm.x}|${confirm.y}) deleted.`);
+      toast(`Деревня ${confirm.name} (${confirm.x}|${confirm.y}) удалена.`);
       setConfirm(null);
       reload();
     } catch (err) {
@@ -478,7 +478,7 @@ export function WorldVillages({ world, go }) {
   };
 
   const filters = [
-    ["all", "All", data.length],
+    ["all", "Все", data.length],
     ["игрок", "Игроки", count((v) => !isBarb(v) && !v.npc)],
     ["npc", "NPC", count((v) => v.npc)],
     ["barbarian", "Barbarian", count(isBarb)],
@@ -521,7 +521,7 @@ export function WorldVillages({ world, go }) {
                 <td><OwnerChips v={v} /></td>
                 <td className="acts">
                   <NavLink go={go} to={`w/${world.id}/villages/edit/${v.id}`} className="btn sm"><Icon name="edit" size={14} /> Изменить</NavLink>
-                  <Btn size="sm" variant="danger-ghost" icon="trash" aria-label={"Delete " + v.name} onClick={() => setConfirm(v)} />
+                  <Btn size="sm" variant="danger-ghost" icon="trash" aria-label={"Удалить " + v.name} onClick={() => setConfirm(v)} />
                 </td>
               </tr>
             ))}
@@ -537,7 +537,7 @@ export function WorldVillages({ world, go }) {
       </Card>
       {confirm ? (
         <ConfirmDialog title="Удалить эту деревню?" danger confirmLabel="Удалить деревню" busy={busy} onCancel={() => setConfirm(null)} onConfirm={del}>
-          <p><strong>{confirm.name}</strong> ({confirm.x}|{confirm.y}) will be removed from the map. This cannot be undone.</p>
+          <p><strong>{confirm.name}</strong> ({confirm.x}|{confirm.y}) будет удалена с карты. Это действие нельзя отменить.</p>
         </ConfirmDialog>
       ) : null}
     </>
