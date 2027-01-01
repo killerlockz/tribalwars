@@ -24,7 +24,6 @@ class ScoutReportTest {
     @Autowired UnitStockRepository stocks;
     @Autowired MovementRepository movements;
     @Autowired CombatReportRepository reports;
-    @Autowired MovementService movementService;
     @Autowired TickService tick;
 
     private Account account(String name) {
@@ -70,7 +69,12 @@ class ScoutReportTest {
         away.setArrivesAt(Instant.now().plusSeconds(300));
         movements.save(away);
 
-        Movement attack = movementService.sendAttack(origin, target, Map.of(UnitType.SCOUT, 4));
+        Movement attack = new Movement();
+        attack.setOriginVillage(origin);
+        attack.setTargetVillage(target);
+        attack.setType(MovementType.ATTACK);
+        attack.getUnits().put(UnitType.SCOUT, 4);
+        attack.setDepartedAt(Instant.now().minusSeconds(600));
         attack.setArrivesAt(Instant.now().minusSeconds(1));
         movements.save(attack);
         tick.tick();
