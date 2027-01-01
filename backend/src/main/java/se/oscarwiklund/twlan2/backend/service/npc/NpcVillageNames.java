@@ -14,7 +14,7 @@ public final class NpcVillageNames {
     private static final String PREFIX = "Деревня ";
     private static final String LEGACY_SUFFIX = "'s village";
     private static final Pattern LEGACY_OWN = Pattern.compile("(.+)" + Pattern.quote(LEGACY_SUFFIX) + "( \\d{1,6})?");
-    private static final Pattern RUSSIAN_DEFAULT = Pattern.compile("Деревня .+(?: \\d{1,6})?");
+    private static final Pattern RUSSIAN_DEFAULT = Pattern.compile("Деревня [A-Za-z0-9_.-]{4,24}(?: \\d{1,6})?");
 
     private NpcVillageNames() {}
 
