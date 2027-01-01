@@ -57,12 +57,12 @@ public class MailService {
     private static String clean(String s, int max, String what) {
         String t = s == null ? "" : s.strip();
         if (t.isEmpty()) throw new IllegalArgumentException("Укажите " + what + ".");
-        if (t.length() > max) throw new IllegalArgumentException("" + what.replaceFirst("^(a|an) ", "") + " слишком длинное (максимум " + max + " символов).");
+        if (t.length() > max) throw new IllegalArgumentException("Текст слишком длинный (максимум " + max + " символов).");
         return t;
     }
 
     private static String subjectOf(String s) {
-        return clean(s == null ? null : s.replaceAll("\\s+", " "), MAX_SUBJECT, "a subject");
+        return clean(s == null ? null : s.replaceAll("\\s+", " "), MAX_SUBJECT, "тему");
     }
 
     private Map<Long, String> names(Collection<Long> ids) {
