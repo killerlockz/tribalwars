@@ -4,7 +4,7 @@ import { Btn, Card, Chip, ConfirmDialog, Empty, ErrorNote, Icon, Loading, PageHe
 import { fmtInt, plural, useLoad } from "./util.jsx";
 
 const A = api.admin;
-const KIND = { PARTNER: "союзник", NAP: "NAP", ENEMY: "враг" };
+const KIND = { PARTNER: "союзник", NAP: "ПОН", ENEMY: "враг" };
 
 /* A world's tribes: members, relations, disband, and moving players in and out (NPC tribes form on their own). */
 export function WorldTribes({ world }) {
