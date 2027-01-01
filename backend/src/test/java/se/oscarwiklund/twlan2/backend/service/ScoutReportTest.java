@@ -116,6 +116,52 @@ class ScoutReportTest {
     }
 
     @Test
+    void twoSurvivingScoutsRevealBuildingsButNotTroops() {
+        World world = worlds.createWorld("scout-report-level-two-test", 1);
+        Account attacker = account("scout-level-two-attacker");
+        Account defender = account("scout-level-two-defender");
+        Village origin = worlds.joinWorld(world, attacker);
+        Village target = worlds.joinWorld(world, defender);
+
+        UnitStock scouts = stocks.findByVillageAndType(origin, UnitType.SCOUT).orElseGet(() -> {
+            UnitStock stock = new UnitStock();
+            stock.setVillage(origin);
+            stock.setType(UnitType.SCOUT);
+            return stock;
+        });
+        scouts.setCount(2);
+        stocks.save(scouts);
+
+        UnitStock spears = stocks.findByVillageAndType(target, UnitType.SPEAR).orElseGet(() -> {
+            UnitStock stock = new UnitStock();
+            stock.setVillage(target);
+            stock.setType(UnitType.SPEAR);
+            return stock;
+        });
+        spears.setCount(8);
+        stocks.save(spears);
+
+        Movement attack = new Movement();
+        attack.setOriginVillage(origin);
+        attack.setTargetVillage(target);
+        attack.setType(MovementType.ATTACK);
+        attack.getUnits().put(UnitType.SCOUT, 2);
+        attack.setDepartedAt(Instant.now().minusSeconds(600));
+        attack.setArrivesAt(Instant.now().minusSeconds(1));
+        movements.save(attack);
+        tick.tick();
+
+        CombatReport report = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), attacker.getId())
+                .stream().findFirst().orElseThrow();
+
+        assertEquals(BattleOutcome.ATTACKER_WIN, report.getOutcome());
+        assertEquals(2, report.getDetail().get("spy_level"));
+        assertTrue(report.getDetail().keySet().stream().anyMatch(k -> k.startsWith("spy_building:")));
+        assertFalse(report.getDetail().containsKey("spy_home:SPEAR"));
+        assertFalse(report.getDetail().containsKey("spy_away:SPEAR"));
+    }
+
+    @Test
     void threeSurvivingScoutsRevealHomeTroopsButNotTroopsOutsideTheVillage() {
         World world = worlds.createWorld("scout-report-level-three-test", 1);
         Account attacker = account("scout-level-three-attacker");
