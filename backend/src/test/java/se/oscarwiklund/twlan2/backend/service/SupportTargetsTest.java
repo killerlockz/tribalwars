@@ -83,7 +83,7 @@ class SupportTargetsTest {
         world.getSettings().put("supportTargets", "tribe");
         MovementService.MovementException refused = assertThrows(MovementService.MovementException.class,
                 () -> movementService.sendSupport(from, stranger, Map.of(UnitType.SPEAR, 2)));
-        assertTrue(refused.getMessage().contains("tribe members"));
+        assertTrue(refused.getMessage().contains("участников вашего племени"));
 
         arrive(onTheRoad); // sent before the switch: arrives on a tribe-only world and turns round
         assertTrue(stationed.findByHostVillageAndOriginVillage(stranger, from).isEmpty());
