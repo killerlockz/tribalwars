@@ -361,7 +361,7 @@ function AwardsRanking({ go }) {
             <th width="60">Место</th>
             <th>Игрок</th>
             <th>Достижения</th>
-            <th>Levels</th>
+            <th>Уровни</th>
           </tr>
           {(rows ?? []).map((p, i) => (
             <tr key={p.player} className={p.player === PLAYER_NAME ? "lit" : undefined}>
@@ -375,7 +375,7 @@ function AwardsRanking({ go }) {
           ))}
         </tbody>
       </table>
-      {rows && rows.length === 0 && <p>Nobody has earned an achievement yet.</p>}
+      {rows && rows.length === 0 && <p>Пока никто не получил достижений.</p>}
     </>
   );
 }
