@@ -183,7 +183,7 @@ export function Properties({ state, run, go }) {
                             <br />
                             <span className="small">макс. 300×200, 256 КиБ (jpg, jpeg, png, gif). Для GIF используется первый кадр.</span>
                             <br />
-                            <input type="submit" className="btn" value="OK" disabled={logoBusy} />
+                            <input type="submit" className="btn" value="ОК" disabled={logoBusy} />
                             {tribe.logoRevision && <button type="button" className="btn" disabled={logoBusy} onClick={removeLogo}>Удалить герб</button>}
                             <div role="status">{logoStatus}</div>
                           </>
