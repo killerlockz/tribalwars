@@ -80,7 +80,7 @@ function ReportTitle({ r, label }) {
       <span className="quickedit" data-id={r.id}>
         <span className="quickedit-edit">
           <input type="text" value={editing} maxLength={80} autoFocus onChange={(e) => setEditing(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") save(e); if (e.key === "Escape") setEditing(null); }} />{" "}
-          <input type="button" className="btn" value="OK" onClick={save} />
+          <input type="button" className="btn" value="ОК" onClick={save} />
         </span>
       </span>
     );
@@ -401,7 +401,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
                 {forwardTo != null && (
                   <>
                     {" "}игроку <input type="text" size={14} value={forwardTo} placeholder="Игрок" onChange={(e) => setForwardTo(e.target.value)} />{" "}
-                    <input className="btn" type="button" value="OK" onClick={() => {
+                    <input className="btn" type="button" value="ОК" onClick={() => {
                       const ids = picked();
                       if (ids.length && forwardTo.trim()) act(() => api.forwardReports(ids, forwardTo.trim()).then(() => api.reportState()), `Отчёт отправлен игроку ${forwardTo.trim()}.`).then((ok) => { if (ok) { setSel({}); setForwardTo(null); } });
                     }} />
@@ -1253,7 +1253,7 @@ function ReportFolders({ meta, act }) {
             <tr>
               <th>Создать папку:</th>
               <td><input type="text" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} /></td>
-              <td><input className="btn" type="submit" value="OK" /></td>
+              <td><input className="btn" type="submit" value="ОК" /></td>
             </tr>
           </tbody>
         </table>
