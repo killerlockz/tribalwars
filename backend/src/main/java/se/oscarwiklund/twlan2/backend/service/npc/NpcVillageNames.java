@@ -19,10 +19,31 @@ public final class NpcVillageNames {
     private NpcVillageNames() {}
 
     public static String nextFor(Account npc, Collection<String> namesInUse) {
-        for (int n = 1; ; n++) {
-            String name = numbered(npc.getUsername(), n);
-            if (!namesInUse.contains(name)) return name;
+        // Saves created by older versions use "<NPC>'s village". Reserve those
+        // sequence numbers too, otherwise a migrated world gets two first villages.
+        java.util.Set<Integer> usedNumbers = new java.util.HashSet<>();
+        for (String name : namesInUse) {
+            Integer number = ownNumber(npc, name);
+            if (number != null) usedNumbers.add(number);
         }
+        for (int n = 1; ; n++) {
+            if (!usedNumbers.contains(n)) return numbered(npc.getUsername(), n);
+            if (n == Integer.MAX_VALUE) throw new IllegalStateException("No free NPC village name number");
+        }
+    }
+
+    private static Integer ownNumber(Account npc, String name) {
+        if (isRussianOwnName(npc, name)) {
+            if (name.equals(numbered(npc.getUsername(), 1))) return 1;
+            int separator = name.lastIndexOf(' ');
+            return Integer.parseInt(name.substring(separator + 1));
+        }
+        if (isLegacyOwnName(npc, name)) {
+            Matcher matcher = LEGACY_OWN.matcher(name);
+            if (!matcher.matches()) return null;
+            return matcher.group(2) == null ? 1 : Integer.parseInt(matcher.group(2).trim());
+        }
+        return null;
     }
 
     // Includes legacy names for compatibility with older saves.
