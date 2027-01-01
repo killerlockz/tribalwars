@@ -25,10 +25,10 @@ export function TroopTemplates({ village, home }) {
     e.preventDefault();
     const clean = cleanUnits(units);
     const trimmed = name.trim();
-    if (!trimmed) return setError("Enter a name for the template.");
-    if (!Object.keys(clean).length) return setError("Enter at least one unit.");
+    if (!trimmed) return setError("Введите название шаблона.");
+    if (!Object.keys(clean).length) return setError("Укажите хотя бы один тип войск.");
     if (list.some((t, i) => i !== editing && t.name.toLowerCase() === trimmed.toLowerCase()))
-      return setError(`There is already a template called "${trimmed}".`);
+      return setError(`Шаблон с названием «${trimmed}» уже существует.`);
     const next = [...list];
     if (editing === "new") next.push({ name: trimmed, units: clean });
     else next[editing] = { name: trimmed, units: clean };
@@ -84,11 +84,11 @@ export function TroopTemplates({ village, home }) {
             <a href="#" id="template_new" onClick={(e) => { e.preventDefault(); open("new"); }}>» Создать шаблон</a>
           </p>
         ) : (
-          <p className="grey">You have {MAX_TROOP_TEMPLATES} templates, the most there can be. Delete one to make room.</p>
+          <p className="grey">У вас уже {MAX_TROOP_TEMPLATES} шаблонов — это максимум. Удалите один из них, чтобы освободить место.</p>
         )
       ) : (
         <form id="template_form" onSubmit={submit}>
-          <h4>{editing === "new" ? "New template" : `Edit "${list[editing].name}"`}</h4>
+          <h4>{editing === "new" ? "Новый шаблон" : `Изменить шаблон «${list[editing].name}»`}</h4>
           {error && <div className="error_box">{error}</div>}
           <table className="vis">
             <tbody>
@@ -124,7 +124,7 @@ export function TroopTemplates({ village, home }) {
             </tbody>
           </table>
           <p>
-            <input type="submit" className="btn" id="template_save" value={editing === "new" ? "Create template" : "Save template"} />{" "}
+            <input type="submit" className="btn" id="template_save" value={editing === "new" ? "Создать шаблон" : "Сохранить шаблон"} />{" "}
             <a href="#" onClick={(e) => { e.preventDefault(); setEditing(null); }}>Отмена</a>
           </p>
         </form>
