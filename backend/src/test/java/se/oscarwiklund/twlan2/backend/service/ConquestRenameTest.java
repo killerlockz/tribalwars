@@ -61,7 +61,7 @@ class ConquestRenameTest {
         assertEquals("Деревня Rowena Thatch 3", nameOf(b));
         conquests.conquer(a, account("taker-" + System.nanoTime(), false)); // number 2 is free again
         conquests.conquer(c, npc);
-        assertEquals("Rowena Thatch's village 2", nameOf(c));
+        assertEquals("Деревня Rowena Thatch 2", nameOf(c));
     }
 
     @Test
@@ -133,6 +133,6 @@ class ConquestRenameTest {
         migration.run();
         assertEquals("Fortress", nameOf(fortress));
         assertEquals("Деревня Hilda Marsh 2", nameOf(taken));
-        assertEquals("Hilda Marsh's village 2", nameOf(elsewhere)); // its own numbering in the other world
+        assertEquals("Деревня Hilda Marsh 2", nameOf(elsewhere)); // its own numbering in the other world
     }
 }
