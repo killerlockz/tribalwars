@@ -13,6 +13,7 @@ const DIFFICULTY_TEXT = {
 };
 const KIND_LABEL = { CONQUEST: "Захват", BATTLE: "Сражение", RAID: "Набег", SCOUT: "Разведка", NOBLE: "Атака дворянином", DODGE: "Уклонение", SUPPORT: "Поддержка", TRADE: "Торговля", MARKET: "Рынок", ALARM: "Тревога", WAR: "Война", SAVING: "Накопление ресурсов" };
 const DIFFICULTY_LABEL = { off: "Отключена", passive: "Пассивная", normal: "Обычная", hard: "Сложная", brutal: "Безжалостная" };
+const ARCHETYPE_LABEL = { FARMER: "Фермер", RAIDER: "Налётчик", TURTLE: "Оборонительный", CONQUEROR: "Завоеватель", TRADER: "Торговец", BALANCED: "Сбалансированный" };
 const KIND_TONE = { CONQUEST: "bad", BATTLE: "neutral", RAID: "npc", SCOUT: "neutral", NOBLE: "admin", DODGE: "neutral", SUPPORT: "neutral", TRADE: "neutral", MARKET: "neutral", ALARM: "bad", WAR: "bad", SAVING: "neutral" };
 
 /* ИИ неигровых персонажей мира: сложность, архетипы NPC и журнал действий. */
@@ -74,7 +75,7 @@ export function NpcAi({ world, go }) {
                     <td><strong>{r.name}</strong><Chip tone="npc">NPC</Chip></td>
                     <td>
                       <select className="inp" value={e.archetype ?? r.archetype} onChange={(ev) => setEdits({ ...edits, [r.accountId]: { ...e, archetype: ev.target.value } })}>
-                        {archetypes.map((a) => <option key={a.name} value={a.name}>{a.label}</option>)}
+                        {archetypes.map((a) => <option key={a.name} value={a.name}>{ARCHETYPE_LABEL[a.name] ?? a.label}</option>)}
                       </select>
                     </td>
                     <td>
