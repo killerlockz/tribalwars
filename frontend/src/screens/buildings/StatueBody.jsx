@@ -2,13 +2,13 @@ import { useState } from "react";
 import { fmtDuration } from "../../lib/data";
 import { KNIGHT, showMessage } from "../../lib/buildings";
 import { rawStyle, useNowTick } from "../../lib/military";
-import { useЮнитPopup } from "../military/ЮнитPopup";
+import { useUnitPopup } from "../military/UnitPopup";
 import { TrainQueue, queueEvents } from "../TrainScreen";
 
 /* game/statue/index.php ($mode "index"): the recruit queue, the recruit form while the player has no paladin, else the
    paladin's status + Переименовать form. "inventory": the item map with no items found and 0% progress (no item system). */
-export function StatueBody({ village, mode, onTrain, onCancelTrain, onRenameПаладин }) {
-  const popup = useЮнитPopup();
+export function StatueBody({ village, mode, onTrain, onCancelTrain, onRenamePaladin }) {
+  const popup = useUnitPopup();
   const now = useNowTick();
   const [name, setName] = useState(null);
   const paladinName = village.paladinName ?? "Паладин";
@@ -26,11 +26,11 @@ export function StatueBody({ village, mode, onTrain, onCancelTrain, onRenameПа
     return false;
   };
 
-  const Переименовать = (e) => {
+  const rename = (e) => {
     e.preventDefault();
     const n = String(name ?? paladinName).trim();
     if (n.length < 3 || n.length > 50) showMessage("Имя должно содержать от 3 до 50 символов", "error");
-    else onRenameПаладин?.(n);
+    else onRenamePaladin?.(n);
   };
 
   const status = {
@@ -137,7 +137,7 @@ export function StatueBody({ village, mode, onTrain, onCancelTrain, onRenameПа
               <br />
             </>
           )}
-          <form action="#" method="post" onSubmit={Переименовать}>
+          <form action="#" method="post" onSubmit={rename}>
             <table className="vis">
               <tbody>
                 <tr>
