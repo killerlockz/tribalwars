@@ -95,7 +95,7 @@ function VillageNameCell({ id, label, name, onRename, go, groupsMode }) {
             }
           }}
         />
-        <input ref={okRef} type="button" value="OK" onClick={submit} />
+        <input ref={okRef} type="button" value="ОК" onClick={submit} />
       </span>
     </>
   );
@@ -273,7 +273,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
         >
           <input type="hidden" name="mode" value="groups" readOnly />
           Создать группу:<input name="group_name" id="add_new_group_name" value={newName} onChange={(e) => setNewName(e.target.value)} />{" "}
-          <input className="btn" type="submit" value="OK" />
+          <input className="btn" type="submit" value="ОК" />
         </form>
 
         <input type="hidden" value="Группы" id="group_config_headline" readOnly />
@@ -327,7 +327,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
                       >
                         <input type="hidden" name="group_id" value={g.id} readOnly />
                         <input type="text" name="group_name" defaultValue={g.name} />
-                        <input type="submit" className="btn-default" value="OK" />
+                        <input type="submit" className="btn-default" value="ОК" />
                       </form>
                     </td>
                   )}
@@ -424,7 +424,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
                           <input
                             type="button"
                             className="btn-default"
-                            value="OK"
+                            value="ОК"
                             onClick={async () => {
                               if (await attempt(() => groups.actions.assign(cid, checked))) setEditing(null);
                             }}
@@ -549,7 +549,7 @@ export function OverviewVillagesScreen({ village, mode, go, onRename, onSelectVi
             <tr>
               <th colSpan="2"> Деревень на странице </th>
               <td><input name="page_size" type="text" size="5" value={sizeInput} onChange={(e) => setSizeInput(e.target.value)} /></td>
-              <td><input type="submit" value="OK" /></td>
+              <td><input type="submit" value="ОК" /></td>
             </tr>
           </tbody>
         </table>
