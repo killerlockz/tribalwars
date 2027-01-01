@@ -49,7 +49,7 @@ public class TrainService {
     @Transactional(noRollbackFor = TrainException.class)
     public TrainQueueItem enqueue(Village village, UnitType type, int count) {
         if (count <= 0) {
-            throw new TrainException("Count must be positive");
+            throw new TrainException("Количество должно быть больше нуля");
         }
         villageService.settleResources(village);
 
@@ -58,22 +58,22 @@ public class TrainService {
         int buildingLevel = villageService.levelOf(village, building);
         if (paladin) {
             if (!WorldSettings.bool(village.getWorld(), "knightActive")) {
-                throw new TrainException("Paladins are disabled on this world");
+                throw new TrainException("Паладины отключены в этом мире");
             }
             if (buildingLevel < 1) {
-                throw new TrainException("Requires a Statue to train a Paladin");
+                throw new TrainException("Для найма паладина нужна Статуя");
             }
             if (count != 1) {
-                throw new TrainException("You can only have one Paladin");
+                throw new TrainException("Можно иметь только одного паладина");
             }
             if (paladinExists(village)) {
-                throw new TrainException("You already have a Paladin");
+                throw new TrainException("У вас уже есть паладин");
             }
         } else if (type == UnitType.SNOB) {
             nobleService.checkCanEducate(village, count);
         } else {
             if (buildingLevel < 1) {
-                throw new TrainException("Requires a " + building.displayName() + " to train " + type.displayName());
+                throw new TrainException("Для найма требуется здание «" + building.displayName() + "» для обучения «" + type.displayName());
             }
             for (var req : type.requirements().entrySet()) {
                 if (villageService.levelOf(village, req.getKey()) < req.getValue()) {
@@ -89,13 +89,13 @@ public class TrainService {
         double clay = (double) type.clayCost * count;
         double iron = (double) type.ironCost * count;
         if (village.getWood() < wood || village.getClay() < clay || village.getIron() < iron) {
-            throw new TrainException("Not enough resources to train " + count + " x " + type.displayName());
+            throw new TrainException("Недостаточно ресурсов для найма " + count + " шт. " + type.displayName());
         }
 
         int popNeeded = type.popCost * count;
         int freePop = villageService.populationCapacity(village) - villageService.populationUsed(village);
         if (popNeeded > freePop) {
-            throw new TrainException("Not enough free population (need " + popNeeded + ", have " + freePop + ")");
+            throw new TrainException("Недостаточно свободного населения (требуется " + popNeeded + ", have " + freePop + ")");
         }
 
         village.setWood(village.getWood() - wood);
@@ -140,7 +140,7 @@ public class TrainService {
     @Transactional(noRollbackFor = TrainException.class)
     public TrainQueueItem decommission(Village village, UnitType type, int count) {
         if (count <= 0) {
-            throw new TrainException("Count must be positive");
+            throw new TrainException("Количество должно быть больше нуля");
         }
         if (type == UnitType.PALADIN || type == UnitType.SNOB) {
             throw new TrainException(type.displayName() + " cannot be decommissioned");
@@ -148,7 +148,7 @@ public class TrainService {
         BuildingType building = type.recruitBuilding;
         int buildingLevel = villageService.levelOf(village, building);
         if (buildingLevel < 1) {
-            throw new TrainException("Requires a " + building.displayName());
+            throw new TrainException("Для найма требуется здание «" + building.displayName());
         }
 
         int atHome = unitStockRepository.findByVillageAndType(village, type).map(UnitStock::getCount).orElse(0);
@@ -157,7 +157,7 @@ public class TrainService {
                 .mapToInt(q -> q.getTotalCount() - q.getProducedCount())
                 .sum();
         if (count > atHome - alreadyQueued) {
-            throw new TrainException("Not enough " + type.displayName() + " at home to decommission");
+            throw new TrainException("Not enough " + type.displayName() + " в деревне для расформирования");
         }
 
         double speedFactor = recruitFactor(buildingLevel) * BonusType.recruitTimeFactor(village, building);
@@ -223,7 +223,7 @@ public class TrainService {
         villageService.settleResources(village);
         List<TrainQueueItem> queue = trainQueueItemRepository.findByVillageOrderByPositionAsc(village);
         TrainQueueItem target = queue.stream().filter(q -> q.getId().equals(itemId)).findFirst()
-                .orElseThrow(() -> new TrainException("No such recruitment order"));
+                .orElseThrow(() -> new TrainException("Такого задания на набор не существует"));
         if (!target.isDecommission()) {
             // nothing was spent to queue a decommission order, so there is nothing to refund on cancel
             int remaining = target.getTotalCount() - target.getProducedCount();
@@ -244,11 +244,11 @@ public class TrainService {
     public void move(Village village, Long itemId, int toPosition) {
         TrainQueueItem item = trainQueueItemRepository.findByVillageOrderByPositionAsc(village).stream()
                 .filter(q -> q.getId().equals(itemId)).findFirst()
-                .orElseThrow(() -> new TrainException("No such recruitment order"));
+                .orElseThrow(() -> new TrainException("Такого задания на набор не существует"));
         List<TrainQueueItem> queue = new ArrayList<>(trainQueues.of(village, item.getType().recruitBuilding));
         int first = queue.get(0).getStartedAt() != null ? 1 : 0;
         if (queue.indexOf(item) < first) {
-            throw new TrainException("The order that is being recruited can't be moved");
+            throw new TrainException("Нельзя переместить задание, набор по которому уже начался");
         }
         queue.remove(item);
         queue.add(Math.max(first, Math.min(queue.size(), toPosition)), item);
