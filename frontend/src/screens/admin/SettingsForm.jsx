@@ -4,7 +4,7 @@ const defaultOf = (s) => s.defaultValue ?? s.default;
 
 const OPTION_LABELS = {
   morale: { off: "Отключена", points: "Очки", time: "Время" },
-  npcDifficulty: { off: "Отключены", passive: "Пассивный", normal: "Обычный", hard: "Сложный", brutal: "Беспощадный" },
+  npcDifficulty: { off: "Без атак", passive: "Пассивный", normal: "Обычный", hard: "Сложный", brutal: "Беспощадный" },
   npcConquest: { auto: "По уровню сложности", never: "Запрещён", "not-last": "Кроме последней деревни", anything: "Любые деревни" },
   npcAchievements: { off: "Отключены", levels: "Уровни достижений", full: "Полные достижения" },
   supportTargets: { any: "Любые деревни", tribe: "Своё племя" },
