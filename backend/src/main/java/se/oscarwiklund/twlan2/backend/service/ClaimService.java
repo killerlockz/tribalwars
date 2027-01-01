@@ -57,7 +57,7 @@ public class ClaimService {
         Set<Long> team = team(world.getId(), me.getId());
         for (VillageClaim c : claims.findByVillageId(villageId)) {
             if (team.contains(c.getAccountId())) {
-                String who = c.getAccountId().equals(me.getId()) ? "you" : accounts.findById(c.getAccountId()).map(Account::getUsername).orElse("?");
+                String who = c.getAccountId().equals(me.getId()) ? "вами" : accounts.findById(c.getAccountId()).map(Account::getUsername).orElse("?");
                 throw new IllegalArgumentException("Эта деревня уже добавлена в список захвата игроком " + who + ".");
             }
         }
