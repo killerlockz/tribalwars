@@ -35,23 +35,25 @@ export function WorldMap({ open, infos, onClose, onPick }) {
     const r = el.getBoundingClientRect();
     const op = el.offsetParent;
     const or = op && op !== document.body && op !== document.documentElement ? op.getBoundingClientRect() : { left: -window.scrollX, top: -window.scrollY };
-    drag.current = { mx: e.clientX, my: e.clientY, left: r.left - or.left, top: r.top - or.top };
+    drag.current = { mx: e.clientX, my: e.clientY, left: r.left - or.left, top: r.top - or.top, pointerId: e.pointerId };
     e.preventDefault();
     let last = null;
     const move = (ev) => {
       const d = drag.current;
-      if (!d) return;
+      if (!d || ev.pointerId !== d.pointerId) return;
       last = { left: Math.max(0, d.left + ev.clientX - d.mx), top: Math.max(60, d.top + ev.clientY - d.my) };
       setPlace(last);
     };
     const up = () => {
-      window.removeEventListener("mousemove", move, true);
-      window.removeEventListener("mouseup", up, true);
+      window.removeEventListener("pointermove", move, true);
+      window.removeEventListener("pointerup", up, true);
+      window.removeEventListener("pointercancel", up, true);
       drag.current = null;
       if (last) saveSetting("worldmap_pos", last);
     };
-    window.addEventListener("mousemove", move, true);
-    window.addEventListener("mouseup", up, true);
+    window.addEventListener("pointermove", move, true);
+    window.addEventListener("pointerup", up, true);
+    window.addEventListener("pointercancel", up, true);
   };
 
   const onImageClick = (e) => {
@@ -79,7 +81,7 @@ export function WorldMap({ open, infos, onClose, onPick }) {
                 onClose();
               }}
             >
-              close
+              Закрыть
             </a>
           </div>
           <fieldset id="worldmap_settings">
