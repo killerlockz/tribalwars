@@ -53,7 +53,7 @@ export function MassTrain({ village, decommission, onDone }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Village</th>
+            <th>Деревня</th>
             {RECRUIT_ORDER.map((id) => (
               <th key={id} style={{ textAlign: "center" }}>
                 <img src={`/graphic/unit/unit_${id}.png`} alt={UNIT_BY_ID[id].name} title={UNIT_BY_ID[id].name} />
@@ -63,7 +63,7 @@ export function MassTrain({ village, decommission, onDone }) {
           </tr>
           <tr className="row_b">
             <td>
-              <a href="#" onClick={fillAll}>» Insert into all villages</a>
+              <a href="#" onClick={fillAll}>» Заполнить во всех деревнях</a>
             </td>
             {RECRUIT_ORDER.map((id) => (
               <td key={id}>
