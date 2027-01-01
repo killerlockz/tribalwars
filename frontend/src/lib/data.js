@@ -91,10 +91,6 @@ export const UNITS = {
   SNOB: { id: "snob", name: "Дворянин" },
 };
 
-for (const [id, name] of Object.entries(BUILDING_NAMES)) {
-  if (BUILDINGS[id]) BUILDINGS[id].name = name;
-}
-
 export function tierFor(tiers, level) {
   const t = tiers.find(([min]) => level >= min);
   return t ? t[1] : null;
