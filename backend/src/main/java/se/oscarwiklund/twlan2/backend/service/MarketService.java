@@ -375,5 +375,6 @@ public class MarketService {
     public void dropVillage(Long villageId) {
         offers.deleteByVillageId(villageId);
         transports.deleteByOriginVillageId(villageId);
+        transports.deleteByTargetVillageId(villageId);
     }
 }
