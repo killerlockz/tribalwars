@@ -226,7 +226,7 @@ function AddressPopup({ onPick, onClose }) {
         </tbody>
       </table>
       <div id="igm_to_content">
-        {!data && "Loading…"}
+        {!data && "Загрузка…"}
         {data && data.length === 0 && <span className="grey">Ваша адресная книга пуста.</span>}
         {data && data.map((c) => (
           <div key={c.id}><a href="#" onClick={(e) => { e.preventDefault(); onPick(c.name); }}>{c.name}</a></div>
@@ -260,7 +260,7 @@ function Compose({ to: initialTo, go }) {
             <td style={{ position: "relative" }}>
               <input type="text" id="to" name="to" size="50" value={to} onChange={(e) => setTo(e.target.value)} />{" "}
               <a href="#" onClick={(e) => { e.preventDefault(); setBook(!book); }}>» Адресная книга</a>{" "}
-              <a href="#" onClick={(e) => { e.preventDefault(); setTo(""); }}>» Clear</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); setTo(""); }}>» Очистить</a>
               {book && <AddressPopup onPick={(n) => setTo((v) => v + n + ";")} onClose={() => setBook(false)} />}
             </td>
           </tr>
@@ -273,8 +273,8 @@ function Compose({ to: initialTo, go }) {
             <td colSpan="2">
               <textarea ref={area} name="text" rows="12" style={{ width: "100%" }} value={body} onChange={(e) => setBody(e.target.value)} />
               <div>
-                <a href="#" onClick={(e) => { e.preventDefault(); area.current?.setAttribute("rows", String(Number(area.current.getAttribute("rows")) + 3)); }}>» bigger</a>{" "}
-                <a href="#" onClick={(e) => { e.preventDefault(); const r = Number(area.current?.getAttribute("rows")); if (r >= 4) area.current.setAttribute("rows", String(r - 3)); }}>» smaller</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); area.current?.setAttribute("rows", String(Number(area.current.getAttribute("rows")) + 3)); }}>» увеличить</a>{" "}
+                <a href="#" onClick={(e) => { e.preventDefault(); const r = Number(area.current?.getAttribute("rows")); if (r >= 4) area.current.setAttribute("rows", String(r - 3)); }}>» уменьшить</a>
               </div>
             </td>
           </tr>
@@ -308,7 +308,7 @@ function Circular({ go }) {
         <form onSubmit={submit}>
           <table className="vis" width="100%">
             <tbody>
-              <tr><th colSpan="2">Circular mail to {data.tribe} ({data.members} members)</th></tr>
+              <tr><th colSpan="2">Рассылка племени {data.tribe} ({data.members} участников)</th></tr>
               <tr>
                 <td width="80">Тема:</td>
                 <td><input type="text" size="50" maxLength="120" value={subject} onChange={(e) => setSubject(e.target.value)} /></td>
