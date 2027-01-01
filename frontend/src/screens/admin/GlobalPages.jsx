@@ -108,7 +108,7 @@ export function Health() {
               {logs.map((l, i) => (
                 <tr key={i}>
                   <td style={{ whiteSpace: "nowrap" }}>{fmtDate(l.at)}</td>
-                  <td><Chip tone={l.level === "ERROR" ? "bad" : "warn"}>{l.level}</Chip></td>
+                  <td><Chip tone={l.level === "ERROR" ? "bad" : "warn"}>{l.level === "ERROR" ? "Ошибка" : l.level === "WARN" ? "Предупреждение" : l.level}</Chip></td>
                   <td>{l.logger}</td>
                   <td className="log-msg">{l.message}</td>
                 </tr>
