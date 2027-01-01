@@ -57,8 +57,8 @@ function AutocompleteStatus() {
 export function rankPlayers(village, villages) {
   const byName = new Map();
   const add = (name, points, tribe) => {
-    const p = byName.get(name) ?? { name, tag: "", tribeId: null, points: 0, villages: 0 };
-    if (tribe) { p.tag = tribe.tag; p.tribeId = tribe.id; }
+    const p = byName.get(name) ?? { name, tribeTag: "", tribeId: null, points: 0, villages: 0 };
+    if (tribe) { p.tribeTag = tribe.tag; p.tribeId = tribe.id; }
     p.points += points;
     p.villages += 1;
     byName.set(name, p);
