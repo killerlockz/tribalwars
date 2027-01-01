@@ -181,8 +181,8 @@ export function InfoCommandScreen({ id, village, villages = [], go, onCancel }) 
             <tr>
               <td>Отмена:</td>
               <td>
-                <a href="#" onClick={cancel} title="The troops turn round and walk home as long as they have walked so far">» Отменить команду</a>
-                {" "}<span className="grey">(possible for <Timer target={cancelUntil} />)</span>
+                <a href="#" onClick={cancel} title="Войска развернутся и вернутся домой, пройдя обратный путь.">» Отменить команду</a>
+                {" "}<span className="grey">(можно отменить ещё <Timer target={cancelUntil} />)</span>
               </td>
             </tr>
           )}
