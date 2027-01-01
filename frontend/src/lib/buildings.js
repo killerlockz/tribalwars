@@ -161,14 +161,14 @@ export const ORDER = ["main", "barracks", "stable", "garage", "snob", "smith", "
 export const ID_BY_TYPE = Object.fromEntries(ORDER.filter((id) => B[id].type).map((id) => [B[id].type, id]));
 
 /* Screens that the original renders as the "page couldn't be found" box (the farm has a page here: FarmBody). */
-export const MISSING_CLASS = { market: "Market", church: "Church", watchtower: "Watchtower" };
+export const MISSING_CLASS = { market: "Market", watchtower: "Watchtower" };
 
 /* Accepts a backend type ("HEADQUARTERS") or an original screen id ("main"). */
 export function resolveId(t) {
   if (!t) return null;
   if (ID_BY_TYPE[t]) return ID_BY_TYPE[t];
   const s = String(t).toLowerCase();
-  if (B[s] || MISSING_CLASS[s] || s === "watchtower" || s === "church") return s;
+  if (B[s] || MISSING_CLASS[s] || s === "watchtower") return s;
   return null;
 }
 
