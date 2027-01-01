@@ -60,8 +60,8 @@ public class ReportStateService {
     }
 
     private List<CombatReport> mine(Long accountId, Long worldId, List<Long> ids) {
-        if (ids == null || ids.isEmpty()) throw new IllegalArgumentException("No reports selected.");
-        if (ids.size() > MAX_AT_ONCE) throw new IllegalArgumentException("At most " + MAX_AT_ONCE + " reports at a time.");
+        if (ids == null || ids.isEmpty()) throw new IllegalArgumentException("Не выбраны отчёты.");
+        if (ids.size() > MAX_AT_ONCE) throw new IllegalArgumentException("За один раз можно выбрать не более " + MAX_AT_ONCE + " отчётов.");
         return reports.findByIdInAndWorldIdAndAccountId(ids, worldId, accountId);
     }
 
@@ -73,7 +73,7 @@ public class ReportStateService {
     @Transactional
     public State rename(Long accountId, Long worldId, Long id, String title) {
         String t = title == null ? "" : title.trim();
-        if (t.length() > 80) throw new IllegalArgumentException("The title may have at most 80 characters.");
+        if (t.length() > 80) throw new IllegalArgumentException("Название может содержать не более 80 символов.");
         for (CombatReport r : mine(accountId, worldId, List.of(id))) {
             ReportMeta m = meta(r);
             m.setTitle(t.isEmpty() ? null : t);
@@ -85,10 +85,10 @@ public class ReportStateService {
     @Transactional
     public State createFolder(Long accountId, Long worldId, String name) {
         String n = name == null ? "" : name.trim();
-        if (n.isEmpty() || n.length() > 40) throw new IllegalArgumentException("Folder names need 1-40 characters.");
+        if (n.isEmpty() || n.length() > 40) throw new IllegalArgumentException("Название папки должно содержать от 1 до 40 символов.");
         List<ReportFolder> own = folders.findByAccountIdAndWorldIdOrderByIdAsc(accountId, worldId);
-        if (own.size() >= MAX_FOLDERS) throw new IllegalArgumentException("You can have at most " + MAX_FOLDERS + " folders.");
-        if (own.stream().anyMatch(f -> f.getName().equalsIgnoreCase(n))) throw new IllegalArgumentException("A folder with that name already exists.");
+        if (own.size() >= MAX_FOLDERS) throw new IllegalArgumentException("Можно создать не более " + MAX_FOLDERS + " папок.");
+        if (own.stream().anyMatch(f -> f.getName().equalsIgnoreCase(n))) throw new IllegalArgumentException("Папка с таким названием уже существует.");
         ReportFolder f = new ReportFolder();
         f.setAccountId(accountId);
         f.setWorldId(worldId);
@@ -100,7 +100,7 @@ public class ReportStateService {
     // Its reports stay, outside any folder.
     @Transactional
     public State deleteFolder(Long accountId, Long worldId, Long folderId) {
-        ReportFolder f = folders.findById(folderId).filter(x -> x.getAccountId().equals(accountId)).orElseThrow(() -> new IllegalArgumentException("Folder not found."));
+        ReportFolder f = folders.findById(folderId).filter(x -> x.getAccountId().equals(accountId)).orElseThrow(() -> new IllegalArgumentException("Папка не найдена."));
         for (ReportMeta m : metas.findByFolderId(f.getId())) {
             m.setFolderId(null);
             metas.save(m);
@@ -113,7 +113,7 @@ public class ReportStateService {
     @Transactional
     public State move(Long accountId, Long worldId, List<Long> ids, Long folderId) {
         if (folderId != null && folders.findById(folderId).filter(f -> f.getAccountId().equals(accountId) && f.getWorldId().equals(worldId)).isEmpty()) {
-            throw new IllegalArgumentException("Folder not found.");
+            throw new IllegalArgumentException("Папка не найдена.");
         }
         for (CombatReport r : mine(accountId, worldId, ids)) {
             ReportMeta m = meta(r);
@@ -151,8 +151,8 @@ public class ReportStateService {
     public int forward(Account me, World world, List<Long> ids, String to) {
         Account target = accounts.findByUsernameLower(to == null ? "" : to.trim().toLowerCase())
                 .filter(a -> !villages.findByWorldAndOwner(world, a).isEmpty())
-                .orElseThrow(() -> new IllegalArgumentException("Player not found in this world."));
-        if (target.getId().equals(me.getId())) throw new IllegalArgumentException("You cannot forward reports to yourself.");
+                .orElseThrow(() -> new IllegalArgumentException("Игрок не найден в этом мире."));
+        if (target.getId().equals(me.getId())) throw new IllegalArgumentException("Нельзя пересылать отчёты самому себе.");
         List<CombatReport> list = mine(me.getId(), world.getId(), ids);
         for (CombatReport r : list) {
             CombatReport copy = reports.save(r.copyFor(target.getId()));
@@ -174,7 +174,7 @@ public class ReportStateService {
     @Transactional
     public State markRead(Long accountId, Long worldId, List<Long> ids) {
         if (ids != null && !ids.isEmpty()) {
-            if (ids.size() > 1000) throw new IllegalArgumentException("At most 1000 reports at a time.");
+            if (ids.size() > 1000) throw new IllegalArgumentException("За один раз можно переслать не более 1000 отчётов.");
             Set<Long> already = new HashSet<>(reads.idsOf(accountId));
             for (CombatReport r : reports.findByIdInAndWorldIdAndAccountId(ids, worldId, accountId)) {
                 if (already.add(r.getId())) reads.save(new ReportRead(r.getId(), accountId));
