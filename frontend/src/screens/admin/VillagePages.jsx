@@ -99,8 +99,8 @@ function VillageEditForm({ v, world, catalog, go }) {
           <span className="subline">
             <span className="mono">{q.x}|{q.y}</span>
             <span>{q.worldName ?? world.name}</span>
-            {barb ? <Chip tone="barb">barbarian</Chip> : <strong>{q.ownerName}</strong>}
-            <span className="dim">village #{q.id}</span>
+            {barb ? <Chip tone="barb">варварская деревня</Chip> : <strong>{q.ownerName}</strong>}
+            <span className="dim">деревня №{q.id}</span>
           </span>
         }
         back={{ href: "#admin/" + listPath, onClick: (e) => { e.preventDefault(); go(listPath); }, label: "Деревни" }}
@@ -110,9 +110,9 @@ function VillageEditForm({ v, world, catalog, go }) {
         <div className="col">
           <Card
             title="Постройки"
-            actions={<Btn size="sm" icon="wand" disabled={!problems} onClick={() => setLevels((l) => fixRequirements(catalog, l, units))}>Fix requirements</Btn>}
+            actions={<Btn size="sm" icon="wand" disabled={!problems} onClick={() => setLevels((l) => fixRequirements(catalog, l, units))}>Исправить требования</Btn>}
           >
-            {problems ? <Notice tone="warn">{problems} {problems === 1 ? "запись не выполняет" : "записей не выполняют"} unmet requirements.</Notice> : null}
+            {problems ? <Notice tone="warn">{problems} {problems === 1 ? "запись не выполняет" : "записей не выполняют"} не соответствуют требованиям.</Notice> : null}
             <BuildingGrid catalog={catalog} levels={levels} onChange={(type, n) => setLevels((l) => ({ ...l, [type]: n }))} />
           </Card>
           <Card title="Войска">
@@ -125,13 +125,13 @@ function VillageEditForm({ v, world, catalog, go }) {
               <Field label="Название деревни" htmlFor="village_name">
                 <input id="village_name" className="inp" value={name} onChange={(e) => setName(e.target.value)} />
               </Field>
-              <Field label="Бонус" hint="Bonus villages keep their bonus when conquered. It has no effect in worlds whose Bonus villages setting is off.">
+              <Field label="Бонус" hint="Бонус деревни сохраняется при захвате. Не действует в мирах, где бонусные деревни отключены.">
                 <select id="village_bonus" className="inp" value={bonus} onChange={(e) => setBonus(e.target.value)}>
                   <option value="0">нет</option>
                   {Object.entries(BONUS).map(([code, b]) => <option key={code} value={code}>{b.text}</option>)}
                 </select>
               </Field>
-              <Field label="Resources">
+              <Field label="Ресурсы">
                 <ResourceFields res={res} onChange={(k, val) => setRes((o) => ({ ...o, [k]: val }))} />
               </Field>
             </div>
@@ -151,7 +151,7 @@ function VillageEditForm({ v, world, catalog, go }) {
                   <li key={i}>
                     <img src={buildingImg(x.type, x.targetLevel)} alt="" width="35" height="24" />
                     <span>{buildingName(x.type)}</span>
-                    <b>to level {x.targetLevel}</b>
+                    <b>до уровня {x.targetLevel}</b>
                   </li>
                 ))}
               </ul>
