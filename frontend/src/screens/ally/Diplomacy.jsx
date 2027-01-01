@@ -42,7 +42,7 @@ export function Diplomacy({ state, run, go }) {
         <select name="type" value={kind} onChange={(e) => setKind(e.target.value)}>
           {TYPES.map(([type, label]) => <option key={type} value={type}>{label}</option>)}
         </select>{" "}
-        <button className="btn">OK</button>
+        <button className="btn">ОК</button>
       </form>
     </div>
   );
