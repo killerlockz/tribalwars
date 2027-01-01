@@ -17,31 +17,31 @@ const LS_OV_PAGE_SIZE = "twlan_overview_page_size";
    - the row icons/titles are static in the original (its own "TODO: Implement real data here"). */
 
 export const OVERVIEW_MODES = [
-  ["combined", "Combined"],
-  ["prod", "Production"],
-  ["trader", "Transports"],
-  ["units", "Troops"],
-  ["commands", "Commands"],
-  ["incomings", "Incoming"],
-  ["buildings", "Buildings"],
-  ["tech", "Research"],
-  ["groups", "Groups"],
+  ["combined", "Общий обзор"],
+  ["prod", "Производство"],
+  ["trader", "Транспорт"],
+  ["units", "Войска"],
+  ["commands", "Команды"],
+  ["incomings", "Входящие"],
+  ["buildings", "Здания"],
+  ["tech", "Исследования"],
+  ["groups", "Группы"],
 ];
 
 /* [unit id, backend unit type or null (we have no such unit), localized name] in the original's order */
 export const COMBINED_UNITS = [
-  ["spear", "SPEAR", "Spear fighter"],
-  ["sword", "SWORD", "Swordsman"],
-  ["axe", "AXE", "Axeman"],
-  ["archer", "ARCHER", "Archer"],
-  ["spy", "SCOUT", "Scout"],
-  ["light", "LIGHT", "Light cavalry"],
-  ["marcher", "MARCHER", "Mounted archer"],
-  ["heavy", "HEAVY", "Heavy cavalry"],
+  ["spear", "SPEAR", "Копейщик"],
+  ["sword", "SWORD", "Мечник"],
+  ["axe", "AXE", "Топорщик"],
+  ["archer", "ARCHER", "Лучник"],
+  ["spy", "SCOUT", "Разведчик"],
+  ["light", "LIGHT", "Лёгкая кавалерия"],
+  ["marcher", "MARCHER", "Конный лучник"],
+  ["heavy", "HEAVY", "Тяжёлая кавалерия"],
   ["ram", "RAM", "Ram"],
-  ["catapult", "CATAPULT", "Catapult"],
-  ["knight", "PALADIN", "Paladin"],
-  ["snob", "SNOB", "Nobleman"],
+  ["catapult", "CATAPULT", "Катапульта"],
+  ["knight", "PALADIN", "Паладин"],
+  ["snob", "SNOB", "Дворянин"],
 ];
 
 const noop = (e) => e.preventDefault();
@@ -188,11 +188,11 @@ export function CombinedTable({ village, go, name, onRename, onSelectVillage, ro
                 )}
                 <BonusIcon code={v.bonus} />
               </td>
-              <td><StatusIcon src="prod_avail" title="No production" screen="building:HEADQUARTERS" go={open("building:HEADQUARTERS")} /></td>
-              <td><StatusIcon src="prod_avail" title="No recruitment" screen="train" go={open("train")} /></td>
-              <td><StatusIcon src="prod_avail" title="No recruitment" screen="stable" go={open("stable")} /></td>
-              <td><StatusIcon src="prod_avail" title="No recruitment" screen="garage" go={open("garage")} /></td>
-              <td><StatusIcon src="prod_finish" title="Technologies fully researched" screen="smith" go={open("smith")} /></td>
+              <td><StatusIcon src="prod_avail" title="Нет производства" screen="building:HEADQUARTERS" go={open("building:HEADQUARTERS")} /></td>
+              <td><StatusIcon src="prod_avail" title="Нет найма" screen="train" go={open("train")} /></td>
+              <td><StatusIcon src="prod_avail" title="Нет найма" screen="stable" go={open("stable")} /></td>
+              <td><StatusIcon src="prod_avail" title="Нет найма" screen="garage" go={open("garage")} /></td>
+              <td><StatusIcon src="prod_finish" title="Все технологии изучены" screen="smith" go={open("smith")} /></td>
               <td>
                 <a href={villageHref(v.id, "farm")} onClick={open("farm")}>
                   {`${v.populationCapacity - v.populationUsed} (${isCurrent ? levelOf(village, "FARM") : v.farmLevel ?? 0})`}
@@ -276,10 +276,10 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
           <input className="btn" type="submit" value="OK" />
         </form>
 
-        <input type="hidden" value="Groups" id="group_config_headline" readOnly />
+        <input type="hidden" value="Группы" id="group_config_headline" readOnly />
         <input type="hidden" value="OK" id="group_submit_text" readOnly />
-        <input type="hidden" value="Rename group" id="group_title_rename" readOnly />
-        <input type="hidden" value="Delete group" id="group_title_delete" readOnly />
+        <input type="hidden" value="Переименовать группу" id="group_title_rename" readOnly />
+        <input type="hidden" value="Удалить группу" id="group_title_delete" readOnly />
         <input type="hidden" value={'Are you sure you want to delete group "%1"?'} id="group_msg_confirm_delete" readOnly />
         <input type="hidden" value={`${base}&mode=groups&type=static&group=0&partial=1&screen=overview_villages`} id="start_edit_group_link" readOnly />
         <input type="hidden" value={`${base}&ajaxaction=delete_group&h=fa5a&screen=groups`} id="delete_group_link" readOnly />
@@ -290,7 +290,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
           <table className="vis" id="group_table" style={{ width: "100%" }}>
             <tbody>
               <tr>
-                <th style={{ width: "100%" }}>Groups</th>
+                <th style={{ width: "100%" }}>Группы</th>
               </tr>
               {shown.map((g) => (
                 <tr key={g.id} id={`tr_group${g.id}`}>
@@ -306,10 +306,10 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
                             if (window.confirm(`Are you sure you want to delete group "${g.name}"?`)) await attempt(() => groups.actions.remove(g.id));
                           }}
                         >
-                          <img src="/graphic/delete_14.png" title="Delete group" alt="" />
+                          <img src="/graphic/delete_14.png" title="Удалить группу" alt="" />
                         </a>
                         <a href="#" style={{ margin: "0 5px" }} onClick={(e) => { e.preventDefault(); setRenaming(g.id); }}>
-                          <img src="/graphic/rename.png" title="Rename group" alt="" />
+                          <img src="/graphic/rename.png" title="Переименовать группу" alt="" />
                         </a>
                       </>
                     )}
@@ -359,7 +359,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
               <th><a href="#" onClick={sortBy("amount")}>Amount</a></th>
               <th><a href="#" onClick={sortBy("points")}>Points</a></th>
               <th><a href="#" onClick={sortBy("farm")}>Farm</a></th>
-              <th>Groups</th>
+              <th>Группы</th>
               <th width="100">edit</th>
             </tr>
             {villages.map((v, i) => {
@@ -440,7 +440,7 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
         </table>
       </form>
       <p>Sorting: {sorting.key} {sorting.desc ? "descending" : "ascending"}</p>
-      <p><small>Click on "Village", "Amount" or "Points" to change the sorting.</small></p>
+      <p><small>Нажмите «Деревня», «Количество» или «Очки», чтобы изменить сортировку.</small></p>
     </>
   );
 }
