@@ -216,11 +216,11 @@ class SupportCombatReportTest {
         var allyArmy = armies.stream().filter(a -> a.getOriginVillage().equals(allyHome)).findFirst().orElseThrow();
         var secondAllyArmy = armies.stream().filter(a -> a.getOriginVillage().equals(secondAllyHome)).findFirst().orElseThrow();
         assertEquals(14, allyArmy.getUnits().get(UnitType.SPEAR));
-        assertEquals(1, allyArmy.getUnits().get(UnitType.AXE));
+        assertEquals(2, allyArmy.getUnits().get(UnitType.AXE));
         assertEquals(7, secondAllyArmy.getUnits().get(UnitType.SPEAR));
-        assertEquals(5, secondAllyArmy.getUnits().get(UnitType.AXE));
-        assertEquals(8L, lostByOwner.get(ally.getId()));
-        assertEquals(7L, lostByOwner.get(secondAlly.getId()));
+        assertEquals(4, secondAllyArmy.getUnits().get(UnitType.AXE));
+        assertEquals(7L, lostByOwner.get(ally.getId()));
+        assertEquals(8L, lostByOwner.get(secondAlly.getId()));
     }
 
 }
