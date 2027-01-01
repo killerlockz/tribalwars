@@ -16,8 +16,8 @@ const MODES = [
   ["change_passwd", "Сменить пароль"],
   ["vacation", "Режим отпуска"],
   ["delete", "Удалить аккаунт"],
-  ["block", "Block player"],
-  ["quickbar", "Edit quick bar"],
+  ["block", "Заблокировать игрока"],
+  ["quickbar", "Настроить панель быстрого доступа"],
 ];
 
 function ProfileForm({ go }) {
@@ -29,7 +29,7 @@ function ProfileForm({ go }) {
     api.player("me").then((p) => setForm({ description: p.description, location: p.location, birthday: p.birthday })).catch((e) => setError(e.message));
   }, []);
 
-  if (!form) return error ? <div className="error_box">{error}</div> : <p>Loading…</p>;
+  if (!form) return error ? <div className="error_box">{error}</div> : <p>Загрузка…</p>;
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const save = async (e) => {
     e.preventDefault();
@@ -68,7 +68,7 @@ function ProfileForm({ go }) {
             <td />
             <td>
               <input className="btn" type="submit" value="Сохранить" />{" "}
-              <a href={hashOf("info_player")} onClick={(e) => go(e, "info_player")}>» View profile</a>
+              <a href={hashOf("info_player")} onClick={(e) => go(e, "info_player")}>» Посмотреть профиль</a>
             </td>
           </tr>
         </tbody>
@@ -152,7 +152,7 @@ function QuickbarForm() {
               <td>{q.icon && <img src={`/graphic/buildings/${q.icon}.png`} className="middle" alt="" />} {q.name}</td>
               <td>{i > 0 && <a href="#" onClick={(e) => { e.preventDefault(); move(i, -1); }}>▲</a>}</td>
               <td>{i < items.length - 1 && <a href="#" onClick={(e) => { e.preventDefault(); move(i, 1); }}>▼</a>}</td>
-              <td><a href="#" onClick={(e) => { e.preventDefault(); save(items.filter((_, j) => j !== i)); }}>» Delete</a></td>
+              <td><a href="#" onClick={(e) => { e.preventDefault(); save(items.filter((_, j) => j !== i)); }}>» Удалить</a></td>
             </tr>
           ))}
           {items.length === 0 && (
@@ -172,7 +172,7 @@ function QuickbarForm() {
                   {QUICKBAR_PRESETS.map(([name, screen]) => <option key={screen} value={screen}>{name}</option>)}
                 </select>
               </td>
-              <td><input className="btn" type="submit" value="Add" /></td>
+              <td><input className="btn" type="submit" value="Добавить" /></td>
             </tr>
           </tbody>
         </table>
