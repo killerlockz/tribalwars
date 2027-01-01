@@ -11,7 +11,9 @@ const DIFFICULTY_TEXT = {
   hard: "Фармят варварские деревни, отвечают на нападения, просят помощи у соплеменников, захватывают деревни NPC и игроков (кроме последней деревни игрока).",
   brutal: "Действуют быстро и точно, отправляют скоординированные волны атак и могут захватить последнюю деревню игрока.",
 };
-const KIND_LABEL = { CONQUEST: "Захват", BATTLE: "Сражение", RAID: "Набег", SCOUT: "Разведка", NOBLE: "Атака дворянином", DODGE: "Уклонение", SUPPORT: "Поддержка", TRADE: "Торговля", MARKET: "Рынок", ALARM: "Тревога", WAR: "Война", SAVING: "Накопление ресурсов" };\nconst DIFFICULTY_LABEL = { off: "Отключена", passive: "Пассивная", normal: "Обычная", hard: "Сложная", brutal: "Безжалостная" };\nconst KIND_TONE = { CONQUEST: "bad", BATTLE: "neutral", RAID: "npc", SCOUT: "neutral", NOBLE: "admin", DODGE: "neutral", SUPPORT: "neutral", TRADE: "neutral", MARKET: "neutral", ALARM: "bad", WAR: "bad", SAVING: "neutral" };
+const KIND_LABEL = { CONQUEST: "Захват", BATTLE: "Сражение", RAID: "Набег", SCOUT: "Разведка", NOBLE: "Атака дворянином", DODGE: "Уклонение", SUPPORT: "Поддержка", TRADE: "Торговля", MARKET: "Рынок", ALARM: "Тревога", WAR: "Война", SAVING: "Накопление ресурсов" };
+const DIFFICULTY_LABEL = { off: "Отключена", passive: "Пассивная", normal: "Обычная", hard: "Сложная", brutal: "Безжалостная" };
+const KIND_TONE = { CONQUEST: "bad", BATTLE: "neutral", RAID: "npc", SCOUT: "neutral", NOBLE: "admin", DODGE: "neutral", SUPPORT: "neutral", TRADE: "neutral", MARKET: "neutral", ALARM: "bad", WAR: "bad", SAVING: "neutral" };
 
 /* ИИ неигровых персонажей мира: сложность, архетипы NPC и журнал действий. */
 export function NpcAi({ world, go }) {
