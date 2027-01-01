@@ -94,7 +94,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
           <div className="tw2-topbar-links">
             {account?.admin && (
               <a id="headerlink-admin" href="/admin" onClick={(e) => { e.preventDefault(); if (onAdmin) onAdmin(); }}>
-                Admin Panel
+                Панель администратора
               </a>
             )}
             {account && (
