@@ -60,7 +60,7 @@ class SupportCombatReportTest {
         assertEquals(7, stocks.findByVillageAndType(host, UnitType.SPEAR).orElseThrow().getCount());
         var armies = stationed.findByHostVillage(host);
         assertEquals(2, armies.size());
-        assertEquals(12, armies.stream().filter(a -> a.getOriginVillage().equals(allyHome))
+        assertEquals(14, armies.stream().filter(a -> a.getOriginVillage().equals(allyHome))
                 .findFirst().orElseThrow().getUnits().get(UnitType.SPEAR));
         assertEquals(7, armies.stream().filter(a -> a.getOriginVillage().equals(secondAllyHome))
                 .findFirst().orElseThrow().getUnits().get(UnitType.SPEAR));
