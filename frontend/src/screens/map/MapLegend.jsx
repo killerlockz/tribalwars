@@ -95,7 +95,7 @@ const randomColor = () => "#" + Math.floor(Math.random() * 0xffffff).toString(16
 /* The group list: colour, name, shown on the map, its players / tribes / villages, and "» Создать группу". */
 function MapGroups({ groups, onChange }) {
   const [error, setError] = useState(null);
-  const [newGroup, setNewГруппа] = useState(null); // { name, color } while the form is open
+  const [newGroup, setNewGroup] = useState(null); // { name, color } while the form is open
   const [editing, setEditing] = useState(null); // id of the group whose entries are open
   const [entry, setEntry] = useState({ kind: "PLAYER", query: "" });
   const run = async (call) => {
@@ -111,7 +111,7 @@ function MapGroups({ groups, onChange }) {
   };
   const create = async (e) => {
     e.preventDefault();
-    if (await run(() => api.createMapGroup(newGroup.name, newGroup.color))) setNewГруппа(null);
+    if (await run(() => api.createMapGroup(newGroup.name, newGroup.color))) setNewGroup(null);
   };
   const addEntry = async (e, id) => {
     e.preventDefault();
@@ -151,7 +151,7 @@ function MapGroups({ groups, onChange }) {
             <tr id="new_group">
               <td colSpan={5}>
                 <form onSubmit={create}>
-                  <input type="color" value={newGroup.color} onChange={(e) => setNewГруппа({ ...newGroup, color: e.target.value })} />{" "}
+                  <input type="color" value={newGroup.color} onChange={(e) => setNewGroup({ ...newGroup, color: e.target.value })} />{" "}
                   <input
                     type="text"
                     name="new_group_name"
@@ -159,14 +159,14 @@ function MapGroups({ groups, onChange }) {
                     maxLength={30}
                     autoFocus
                     value={newGroup.name}
-                    onChange={(e) => setNewГруппа({ ...newGroup, name: e.target.value })}
+                    onChange={(e) => setNewGroup({ ...newGroup, name: e.target.value })}
                   />{" "}
                   <input type="submit" className="btn" value="ОК" id="for_new_group" />{" "}
                   <a
                     href="#"
                     onClick={(e) => {
                       e.preventDefault();
-                      setNewГруппа(null);
+                      setNewGroup(null);
                       setError(null);
                     }}
                   >
@@ -185,7 +185,7 @@ function MapGroups({ groups, onChange }) {
           id="map_group_create"
           onClick={(e) => {
             e.preventDefault();
-            setNewГруппа({ name: "", color: randomColor() });
+            setNewGroup({ name: "", color: randomColor() });
           }}
         >
           » Создать группу
