@@ -385,8 +385,8 @@ public class TribeService {
         t.setName(name);
         t.setTag(tag);
         String owner = founder.getUsername();
-        t.setDescription("If you have questions please contact [player=" + owner + "][/player].[br][br][i]This text can be changed by the tribal diplomats.[/i]");
-        t.setAnnouncement("For questions please contact  [player=" + owner + "][/player][br][br][i]This text may be changed by the tribal aristocracy.[/i]");
+        t.setDescription("Если у вас есть вопросы, обратитесь к игроку [player=" + owner + "][/player].[br][br][i]Этот текст могут изменить дипломаты племени.[/i]");
+        t.setAnnouncement("По всем вопросам обращайтесь к игроку [player=" + owner + "][/player][br][br][i]Этот текст может быть изменён аристократией племени.[/i]");
         t = tribes.save(t);
         TribeMember m = new TribeMember();
         m.setTribeId(t.getId());
