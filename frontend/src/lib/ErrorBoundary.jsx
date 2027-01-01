@@ -42,7 +42,7 @@ export class ErrorBoundary extends Component {
     if (this.props.fallback) return this.props.fallback(this.state.error);
     return (
       <div className="error_box tw-error">
-        Something went wrong showing this page ({this.state.error.message || "unknown error"}).{" "}
+        Не удалось отобразить эту страницу ({this.state.error.message || "неизвестная ошибка"}).{" "}
         <a
           href="#"
           onClick={(e) => {
@@ -50,7 +50,7 @@ export class ErrorBoundary extends Component {
             this.setState({ error: null });
           }}
         >
-          Try again
+          Повторить
         </a>
         .
       </div>

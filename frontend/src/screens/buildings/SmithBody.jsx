@@ -17,7 +17,7 @@ export function SmithBody({ village, onResearch, onCancelResearch }) {
     const st = techState(village, tech);
     if (!st.costs) return showMessage(st.error, "error");
     if (live.wood < st.costs.wood || live.clay < st.costs.stone || live.iron < st.costs.iron) {
-      return showMessage("Not enough resources available", "error");
+      return showMessage("Недостаточно ресурсов", "error");
     }
     onResearch?.(techType(tech.id));
     return false;
@@ -39,10 +39,10 @@ export function SmithBody({ village, onResearch, onCancelResearch }) {
           <table id="build_queue" className="vis">
             <thead>
               <tr>
-                <th width="250">Research assignment</th>
-                <th width="100">Duration</th>
-                <th width="150">Completion</th>
-                <th>Cancellation</th>
+                <th width="250">Исследование</th>
+                <th width="100">Длительность</th>
+                <th width="150">Завершение</th>
+                <th>Отмена</th>
                 <th style={{ background: "none" }}></th>
               </tr>
             </thead>
@@ -50,7 +50,7 @@ export function SmithBody({ village, onResearch, onCancelResearch }) {
               {events.map((e) => (
                 <tr key={e.id} className={e.active ? "lit nodrag" : "sortable_row nowrap"}>
                   <td width="250" className="nowrap lit-item">
-                    {`${UNIT_BY_ID[TYPE_TO_ID[e.type]]?.name ?? e.type} (Level 1)`}
+                    {`${UNIT_BY_ID[TYPE_TO_ID[e.type]]?.name ?? e.type} (Уровень 1)`}
                   </td>
                   <td width="100" className="nowrap lit-item">
                     {e.active ? <span className="timer">{fmtBuildTime(Math.max(1000, e.duration))}</span> : fmtBuildTime(e.duration)}
@@ -58,7 +58,7 @@ export function SmithBody({ village, onResearch, onCancelResearch }) {
                   <td className="lit-item" width="170">{fmtOnTime(e.finish)}</td>
                   <td className="lit-item">
                     <a className="btn btn-cancel" href="#" onClick={(ev) => { ev.preventDefault(); onCancelResearch?.(e); }}>
-                      cancel
+                      Отменить
                     </a>
                   </td>
                   <td className="lit-item" style={{ backgroundColor: "transparent" }}></td>
@@ -79,10 +79,10 @@ export function SmithBody({ village, onResearch, onCancelResearch }) {
       <table className="vis tall" id="tech_list" style={{ width: "100%" }}>
         <tbody>
           <tr>
-            <th>technology</th>
-            <th colSpan="3">Requirements</th>
-            <th>Research time</th>
-            <th>Research</th>
+            <th>Технология</th>
+            <th colSpan="3">Требования</th>
+            <th>Время исследования</th>
+            <th>Исследовать</th>
           </tr>
           {SMITH_TECH.map((tech) => {
             const st = techState(village, tech);
@@ -119,7 +119,7 @@ export function SmithBody({ village, onResearch, onCancelResearch }) {
                     </td>
                     <td>
                       <a className="btn btn-research" href="#" onClick={(e) => research(e, tech)}>
-                        {`Level ${st.level + 1}`}
+                        {`Уровень ${st.level + 1}`}
                       </a>
                     </td>
                   </>

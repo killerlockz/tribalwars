@@ -19,7 +19,7 @@ public class VillageNoteController {
 
     private Account me() {
         Account a = AccountContext.get();
-        if (a == null) throw new AuthService.AuthException("Please log in.");
+        if (a == null) throw new AuthService.AuthException("Войдите в игру.");
         return a;
     }
 

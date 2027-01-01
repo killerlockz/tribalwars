@@ -24,7 +24,7 @@ export function ToastHost({ children }) {
           <div key={t.id} className={cx("toast", t.tone)} role="status">
             <Icon name={t.tone === "bad" ? "alert" : "check"} />
             <span>{t.text}</span>
-            <button type="button" className="toast-x" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))} aria-label="Dismiss">
+            <button type="button" className="toast-x" onClick={() => setItems((l) => l.filter((x) => x.id !== t.id))} aria-label="Закрыть уведомление">
               &times;
             </button>
           </div>
@@ -143,7 +143,7 @@ export function NavLink({ go, to, children, className, ...rest }) {
 }
 
 // ---- states ------------------------------------------------------------------------------------------------
-export function Loading({ label = "Loading" }) {
+export function Loading({ label = "Загрузка…" }) {
   return (
     <div className="loading">
       <span className="spin" /> {label}
@@ -194,7 +194,7 @@ export function Stepper({ value, onChange, min = 0, max = 999999, step = 1, id, 
   const commit = (n) => onChange(clampInt(n, min, max));
   return (
     <div className={cx("stp", disabled && "off", big && "big")} style={width ? { width } : undefined}>
-      <button type="button" tabIndex={-1} disabled={disabled || value <= min} onClick={() => commit(value - step)} aria-label="Decrease">
+      <button type="button" tabIndex={-1} disabled={disabled || value <= min} onClick={() => commit(value - step)} aria-label="Уменьшить">
         <Icon name="minus" size={14} />
       </button>
       <input
@@ -215,7 +215,7 @@ export function Stepper({ value, onChange, min = 0, max = 999999, step = 1, id, 
           if (e.key === "ArrowDown") { e.preventDefault(); commit(value - step); setDraft(null); }
         }}
       />
-      <button type="button" tabIndex={-1} disabled={disabled || value >= max} onClick={() => commit(value + step)} aria-label="Increase">
+      <button type="button" tabIndex={-1} disabled={disabled || value >= max} onClick={() => commit(value + step)} aria-label="Увеличить">
         <Icon name="plus" size={14} />
       </button>
     </div>
@@ -272,7 +272,7 @@ export function DualRange({ min = 0, max = 100, lo, hi, onChange, step = 1 }) {
         max={max}
         step={step}
         value={lo}
-        aria-label="Minimum development"
+        aria-label="Минимальное развитие"
         style={{ zIndex: lo > max - (max - min) * 0.1 ? 3 : 2 }}
         onChange={(e) => onChange(Math.min(Number(e.target.value), hi), hi)}
       />
@@ -282,7 +282,7 @@ export function DualRange({ min = 0, max = 100, lo, hi, onChange, step = 1 }) {
         max={max}
         step={step}
         value={hi}
-        aria-label="Maximum development"
+        aria-label="Максимальное развитие"
         style={{ zIndex: 2 }}
         onChange={(e) => onChange(lo, Math.max(Number(e.target.value), lo))}
       />
@@ -308,14 +308,14 @@ export function Modal({ title, children, onClose, footer, width }) {
   );
 }
 
-export function ConfirmDialog({ title, children, confirmLabel = "Confirm", danger, busy, onConfirm, onCancel, disabled }) {
+export function ConfirmDialog({ title, children, confirmLabel = "Подтвердить", danger, busy, onConfirm, onCancel, disabled }) {
   return (
     <Modal
       title={title}
       onClose={onCancel}
       footer={
         <>
-          <Btn onClick={onCancel}>Cancel</Btn>
+          <Btn onClick={onCancel}>Отмена</Btn>
           <Btn variant={danger ? "danger" : "primary"} busy={busy} disabled={disabled} onClick={onConfirm}>
             {confirmLabel}
           </Btn>

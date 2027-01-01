@@ -59,15 +59,15 @@ public class AuthService {
     public Login register(String username, String password) {
         String name = username == null ? "" : username.trim();
         if (!NAME.matcher(name).matches()) {
-            throw new IllegalArgumentException("The user name must be 4 to 50 characters long and may only contain letters, digits, '_', '-' and '.'.");
+            throw new IllegalArgumentException("Имя пользователя должно содержать от 4 до 50 символов и может включать только буквы, цифры, «_», «-» и «.».");
         }
         checkPassword(name, password);
         boolean hasAdmin = accounts.findAll().stream().anyMatch(a -> a.isAdmin() && !a.isNpc());
         if (hasAdmin && !registrationOpen()) {
-            throw new IllegalArgumentException("This server doesn't take new accounts right now. Ask its admin.");
+            throw new IllegalArgumentException("На этом сервере сейчас нельзя создавать новые аккаунты. Обратитесь к администратору.");
         }
         if (accounts.findByUsernameLower(name.toLowerCase()).isPresent()) {
-            throw new IllegalArgumentException("The requested user name is already being used!");
+            throw new IllegalArgumentException("Это имя пользователя уже занято!");
         }
         Account account = new Account();
         account.setUsername(name);
@@ -100,16 +100,16 @@ public class AuthService {
 
     private static void checkPassword(String name, String password) {
         if (password == null || password.length() < 8 || password.length() > 50) {
-            throw new IllegalArgumentException("The password must be 8 to 50 characters long.");
+            throw new IllegalArgumentException("Пароль должен содержать от 8 до 50 символов.");
         }
-        if (password.equalsIgnoreCase(name)) throw new IllegalArgumentException("The password may not be the same as your user name!");
+        if (password.equalsIgnoreCase(name)) throw new IllegalArgumentException("Пароль не должен совпадать с именем пользователя!");
     }
 
     // Ends every session of the account (other browsers are logged out) and returns a new token for this one.
     @Transactional
     public String changePassword(Account account, String current, String next) {
         Account a = accounts.findById(account.getId()).orElseThrow();
-        if (current == null || !PasswordHasher.matches(current, a.getPasswordHash())) throw new IllegalArgumentException("The current password is wrong.");
+        if (current == null || !PasswordHasher.matches(current, a.getPasswordHash())) throw new IllegalArgumentException("Текущий пароль указан неверно.");
         checkPassword(a.getUsername(), next);
         a.setPasswordHash(PasswordHasher.hash(next));
         accounts.save(a);
@@ -129,7 +129,7 @@ public class AuthService {
     @Transactional
     public void savePrefs(Account account, String json) {
         String text = json == null ? "" : json.trim();
-        if (!text.startsWith("{") || !text.endsWith("}") || text.length() > 4000) throw new IllegalArgumentException("Invalid settings.");
+        if (!text.startsWith("{") || !text.endsWith("}") || text.length() > 4000) throw new IllegalArgumentException("Недопустимые настройки.");
         AccountPrefs p = prefs.findById(account.getId()).orElseGet(AccountPrefs::new);
         p.setAccountId(account.getId());
         p.setPrefs(text);
@@ -140,14 +140,14 @@ public class AuthService {
     public Login login(String username, String password) {
         java.time.Instant now = java.time.Instant.now();
         long wait = throttle.waitSeconds(username, now);
-        if (wait > 0) throw new AuthException("Too many wrong passwords. Try again in " + wait + " seconds.");
+        if (wait > 0) throw new AuthException("Слишком много неверных попыток входа. Повторите попытку через " + wait + " сек.");
         Optional<Account> found = accounts.findByUsernameLower(username == null ? "" : username.trim().toLowerCase());
         if (found.isEmpty() || password == null || !PasswordHasher.matches(password, found.get().getPasswordHash())) {
             throttle.failed(username, now);
-            throw new AuthException("Wrong user name or password.");
+            throw new AuthException("Неверное имя пользователя или пароль.");
         }
         throttle.succeeded(username);
-        if (found.get().isBanned()) throw new AuthException("This account is banned.");
+        if (found.get().isBanned()) throw new AuthException("Этот аккаунт заблокирован.");
         return new Login(found.get(), newSession(found.get()));
     }
 

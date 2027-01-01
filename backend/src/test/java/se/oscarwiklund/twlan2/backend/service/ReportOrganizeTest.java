@@ -68,5 +68,13 @@ class ReportOrganizeTest {
         assertThrows(IllegalArgumentException.class, () -> state.forward(me, world, List.of(id), me.getUsername()));
         // someone else's report can't be renamed: nothing happens
         assertNull(state.rename(friend.getId(), w, id, "mine now").titles().get(id));
+
+        // A folder belonging to the same account in another world must not be deletable from this world.
+        World otherWorld = worlds.createWorld("report-organize-other", 1);
+        worlds.joinWorld(otherWorld, me);
+        Long otherFolder = state.createFolder(me.getId(), otherWorld.getId(), "Other world").folders().get(0).id();
+        assertThrows(IllegalArgumentException.class, () -> state.deleteFolder(me.getId(), w, otherFolder));
+        assertTrue(state.state(me.getId(), otherWorld.getId()).folders().stream()
+                .anyMatch(folderEntry -> folderEntry.id().equals(otherFolder)));
     }
 }

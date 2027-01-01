@@ -26,13 +26,13 @@ function GroupPopup({ village, rect, onSelect, onClose, onManage, groups }) {
         style={{ display: "block", width: 320, position: "fixed", top: (rect?.bottom ?? 60) + 1, left: Math.min(rect?.left ?? 0, window.innerWidth - 330) }}
       >
         <div id="group_popup_menu" className="popup_menu">
-          Village groups
+          Группы деревень
           <a id="closelink_group_popup" href="#" onClick={(e) => { e.preventDefault(); onClose(); }}>X</a>
         </div>
         <div id="group_popup_content" className="popup_content" style={{ height: 380, overflowY: "auto" }}>
           <form id="select_group_box" onSubmit={(e) => e.preventDefault()}>
             <p style={{ margin: "0 0 10px 0", fontWeight: "bold" }}>
-              Group:
+              Группа:
               <select
                 id="group_id"
                 name="group_id"
@@ -40,7 +40,7 @@ function GroupPopup({ village, rect, onSelect, onClose, onManage, groups }) {
                 value={groups?.groupId ?? 0}
                 onChange={(e) => groups?.selectGroup(Number(e.target.value))}
               >
-                <option value="0">all</option>
+                <option value="0">все</option>
                 {(groups?.groups ?? []).map((g) => (
                   <option key={g.id} value={g.id}>{g.name}</option>
                 ))}
@@ -48,13 +48,13 @@ function GroupPopup({ village, rect, onSelect, onClose, onManage, groups }) {
             </p>
           </form>
           <p style={{ margin: "0 0 8px 0" }}>
-            <a id="group_popup_manage" href="#" onClick={(e) => { e.preventDefault(); onClose(); onManage?.(); }}>» edit groups</a>
+            <a id="group_popup_manage" href="#" onClick={(e) => { e.preventDefault(); onClose(); onManage?.(); }}>» изменить группы</a>
           </p>
           <div id="group_list_content" style={{ overflow: "auto", height: 340 }}>
             <table className="vis" width="100%" cellPadding="5" cellSpacing="0">
               <tbody>
                 <tr>
-                  <th className="group_label" colSpan="2">Village</th>
+                  <th className="group_label" colSpan="2">Деревня</th>
                 </tr>
               </tbody>
             </table>
@@ -177,8 +177,8 @@ export function HeaderInfo({ village, go, now, fetchedAt, onSwitchVillage, onSel
                             <input type="hidden" value="#" id="show_groups_villages_link" />
                             <input type="hidden" value="#" id="village_link" />
                             <input type="hidden" value="overview" id="group_popup_mode" />
-                            <input type="hidden" value="Group:" id="group_popup_select_title" />
-                            <input type="hidden" value="Village" id="group_popup_villages_select" />
+                            <input type="hidden" value="Группа:" id="group_popup_select_title" />
+                            <input type="hidden" value="Деревня" id="group_popup_villages_select" />
                           </td>
                         </tr>
                       </tbody>
@@ -198,11 +198,11 @@ export function HeaderInfo({ village, go, now, fetchedAt, onSwitchVillage, onSel
                     <table className="box smallPadding" cellSpacing="0" ref={rawStyle("empty-cells:show;")}>
                       <tbody>
                         <tr ref={rawStyle("height:20px;")}>
-                          {resCell("wood", "wood", "Wood", village.wood, village.woodPerHour, "building:TIMBER_CAMP", true)}
-                          {resCell("stone", "stone", "Clay", village.clay, village.clayPerHour, "building:CLAY_PIT")}
-                          {resCell("iron", "iron", "Iron", village.iron, village.ironPerHour, "building:IRON_MINE")}
+                          {resCell("wood", "wood", "Дерево", village.wood, village.woodPerHour, "building:TIMBER_CAMP", true)}
+                          {resCell("stone", "stone", "Глина", village.clay, village.clayPerHour, "building:CLAY_PIT")}
+                          {resCell("iron", "iron", "Железо", village.iron, village.ironPerHour, "building:IRON_MINE")}
                           <td className="box-item icon-box">
-                            <a href={hashOf("building:WAREHOUSE")} title="Storage capacity" onClick={link("building:WAREHOUSE")}>
+                            <a href={hashOf("building:WAREHOUSE")} title="Вместимость склада" onClick={link("building:WAREHOUSE")}>
                               <span className="icon header ressources" />
                             </a>
                           </td>
@@ -227,7 +227,7 @@ export function HeaderInfo({ village, go, now, fetchedAt, onSwitchVillage, onSel
                       <tbody>
                         <tr>
                           <td className="box-item icon-box firstcell">
-                            <a href={hashOf("building:FARM")} title="Farm" onClick={link("building:FARM")}>
+                            <a href={hashOf("building:FARM")} title="Усадьба" onClick={link("building:FARM")}>
                               <span className="icon header population" />
                             </a>
                           </td>
@@ -253,7 +253,7 @@ export function HeaderInfo({ village, go, now, fetchedAt, onSwitchVillage, onSel
                       <tbody>
                         <tr>
                           <td className="box-item firstcell">
-                            <a title="Paladin" href={hashOf("statue")} onClick={link("statue")}>
+                            <a title="Паладин" href={hashOf("statue")} onClick={link("statue")}>
                               <span className="icon header knight" />
                             </a>
                           </td>
@@ -277,7 +277,7 @@ export function HeaderInfo({ village, go, now, fetchedAt, onSwitchVillage, onSel
                           <tr>
                             <td height="20" align="center" className="box-item firstcell">
                               <a href={hashOf("overview_villages:incomings")} onClick={link("overview_villages:incomings")}>
-                                <img src="/graphic/unit/att.png" title="Incoming attacks" alt="" />
+                                <img src="/graphic/unit/att.png" title="Входящие атаки" alt="" />
                               </a>
                             </td>
                             <td className="box-item">

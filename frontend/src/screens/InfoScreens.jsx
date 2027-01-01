@@ -14,19 +14,19 @@ import { TYPE_TO_ID, UNIT_BY_ID, cancellableUntil, commandInfo, continentOf, fmt
 import { hashOf } from "../lib/nav";
 
 const distance = (a, b) => Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
-const fmtDistance = (d) => (Math.round(d * 100) / 100).toString().replace(".", ",") + " fields";
+const fmtDistance = (d) => (Math.round(d * 100) / 100).toString().replace(".", ",") + " полей";
 
 const Missing = ({ text }) => (
   <>
     <PreErrorBox text={text} />
-    <h2>Information</h2>
+    <h2>Информация</h2>
   </>
 );
 
 export function InfoVillageScreen({ id, village, villages = [], go }) {
   const [, force] = useState(0);
   const v = villages.find((x) => x.id === Number(id)) ?? (Number(id) === village.id ? village : null);
-  if (!v) return <Missing text="This village does not exist." />;
+  if (!v) return <Missing text="Эта деревня не существует." />;
 
   const mine = (village.myVillages ?? []).some((x) => x.id === v.id) || v.id === village.id;
   const isPlayer = v.ownerType === "PLAYER";
@@ -47,36 +47,36 @@ export function InfoVillageScreen({ id, village, villages = [], go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <td width="120">Coordinates:</td>
+            <td width="120">Координаты:</td>
             <td>{`${v.x}|${v.y}`}</td>
           </tr>
           <tr>
-            <td>Continent:</td>
+            <td>Континент:</td>
             <td>{continentOf(v)}</td>
           </tr>
           <tr>
-            <td>Points:</td>
+            <td>Очки:</td>
             <td>{points ?? "-"}</td>
           </tr>
           {bonusOf(v.bonus) && (
             <tr id="info_bonus_row">
-              <td>Bonus:</td>
+              <td>Бонус:</td>
               <td><BonusIcon code={v.bonus} /> <strong>{bonusOf(v.bonus).text}</strong></td>
             </tr>
           )}
           <tr>
-            <td>Owner:</td>
-            <td>{owner ? <a href={hashOf("info_player:p_" + owner)} onClick={link("info_player:p_" + owner)}>{owner}</a> : <span className="grey">{v.ownerType === "BARBARIAN" ? "Barbarian" : "-"}</span>}</td>
+            <td>Владелец:</td>
+            <td>{owner ? <a href={hashOf("info_player:p_" + owner)} onClick={link("info_player:p_" + owner)}>{owner}</a> : <span className="grey">{v.ownerType === "BARBARIAN" ? "Варвар" : "-"}</span>}</td>
           </tr>
           {v.ownerTribeId != null && (
             <tr>
-              <td>Tribe:</td>
+              <td>Племя:</td>
               <td><a href={hashOf("info_ally:" + v.ownerTribeId)} onClick={link("info_ally:" + v.ownerTribeId)}>{v.ownerTribeTag}</a></td>
             </tr>
           )}
           {v.id !== village.id && (
             <tr>
-              <td>Distance:</td>
+              <td>Расстояние:</td>
               <td>{fmtDistance(distance(village, v))}</td>
             </tr>
           )}
@@ -86,29 +86,29 @@ export function InfoVillageScreen({ id, village, villages = [], go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Actions</th>
+            <th>Действия</th>
           </tr>
           {v.id !== village.id && (
             <tr>
-              <td><a href={hashOf("place:" + v.id)} onClick={link("place:" + v.id)}>» Send troops</a></td>
+              <td><a href={hashOf("place:" + v.id)} onClick={link("place:" + v.id)}>» Отправить войска</a></td>
             </tr>
           )}
           {v.id !== village.id && (
             <tr>
-              <td><a href={hashOf("market:" + v.id)} onClick={link("market:" + v.id)}>» Send resources</a></td>
+              <td><a href={hashOf("market:" + v.id)} onClick={link("market:" + v.id)}>» Отправить ресурсы</a></td>
             </tr>
           )}
           {mine && v.id !== village.id && (
             <tr>
-              <td><a href={hashOf("overview_villages:combined")} onClick={link("overview_villages:combined")}>» Combined overview</a></td>
+              <td><a href={hashOf("overview_villages:combined")} onClick={link("overview_villages:combined")}>» Общий обзор</a></td>
             </tr>
           )}
           <tr>
-            <td><a href={hashOf(`map:${v.x},${v.y}`)} onClick={link(`map:${v.x},${v.y}`)}>» Center on map</a></td>
+            <td><a href={hashOf(`map:${v.x},${v.y}`)} onClick={link(`map:${v.x},${v.y}`)}>» Центрировать карту</a></td>
           </tr>
           {v.id !== village.id && (
             <tr>
-              <td><a href="#" onClick={toggleFavorite}>{isFavorite ? "» Remove from favorites" : "» Add to favorites"}</a></td>
+              <td><a href="#" onClick={toggleFavorite}>{isFavorite ? "» Убрать из избранного" : "» Добавить в избранное"}</a></td>
             </tr>
           )}
         </tbody>
@@ -121,7 +121,7 @@ export function InfoCommandScreen({ id, village, villages = [], go, onCancel }) 
   const now = useNowTick();
   const all = [...(village.outgoingMovements ?? []), ...(village.incomingMovements ?? [])];
   const m = all.find((x) => String(x.id) === String(id));
-  if (!m) return <Missing text="This command no longer exists." />;
+  if (!m) return <Missing text="Эта команда больше не существует." />;
 
   const info = commandInfo(m);
   // a village missing from the list can only be the other end of the command, whose name and coordinates it carries
@@ -141,7 +141,7 @@ export function InfoCommandScreen({ id, village, villages = [], go, onCancel }) 
   const cancelUntil = onCancel && cancellableUntil(m, now);
   const cancel = (e) => {
     e.preventDefault();
-    confirmBox("Cancel this command? The troops turn round and come home.", async () => {
+    confirmBox("Отменить эту команду? Войска развернутся и вернутся домой.", async () => {
       if (await onCancel(m.id)) go(null, "place"); // the command is gone; its troops show in the rally point
     });
   };
@@ -152,43 +152,43 @@ export function InfoCommandScreen({ id, village, villages = [], go, onCancel }) 
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <td width="120">Command:</td>
+            <td width="120">Команда:</td>
             <td><img src={`/graphic/command/${info.icon}.png`} alt="" /> {info.label}</td>
           </tr>
           <tr>
-            <td>Origin:</td>
+            <td>Откуда:</td>
             <td>{villageCell(origin)}</td>
           </tr>
           <tr>
-            <td>Target:</td>
+            <td>Куда:</td>
             <td>{villageCell(target)}</td>
           </tr>
           {m.departedAt && (
             <tr>
-              <td>Departure:</td>
+              <td>Отправление:</td>
               <td>{fmtOnTime(m.departedAt)}</td>
             </tr>
           )}
           <tr>
-            <td>Arrival:</td>
+            <td>Прибытие:</td>
             <td>{fmtOnTime(m.arrivesAt)}</td>
           </tr>
           <tr>
-            <td>Arrival in:</td>
+            <td>Прибудет через:</td>
             <td><Timer target={m.arrivesAt} /></td>
           </tr>
           {cancelUntil && (
             <tr>
-              <td>Cancel:</td>
+              <td>Отмена:</td>
               <td>
-                <a href="#" onClick={cancel} title="The troops turn round and walk home as long as they have walked so far">» Cancel command</a>
-                {" "}<span className="grey">(possible for <Timer target={cancelUntil} />)</span>
+                <a href="#" onClick={cancel} title="Войска развернутся и вернутся домой, пройдя обратный путь.">» Отменить команду</a>
+                {" "}<span className="grey">(можно отменить ещё <Timer target={cancelUntil} />)</span>
               </td>
             </tr>
           )}
           {loot > 0 && (
             <tr>
-              <td>Loot:</td>
+              <td>Добыча:</td>
               <td>
                 <span className="nowrap"><span className="icon header wood" /> {Math.round(m.wood)} </span>
                 <span className="nowrap"><span className="icon header stone" /> {Math.round(m.clay)} </span>
@@ -222,7 +222,7 @@ export function InfoCommandScreen({ id, village, villages = [], go, onCancel }) 
           </table>
         </>
       )}
-      {m.type === "INCOMING_ATTACK" && <p className="grey">The size of an incoming attack is not known.</p>}
+      {m.type === "INCOMING_ATTACK" && <p className="grey">Размер входящей атаки неизвестен.</p>}
     </>
   );
 }

@@ -6,7 +6,7 @@ function sizeSelectValue(w, h, list) {
   return w === h && list.includes(w) ? String(w) : `${w}x${h}`;
 }
 
-/* Right-hand column below the minimap: display options, "Center map" and "Change map size". */
+/* Right-hand column below the minimap: display options, "Центрировать карту" and "Изменить размер карты". */
 export function MapConfig({
   village,
   sizePx,
@@ -46,7 +46,7 @@ export function MapConfig({
     setCy(r.y);
     if (r.focusY) document.getElementById("mapy")?.focus();
   };
-  // the original's popup options (hidden, they do nothing yet); "Show morale" works and sits under "Show popup"
+  // the original's popup options (hidden, they do nothing yet); "Show morale" works and sits under "Показывать всплывающее окно"
   const cbRow = (id, name) => (
     <tr>
       <td>
@@ -54,13 +54,13 @@ export function MapConfig({
       </td>
       <td>
         <label htmlFor={id}>{{
-          map_popup_attack: "Show last attack",
-          map_popup_res: "Show resources",
-          map_popup_pop: "Show population",
-          map_popup_trader: "Show merchants",
-          map_popup_reservation: "Show reservations",
-          map_popup_units_times: "Show walking duration",
-          map_popup_notes: "Show Village Notebook",
+          map_popup_attack: "Показывать последнюю атаку",
+          map_popup_res: "Показывать ресурсы",
+          map_popup_pop: "Показывать население",
+          map_popup_trader: "Показывать торговцев",
+          map_popup_reservation: "Показывать резервации",
+          map_popup_units_times: "Показывать время в пути",
+          map_popup_notes: "Показывать заметки о деревне",
         }[id]}</label>
       </td>
     </tr>
@@ -77,39 +77,39 @@ export function MapConfig({
               onToggleWorld();
             }}
           >
-            » Show World Map
+            » Показать карту мира
           </a>
           <br />
         </div>
         <table width="100%" style={{ borderSpacing: 0, borderCollapse: "collapse" }} className="vis">
           <tbody>
             <tr>
-              <th colSpan={3}>Display options</th>
+              <th colSpan={3}>Настройки отображения</th>
             </tr>
             <tr id="pmap_options" style={{ display: "none" }}>
               <td style={{ paddingLeft: 8 }} colSpan={3}>
                 <label>
-                  <input type="radio" defaultChecked id="pmap_filter1" value="1" name="pmap_filter" /> Show all{" "}
+                  <input type="radio" defaultChecked id="pmap_filter1" value="1" name="pmap_filter" /> Показать всё{" "}
                 </label>
                 <br />
                 <label>
-                  <input type="radio" id="pmap_filter2" value="2" name="pmap_filter" /> Show all tribes{" "}
+                  <input type="radio" id="pmap_filter2" value="2" name="pmap_filter" /> Показать все племена{" "}
                 </label>
                 <br />
                 <label>
-                  <input type="radio" id="pmap_filter3" value="3" name="pmap_filter" /> Only show own tribe{" "}
+                  <input type="radio" id="pmap_filter3" value="3" name="pmap_filter" /> Показывать только своё племя{" "}
                 </label>
                 <br />
                 <label>
-                  <input type="radio" id="pmap_filter4" value="4" name="pmap_filter" /> Show owned villages{" "}
+                  <input type="radio" id="pmap_filter4" value="4" name="pmap_filter" /> Показывать принадлежащие игрокам деревни{" "}
                 </label>
                 <br /> <br />
                 <label>
-                  <input type="checkbox" defaultChecked id="pmap_show_topo" /> Display on minimap{" "}
+                  <input type="checkbox" defaultChecked id="pmap_show_topo" /> Показывать на мини-карте{" "}
                 </label>
                 <br />
                 <label>
-                  <input type="checkbox" defaultChecked id="pmap_show_map" /> Display on map{" "}
+                  <input type="checkbox" defaultChecked id="pmap_show_map" /> Показывать на карте{" "}
                 </label>
               </td>
             </tr>
@@ -124,7 +124,7 @@ export function MapConfig({
                 />
               </td>
               <td>
-                <label htmlFor="classiclink"> Activate context menu </label>
+                <label htmlFor="classiclink"> Включить контекстное меню </label>
               </td>
               <td></td>
             </tr>
@@ -133,7 +133,7 @@ export function MapConfig({
                 <input type="checkbox" id="show_popup" checked={popupEnabled} onChange={(e) => setPopupEnabled(e.target.checked)} />
               </td>
               <td>
-                <label htmlFor="show_popup">Show popup</label>
+                <label htmlFor="show_popup">Показывать всплывающее окно</label>
               </td>
               <td width="18" style={{ display: "none" }}>
                 <img src="graphic/icons/slide_down.png" className="popup_options_toggler" />
@@ -145,7 +145,7 @@ export function MapConfig({
                   onChange={(e) => setMoraleShown(e.target.checked)} />
               </td>
               <td>
-                <label htmlFor="map_popup_moral">Show morale in the popup</label>
+                <label htmlFor="map_popup_moral">Показывать боевой дух во всплывающем окне</label>
               </td>
               <td></td>
             </tr>
@@ -163,7 +163,7 @@ export function MapConfig({
                           <input type="checkbox" name="map_popup_reservation" id="map_popup_reservation" checked={!!claimsShown} onChange={(e) => setClaimsShown?.(e.target.checked)} />
                         </td>
                         <td>
-                          <label htmlFor="map_popup_reservation">Show reservations</label>
+                          <label htmlFor="map_popup_reservation">Показывать резервации</label>
                         </td>
                       </tr>
                       <tr>
@@ -177,7 +177,7 @@ export function MapConfig({
                           />
                         </td>
                         <td>
-                          <label htmlFor="map_popup_units">Show troops</label>
+                          <label htmlFor="map_popup_units">Показывать войска</label>
                         </td>
                       </tr>
                       <tr>
@@ -192,7 +192,7 @@ export function MapConfig({
                           />
                         </td>
                         <td>
-                          <label htmlFor="map_popup_units_home">Show local troops</label>
+                          <label htmlFor="map_popup_units_home">Показывать свои войска</label>
                         </td>
                       </tr>
                       {cbRow("map_popup_units_times", "map_popup_units_times")}
@@ -217,7 +217,7 @@ export function MapConfig({
         <table width="100%" style={{ borderSpacing: 0, borderCollapse: "collapse" }} className="vis">
           <tbody>
             <tr>
-              <th colSpan={3}>Center map</th>
+              <th colSpan={3}>Центрировать карту</th>
             </tr>
             <tr>
               <td className="nowrap">
@@ -226,7 +226,7 @@ export function MapConfig({
                 <input type="text" size={5} value={cy} onChange={(e) => setCy(e.target.value)} className="centercoord" id="mapy" name="y" />
               </td>
               <td>
-                <input type="submit" value="OK" />
+                <input type="submit" value="ОК" />
               </td>
               <td width="18" style={{ display: "none" }}>
                 <img className="map-slider centercoords_toggler" src="graphic/icons/slide_down.png" />
@@ -240,14 +240,14 @@ export function MapConfig({
       <table width="100%" className="vis">
         <tbody>
           <tr>
-            <th colSpan={2}>Change map size</th>
+            <th colSpan={2}>Изменить размер карты</th>
           </tr>
           <tr>
             <td>
               <table cellSpacing="0">
                 <tbody>
                   <tr>
-                    <td width="80">Map:</td>
+                    <td width="80">Карта:</td>
                     <td>
                       <select
                         value={sizeSelectValue(mapW, mapH, MAP_SIZES)}
@@ -278,7 +278,7 @@ export function MapConfig({
               <table cellSpacing="0">
                 <tbody>
                   <tr>
-                    <td width="80">Minimap:</td>
+                    <td width="80">Мини-карта:</td>
                     <td colSpan={2}>
                       <select
                         value={sizeSelectValue(miniW, miniH, MINIMAP_SIZES)}

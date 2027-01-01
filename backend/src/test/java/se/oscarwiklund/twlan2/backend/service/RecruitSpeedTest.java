@@ -52,6 +52,33 @@ class RecruitSpeedTest {
         assertEquals(1020 * 2.0 / 3 / Math.pow(1.06, 25), train.enqueue(v, UnitType.SPEAR, 1).getPerUnitSeconds(), 1.0); // ~159 s
     }
 
+    @Test
+    void cancellingRecruitmentRefundsNinetyPercentOfUntrainedUnits() {
+        World world = worlds.createWorld("recruit-cancel-test", 1);
+        Account a = new Account();
+        a.setUsername("recruitcanceltester");
+        a.setPasswordHash("x");
+        Village v = worlds.joinWorld(world, accounts.save(a));
+        setLevel(v, BuildingType.WAREHOUSE, 20);
+        setLevel(v, BuildingType.FARM, 20);
+        setLevel(v, BuildingType.BARRACKS, 1);
+        v.setWood(10_000);
+        v.setClay(10_000);
+        v.setIron(10_000);
+
+        TrainQueueItem order = train.enqueue(v, UnitType.SPEAR, 2);
+        double woodAfterEnqueue = v.getWood();
+        double clayAfterEnqueue = v.getClay();
+        double ironAfterEnqueue = v.getIron();
+
+        train.cancel(v, order.getId());
+
+        // Spearmen cost 50/30/10 each; cancelling two untrained units refunds 90%.
+        assertEquals(90, v.getWood() - woodAfterEnqueue, 2.0);
+        assertEquals(54, v.getClay() - clayAfterEnqueue, 2.0);
+        assertEquals(18, v.getIron() - ironAfterEnqueue, 2.0);
+    }
+
     // ~159 s / 1000 at barracks 25: no one-second floor per unit on a x1000 world.
     @Test
     void fastWorldsRecruitFasterThanOneUnitPerSecond() {

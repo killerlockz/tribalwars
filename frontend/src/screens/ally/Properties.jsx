@@ -26,7 +26,7 @@ export function Properties({ state, run, go }) {
     const file = logoInput.current?.files?.[0];
     if (!file || !isFounder || logoBusy) return;
     if (file.size > 256 * 1024) {
-      setLogoStatus("The logo must be no larger than 256 KiB.");
+      setLogoStatus("Размер герба не должен превышать 256 КиБ.");
       return;
     }
     setLogoBusy(true);
@@ -34,16 +34,16 @@ export function Properties({ state, run, go }) {
     try {
       if (await run(() => api.uploadTribeLogo(file))) {
         if (logoInput.current) logoInput.current.value = "";
-        setLogoStatus("Logo saved.");
+        setLogoStatus("Герб сохранён.");
       }
     } finally { setLogoBusy(false); }
   };
   const removeLogo = async () => {
-    if (!isFounder || logoBusy || !window.confirm("Remove the current tribe logo?")) return;
+    if (!isFounder || logoBusy || !window.confirm("Удалить текущий герб племени?")) return;
     setLogoBusy(true);
     setLogoStatus("");
     try {
-      if (await run(() => api.removeTribeLogo())) setLogoStatus("Logo removed.");
+      if (await run(() => api.removeTribeLogo())) setLogoStatus("Герб удалён.");
     } finally { setLogoBusy(false); }
   };
 
@@ -55,7 +55,7 @@ export function Properties({ state, run, go }) {
   };
   const disband = (e) => {
     e.preventDefault();
-    if (window.confirm("Do you really want to disband your tribe?")) run(() => api.tribeDisband());
+    if (window.confirm("Вы действительно хотите распустить племя?")) run(() => api.tribeDisband());
   };
 
   return (
@@ -68,26 +68,26 @@ export function Properties({ state, run, go }) {
                 <table width="100%" className="vis">
                   <tbody>
                     <tr>
-                      <th colSpan="2">Properties</th>
+                      <th colSpan="2">Настройки племени</th>
                     </tr>
                     <tr>
-                      <td>Tribe name</td>
+                      <td>Название племени</td>
                       <td><input type="text" value={name} name="name" onChange={(e) => setName(e.target.value)} /></td>
                     </tr>
                     <tr>
-                      <td width="140">Abbreviation(no more than 6 letters):</td>
+                      <td width="140">Тег (не более 6 символов):</td>
                       <td><input type="text" value={tag} maxLength="6" name="tag" onChange={(e) => setTag(e.target.value)} /></td>
                     </tr>
                     <tr>
-                      <td width="140">Homepage:</td>
+                      <td width="140">Сайт:</td>
                       <td><input type="text" value={homepage} size="50" maxLength="128" name="homepage" onChange={(e) => setHomepage(e.target.value)} /></td>
                     </tr>
                     <tr>
-                      <td width="140">IRC-Channel:</td>
+                      <td width="140">IRC-канал:</td>
                       <td><input type="text" value={irc} size="50" maxLength="128" name="irc-channel" onChange={(e) => setIrc(e.target.value)} /></td>
                     </tr>
                     <tr>
-                      <td colSpan="2"><input className="btn" type="submit" value="Save" /></td>
+                      <td colSpan="2"><input className="btn" type="submit" value="Сохранить" /></td>
                     </tr>
                   </tbody>
                 </table>
@@ -96,21 +96,21 @@ export function Properties({ state, run, go }) {
                 <table width="100%" className="vis">
                   <tbody>
                     <tr>
-                      <th colSpan="2">Recruitment</th>
+                      <th colSpan="2">Набор в племя</th>
                     </tr>
                     <tr>
-                      <td width="140">Application</td>
+                      <td width="140">Приём заявок</td>
                       <td>
                         <input type="checkbox" checked={apply} id="applications_enabled" name="applications_enabled" onChange={(e) => setApply(e.target.checked)} />{" "}
-                        <label htmlFor="applications_enabled">Players may apply</label>
+                        <label htmlFor="applications_enabled">Игроки могут подавать заявки</label>
                       </td>
                     </tr>
                     <tr>
-                      <td width="140" valign="top">Template:</td>
+                      <td width="140" valign="top">Шаблон заявки:</td>
                       <td><textarea name="application_template" cols="40" rows="5" value={template} onChange={(e) => setTemplate(e.target.value)} /></td>
                     </tr>
                     <tr>
-                      <td colSpan="2"><input className="btn" type="submit" value="Save" /></td>
+                      <td colSpan="2"><input className="btn" type="submit" value="Сохранить" /></td>
                     </tr>
                   </tbody>
                 </table>
@@ -119,11 +119,11 @@ export function Properties({ state, run, go }) {
                 <table width="100%" className="vis">
                   <tbody>
                     <tr>
-                      <th>Disband tribe</th>
+                      <th>Роспуск племени</th>
                     </tr>
                     <tr>
                       <td>
-                        <a className="evt-confirm btn" href="#" onClick={disband}>Disband tribe</a>
+                        <a className="evt-confirm btn" href="#" onClick={disband}>Распустить племя</a>
                       </td>
                     </tr>
                   </tbody>
@@ -135,7 +135,7 @@ export function Properties({ state, run, go }) {
                 <table width="100%" className="vis">
                   <tbody style={{ display: editing ? undefined : "none" }} id="tribe_announcement_edit">
                     <tr>
-                      <th width="100%" colSpan="2">Description</th>
+                      <th width="100%" colSpan="2">Описание</th>
                     </tr>
                     <tr align="center" id="bb_row">
                       <td colSpan="2"><BBToolbar area={area} onChange={setDesc} /></td>
@@ -148,14 +148,14 @@ export function Properties({ state, run, go }) {
                     </tr>
                     <tr id="submit_row">
                       <td>
-                        <input type="submit" value="Save" name="edit" /> <input type="submit" value="Preview" name="preview" />
+                        <input type="submit" value="Сохранить" name="edit" /> <input type="submit" value="Предпросмотр" name="preview" />
                       </td>
-                      <td align="right"><a target="_blank" rel="noreferrer" href="http://help.die-staemme.de/wiki/BB-Codes">BB-Codes</a></td>
+                      <td align="right"><a target="_blank" rel="noreferrer" href="http://help.die-staemme.de/wiki/BB-Codes">BB-коды</a></td>
                     </tr>
                   </tbody>
                   <tbody id="tribe_announcement_show" style={{ display: editing && preview === null ? "none" : undefined }}>
                     <tr>
-                      <th width="100%" colSpan="2">Description</th>
+                      <th width="100%" colSpan="2">Описание</th>
                     </tr>
                     <tr align="center" id="show_row">
                       <td><BB text={preview ?? tribe.description} go={go} /></td>
@@ -164,7 +164,7 @@ export function Properties({ state, run, go }) {
                 </table>
               </form>{" "}
               {!editing && (
-                <a className="btn" href="#" id="tribe_announcement_edit_link" onClick={(e) => { e.preventDefault(); setDesc(tribe.description); setEditing(true); }}>edit</a>
+                <a className="btn" href="#" id="tribe_announcement_edit_link" onClick={(e) => { e.preventDefault(); setDesc(tribe.description); setEditing(true); }}>изменить</a>
               )}
               <br />
               <br />
@@ -172,23 +172,23 @@ export function Properties({ state, run, go }) {
                 <table className="vis">
                   <tbody>
                     <tr>
-                      <th>Coat of arms:</th>
+                      <th>Герб племени:</th>
                     </tr>
                     <tr>
                       <td>
                         {tribe.logoRevision && <TribeLogoImage id={tribe.id} revision={tribe.logoRevision} name={tribe.name} />}
                         {isFounder && (
                           <>
-                            <input ref={logoInput} name="image" type="file" size="40" aria-label="Choose tribe logo" required accept="image/png,image/jpeg,image/gif" disabled={logoBusy} />
+                            <input ref={logoInput} name="image" type="file" size="40" aria-label="Выбрать герб племени" required accept="image/png,image/jpeg,image/gif" disabled={logoBusy} />
                             <br />
-                            <span className="small">max. 300x200, max. 256 KiB (jpg, jpeg, png, gif). GIFs use the first frame.</span>
+                            <span className="small">макс. 300×200, 256 КиБ (jpg, jpeg, png, gif). Для GIF используется первый кадр.</span>
                             <br />
-                            <input type="submit" className="btn" value="OK" disabled={logoBusy} />
-                            {tribe.logoRevision && <button type="button" className="btn" disabled={logoBusy} onClick={removeLogo}>Remove logo</button>}
+                            <input type="submit" className="btn" value="ОК" disabled={logoBusy} />
+                            {tribe.logoRevision && <button type="button" className="btn" disabled={logoBusy} onClick={removeLogo}>Удалить герб</button>}
                             <div role="status">{logoStatus}</div>
                           </>
                         )}
-                        {!isFounder && !tribe.logoRevision && <small>No logo uploaded.</small>}
+                        {!isFounder && !tribe.logoRevision && <small>Герб не загружен.</small>}
                       </td>
                     </tr>
                   </tbody>

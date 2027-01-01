@@ -26,7 +26,7 @@ public class VacationService {
         Account a = accounts.findById(me.getId()).orElseThrow();
         if (on == a.isOnVacation()) return a.getVacationSince();
         if (on && movements.countIncoming(a.getId(), MovementType.ATTACK) > 0) {
-            throw new IllegalArgumentException("Vacation mode can't be turned on while attacks are on the way to you.");
+            throw new IllegalArgumentException("Нельзя включить режим отпуска, пока к вам направляются атаки.");
         }
         a.setVacationSince(on ? Instant.now() : null);
         return accounts.save(a).getVacationSince();

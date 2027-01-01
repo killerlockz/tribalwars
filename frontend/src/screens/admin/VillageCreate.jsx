@@ -1,4 +1,4 @@
-// Village creator: "Randomized" (rule-abiding random layouts, live sample preview) and "Custom" (hand-made layout).
+// Village creator: "Случайное создание" (rule-abiding random layouts, live sample preview) and "Вручную" (hand-made layout).
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../api";
 import { BuildingGrid, ResourceFields, TroopList } from "./editors.jsx";
@@ -18,11 +18,11 @@ import { fmtInt, plural, toNum } from "./util.jsx";
 
 const A = api.admin;
 const STAGE_TICKS = [
-  [0, "Freshly founded"],
-  [25, "Small"],
-  [50, "Established"],
-  [75, "Well developed"],
-  [100, "Fully grown"],
+  [0, "Только что основана"],
+  [25, "Маленькая"],
+  [50, "Развитая"],
+  [75, "Хорошо развитая"],
+  [100, "Полностью развитая"],
 ];
 const AMOUNT_PRESETS = [5, 10, 25, 50, 100];
 
@@ -55,24 +55,24 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
   return (
     <Card
       className="preview"
-      title="Live preview"
-      sub={`One sample village at ${dev}% development (${stageOf(dev).toLowerCase()})`}
+      title="Предварительный просмотр"
+      sub={`Один пример деревни при развитии ${dev}% (${stageOf(dev).toLowerCase()})`}
       actions={
         <Btn size="sm" icon="dice" onClick={onRoll} busy={loading && !data}>
-          Roll another
+          Сгенерировать ещё
         </Btn>
       }
     >
       <div className="pv-at">
-        <span>Preview at</span>
+        <span>Просмотр для уровня</span>
         <Segmented
-          ariaLabel="Preview development"
+          ariaLabel="Предпросмотр развития"
           value={at}
           onChange={setAt}
           options={[
-            { value: "min", label: `Low · ${lo}%` },
-            { value: "mid", label: `Middle · ${Math.round((lo + hi) / 2)}%` },
-            { value: "max", label: `High · ${hi}%` },
+            { value: "min", label: `Низкий · ${lo}%` },
+            { value: "mid", label: `Средний · ${Math.round((lo + hi) / 2)}%` },
+            { value: "max", label: `Высокий · ${hi}%` },
           ]}
         />
       </div>
@@ -81,27 +81,27 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
         <div className={cx("pv", loading && "stale")}>
           <div className="pv-sum">
             <div>
-              <span>Points</span>
+              <span>Очки</span>
               <strong>{fmtInt(data.points)}</strong>
             </div>
             <div>
-              <span>Buildings</span>
+              <span>Постройки</span>
               <strong>{fmtInt(Object.values(data.buildings).reduce((a, b) => a + b, 0))}</strong>
-              <em>levels in total</em>
+              <em>уровней всего</em>
             </div>
             <div>
-              <span>Troops</span>
+              <span>Войска</span>
               <strong>{fmtInt(Object.values(data.units).reduce((a, b) => a + b, 0))}</strong>
-              <em>in the village</em>
+              <em>в деревне</em>
             </div>
           </div>
 
-          <h4 className="grp">Buildings</h4>
+          <h4 className="grp">Постройки</h4>
           <div className="mgrid">
             {BUILDINGS.map((b) => {
               const level = data.buildings[b.type] ?? 0;
               return (
-                <div key={b.type} className={cx("mt", level === 0 && "dim")} title={`${b.name}: level ${level}`}>
+                <div key={b.type} className={cx("mt", level === 0 && "dim")} title={`${b.name}: уровень ${level}`}>
                   <img src={buildingImg(b.type, level)} alt="" width="35" height="24" />
                   <span className="mt-n">{b.name}</span>
                   <b>{level}</b>
@@ -110,7 +110,7 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
             })}
           </div>
 
-          <h4 className="grp">Troops</h4>
+          <h4 className="grp">Войска</h4>
           <div className="ugrid">
             {UNITS.map((u) => (
               <div key={u.type} className={cx("ut", !(data.units[u.type] > 0) && "dim")}>
@@ -121,7 +121,7 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
             ))}
           </div>
 
-          <h4 className="grp">Resources</h4>
+          <h4 className="grp">Ресурсы</h4>
           <div className="rgrid">
             {RESOURCES.map((r) => (
               <div key={r.key} className="rt">
@@ -133,7 +133,7 @@ function PreviewCard({ preview, onRoll, at, setAt, lo, hi, dev }) {
           </div>
         </div>
       ) : (
-        <div className="pv-empty">{loading ? <><span className="spin" /> Rolling a sample village</> : "No preview available."}</div>
+        <div className="pv-empty">{loading ? <><span className="spin" /> Создаём пример деревни</> : "Предпросмотр недоступен."}</div>
       )}
     </Card>
   );
@@ -158,7 +158,7 @@ function Randomized({ world, go }) {
     setError(null);
     setResult(null);
     const sp = parseSpread(spread);
-    if (Number.isNaN(sp) || (sp !== undefined && sp < 0)) return setError("Spread radius must be a positive number (or empty).");
+    if (Number.isNaN(sp) || (sp !== undefined && sp < 0)) return setError("Радиус распределения должен быть положительным числом или оставаться пустым.");
     setBusy(true);
     try {
       const body = { amount, minDevelopment: lo, maxDevelopment: hi };
@@ -175,9 +175,9 @@ function Randomized({ world, go }) {
   return (
     <div className="create-grid">
       <div className="col">
-        <Card title="Random barbarian villages" sub="Every village gets its own random level of development.">
+        <Card title="Случайные варварские деревни" sub="Для каждой деревни будет случайным образом выбран уровень развития.">
           <div className="stack">
-            <Field label="How many villages?" htmlFor="rnd_amount">
+            <Field label="Количество деревень" htmlFor="rnd_amount">
               <div className="amount">
                 <Stepper id="rnd_amount" big value={amount} min={1} max={500} onChange={setAmount} />
                 <div className="presets">
@@ -190,13 +190,13 @@ function Randomized({ world, go }) {
               </div>
             </Field>
 
-            <Field label="How developed should they be?" className="devrange">
+            <Field label="Насколько развитыми должны быть деревни?" className="devrange">
               <div className="dev-read">
                 <span className="dev-pill">
                   <b>{lo}%</b>
                   <em>{stageOf(lo)}</em>
                 </span>
-                <span className="dev-to">to</span>
+                <span className="dev-to">до</span>
                 <span className="dev-pill">
                   <b>{hi}%</b>
                   <em>{stageOf(hi)}</em>
@@ -211,39 +211,39 @@ function Randomized({ world, go }) {
                   </span>
                 ))}
               </div>
-              <div className="hint">0% is a freshly founded village, 100% a fully grown one. Each village picks a random value in your range.</div>
+              <div className="hint">0% — только что основанная деревня, 100% — полностью развитая. Для каждой деревни случайно выбирается значение из указанного диапазона.</div>
             </Field>
 
-            <Field label="Spread radius" htmlFor="rnd_spread" hint="Optional. How many fields around the centre the villages are scattered over. Empty = automatic.">
-              <input id="rnd_spread" className="inp narrow-inp" inputMode="numeric" placeholder="automatic" value={spread} onChange={(e) => setSpread(e.target.value.replace(/[^\d.,]/g, ""))} />
+            <Field label="Радиус распределения" htmlFor="rnd_spread" hint="Необязательно. Радиус распределения деревень вокруг центра в полях. Пустое значение — автоматически.">
+              <input id="rnd_spread" className="inp narrow-inp" inputMode="numeric" placeholder="автоматически" value={spread} onChange={(e) => setSpread(e.target.value.replace(/[^\d.,]/g, ""))} />
             </Field>
 
             <div className="rules">
               <Icon name="shield" />
               <p>
-                Layouts are random, but they always follow the game&apos;s rules: no Academy without Smithy 20, troops only with the buildings that train them,
+                Layouts are random, but they always follow the game&apos;s rules: no Academy without Smithy 20, воинов only with the buildings that train them,
                 population that fits the farm, and resources that fit the warehouse.
               </p>
             </div>
 
             {error ? <ErrorNote>{error}</ErrorNote> : null}
             <Btn variant="primary" className="big" icon="wand" busy={busy} onClick={create}>
-              Create {plural(amount, "village")}
+              Создать: {plural(amount, "village")}
             </Btn>
           </div>
         </Card>
 
         {result ? (
-          <Card className="result" title={`${plural((result.created ?? []).length, "village")} created`} sub={world.name}>
+          <Card className="result" title={`Создано: ${plural((result.created ?? []).length, "village")}`} sub={world.name}>
             <div className="rstats">
-              <div><span>Created</span><strong>{fmtInt((result.created ?? []).length)}</strong></div>
-              <div><span>Lowest points</span><strong>{fmtInt(result.minPoints)}</strong></div>
-              <div><span>Average points</span><strong>{fmtInt(result.avgPoints)}</strong></div>
-              <div><span>Highest points</span><strong>{fmtInt(result.maxPoints)}</strong></div>
+              <div><span>Создано</span><strong>{fmtInt((result.created ?? []).length)}</strong></div>
+              <div><span>Минимум очков</span><strong>{fmtInt(result.minPoints)}</strong></div>
+              <div><span>Среднее количество очков</span><strong>{fmtInt(result.avgPoints)}</strong></div>
+              <div><span>Максимум очков</span><strong>{fmtInt(result.maxPoints)}</strong></div>
             </div>
             <div className="formbar inline">
               <NavLink go={go} to={`w/${world.id}/villages`} className="btn primary">
-                View in villages list <Icon name="arrow" size={14} />
+                Открыть список деревень <Icon name="arrow" size={14} />
               </NavLink>
             </div>
           </Card>
@@ -280,7 +280,7 @@ function Custom({ world, catalog, go }) {
     setError(null);
     setCreated(null);
     const sp = parseSpread(spread);
-    if (Number.isNaN(sp) || (sp !== undefined && sp < 0)) return setError("Spread radius must be a positive number (or empty).");
+    if (Number.isNaN(sp) || (sp !== undefined && sp < 0)) return setError("Радиус распределения должен быть положительным числом или оставаться пустым.");
     const body = { amount, buildings: levels, units };
     if (Object.values(res).some((v) => v !== "")) {
       body.resources = { wood: Number(res.wood || 0), clay: Number(res.clay || 0), iron: Number(res.iron || 0) };
@@ -302,62 +302,62 @@ function Custom({ world, catalog, go }) {
     <form className="create-grid custom" onSubmit={submit}>
       <div className="col">
         <Card
-          title="Buildings"
-          sub="Set a level for every building. Requirements are checked as you type."
+          title="Постройки"
+          sub="Укажите уровень каждого здания. Требования проверяются по мере ввода."
           actions={
             <>
-              <Btn size="sm" icon="reset" onClick={reset}>Reset</Btn>
-              <Btn size="sm" variant={problems ? "primary" : undefined} icon="wand" onClick={fix} disabled={!problems}>Fix requirements</Btn>
+              <Btn size="sm" icon="reset" onClick={reset}>Сбросить</Btn>
+              <Btn size="sm" variant={problems ? "primary" : undefined} icon="wand" onClick={fix} disabled={!problems}>Исправить требования</Btn>
             </>
           }
         >
           {problems ? (
             <Notice tone="warn">
-              {plural(problems, "entry", "entries")} with unmet requirements. <em>Fix requirements</em> raises the missing prerequisite levels for you.
+              {plural(problems, "entry", "entries")} не соответствуют требованиям. Кнопка <em>Исправить требования</em> автоматически повысит уровни необходимых зданий.
             </Notice>
           ) : (
-            <Notice tone="ok">All requirements are met.</Notice>
+            <Notice tone="ok">Все требования выполнены.</Notice>
           )}
           <BuildingGrid catalog={catalog} levels={levels} onChange={(type, n) => setLevels((l) => ({ ...l, [type]: n }))} />
         </Card>
-        <Card title="Troops" sub="Units standing in every new village. Training buildings must be high enough.">
+        <Card title="Войска" sub="Войска, которые будут находиться в каждой новой деревне. Уровни зданий для найма должны быть достаточными.">
           <TroopList levels={levels} units={units} onChange={(type, n) => setUnits((u) => ({ ...u, [type]: n }))} />
         </Card>
       </div>
       <div className="col sticky">
-        <Card title="Create">
+        <Card title="Создать">
           <div className="stack">
-            <Field label="How many villages?" htmlFor="cus_amount">
+            <Field label="Количество деревень" htmlFor="cus_amount">
               <Stepper id="cus_amount" big value={amount} min={1} max={500} onChange={setAmount} />
             </Field>
-            <Field label="Spread radius" htmlFor="cus_spread" hint="Optional, in fields. Empty = automatic.">
-              <input id="cus_spread" className="inp" inputMode="numeric" placeholder="automatic" value={spread} onChange={(e) => setSpread(e.target.value.replace(/[^\d.,]/g, ""))} />
+            <Field label="Радиус распределения" htmlFor="cus_spread" hint="Необязательно, в полях. Пустое значение — автоматически.">
+              <input id="cus_spread" className="inp" inputMode="numeric" placeholder="автоматически" value={spread} onChange={(e) => setSpread(e.target.value.replace(/[^\d.,]/g, ""))} />
             </Field>
-            <Field label="Resources (optional)" hint="Leave empty to use the default stock.">
-              <ResourceFields res={res} onChange={(k, v) => setRes((o) => ({ ...o, [k]: v }))} placeholder="default" />
+            <Field label="Ресурсы (необязательно)" hint="Оставьте пустым, чтобы использовать стандартный запас.">
+              <ResourceFields res={res} onChange={(k, v) => setRes((o) => ({ ...o, [k]: v }))} placeholder="по умолчанию" />
             </Field>
             <div className="summary">
-              <span>{fmtInt(BUILDINGS.reduce((a, b) => a + (levels[b.type] ?? 0), 0))} building levels</span>
-              <span>{fmtInt(totalTroops)} troops</span>
+              <span>{fmtInt(BUILDINGS.reduce((a, b) => a + (levels[b.type] ?? 0), 0))} уровней зданий</span>
+              <span>{fmtInt(totalTroops)} воинов</span>
             </div>
-            {problems ? <Notice tone="warn">Some requirements are unmet. The villages are created as entered.</Notice> : null}
+            {problems ? <Notice tone="warn">Некоторые требования не выполнены. Деревни будут созданы с указанными параметрами.</Notice> : null}
             {error ? <ErrorNote>{error}</ErrorNote> : null}
             <Btn type="submit" variant="primary" className="big" icon="plus" busy={busy}>
-              Create {plural(amount, "village")}
+              Создать: {plural(amount, "village")}
             </Btn>
           </div>
         </Card>
         {created ? (
-          <Card className="result" title={`${plural(created.length, "village")} created`}>
+          <Card className="result" title={`Создано: ${plural(created.length, "village")}`}>
             <div className="chips-row">
               {created.slice(0, 12).map((id) => (
                 <NavLink key={id} go={go} to={`w/${world.id}/villages/edit/${id}`} className="tag link">#{id}</NavLink>
               ))}
-              {created.length > 12 ? <span className="dim">+{created.length - 12} more</span> : null}
+              {created.length > 12 ? <span className="dim">ещё {created.length - 12}</span> : null}
             </div>
             <div className="formbar inline">
               <NavLink go={go} to={`w/${world.id}/villages`} className="btn primary">
-                View in villages list <Icon name="arrow" size={14} />
+                Открыть список деревень <Icon name="arrow" size={14} />
               </NavLink>
             </div>
           </Card>
@@ -373,16 +373,16 @@ export function VillageCreate({ world, catalog, tab = "random", go }) {
   return (
     <>
       <PageHead
-        title="Create villages"
-        sub={`Populate ${world.name} with barbarian villages.`}
-        back={{ href: `#admin/w/${world.id}/villages`, onClick: (e) => { e.preventDefault(); go(`w/${world.id}/villages`); }, label: "Villages" }}
+        title="Создание деревень"
+        sub={`Заселить мир «${world.name}» варварскими деревнями.`}
+        back={{ href: `#admin/w/${world.id}/villages`, onClick: (e) => { e.preventDefault(); go(`w/${world.id}/villages`); }, label: "Деревни" }}
       />
       <Tabs
         value={tab}
         onChange={(t) => go(t === "custom" ? base + "/custom" : base)}
         tabs={[
-          { value: "random", label: "Randomized", icon: "dice" },
-          { value: "custom", label: "Custom", icon: "edit" },
+          { value: "random", label: "Случайное создание", icon: "dice" },
+          { value: "custom", label: "Вручную", icon: "edit" },
         ]}
       />
       <div hidden={tab === "custom"}>

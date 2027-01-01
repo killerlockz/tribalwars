@@ -45,7 +45,7 @@ const REAL_BUILDING_SCREENS = new Set([
   "main", "wood", "stone", "iron", "storage", "hide", "wall", "statue", "snob", "stable", "garage", "smith", "barracks",
 ]);
 
-const VICTORY_LABELS = { DOMINATION: "Domination", WAR: "The war", RUNE: "The race for the rune villages" };
+const VICTORY_LABELS = { DOMINATION: "Господство", WAR: "Война", RUNE: "Борьба за рунные деревни" };
 
 export default function App() {
   const [village, setVillage] = useState(null);
@@ -296,7 +296,7 @@ export default function App() {
     if (mine.length < 2) return;
     const at = Math.max(0, mine.findIndex((v) => v.id === village.id));
     const next = mine[(at + dir + mine.length) % mine.length];
-    showInfo("Switching village...");
+    showInfo("Переключение деревни...");
     setVillageId(next.id);
   });
   const selectVillage = (id) => {
@@ -307,36 +307,36 @@ export default function App() {
   const handleBuild = wrap((type) => api.build(type));
   const handleCancelBuild = wrap(async (q) => {
     await api.cancelBuild(q.id);
-    showInfo("Construction order cancelled.");
+    showInfo("Очередь строительства отменена.");
   });
   const handleDemolish = wrap(async (type) => {
     await api.demolish(type);
-    showInfo("Demolition order queued.");
+    showInfo("Снос добавлен в очередь.");
   });
   const handleMoveBuild = wrap((q, position) => api.moveBuild(q.id, position));
   const handleFinishBuild = wrap(async (q) => {
     await api.finishBuild(q.id);
-    showInfo("Construction completed.");
+    showInfo("Строительство завершено.");
   });
   const handleTrain = wrap((type, count) => api.train(type, count));
   const handleDecommission = wrap((type, count) => api.decommission(type, count));
   const handleCancelTrain = wrap(async (e) => {
     await api.cancelTrain(e.id);
-    showInfo(e.decommission ? "Decommissioning order cancelled." : "Recruitment order cancelled.");
+    showInfo(e.decommission ? "Расформирование отменено." : "Найм отменён.");
   });
   const handleMoveTrain = wrap((e, position) => api.moveTrain(e.id, position));
   const handleRenamePaladin = wrap((name) => api.renamePaladin(name));
   const handleResearch = wrap(async (type) => {
     await api.research(type);
-    showInfo("Research started.");
+    showInfo("Исследование начато.");
   });
   const handleCancelResearch = wrap(async (q) => {
     await api.cancelResearch(q.id);
-    showInfo("Research cancelled.");
+    showInfo("Исследование отменено.");
   });
   const handleMintCoin = wrap(async (count = 1, villageId = null) => {
     await api.mintCoin(count, villageId);
-    showInfo(count === 1 ? "Gold coin minted." : `${count} gold coins minted.`);
+    showInfo(count === 1 ? "Золотая монета отчеканена." : `Отчеканено золотых монет: ${count}.`);
   });
   const handleRename = wrap((name) => api.renameVillage(name));
   const handleAttack = wrap((targetId, units, catapultTarget, label) => api.attack(targetId, units, catapultTarget, label));
@@ -344,15 +344,15 @@ export default function App() {
   const handleRenameCommand = wrap((movementId, incoming, label) => api.renameCommand(movementId, incoming, label));
   const handleWithdraw = wrap(async (armyId, units) => {
     await api.withdrawSupport(armyId, units);
-    showInfo("The troops are on their way home.");
+    showInfo("Войска возвращаются домой.");
   });
   const handleCancelCommand = wrap(async (movementId) => {
     await api.cancelCommand(movementId);
-    showInfo("The command was cancelled. The troops are on their way home.");
+    showInfo("Команда отменена. Войска возвращаются домой.");
   });
   const handleSendBack = wrap(async (armyId) => {
     await api.sendBackSupport(armyId);
-    showInfo("The troops are on their way home.");
+    showInfo("Войска возвращаются домой.");
   });
 
   // the original counts *new* reports in the menu badge: everything up to the newest report
@@ -392,7 +392,7 @@ export default function App() {
   }, [village, screen, seenReport, newestReport, seenKey, seenLoaded, worldId]);
 
   useEffect(() => {
-    if (village) document.title = `${village.name} (${village.x}|${village.y}) - Tribal Wars Lan - ${village.worldName ?? "World 1"}`;
+    if (village) document.title = `${village.name} (${village.x}|${village.y}) - Войны племён — локальная версия - ${village.worldName ?? "Мир 1"}`;
   }, [village]);
 
   // UI.InfoMessage / UI.ErrorMessage of the original: a box that hides itself after ~2s
@@ -426,10 +426,10 @@ export default function App() {
       if (e.key === "a" || e.key === "d") {
         switchVillage(e.key === "a" ? -1 : 1);
       } else if (e.key === "v") {
-        showInfo("Opening Village Overview...");
+        showInfo("Открытие обзора деревни...");
         go(null, "overview");
       } else if (e.key === "m") {
-        showInfo("Opening map...");
+        showInfo("Открытие карты...");
         go(null, "map");
       }
     };
@@ -437,7 +437,7 @@ export default function App() {
     return () => document.removeEventListener("keydown", onKey);
   });
 
-  if (!authChecked) return <div style={{ padding: 20 }}>{error ? `Error: ${error}` : "Loading…"}</div>;
+  if (!authChecked) return <div style={{ padding: 20 }}>{error ? `Ошибка: ${error}` : "Загрузка…"}</div>;
 
   // the admin panel is its own full page (hash "#admin..."), only for admin accounts
   if (account?.admin && screen.split(":")[0].split("/")[0] === "admin") {
@@ -462,7 +462,7 @@ export default function App() {
   }
 
   if (!village) {
-    return <div style={{ padding: 20 }}>{error ? `Error: ${error}` : "Loading…"}</div>;
+    return <div style={{ padding: 20 }}>{error ? `Ошибка: ${error}` : "Загрузка…"}</div>;
   }
 
   if (village.playerName) setPlayerName(village.playerName);
@@ -552,8 +552,8 @@ export default function App() {
               <hr className="oldStyleOnly" />
               {village?.worldVictory && (
                 <div className="victory-banner">
-                  {VICTORY_LABELS[village.worldVictory.type] ?? "This world"} has been won by {village.worldVictory.wonTribeName ?? "a tribe"}.
-                  <span className="victory-sub">The world is closed; no further action is possible.</span>
+                  {VICTORY_LABELS[village.worldVictory.type] ?? "Этот мир"} одержало победу в этом мире. {village.worldVictory.wonTribeName ?? "племя"}.
+                  <span className="victory-sub">Мир закрыт, дальнейшие действия невозможны.</span>
                 </div>
               )}
               <ErrorBoundary resetKey={fetchedAt}>
@@ -594,9 +594,9 @@ export default function App() {
                 </tbody>
               </table>
               <p className="server_info">
-                {`generated in ${genTime} ms `}
+                {`загрузка: ${genTime} мс `}
                 <b>|</b>
-                {" Server time: "}
+                {" Время мира: "}
                 <span id="serverTime">{fmtClock(nowDate)}</span>
                 {" - "}
                 <span id="serverDate">{fmtDate(nowDate)}</span>
@@ -626,15 +626,15 @@ export default function App() {
         <div id="footer_logo" />
         <div id="linkContainer">
           <div id="footer_left">
-            <a href="#" onClick={(e) => e.preventDefault()}>Tribal Wars Lan</a>
+            <a href="#" onClick={(e) => e.preventDefault()}>Войны племён</a>
             {"\u00a0-\u00a0"}
-            <a href={ISSUES_URL} target="_blank" rel="noreferrer">Support</a>
+            <a href={ISSUES_URL} target="_blank" rel="noreferrer">Поддержка</a>
             {"\u00a0-\u00a0"}
-            <a href={hashOf("buddies")} onClick={(e) => go(e, "buddies")}>Friends</a>
+            <a href={hashOf("buddies")} onClick={(e) => go(e, "buddies")}>Друзья</a>
             {account?.admin && (
               <>
                 {"\u00a0-\u00a0"}
-                <a href={hashOf("admin")} onClick={(e) => go(e, "admin")}>Admin</a>
+                <a href={hashOf("admin")} onClick={(e) => go(e, "admin")}>Администратор</a>
               </>
             )}
             {"\u00a0-\u00a0"}
@@ -646,7 +646,7 @@ export default function App() {
                 setWorldOpen((o) => !o);
               }}
             >
-              Worlds
+              Миры
             </a>
             {"\u00a0-\u00a0"}
             <a
@@ -656,7 +656,7 @@ export default function App() {
                 onLogout();
               }}
             >
-              Log out
+              Выйти
             </a>
           </div>
         </div>

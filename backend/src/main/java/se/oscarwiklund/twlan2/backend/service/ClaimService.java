@@ -52,17 +52,17 @@ public class ClaimService {
     @Transactional
     public List<Claim> claim(Account me, World world, Long villageId) {
         Village v = villages.findById(villageId).filter(x -> x.getWorld() != null && x.getWorld().getId().equals(world.getId()))
-                .orElseThrow(() -> new IllegalArgumentException("This village does not exist."));
-        if (v.getOwner() != null && v.getOwner().getId().equals(me.getId())) throw new IllegalArgumentException("You cannot claim your own village.");
+                .orElseThrow(() -> new IllegalArgumentException("Эта деревня не существует."));
+        if (v.getOwner() != null && v.getOwner().getId().equals(me.getId())) throw new IllegalArgumentException("Нельзя добавить в список захвата собственную деревню.");
         Set<Long> team = team(world.getId(), me.getId());
         for (VillageClaim c : claims.findByVillageId(villageId)) {
             if (team.contains(c.getAccountId())) {
-                String who = c.getAccountId().equals(me.getId()) ? "you" : accounts.findById(c.getAccountId()).map(Account::getUsername).orElse("?");
-                throw new IllegalArgumentException("This village is already claimed by " + who + ".");
+                String who = c.getAccountId().equals(me.getId()) ? "вами" : accounts.findById(c.getAccountId()).map(Account::getUsername).orElse("?");
+                throw new IllegalArgumentException("Эта деревня уже добавлена в список захвата игроком " + who + ".");
             }
         }
         if (claims.findByAccountId(me.getId()).stream().filter(c -> c.getWorldId().equals(world.getId())).count() >= MAX_CLAIMS) {
-            throw new IllegalArgumentException("You can claim at most " + MAX_CLAIMS + " villages.");
+            throw new IllegalArgumentException("Можно добавить в список захвата не более " + MAX_CLAIMS + " деревень.");
         }
         VillageClaim c = new VillageClaim();
         c.setWorldId(world.getId());

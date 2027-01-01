@@ -5,9 +5,9 @@ import { lsGet, lsSet } from "./overview";
 
 // [localStorage key, label, default]
 export const PREFS = [
-  ["twlan_hotkeys", "Hotkeys (a/d switch village, v overview, m map)", true],
-  ["twlan_ov_visual", "Graphical village overview", true],
-  ["twlan_ov_labels", "Show building levels in the graphical overview", true],
+  ["twlan_hotkeys", "Горячие клавиши (a/d — смена деревни, v — обзор, m — карта)", true],
+  ["twlan_ov_visual", "Графический обзор деревни", true],
+  ["twlan_ov_labels", "Показывать уровни зданий в графическом обзоре", true],
 ];
 
 export const getPref = (key) => lsGet(key, PREFS.find((p) => p[0] === key)?.[2]);

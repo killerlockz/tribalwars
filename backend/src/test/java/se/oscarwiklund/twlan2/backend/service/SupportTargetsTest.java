@@ -83,9 +83,25 @@ class SupportTargetsTest {
         world.getSettings().put("supportTargets", "tribe");
         MovementService.MovementException refused = assertThrows(MovementService.MovementException.class,
                 () -> movementService.sendSupport(from, stranger, Map.of(UnitType.SPEAR, 2)));
-        assertTrue(refused.getMessage().contains("tribe members"));
+        assertTrue(refused.getMessage().contains("участников вашего племени"));
 
         arrive(onTheRoad); // sent before the switch: arrives on a tribe-only world and turns round
         assertTrue(stationed.findByHostVillageAndOriginVillage(stranger, from).isEmpty());
+
+        Movement returning = movements.findAll().stream()
+                .filter(m -> m.getType() == MovementType.RETURN)
+                .filter(m -> m.getOriginVillage().getId().equals(stranger.getId()))
+                .filter(m -> m.getTargetVillage().getId().equals(from.getId()))
+                .findFirst().orElseThrow(() -> new AssertionError("Refused support must turn into a return movement"));
+        assertEquals(2, returning.getUnits().get(UnitType.SPEAR));
+        assertEquals(8, stocks.findByVillageAndType(from, UnitType.SPEAR).orElseThrow().getCount());
+
+        returning.setArrivesAt(Instant.now().minusSeconds(1));
+        movements.save(returning);
+        tick.tick();
+
+        assertTrue(movements.findAll().stream().noneMatch(m -> m.getType() == MovementType.RETURN));
+        assertEquals(10, stocks.findByVillageAndType(from, UnitType.SPEAR).orElseThrow().getCount(),
+                "Troops refused on arrival must be restored to their origin when the return trip finishes");
     }
 }

@@ -77,7 +77,7 @@ public class TrainController {
             village = gameFacade.ownVillage(request.villageId());
         }
         int count = request == null || request.count() == null ? 1 : request.count();
-        if (count < 1 || count > 100) throw new IllegalArgumentException("Choose between 1 and 100 gold coins");
+        if (count < 1 || count > 100) throw new IllegalArgumentException("Можно отчеканить от 1 до 100 золотых монет.");
         for (int i = 0; i < count; i++) nobleService.mint(village);
         return gameFacade.toDto(current);
     }
@@ -105,7 +105,7 @@ public class TrainController {
         Village village = gameFacade.playerHomeVillage();
         String name = request.name() == null ? "" : request.name().trim();
         if (name.length() < 3 || name.length() > 50 || name.matches(".*[<>\"&].*")) {
-            throw new IllegalArgumentException("A paladin's name must be between 3 and 50 characters long and may not contain < > & or quotes.");
+            throw new IllegalArgumentException("Имя паладина должно содержать от 3 до 50 символов и не должно включать знаки < > &, а также кавычки.");
         }
         PaladinProfile profile = paladinProfileRepository.findById(village.getOwner().getId()).orElseGet(() -> {
             PaladinProfile p = new PaladinProfile();

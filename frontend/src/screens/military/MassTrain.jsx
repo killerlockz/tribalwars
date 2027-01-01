@@ -35,7 +35,7 @@ export function MassTrain({ village, decommission, onDone }) {
           errors.push(`${UNIT_BY_ID[id].name}: ${err.message}`);
         }
       }
-      out[v.id] = [done ? `${done} ${decommission ? "to dismiss" : "queued"}` : "", ...errors].filter(Boolean).join(" · ");
+      out[v.id] = [done ? `${done} ${decommission ? "распущено" : "поставлено в очередь"}` : "", ...errors].filter(Boolean).join(" · ");
     }
     setResults(out);
     setAmounts({});
@@ -47,13 +47,13 @@ export function MassTrain({ village, decommission, onDone }) {
     <form onSubmit={submit}>
       <p>
         {decommission
-          ? "Dismiss units in several villages at once. Each village only dismisses units that are at home."
-          : "Recruit in several villages at once. Each village checks its own buildings, research, resources and farm space."}
+          ? "Распустить войска сразу в нескольких деревнях. В каждой деревне можно распустить только войска, находящиеся дома."
+          : "Нанять войска сразу в нескольких деревнях. Для каждой деревни отдельно проверяются здания, исследования, ресурсы и свободное место в усадьбе."}
       </p>
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Village</th>
+            <th>Деревня</th>
             {RECRUIT_ORDER.map((id) => (
               <th key={id} style={{ textAlign: "center" }}>
                 <img src={`/graphic/unit/unit_${id}.png`} alt={UNIT_BY_ID[id].name} title={UNIT_BY_ID[id].name} />
@@ -63,7 +63,7 @@ export function MassTrain({ village, decommission, onDone }) {
           </tr>
           <tr className="row_b">
             <td>
-              <a href="#" onClick={fillAll}>» Insert into all villages</a>
+              <a href="#" onClick={fillAll}>» Заполнить во всех деревнях</a>
             </td>
             {RECRUIT_ORDER.map((id) => (
               <td key={id}>
@@ -87,7 +87,7 @@ export function MassTrain({ village, decommission, onDone }) {
           ))}
         </tbody>
       </table>
-      <input className="btn" type="submit" value={busy ? "Working..." : decommission ? "Dismiss" : "Recruit"} disabled={busy} />
+      <input className="btn" type="submit" value={busy ? "Выполняется…" : decommission ? "Распустить" : "Нанять"} disabled={busy} />
     </form>
   );
 }

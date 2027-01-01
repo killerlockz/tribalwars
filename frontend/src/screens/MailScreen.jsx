@@ -11,12 +11,12 @@ import { PlayerLink, eventDate } from "./ally/common";
 import { hashOf } from "../lib/nav";
 
 const MODES = [
-  ["in", "Mail"],
-  ["new", "Write message"],
-  ["mass_out", "Circular mail"],
-  ["address", "Address book"],
-  ["groups", "Folders"],
-  ["block", "Block sender"],
+  ["in", "Почта"],
+  ["new", "Написать сообщение"],
+  ["mass_out", "Рассылка"],
+  ["address", "Адресная книга"],
+  ["groups", "Папки"],
+  ["block", "Заблокировать отправителя"],
 ];
 
 const when = (iso) => {
@@ -91,28 +91,28 @@ function Inbox({ folder, go }) {
         <tbody>
           <tr>
             <th width="20" />
-            <th>Subject</th>
-            <th>Last message from</th>
-            <th>Sent</th>
+            <th>Тема</th>
+            <th>Последнее сообщение от</th>
+            <th>Отправлено</th>
           </tr>
           {data.threads.map((t) => (
             <tr key={t.id}>
               <td><input type="checkbox" checked={!!sel[t.id]} onChange={(e) => setSel({ ...sel, [t.id]: e.target.checked })} /></td>
               <td>
-                {t.unread && <span className="icon header new_mail" title="New mail" style={{ display: "inline-block", verticalAlign: "middle" }} />}{" "}
+                {t.unread && <span className="icon header new_mail" title="Новое письмо" style={{ display: "inline-block", verticalAlign: "middle" }} />}{" "}
                 <a href={hashOf("mail:view_" + t.id)} onClick={(e) => go(e, "mail:view_" + t.id)}>{t.unread ? <b>{t.subject}</b> : t.subject}</a>
-                {t.mass && <span className="grey"> (circular mail)</span>}
+                {t.mass && <span className="grey"> (массовая рассылка)</span>}
                 {t.messages > 1 && <span className="grey"> ({t.messages})</span>}
               </td>
               <td><PlayerLink name={t.author} go={go} /></td>
               <td className="nowrap">{when(t.at)}</td>
             </tr>
           ))}
-          {data.threads.length === 0 && <tr><td colSpan="4">There are no messages in this folder.</td></tr>}
+          {data.threads.length === 0 && <tr><td colSpan="4">В этой папке нет сообщений.</td></tr>}
           <tr>
             <th colSpan="4">
               <input type="checkbox" id="select_all" checked={allSelected} onChange={(e) => setSel(Object.fromEntries(data.threads.map((t) => [t.id, e.target.checked])))} />{" "}
-              <label htmlFor="select_all">select all</label>
+              <label htmlFor="select_all">Выбрать всё</label>
             </th>
           </tr>
         </tbody>
@@ -128,16 +128,16 @@ function Inbox({ folder, go }) {
         <tbody>
           <tr>
             <td>
-              <input type="button" className="btn btn-cancel" value="Delete" onClick={() => act(async () => { await api.mailDelete(ids); })} />{" "}
-              <input type="button" className="btn" value="Mark as read" onClick={() => act(() => api.mailRead(ids, true))} />{" "}
-              <input type="button" className="btn" value="Mark as unread" onClick={() => act(() => api.mailRead(ids, false))} />
+              <input type="button" className="btn btn-cancel" value="Удалить" onClick={() => act(async () => { await api.mailDelete(ids); })} />{" "}
+              <input type="button" className="btn" value="Отметить как прочитанное" onClick={() => act(() => api.mailRead(ids, true))} />{" "}
+              <input type="button" className="btn" value="Отметить как непрочитанное" onClick={() => act(() => api.mailRead(ids, false))} />
             </td>
             <td>
               <select value={target} onChange={(e) => setTarget(e.target.value)}>
-                <option value="">Move to…</option>
+                <option value="">Переместить в…</option>
                 {data.folders.filter((f) => f.id !== data.folder).map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
               </select>{" "}
-              <input type="button" className="btn" value="Move" disabled={target === ""} onClick={() => act(() => api.mailMove(ids, Number(target)))} />
+              <input type="button" className="btn" value="Переместить" disabled={target === ""} onClick={() => act(() => api.mailMove(ids, Number(target)))} />
             </td>
           </tr>
         </tbody>
@@ -168,13 +168,13 @@ function Conversation({ id, go }) {
       <Err error={error} />
       <h3>{data.subject}</h3>
       <p className="small">
-        {data.mass ? "Circular mail from: " : "Participants: "}
+        {data.mass ? "Рассылка от: " : "Участники: "}
         {data.participants.map((n, i) => <span key={n + i}>{i > 0 && ", "}<PlayerLink name={n} go={go} /></span>)}
       </p>
       <p>
-        {data.previousId != null && <><a href={hashOf("mail:view_" + data.previousId)} onClick={(e) => go(e, "mail:view_" + data.previousId)}>« newer message</a>{" "}</>}
-        <a href={hashOf("mail:in" + (data.folderId ? "_" + data.folderId : ""))} onClick={(e) => go(e, "mail:in" + (data.folderId ? "_" + data.folderId : ""))}>» Back to the list</a>
-        {data.nextId != null && <>{" "}<a href={hashOf("mail:view_" + data.nextId)} onClick={(e) => go(e, "mail:view_" + data.nextId)}>older message »</a></>}
+        {data.previousId != null && <><a href={hashOf("mail:view_" + data.previousId)} onClick={(e) => go(e, "mail:view_" + data.previousId)}>« более новое сообщение</a>{" "}</>}
+        <a href={hashOf("mail:in" + (data.folderId ? "_" + data.folderId : ""))} onClick={(e) => go(e, "mail:in" + (data.folderId ? "_" + data.folderId : ""))}>» Вернуться к списку</a>
+        {data.nextId != null && <>{" "}<a href={hashOf("mail:view_" + data.nextId)} onClick={(e) => go(e, "mail:view_" + data.nextId)}>более старое сообщение »</a></>}
       </p>
       <div style={{ overflow: "hidden" }}>
         {data.messages.map((m) => (
@@ -190,23 +190,23 @@ function Conversation({ id, go }) {
       <form onSubmit={send} style={{ clear: "both" }}>
         <table className="vis" width="100%">
           <tbody>
-            <tr><th>{data.mass ? "Answer the sender" : "Reply"}</th></tr>
-            {data.mass && lastOwn && <tr><td className="grey">This is your own circular mail: its recipients answer you personally.</td></tr>}
+            <tr><th>{data.mass ? "Ответить отправителю" : "Ответить"}</th></tr>
+            {data.mass && lastOwn && <tr><td className="grey">Это ваша рассылка: получатели отвечают лично вам.</td></tr>}
             <tr><td><BBToolbar area={area} onChange={setReply} /></td></tr>
             <tr><td><textarea ref={area} rows="8" style={{ width: "100%" }} value={reply} onChange={(e) => setReply(e.target.value)} /></td></tr>
-            <tr><td><input type="submit" className="btn answer" value="Send" /></td></tr>
+            <tr><td><input type="submit" className="btn answer" value="Отправить" /></td></tr>
           </tbody>
         </table>
       </form>
       <p>
-        <a href="#" onClick={async (e) => { e.preventDefault(); if (await attempt(setError, async () => { await api.mailDelete([id]); })) go(null, "mail:in"); }}>» Delete</a>{" "}
-        <a href="#" onClick={async (e) => { e.preventDefault(); if (await attempt(setError, () => api.mailRead([id], false))) go(null, "mail:in"); }}>» Mark as unread</a>{" "}
+        <a href="#" onClick={async (e) => { e.preventDefault(); if (await attempt(setError, async () => { await api.mailDelete([id]); })) go(null, "mail:in"); }}>» Удалить</a>{" "}
+        <a href="#" onClick={async (e) => { e.preventDefault(); if (await attempt(setError, () => api.mailRead([id], false))) go(null, "mail:in"); }}>» Отметить как непрочитанное</a>{" "}
         <select value={target} onChange={async (e) => {
           const v = e.target.value;
           setTarget(v);
           if (v !== "" && (await attempt(setError, () => api.mailMove([id], Number(v))))) { setTarget(""); reload(); }
         }}>
-          <option value="">Move to…</option>
+          <option value="">Переместить в…</option>
           {data.folders.filter((f) => f.id !== data.folderId).map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
         </select>
       </p>
@@ -222,12 +222,12 @@ function AddressPopup({ onPick, onClose }) {
     <div id="igm_to" style={{ display: "inline" }}>
       <table className="vis" width="100%">
         <tbody>
-          <tr><th>Address book <a href="#" style={{ float: "right" }} onClick={(e) => { e.preventDefault(); onClose(); }}>x</a></th></tr>
+          <tr><th>Адресная книга <a href="#" style={{ float: "right" }} onClick={(e) => { e.preventDefault(); onClose(); }}>x</a></th></tr>
         </tbody>
       </table>
       <div id="igm_to_content">
-        {!data && "Loading…"}
-        {data && data.length === 0 && <span className="grey">Your address book is empty.</span>}
+        {!data && "Загрузка…"}
+        {data && data.length === 0 && <span className="grey">Ваша адресная книга пуста.</span>}
         {data && data.map((c) => (
           <div key={c.id}><a href="#" onClick={(e) => { e.preventDefault(); onPick(c.name); }}>{c.name}</a></div>
         ))}
@@ -254,18 +254,18 @@ function Compose({ to: initialTo, go }) {
       <Err error={error} />
       <table className="vis" width="100%">
         <tbody>
-          <tr><th colSpan="2">Write message</th></tr>
+          <tr><th colSpan="2">Написать сообщение</th></tr>
           <tr>
-            <td width="80">To:</td>
+            <td width="80">Кому:</td>
             <td style={{ position: "relative" }}>
               <input type="text" id="to" name="to" size="50" value={to} onChange={(e) => setTo(e.target.value)} />{" "}
-              <a href="#" onClick={(e) => { e.preventDefault(); setBook(!book); }}>» Address book</a>{" "}
-              <a href="#" onClick={(e) => { e.preventDefault(); setTo(""); }}>» Clear</a>
+              <a href="#" onClick={(e) => { e.preventDefault(); setBook(!book); }}>» Адресная книга</a>{" "}
+              <a href="#" onClick={(e) => { e.preventDefault(); setTo(""); }}>» Очистить</a>
               {book && <AddressPopup onPick={(n) => setTo((v) => v + n + ";")} onClose={() => setBook(false)} />}
             </td>
           </tr>
           <tr>
-            <td>Subject:</td>
+            <td>Тема:</td>
             <td><input type="text" name="subject" size="50" maxLength="120" value={subject} onChange={(e) => setSubject(e.target.value)} /></td>
           </tr>
           <tr><td colSpan="2"><BBToolbar area={area} onChange={setBody} /></td></tr>
@@ -273,12 +273,12 @@ function Compose({ to: initialTo, go }) {
             <td colSpan="2">
               <textarea ref={area} name="text" rows="12" style={{ width: "100%" }} value={body} onChange={(e) => setBody(e.target.value)} />
               <div>
-                <a href="#" onClick={(e) => { e.preventDefault(); area.current?.setAttribute("rows", String(Number(area.current.getAttribute("rows")) + 3)); }}>» bigger</a>{" "}
-                <a href="#" onClick={(e) => { e.preventDefault(); const r = Number(area.current?.getAttribute("rows")); if (r >= 4) area.current.setAttribute("rows", String(r - 3)); }}>» smaller</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); area.current?.setAttribute("rows", String(Number(area.current.getAttribute("rows")) + 3)); }}>» увеличить</a>{" "}
+                <a href="#" onClick={(e) => { e.preventDefault(); const r = Number(area.current?.getAttribute("rows")); if (r >= 4) area.current.setAttribute("rows", String(r - 3)); }}>» уменьшить</a>
               </div>
             </td>
           </tr>
-          <tr><td colSpan="2"><input type="submit" className="btn" value="Send" /></td></tr>
+          <tr><td colSpan="2"><input type="submit" className="btn" value="Отправить" /></td></tr>
         </tbody>
       </table>
     </form>
@@ -293,12 +293,12 @@ function Circular({ go }) {
   const [done, setDone] = useState(null);
   const area = useRef(null);
   if (!data) return <Err error={error} />;
-  if (!data.tribe) return <><Err error={error} /><p className="error_box">You do not belong to a tribe, so there is nobody to write a circular mail to.</p></>;
+  if (!data.tribe) return <><Err error={error} /><p className="error_box">Вы не состоите в племени, поэтому некому отправить массовое письмо.</p></>;
   const submit = async (e) => {
     e.preventDefault();
     setDone(null);
     const r = await attempt(setError, () => api.mailSendCircular(subject, body));
-    if (r && r !== true) { setData(r); setSubject(""); setBody(""); setDone("Your circular mail was sent."); }
+    if (r && r !== true) { setData(r); setSubject(""); setBody(""); setDone("Рассылка отправлена."); }
   };
   return (
     <>
@@ -308,24 +308,24 @@ function Circular({ go }) {
         <form onSubmit={submit}>
           <table className="vis" width="100%">
             <tbody>
-              <tr><th colSpan="2">Circular mail to {data.tribe} ({data.members} members)</th></tr>
+              <tr><th colSpan="2">Рассылка племени {data.tribe} ({data.members} участников)</th></tr>
               <tr>
-                <td width="80">Subject:</td>
+                <td width="80">Тема:</td>
                 <td><input type="text" size="50" maxLength="120" value={subject} onChange={(e) => setSubject(e.target.value)} /></td>
               </tr>
               <tr><td colSpan="2"><BBToolbar area={area} onChange={setBody} /></td></tr>
               <tr><td colSpan="2"><textarea ref={area} rows="12" style={{ width: "100%" }} value={body} onChange={(e) => setBody(e.target.value)} /></td></tr>
-              <tr><td colSpan="2"><input type="submit" className="btn" value="Send" /></td></tr>
+              <tr><td colSpan="2"><input type="submit" className="btn" value="Отправить" /></td></tr>
             </tbody>
           </table>
         </form>
       ) : (
-        <p className="error_box">You may not write circular mails. A duke can give you this privilege on the members page of the tribe.</p>
+        <p className="error_box">Вы не можете отправлять массовые письма. Герцог может предоставить это право на странице участников племени.</p>
       )}
       <br />
       <table className="vis" width="100%">
         <tbody>
-          <tr><th>Sent circular mails</th><th>Recipients</th><th>Sent</th></tr>
+          <tr><th>Отправленные рассылки</th><th>Получатели</th><th>Отправлено</th></tr>
           {data.sent.map((c) => (
             <tr key={c.id}>
               <td><a href={hashOf("mail:view_" + c.id)} onClick={(e) => go(e, "mail:view_" + c.id)}>{c.subject}</a></td>
@@ -333,7 +333,7 @@ function Circular({ go }) {
               <td className="nowrap">{when(c.at)}</td>
             </tr>
           ))}
-          {data.sent.length === 0 && <tr><td colSpan="3">You have not sent a circular mail yet.</td></tr>}
+          {data.sent.length === 0 && <tr><td colSpan="3">Вы ещё не отправляли рассылок.</td></tr>}
         </tbody>
       </table>
     </>
@@ -355,17 +355,17 @@ function ContactList({ blocked, go }) {
       <Err error={error} />
       <table className="vis" width="100%">
         <tbody>
-          <tr><th>{blocked ? "Blocked senders" : "Address book"}</th><th width="200">Action</th></tr>
+          <tr><th>{blocked ? "Заблокированные отправители" : "Адресная книга"}</th><th width="200">Действие</th></tr>
           {data.map((c) => (
             <tr key={c.id}>
               <td><PlayerLink name={c.name} go={go} /></td>
               <td>
-                {!blocked && <><a href={hashOf("mail:new_" + c.name)} onClick={(e) => go(e, "mail:new_" + c.name)}>write</a>{" "}</>}
-                <a href="#" onClick={(e) => { e.preventDefault(); swap(() => (blocked ? api.mailUnblock(c.id) : api.mailRemoveAddress(c.id))); }}>{blocked ? "unblock" : "remove"}</a>
+                {!blocked && <><a href={hashOf("mail:new_" + c.name)} onClick={(e) => go(e, "mail:new_" + c.name)}>написать</a>{" "}</>}
+                <a href="#" onClick={(e) => { e.preventDefault(); swap(() => (blocked ? api.mailUnblock(c.id) : api.mailRemoveAddress(c.id))); }}>{blocked ? "Разблокировать" : "Удалить"}</a>
               </td>
             </tr>
           ))}
-          {data.length === 0 && <tr><td colSpan="2">{blocked ? "You have not blocked anybody." : "Your address book is empty."}</td></tr>}
+          {data.length === 0 && <tr><td colSpan="2">{blocked ? "Вы никого не заблокировали." : "Ваша адресная книга пуста."}</td></tr>}
         </tbody>
       </table>
       <br />
@@ -373,19 +373,19 @@ function ContactList({ blocked, go }) {
         <table className="vis">
           <tbody>
             <tr>
-              <td>{blocked ? "Block player:" : "Add player:"}</td>
+              <td>{blocked ? "Заблокировать игрока:" : "Добавить игрока:"}</td>
               <td><input type="text" value={name} maxLength="40" onChange={(e) => setName(e.target.value)} /></td>
-              <td><input type="submit" className="btn" value={blocked ? "Block" : "Add"} /></td>
+              <td><input type="submit" className="btn" value={blocked ? "Заблокировать" : "Добавить"} /></td>
             </tr>
           </tbody>
         </table>
       </form>
-      {blocked && <p className="grey">Blocked players cannot send you messages or circular mails.</p>}
+      {blocked && <p className="grey">Заблокированные игроки не могут отправлять вам сообщения и рассылки.</p>}
     </>
   );
 }
 
-// the "Block sender" page of the settings / profile menus
+// the "Заблокировать отправителя" page of the settings / profile menus
 export const BlockedSenders = ({ go }) => <ContactList blocked go={go} />;
 
 /* ---------------- folders ---------------- */
@@ -404,8 +404,8 @@ function Folders() {
       <Err error={error} />
       <table className="vis" width="100%">
         <tbody>
-          <tr><th>Folder</th><th width="80">Messages</th><th width="140">Action</th></tr>
-          <tr><td>Mail</td><td>{data.folders[0]?.threads ?? 0}</td><td className="grey">(cannot be changed)</td></tr>
+          <tr><th>Папка</th><th width="80">Сообщения</th><th width="140">Действие</th></tr>
+          <tr><td>Почта</td><td>{data.folders[0]?.threads ?? 0}</td><td className="grey">(нельзя изменить)</td></tr>
           {data.folders.filter((f) => f.id !== 0).map((f) => {
             const value = edits[f.id] ?? f.name;
             return (
@@ -413,8 +413,8 @@ function Folders() {
                 <td><input type="text" value={value} maxLength="40" onChange={(e) => setEdits({ ...edits, [f.id]: e.target.value })} /></td>
                 <td>{f.threads}</td>
                 <td>
-                  <a href="#" onClick={(e) => { e.preventDefault(); swap(() => api.mailRenameFolder(f.id, value)); }}>rename</a>{" "}
-                  <a href="#" onClick={(e) => { e.preventDefault(); if (window.confirm("Delete this folder? Its messages go back to your inbox.")) swap(() => api.mailDeleteFolder(f.id)); }}>delete</a>
+                  <a href="#" onClick={(e) => { e.preventDefault(); swap(() => api.mailRenameFolder(f.id, value)); }}>переименовать</a>{" "}
+                  <a href="#" onClick={(e) => { e.preventDefault(); if (window.confirm("Удалить эту папку? Её сообщения вернутся во входящие.")) swap(() => api.mailDeleteFolder(f.id)); }}>удалить</a>
                 </td>
               </tr>
             );
@@ -426,9 +426,9 @@ function Folders() {
         <table className="vis">
           <tbody>
             <tr>
-              <td>New folder:</td>
+              <td>Новая папка:</td>
               <td><input type="text" value={name} maxLength="40" onChange={(e) => setName(e.target.value)} /></td>
-              <td><input type="submit" className="btn" value="Create" /></td>
+              <td><input type="submit" className="btn" value="Создать" /></td>
             </tr>
           </tbody>
         </table>
@@ -456,7 +456,7 @@ export function MailScreen({ mode, go }) {
   const current = base === "view" ? "in" : base === "mass" ? "mass_out" : MODES.some(([k]) => k === base) ? base : "in";
   return (
     <>
-      <h2>Mail</h2>
+      <h2>Почта</h2>
       <table className="no_spacing" width="100%">
         <tbody>
           <tr>

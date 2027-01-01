@@ -45,7 +45,7 @@ export function AllyScreen({ village, mode, go }) {
     }
   };
 
-  if (!state) return error ? <div className="error_box">{error}</div> : <p>Loading…</p>;
+  if (!state) return error ? <div className="error_box">{error}</div> : <p>Загрузка…</p>;
   if (!state.tribe) return <NoTribe state={state} run={run} go={go} error={error} village={village} />;
 
   const { tribe, me } = state;

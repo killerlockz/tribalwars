@@ -10,8 +10,8 @@ import { useNow } from "./ui";
 
 export const B = {
   main: {
-    name: "Village Headquarters",
-    text: "In the village headquarters you can construct new buildings or upgrade existing ones. The higher the level of your headquarters, the faster the constructions will be finished. As soon as your Village Headquarters are upgraded to level 15, you will be able to demolish buildings in this village.",
+    name: "Ратуша",
+    text: "В Ратуше можно строить новые здания и улучшать существующие. Чем выше уровень Ратуши, тем быстрее завершается строительство. При достижении 15-го уровня становится доступен снос зданий в этой деревне.",
     max: 30, start: 5, type: "HEADQUARTERS",
     req: {},
     wood: [90, 1.26], stone: [80, 1.275], iron: [70, 1.26],
@@ -19,8 +19,8 @@ export const B = {
     tiers: [[1, 1], [5, 2], [15, 3]],
   },
   barracks: {
-    name: "Barracks",
-    text: "In the barracks you can recruit infantry. The higher its level the faster the recruitment of troops will be finished.",
+    name: "Казармы",
+    text: "В Казармах можно нанимать пехоту. Чем выше уровень здания, тем быстрее обучаются войска.",
     max: 25, start: 0, type: "BARRACKS",
     req: { main: 3 },
     wood: [200, 1.26], stone: [170, 1.28], iron: [90, 1.26],
@@ -28,8 +28,8 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [20, 3]],
   },
   stable: {
-    name: "Stable",
-    text: "In the stables you can recruit cavalry. The higher its level the faster the recruitment of the troops will be finished.",
+    name: "Конюшня",
+    text: "В Конюшне можно нанимать кавалерию. Чем выше уровень здания, тем быстрее обучаются всадники.",
     max: 20, start: 0, type: "STABLE",
     req: { main: 10, barracks: 5, smith: 5 },
     wood: [270, 1.26], stone: [240, 1.28], iron: [260, 1.26],
@@ -37,8 +37,8 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [10, 3]],
   },
   garage: {
-    name: "Workshop",
-    text: "In the workshop you can produce rams and catapults. The higher its level the faster the recruitment will be finished.",
+    name: "Мастерская",
+    text: "В Мастерской можно производить тараны и катапульты. Чем выше уровень здания, тем быстрее они создаются.",
     max: 15, start: 0, type: "WORKSHOP",
     req: { main: 10, smith: 10 },
     wood: [300, 1.26], stone: [240, 1.28], iron: [260, 1.26],
@@ -46,8 +46,8 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [10, 3]],
   },
   snob: {
-    name: "Academy",
-    text: "In the academy you can educate noblemen. They will help you conquer other villages.",
+    name: "Особняк",
+    text: "В Особняке можно обучать дворян, которые помогут захватывать другие деревни.",
     max: 1, start: 0, type: "ACADEMY",
     req: { main: 20, smith: 20, market: 10 },
     wood: [15000, 2], stone: [25000, 2], iron: [10000, 2],
@@ -55,8 +55,8 @@ export const B = {
     tiers: [[0, 1], [1, 1]],
   },
   smith: {
-    name: "Smithy",
-    text: "In the smithy you can research and improve weapons. Upgrading the smithy allows the research of better weapons and decreases the research time.",
+    name: "Кузница",
+    text: "В Кузнице можно исследовать и улучшать оружие. Повышение уровня открывает более совершенные исследования и сокращает время их изучения.",
     max: 20, start: 0, type: "SMITHY",
     req: { main: 5, barracks: 1 },
     wood: [220, 1.26], stone: [180, 1.275], iron: [240, 1.26],
@@ -64,8 +64,8 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [15, 3]],
   },
   place: {
-    name: "Rally point",
-    text: "On the rally point your fighters meet. Here you can command your armies.",
+    name: "Площадь",
+    text: "На Площади собираются ваши воины. Здесь можно отдавать приказы армиям.",
     max: 1, start: 1, type: "RALLY_POINT",
     req: {},
     wood: [10, 1.26], stone: [40, 1.275], iron: [30, 1.26],
@@ -73,8 +73,8 @@ export const B = {
     tiers: [[0, 1], [1, 1]],
   },
   statue: {
-    name: "Statue",
-    text: "At the statue the villagers render homage to your paladin. If your paladin dies you can appoint one of your fighters to become the new paladin.",
+    name: "Статуя",
+    text: "У Статуи жители чтят вашего паладина. Если паладин погибнет, можно назначить нового из числа своих воинов.",
     max: 1, start: 0, type: "STATUE",
     req: {},
     wood: [220, 1.26], stone: [220, 1.275], iron: [220, 1.26],
@@ -82,8 +82,8 @@ export const B = {
     tiers: [[0, 1], [1, 1]],
   },
   market: {
-    name: "Market",
-    text: "On the market you can trade with other players.",
+    name: "Рынок",
+    text: "На Рынке можно торговать с другими игроками.",
     max: 25, start: 0, type: "MARKET",
     req: { main: 3, storage: 2 },
     wood: [100, 1.26], stone: [100, 1.275], iron: [100, 1.26],
@@ -91,8 +91,8 @@ export const B = {
     tiers: [[0, 1], [1, 1], [5, 2], [20, 3]],
   },
   wood: {
-    name: "Timber camp",
-    text: "Outside of your village in the dark forests your lumberjacks cut massive trees to produce wood in the timber camp, which is needed for buildings and weapons. The higher its level the more wood is produced.",
+    name: "Лесопилка",
+    text: "За пределами деревни лесорубы заготавливают древесину для строительства и производства оружия. Чем выше уровень Лесопилки, тем больше дерева она производит.",
     max: 30, start: 5, type: "TIMBER_CAMP",
     req: {},
     wood: [50, 1.25], stone: [60, 1.275], iron: [40, 1.245],
@@ -100,8 +100,8 @@ export const B = {
     tiers: [[0, 1], [1, 1], [10, 2], [20, 3]],
   },
   stone: {
-    name: "Clay pit",
-    text: "In the clay pit your workers extract clay, which is important for new buildings. The higher its level the more clay is produced.",
+    name: "Глиняный карьер",
+    text: "В Глиняном карьере добывают глину, необходимую для строительства. Чем выше его уровень, тем больше глины производится.",
     max: 30, start: 5, type: "CLAY_PIT",
     req: {},
     wood: [65, 1.27], stone: [50, 1.265], iron: [40, 1.24],
@@ -109,8 +109,8 @@ export const B = {
     tiers: [[0, 1], [1, 1], [10, 2], [20, 3]],
   },
   iron: {
-    name: "Iron mine",
-    text: "In the iron mine your workers dig the war-crucial iron. The higher its level the more iron is produced.",
+    name: "Железная шахта",
+    text: "В Железной шахте добывают железо, необходимое для развития и армии. Чем выше уровень шахты, тем больше железа она производит.",
     max: 30, start: 5, type: "IRON_MINE",
     req: {},
     wood: [75, 1.252], stone: [65, 1.275], iron: [70, 1.24],
@@ -118,8 +118,8 @@ export const B = {
     tiers: [[0, 1], [1, 1], [10, 2], [20, 3]],
   },
   farm: {
-    name: "Farm",
-    text: "The farm supplies your workers and troops with food. Without extending your farm your village cannot grow. The higher its level the more villagers can be supplied.",
+    name: "Усадьба",
+    text: "Усадьба обеспечивает жителей и войска продовольствием. Без её расширения деревня не сможет расти. Чем выше уровень Усадьбы, тем больше населения она обеспечивает.",
     max: 30, start: 5, type: "FARM",
     req: {},
     wood: [45, 1.3], stone: [40, 1.32], iron: [30, 1.29],
@@ -127,8 +127,8 @@ export const B = {
     tiers: [[1, 1], [10, 2], [20, 3]],
   },
   storage: {
-    name: "Warehouse",
-    text: "The warehouse stores your resources. The higher its level the more resources can be stored.",
+    name: "Склад",
+    text: "Склад хранит ваши ресурсы. Чем выше его уровень, тем больше ресурсов можно разместить.",
     max: 30, start: 5, type: "WAREHOUSE",
     req: {},
     wood: [60, 1.265], stone: [50, 1.27], iron: [40, 1.245],
@@ -136,8 +136,8 @@ export const B = {
     tiers: [[1, 1], [10, 2], [20, 3]],
   },
   hide: {
-    name: "Hiding place",
-    text: "Resources in your hiding place cannot be plundered by your enemies. The bigger it is, the more it can hold. There is no place to hide your troops though. Even your enemies' scouts cannot spot the resources hidden in your hiding place.",
+    name: "Тайник",
+    text: "Ресурсы в Тайнике защищены от разграбления. Чем выше его уровень, тем больше ресурсов можно спрятать. Войска в нём укрыть нельзя, но разведчики противника не обнаружат спрятанные запасы.",
     max: 10, start: 1, type: "HIDING_PLACE",
     req: {},
     wood: [50, 1.25], stone: [60, 1.25], iron: [50, 1.25],
@@ -145,8 +145,8 @@ export const B = {
     tiers: [[0, 1], [1, 1]],
   },
   wall: {
-    name: "Wall",
-    text: "The wall defends your village against your enemies' troops. The higher its level the better the basic defense of your village. It also increases the defensive strength the troops stationed in the village.",
+    name: "Стена",
+    text: "Стена защищает деревню от вражеских войск. Чем выше её уровень, тем сильнее базовая защита деревни и оборона находящихся в ней войск.",
     max: 20, start: 0, type: "WALL",
     req: { barracks: 1 },
     wood: [50, 1.26], stone: [100, 1.275], iron: [20, 1.26],
@@ -161,14 +161,14 @@ export const ORDER = ["main", "barracks", "stable", "garage", "snob", "smith", "
 export const ID_BY_TYPE = Object.fromEntries(ORDER.filter((id) => B[id].type).map((id) => [B[id].type, id]));
 
 /* Screens that the original renders as the "page couldn't be found" box (the farm has a page here: FarmBody). */
-export const MISSING_CLASS = { market: "Market", church: "Church", watchtower: "Watchtower" };
+export const MISSING_CLASS = { market: "Market", watchtower: "Watchtower" };
 
 /* Accepts a backend type ("HEADQUARTERS") or an original screen id ("main"). */
 export function resolveId(t) {
   if (!t) return null;
   if (ID_BY_TYPE[t]) return ID_BY_TYPE[t];
   const s = String(t).toLowerCase();
-  if (B[s] || MISSING_CLASS[s] || s === "watchtower" || s === "church") return s;
+  if (B[s] || MISSING_CLASS[s] || s === "watchtower") return s;
   return null;
 }
 
@@ -273,9 +273,9 @@ export function formatWhen(ms) {
   const today = new Date();
   const tomorrow = new Date(today);
   tomorrow.setDate(today.getDate() + 1);
-  if (today.toDateString() === d.toDateString()) return `today at ${time}`; // whole date: the 24th of next month is not "today"
-  if (tomorrow.toDateString() === d.toDateString()) return `tomorrow at ${time}`;
-  return `on ${p(d.getDate())}.${p(d.getMonth() + 1)}. at ${time}`;
+  if (today.toDateString() === d.toDateString()) return `сегодня в ${time}`; // whole date: the 24th of next month is not "today"
+  if (tomorrow.toDateString() === d.toDateString()) return `завтра в ${time}`;
+  return `${p(d.getDate())}.${p(d.getMonth() + 1)} в ${time}`;
 }
 
 /* Port of BuildingMain.updateBuildableState(): { ok: true } or { ok: false, timer?, text }. */
@@ -286,18 +286,18 @@ export function buildState(village, id, info, live) {
   // the server also keeps free the farm space of the orders already in the build queue
   const reserved = (village.buildQueue ?? []).reduce((sum, q) => sum + (q.popIncrease ?? 0), 0);
   // a level that takes no farm space (farm, warehouse) stays buildable with the village over its limit, like on the server
-  if (info.pop > 0 && info.pop > village.populationCapacity - village.populationUsed - reserved) return { ok: false, text: "Farm too small" };
+  if (info.pop > 0 && info.pop > village.populationCapacity - village.populationUsed - reserved) return { ok: false, text: "Недостаточно места в усадьбе" };
   const enough = live.wood >= info.wood && live.stone >= info.stone && live.iron >= info.iron;
   if (enough) return { ok: true };
   const cap = village.warehouseCapacity;
-  if (info.wood > cap || info.stone > cap || info.iron > cap) return { ok: false, text: "Warehouse too small" };
+  if (info.wood > cap || info.stone > cap || info.iron > cap) return { ok: false, text: "Недостаточно места на складе" };
   const secs = Math.max(
     (info.wood - live.wood) / (live.rate.wood / 3600),
     (info.stone - live.stone) / (live.rate.stone / 3600),
     (info.iron - live.iron) / (live.rate.iron / 3600),
   );
-  if (secs <= 120) return { ok: false, text: "Resources available ", timer: Math.max(0, Math.round(secs)) };
-  return { ok: false, text: `Resources available ${formatWhen(live.now + secs * 1000)}` };
+  if (secs <= 120) return { ok: false, text: "Ресурсы будут доступны " , timer: Math.max(0, Math.round(secs)) };
+  return { ok: false, text: `Ресурсы будут доступны ${formatWhen(live.now + secs * 1000)}` };
 }
 
 /* ---- Small ports of UI.SuccessMessage / UI.ErrorMessage / UI.ConfirmationBox (game.js) ---- */
@@ -344,8 +344,8 @@ export function confirmBox(message, onConfirm) {
     return btn;
   };
   const onKey = (e) => e.key === "Escape" && close();
-  add("Confirm", "evt-confirm-btn btn-confirm-yes", onConfirm);
-  add("Cancel", "evt-cancel-btn btn-confirm-no", () => {});
+  add("Подтвердить", "evt-confirm-btn btn-confirm-yes", onConfirm);
+  add("Отмена", "evt-cancel-btn btn-confirm-no", () => {});
   document.addEventListener("keydown", onKey);
   document.body.appendChild(fader);
   buttons.firstChild.focus();
@@ -411,14 +411,14 @@ export function techState(village, tech) {
   const researched = tech.min >= 1 || (village.research ? !!entry?.researched : reqMet);
   const level = researched || queued ? tech.max : tech.min;
   const state = { level, cross: !reqMet, grey: reqMet && level === 0 };
-  if (level >= tech.max) state.error = "Technology fully researched";
-  else if (!reqMet) state.error = "Building requirements unmet";
+  if (level >= tech.max) state.error = "Исследование завершено";
+  else if (!reqMet) state.error = "Не выполнены требования к зданию";
   else state.costs = { wood: entry?.wood ?? tech.wood, stone: entry?.clay ?? tech.stone, iron: entry?.iron ?? tech.iron };
   return state;
 }
 
 /* ---- Statue (world knightActive / knightItems "simple") ---- */
-export const KNIGHT = { name: "Paladin", wood: 20, stone: 20, iron: 20, pop: 10, time: 21600 };
+export const KNIGHT = { name: "Паладин", wood: 20, stone: 20, iron: 20, pop: 10, time: 21600 };
 
 /* ---- Academy (world noblemanSystem "coins") ---- */
 /* Cost of one gold coin (world noblemanRes) and of the nobleman unit (units.json). */

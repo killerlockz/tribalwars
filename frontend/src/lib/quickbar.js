@@ -6,20 +6,20 @@ const KEY = "twlan_quickbar";
 const EVENT = "twlan-quickbar";
 
 export const QUICKBAR_PRESETS = [
-  ["Headquarters", "building:HEADQUARTERS", "main"],
-  ["Barracks", "train", "barracks"],
-  ["Stable", "building:STABLE", "stable"],
-  ["Workshop", "building:WORKSHOP", "garage"],
-  ["Academy", "building:ACADEMY", "snob"],
-  ["Smithy", "building:SMITHY", "smith"],
-  ["Rally point", "place", "place"],
-  ["Farm Assistant", "place:farm", "place"],
-  ["Market", "market", "market"],
-  ["Statue", "building:STATUE", "statue"],
-  ["Map", "map", null],
-  ["Reports", "report", null],
-  ["Mail", "mail", null],
-  ["Overviews", "overview_villages", null],
+  ["Ратуша", "building:HEADQUARTERS", "main"],
+  ["Казармы", "train", "barracks"],
+  ["Конюшня", "building:STABLE", "stable"],
+  ["Мастерская", "building:WORKSHOP", "garage"],
+  ["Особняк", "building:ACADEMY", "snob"],
+  ["Кузница", "building:SMITHY", "smith"],
+  ["Площадь", "place", "place"],
+  ["Помощник фарма", "place:farm", "place"],
+  ["Рынок", "market", "market"],
+  ["Статуя", "building:STATUE", "statue"],
+  ["Карта", "map", null],
+  ["Отчёты", "report", null],
+  ["Почта", "mail", null],
+  ["Обзоры", "overview_villages", null],
 ];
 
 export function loadQuickbar() {

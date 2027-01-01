@@ -32,7 +32,7 @@ public class InventoryController {
 
     private Account me() {
         Account a = AccountContext.get();
-        if (a == null) throw new AuthService.AuthException("Please log in.");
+        if (a == null) throw new AuthService.AuthException("Войдите в игру.");
         return a;
     }
 
@@ -73,7 +73,7 @@ public class InventoryController {
         for (int day = 1; day <= InventoryService.DAYS; day++) {
             InventoryService.Reward r = InventoryService.REWARDS.get(day - 1);
             ItemDto item = r.item() == null
-                    ? new ItemDto(null, "Village boost (random)", ItemType.Category.BOOSTS.label, "One random permanent village boost.", 0, false)
+                    ? new ItemDto(null, "Случайный бонус деревни", ItemType.Category.BOOSTS.label, "Один случайный постоянный бонус для деревни.", 0, false)
                     : dto(r.item(), 0, false);
             chests.add(new ChestDto(day, (s.opened() & (1 << (day - 1))) != 0, day <= s.unlocked(), item, r.amount()));
         }

@@ -22,6 +22,6 @@ export function TribeLogoImage({ id, revision, name }) {
   }, [id, revision]);
 
   if (!revision || loaded?.revision !== revision || loaded?.id !== id) return null;
-  if (loaded.error) return <small>Logo could not be loaded.</small>;
-  return <img src={loaded.url} alt={name + " — tribe logo"} style={{ display: "block", width: "auto", height: "auto", maxWidth: "100%", maxHeight: 200 }} />;
+  if (loaded.error) return <small>Не удалось загрузить эмблему племени.</small>;
+  return <img src={loaded.url} alt={name + " — эмблема племени"} style={{ display: "block", width: "auto", height: "auto", maxWidth: "100%", maxHeight: 200 }} />;
 }

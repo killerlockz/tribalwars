@@ -25,10 +25,10 @@ export function TroopTemplates({ village, home }) {
     e.preventDefault();
     const clean = cleanUnits(units);
     const trimmed = name.trim();
-    if (!trimmed) return setError("Enter a name for the template.");
-    if (!Object.keys(clean).length) return setError("Enter at least one unit.");
+    if (!trimmed) return setError("Введите название шаблона.");
+    if (!Object.keys(clean).length) return setError("Укажите хотя бы один тип войск.");
     if (list.some((t, i) => i !== editing && t.name.toLowerCase() === trimmed.toLowerCase()))
-      return setError(`There is already a template called "${trimmed}".`);
+      return setError(`Шаблон с названием «${trimmed}» уже существует.`);
     const next = [...list];
     if (editing === "new") next.push({ name: trimmed, units: clean });
     else next[editing] = { name: trimmed, units: clean };
@@ -37,19 +37,19 @@ export function TroopTemplates({ village, home }) {
   };
   const remove = (e, i) => {
     e.preventDefault();
-    if (!window.confirm(`Delete the template "${list[i].name}"?`)) return;
+    if (!window.confirm(`Удалить шаблон «${list[i].name}»?`)) return;
     save(list.filter((_, j) => j !== i));
     if (editing === i) setEditing(null);
   };
 
   return (
     <>
-      <h3>Troop templates</h3>
-      <p>Save troop sets you send often. Pick one in the "Troop template" box when giving a command to fill in the troops.</p>
+      <h3>Шаблоны войск</h3>
+      <p>Сохраняйте часто используемые наборы войск. Выберите шаблон в поле «Шаблон войск» при отправке команды, чтобы автоматически заполнить состав войск.</p>
       <table className="vis" id="troop_templates">
         <tbody>
           <tr>
-            <th>Name</th>
+            <th>Название</th>
             {UNIT_LIST.map((u) => (
               <th key={u.id} style={{ textAlign: "center" }}>
                 <img src={`/graphic/unit/unit_${u.id}.png`} title={u.name} alt={u.name} />
@@ -59,7 +59,7 @@ export function TroopTemplates({ village, home }) {
           </tr>
           {list.length === 0 && (
             <tr>
-              <td colSpan={UNIT_LIST.length + 2} className="grey">No templates yet. Create one below.</td>
+              <td colSpan={UNIT_LIST.length + 2} className="grey">Шаблонов пока нет. Создайте первый шаблон ниже.</td>
             </tr>
           )}
           {list.map((t, i) => (
@@ -71,8 +71,8 @@ export function TroopTemplates({ village, home }) {
                 </td>
               ))}
               <td className="nowrap">
-                <a href="#" className="template_edit" onClick={(e) => { e.preventDefault(); open(i); }}>Edit</a>{" "}
-                | <a href="#" className="template_delete" onClick={(e) => remove(e, i)}>Delete</a>
+                <a href="#" className="template_edit" onClick={(e) => { e.preventDefault(); open(i); }}>Изменить</a>{" "}
+                | <a href="#" className="template_delete" onClick={(e) => remove(e, i)}>Удалить</a>
               </td>
             </tr>
           ))}
@@ -81,19 +81,19 @@ export function TroopTemplates({ village, home }) {
       {editing == null ? (
         list.length < MAX_TROOP_TEMPLATES ? (
           <p>
-            <a href="#" id="template_new" onClick={(e) => { e.preventDefault(); open("new"); }}>» Create a new template</a>
+            <a href="#" id="template_new" onClick={(e) => { e.preventDefault(); open("new"); }}>» Создать шаблон</a>
           </p>
         ) : (
-          <p className="grey">You have {MAX_TROOP_TEMPLATES} templates, the most there can be. Delete one to make room.</p>
+          <p className="grey">У вас уже {MAX_TROOP_TEMPLATES} шаблонов — это максимум. Удалите один из них, чтобы освободить место.</p>
         )
       ) : (
         <form id="template_form" onSubmit={submit}>
-          <h4>{editing === "new" ? "New template" : `Edit "${list[editing].name}"`}</h4>
+          <h4>{editing === "new" ? "Новый шаблон" : `Изменить шаблон «${list[editing].name}»`}</h4>
           {error && <div className="error_box">{error}</div>}
           <table className="vis">
             <tbody>
               <tr>
-                <td>Name:</td>
+                <td>Название:</td>
                 <td colSpan={UNIT_LIST.length}>
                   <input type="text" id="template_name" maxLength={TROOP_TEMPLATE_NAME_MAX} value={name} onChange={(e) => setName(e.target.value)} />
                 </td>
@@ -107,7 +107,7 @@ export function TroopTemplates({ village, home }) {
                 ))}
               </tr>
               <tr>
-                <td>Troops:</td>
+                <td>Войска:</td>
                 {UNIT_LIST.map((u) => (
                   <td key={u.id} style={{ textAlign: "center" }}>
                     <input type="text" name={u.id} style={{ width: 38 }} value={units[u.id] ?? ""}
@@ -116,7 +116,7 @@ export function TroopTemplates({ village, home }) {
                 ))}
               </tr>
               <tr>
-                <td className="grey">At home</td>
+                <td className="grey">В деревне</td>
                 {UNIT_LIST.map((u) => (
                   <td key={u.id} className="grey" style={{ textAlign: "center" }}>{home[u.id] ?? 0}</td>
                 ))}
@@ -124,8 +124,8 @@ export function TroopTemplates({ village, home }) {
             </tbody>
           </table>
           <p>
-            <input type="submit" className="btn" id="template_save" value={editing === "new" ? "Create template" : "Save template"} />{" "}
-            <a href="#" onClick={(e) => { e.preventDefault(); setEditing(null); }}>Cancel</a>
+            <input type="submit" className="btn" id="template_save" value={editing === "new" ? "Создать шаблон" : "Сохранить шаблон"} />{" "}
+            <a href="#" onClick={(e) => { e.preventDefault(); setEditing(null); }}>Отмена</a>
           </p>
         </form>
       )}

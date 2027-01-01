@@ -11,4 +11,5 @@ public interface TransportRepository extends JpaRepository<Transport, Long> {
     List<Transport> findByTargetVillageId(Long villageId);
     List<Transport> findByArrivesAtLessThanEqual(Instant now);
     void deleteByOriginVillageId(Long villageId);
+    void deleteByTargetVillageId(Long villageId);
 }

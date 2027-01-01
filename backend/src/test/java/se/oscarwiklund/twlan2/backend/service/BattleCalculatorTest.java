@@ -121,7 +121,10 @@ class BattleCalculatorTest {
         assertEquals(3, lost.attackerLosses().get(UnitType.SCOUT));
 
         assertEquals(0, BattleCalculator.spyLevel(0));
+        assertEquals(1, BattleCalculator.spyLevel(1));
         assertEquals(2, BattleCalculator.spyLevel(2));
+        assertEquals(3, BattleCalculator.spyLevel(3));
+        assertEquals(4, BattleCalculator.spyLevel(4));
         assertEquals(4, BattleCalculator.spyLevel(50));
     }
 
@@ -141,4 +144,40 @@ class BattleCalculatorTest {
         assertTrue(UnitType.HEAVY.requirementsMet(t -> t == BuildingType.STABLE ? 10 : 15));
         assertTrue(UnitType.SPEAR.requirementsMet(t -> 0));
     }
+    @Test
+    void archerAttackUsesTheArchersDefenceColumn() {
+        var b = fight(army(UnitType.ARCHER, 100), army(UnitType.SPEAR, 100), 0, 1);
+        assertEquals(100 * 20 + 20, b.defensePower(), 1e-6);
+    }
+
+    @Test
+    void equalAttackAndDefencePowerIsADefenderVictory() {
+        var b = BattleCalculator.fight(army(UnitType.AXE, 1), army(), 0, 1, 0, 1, 40);
+        assertFalse(b.attackerWins());
+        assertEquals(40, b.attackPower(), 1e-6);
+        assertEquals(40, b.defensePower(), 1e-6);
+        assertEquals(1, b.attackerLosses().get(UnitType.AXE));
+        assertTrue(b.defenderLosses().isEmpty());
+    }
+
+    @Test
+    void negativeWallNightAndBasicDefenceInputsAreClamped() {
+        var ordinary = BattleCalculator.fight(army(UnitType.AXE, 10), army(UnitType.SPEAR, 10),
+                0, 1, 0, 1, 0);
+        var invalid = BattleCalculator.fight(army(UnitType.AXE, 10), army(UnitType.SPEAR, 10),
+                -5, 1, 0, 0, -20);
+        assertEquals(ordinary.defensePower(), invalid.defensePower(), 1e-6);
+    }
+
+    @Test
+    void zeroCountUnitsDoNotChangeTheBattle() {
+        var withoutZero = fight(army(UnitType.AXE, 100), army(UnitType.SPEAR, 100), 0, 1);
+        var withZero = fight(army(UnitType.AXE, 100, UnitType.LIGHT, 0),
+                army(UnitType.SPEAR, 100, UnitType.ARCHER, 0), 0, 1);
+        assertEquals(withoutZero.attackPower(), withZero.attackPower(), 1e-6);
+        assertEquals(withoutZero.defensePower(), withZero.defensePower(), 1e-6);
+        assertEquals(withoutZero.attackerLosses(), withZero.attackerLosses());
+        assertEquals(withoutZero.defenderLosses(), withZero.defenderLosses());
+    }
+
 }

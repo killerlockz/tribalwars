@@ -80,11 +80,11 @@ export function controllerClassName(name) {
 }
 
 export function MissingScreen({ name }) {
-  return <PreErrorBox text={`The page "TWLan\\Controllers\\Game\\${controllerClassName(name)}" couldn't be found.`} />;
+  return <PreErrorBox text={`Страница «${controllerClassName(name)}» не найдена.`} />;
 }
 
 export const CLASS_NAMES = {
-  market: "Market", farm: "Farm", church: "Church", watchtower: "Watchtower",
-  info_player: "Infoplayer", info_village: "Infovillage", info_command: "Infocommand", info_ally: "Infoally",
-  mail: "Mail", settings: "Settings", inventory: "Inventory", buddies: "Buddies", stat: "Stat",
+  market: "Рынок", farm: "Усадьба", church: "Церковь", watchtower: "Сторожевая башня",
+  info_player: "Игрок", info_village: "Деревня", info_command: "Команда", info_ally: "Племя",
+  mail: "Почта", settings: "Настройки", inventory: "Инвентарь", buddies: "Друзья", stat: "Статистика",
 };

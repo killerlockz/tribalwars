@@ -27,8 +27,8 @@ public class WorldService implements CommandLineRunner {
 
     // {name, speed}; created when the database has no worlds yet (the first one adopts an existing save).
     private static final Object[][] DEFAULT_WORLDS = {
-            {"World 1", 1.0},
-            {"Speed 1", 50.0},
+            {"Мир 1", 1.0},
+            {"Скоростной мир 1", 50.0},
     };
 
     private final WorldRepository worldRepository;
@@ -138,10 +138,10 @@ public class WorldService implements CommandLineRunner {
             return existing.get(0);
         }
         if (!WorldSettings.bool(world, "register") && !account.isNpc() && !account.isAdmin()) {
-            throw new IllegalArgumentException("Registration is closed in " + world.getName() + ".");
+            throw new IllegalArgumentException("Регистрация в мире «" + world.getName() + "» закрыта.");
         }
         if (!account.isNpc() && victoryService.isClosed(world)) {
-            throw new IllegalArgumentException(world.getName() + " has ended. Join another world.");
+            throw new IllegalArgumentException("Мир «" + world.getName() + "» завершён. Выберите другой мир.");
         }
         Village v = createStartVillages(world, account);
         if (!account.isNpc()) joinTimes.joined(account.getId(), world.getId(), java.time.Instant.now());
@@ -151,10 +151,10 @@ public class WorldService implements CommandLineRunner {
     @Transactional
     public World createWorld(String name, double speed) {
         if (name == null || name.isBlank()) {
-            throw new IllegalArgumentException("A world needs a name");
+            throw new IllegalArgumentException("У мира должно быть название");
         }
         if (!(speed >= 1 && speed <= 100_000)) {
-            throw new IllegalArgumentException("Speed must be between 1 and 100000");
+            throw new IllegalArgumentException("Скорость должна быть в диапазоне от 1 до 100000");
         }
         return newWorld(name.trim(), speed);
     }
@@ -226,7 +226,7 @@ public class WorldService implements CommandLineRunner {
             taken.add(x + "|" + y);
             return new int[]{x, y};
         }
-        throw new IllegalArgumentException("No free spot left near the centre of the world");
+        throw new IllegalArgumentException("Рядом с центром мира не осталось свободных мест");
     }
 
     // A free field 2-5 fields from (x, y): where a barbarian village next to a fresh player goes.
@@ -250,7 +250,7 @@ public class WorldService implements CommandLineRunner {
     Village createVillageFromLayout(World world, Account owner, VillageGenerator.Layout layout, Random rnd) {
         int[] spot = randomFreeSpot(occupiedSpots(world), rnd, world);
         Village home = new Village();
-        home.setName(owner.getUsername() + "'s village");
+        home.setName("Деревня " + owner.getUsername());
         home.setWorld(world);
         home.setOwner(owner);
         home.setOwnerType(OwnerType.PLAYER);
@@ -274,7 +274,7 @@ public class WorldService implements CommandLineRunner {
         int y = spot[1];
 
         Village home = new Village();
-        home.setName(account.getUsername() + "'s village");
+        home.setName("Деревня " + account.getUsername());
         home.setWorld(world);
         home.setOwner(account);
         home.setOwnerType(OwnerType.PLAYER);
@@ -300,7 +300,7 @@ public class WorldService implements CommandLineRunner {
             return home;
         }
         Village barbarian = new Village();
-        barbarian.setName("Abandoned Camp");
+        barbarian.setName("Деревня варваров");
         barbarian.setWorld(world);
         barbarian.setOwnerType(OwnerType.BARBARIAN);
         int[] near = freeSpotNear(taken, rnd, x, y, mapSize(world));

@@ -25,7 +25,7 @@ public class MarketController {
 
     private Account me() {
         Account a = AccountContext.get();
-        if (a == null) throw new AuthService.AuthException("Please log in.");
+        if (a == null) throw new AuthService.AuthException("Войдите в игру.");
         return a;
     }
 
@@ -44,7 +44,7 @@ public class MarketController {
         try {
             return Resource.valueOf(name == null ? "" : name.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new MarketService.MarketException("Unknown resource");
+            throw new MarketService.MarketException("Неизвестный ресурс");
         }
     }
 

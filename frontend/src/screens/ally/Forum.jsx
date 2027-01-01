@@ -7,7 +7,7 @@ import { BB, BBToolbar } from "../../lib/bbcode";
 import { PlayerLink, eventDate } from "./common";
 import { hashOf } from "../../lib/nav";
 
-const KIND_LABEL = { PUBLIC: "public", PRIVATE: "private", HIDDEN: "hidden forum" };
+const KIND_LABEL = { PUBLIC: "общедоступный", PRIVATE: "закрытый", HIDDEN: "скрытый форум" };
 const when = (iso) => {
   if (!iso) return "";
   const [d, t] = eventDate(iso);
@@ -55,7 +55,7 @@ function BoardTabs({ boards, current, go, canAdmin }) {
       ))}{" "}
       {canAdmin && (
         <div className="forum" style={{ marginRight: 4 }}>
-          {" "}<a href={hashOf("ally:forum_admin")} onClick={(e) => go(e, "ally:forum_admin")}>» Administer forums</a>{" "}
+          {" "}<a href={hashOf("ally:forum_admin")} onClick={(e) => go(e, "ally:forum_admin")}>» Управление форумами</a>{" "}
         </div>
       )}
     </div>
@@ -72,9 +72,9 @@ export function ForumIndex({ go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Forum</th>
-            <th>Topics</th>
-            <th>Last post</th>
+            <th>Форум</th>
+            <th>Темы</th>
+            <th>Последнее сообщение</th>
           </tr>
           {data.boards.map((b) => (
             <tr key={b.id}>
@@ -90,7 +90,7 @@ export function ForumIndex({ go }) {
       </table>
       <p>
         <a href="#" onClick={async (e) => { e.preventDefault(); const r = await run(() => api.forumMarkRead()); if (r && r !== true) setData(r); }}>
-          » Mark all forums as read
+          » Отметить все форумы как прочитанные
         </a>
       </p>
     </div>
@@ -124,10 +124,10 @@ function NewThread({ boardId, onDone }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th colSpan="2">{poll ? "Create New Poll" : "Create new Thread"}</th>
+            <th colSpan="2">{poll ? "Создать опрос" : "Создать новую тему"}</th>
           </tr>
           <tr>
-            <td width="80">title:</td>
+            <td width="80">Название:</td>
             <td><input type="text" value={title} maxLength="120" size="60" onChange={(e) => setTitle(e.target.value)} /></td>
           </tr>
           <tr>
@@ -140,38 +140,38 @@ function NewThread({ boardId, onDone }) {
           </tr>
           <tr>
             <td colSpan="2">
-              <label><input type="checkbox" checked={poll} onChange={(e) => setPoll(e.target.checked)} /> Poll</label>
+              <label><input type="checkbox" checked={poll} onChange={(e) => setPoll(e.target.checked)} /> Опрос</label>
             </td>
           </tr>
           {poll && (
             <>
               <tr>
-                <td>question:</td>
+                <td>Вопрос:</td>
                 <td><input type="text" value={question} maxLength="200" size="60" onChange={(e) => setQuestion(e.target.value)} /></td>
               </tr>
               {opts.map((o, i) => (
                 <tr key={i}>
-                  <td>option {i + 1}:</td>
+                  <td>Вариант {i + 1}:</td>
                   <td><input type="text" value={o} maxLength="120" size="40" onChange={(e) => setOpts(opts.map((x, j) => (j === i ? e.target.value : x)))} /></td>
                 </tr>
               ))}
               <tr>
                 <td />
                 <td>
-                  {opts.length < 10 && <a href="#" onClick={(e) => { e.preventDefault(); setOpts([...opts, ""]); }}>» add</a>}
+                  {opts.length < 10 && <a href="#" onClick={(e) => { e.preventDefault(); setOpts([...opts, ""]); }}>» добавить вариант</a>}
                 </td>
               </tr>
               <tr>
-                <td>End the poll after</td>
+                <td>Завершить опрос через</td>
                 <td>
-                  <input type="number" min="0" max="365" style={{ width: 50 }} value={days} onChange={(e) => setDays(e.target.value)} /> days (0 = never){" "}
-                  <label><input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Show results before voting</label>
+                  <input type="number" min="0" max="365" style={{ width: 50 }} value={days} onChange={(e) => setDays(e.target.value)} /> дней (0 — без ограничения){" "}
+                  <label><input type="checkbox" checked={show} onChange={(e) => setShow(e.target.checked)} /> Показывать результаты до голосования</label>
                 </td>
               </tr>
             </>
           )}
           <tr>
-            <td colSpan="2"><input type="submit" className="btn" value="Create" /></td>
+            <td colSpan="2"><input type="submit" className="btn" value="Создать" /></td>
           </tr>
         </tbody>
       </table>
@@ -192,19 +192,19 @@ export function BoardView({ id, go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Topics</th>
-            <th>Replies</th>
-            <th>Author</th>
-            <th>Last post</th>
+            <th>Темы</th>
+            <th>Ответы</th>
+            <th>Автор</th>
+            <th>Последнее сообщение</th>
           </tr>
           {data.threads.map((t) => (
             <tr key={t.id}>
               <td>
                 {t.unread && <b>* </b>}
-                {t.pinned && <span title="pinned">[pinned] </span>}
+                {t.pinned && <span title="закреплено">[закреплено] </span>}
                 <a href={hashOf("ally:forum_t" + t.id)} onClick={(e) => go(e, "ally:forum_t" + t.id)}>{t.title}</a>
-                {t.poll && <span> (Poll)</span>}
-                {t.closed && <span className="grey"> (closed)</span>}
+                {t.poll && <span> (Опрос)</span>}
+                {t.closed && <span className="grey"> (закрыта)</span>}
               </td>
               <td>{t.replies}</td>
               <td>{t.author}</td>
@@ -212,7 +212,7 @@ export function BoardView({ id, go }) {
             </tr>
           ))}
           {data.threads.length === 0 && (
-            <tr><td colSpan="4">There are no topics in this forum yet.</td></tr>
+            <tr><td colSpan="4">В этом форуме пока нет тем.</td></tr>
           )}
         </tbody>
       </table>
@@ -224,8 +224,8 @@ export function BoardView({ id, go }) {
         </p>
       )}
       <p>
-        <a href="#" onClick={(e) => { e.preventDefault(); setCreating(!creating); }}>» Create new Thread</a>{" "}
-        <a href="#" onClick={async (e) => { e.preventDefault(); await api.forumMarkRead(id); reload(); }}>» Mark forum as read</a>
+        <a href="#" onClick={(e) => { e.preventDefault(); setCreating(!creating); }}>» Создать новую тему</a>{" "}
+        <a href="#" onClick={async (e) => { e.preventDefault(); await api.forumMarkRead(id); reload(); }}>» Отметить форум как прочитанный</a>
       </p>
       {creating && <NewThread boardId={id} onDone={(tid) => go(null, "ally:forum_t" + tid)} />}
     </div>
@@ -256,7 +256,7 @@ function PollBox({ poll, onVote }) {
         ))}
         <tr>
           <td colSpan="3" className="small grey">
-            {poll.ended ? "The poll has ended." : poll.endsAt ? "Ends " + when(poll.endsAt) : "No end date."}
+            {poll.ended ? "Опрос завершён." : poll.endsAt ? "Завершение: " + when(poll.endsAt) : "Без срока окончания."}
           </td>
         </tr>
       </tbody>
@@ -280,7 +280,7 @@ export function ThreadView({ id, go }) {
   return (
     <div id="ally_content">
       <Err error={error} />
-      <h3>{data.title}{data.closed ? " (closed)" : ""}</h3>
+      <h3>{data.title}{data.closed ? " (закрыта)" : ""}</h3>
       <p>
         <a href={hashOf("ally:forum_b" + data.boardId)} onClick={(e) => go(e, "ally:forum_b" + data.boardId)}>» {data.boardName}</a>
       </p>
@@ -294,18 +294,18 @@ export function ThreadView({ id, go }) {
               </span>
               <span className="postheader_right">
                 {when(p.at)}
-                {p.editedBy && <span className="grey"> (edited by {p.editedBy})</span>}
+                {p.editedBy && <span className="grey"> (изменено: {p.editedBy})</span>}
                 {p.canEdit && (
                   <>
                     {" "}
-                    <a href="#" onClick={(e) => { e.preventDefault(); setEditing({ id: p.id, body: p.body }); }}>edit</a>{" "}
+                    <a href="#" onClick={(e) => { e.preventDefault(); setEditing({ id: p.id, body: p.body }); }}>изменить</a>{" "}
                     <a href="#" onClick={async (e) => {
                       e.preventDefault();
-                      if (!window.confirm("Are you sure, you want to delete this thread?".replace("thread", "post"))) return;
+                      if (!window.confirm("Вы действительно хотите удалить эту тему?".replace("thread", "post"))) return;
                       const r = await run(() => api.forumDeletePost(p.id));
                       if (r && r.threadDeleted) go(null, "ally:forum_b" + data.boardId);
                       else reload();
-                    }}>delete</a>
+                    }}>удалить</a>
                   </>
                 )}
               </span>
@@ -315,7 +315,7 @@ export function ThreadView({ id, go }) {
                 <form onSubmit={async (e) => { e.preventDefault(); if (await run(() => api.forumEditPost(p.id, editing.body))) { setEditing(null); reload(); } }}>
                   <BBToolbar area={editArea} onChange={(v) => setEditing({ ...editing, body: v })} />
                   <textarea ref={editArea} rows="8" style={{ width: "100%" }} value={editing.body} onChange={(e) => setEditing({ ...editing, body: e.target.value })} />
-                  <input type="submit" className="btn" value="Save" /> <a href="#" onClick={(e) => { e.preventDefault(); setEditing(null); }}>Cancel</a>
+                  <input type="submit" className="btn" value="Сохранить" /> <a href="#" onClick={(e) => { e.preventDefault(); setEditing(null); }}>Отмена</a>
                 </form>
               ) : (
                 <BB text={p.body} go={go} />
@@ -335,26 +335,26 @@ export function ThreadView({ id, go }) {
         <form onSubmit={async (e) => { e.preventDefault(); if (await apply(() => api.forumReply(id, reply))) setReply(""); }} style={{ clear: "both" }}>
           <table className="vis" width="100%">
             <tbody>
-              <tr><th>Reply</th></tr>
+              <tr><th>Ответ</th></tr>
               <tr><td><BBToolbar area={area} onChange={setReply} /></td></tr>
               <tr><td><textarea ref={area} rows="6" style={{ width: "100%" }} value={reply} onChange={(e) => setReply(e.target.value)} /></td></tr>
-              <tr><td><input type="submit" className="btn answer" value="Reply" /></td></tr>
+              <tr><td><input type="submit" className="btn answer" value="Ответить" /></td></tr>
             </tbody>
           </table>
         </form>
       )}
       {data.canModerate && (
         <p style={{ clear: "both" }}>
-          <a href="#" onClick={(e) => { e.preventDefault(); apply(() => api.forumModerate(id, data.closed ? "open" : "close")); }}>» {data.closed ? "open" : "close"}</a>{" "}
-          <a href="#" onClick={(e) => { e.preventDefault(); apply(() => api.forumModerate(id, data.pinned ? "unpin" : "pin")); }}>» {data.pinned ? "unpin" : "pin"}</a>{" "}
+          <a href="#" onClick={(e) => { e.preventDefault(); apply(() => api.forumModerate(id, data.closed ? "open" : "close")); }}>» {data.closed ? "Открыть" : "Закрыть"}</a>{" "}
+          <a href="#" onClick={(e) => { e.preventDefault(); apply(() => api.forumModerate(id, data.pinned ? "unpin" : "pin")); }}>» {data.pinned ? "Открепить" : "Закрепить"}</a>{" "}
           <select value="" onChange={(e) => e.target.value && apply(() => api.forumMove(id, Number(e.target.value)))}>
-            <option value="">move to…</option>
+            <option value="">Переместить в…</option>
             {data.boards.filter((b) => b.id !== data.boardId).map((b) => <option key={b.id} value={b.id}>{b.name}</option>)}
           </select>{" "}
           <a href="#" onClick={async (e) => {
             e.preventDefault();
-            if (window.confirm("Are you sure, you want to delete this thread?") && (await run(() => api.forumDeleteThread(id)))) go(null, "ally:forum_b" + data.boardId);
-          }}>» delete</a>
+            if (window.confirm("Вы действительно хотите удалить эту тему?") && (await run(() => api.forumDeleteThread(id)))) go(null, "ally:forum_b" + data.boardId);
+          }}>» удалить тему</a>
         </p>
       )}
     </div>
@@ -378,9 +378,9 @@ export function ForumAdmin({ go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Forumname</th>
-            <th>access</th>
-            <th>action</th>
+            <th>Название форума</th>
+            <th>Доступ</th>
+            <th>Действие</th>
           </tr>
           {data.boards.map((b) => {
             const e = edits[b.id] ?? { name: b.name, kind: b.kind };
@@ -393,20 +393,20 @@ export function ForumAdmin({ go }) {
                   </select>
                 </td>
                 <td>
-                  <a href="#" onClick={(ev) => { ev.preventDefault(); swap(() => api.forumEditBoard(b.id, e.name, e.kind)); }}>modify</a>{" "}
-                  <a href="#" onClick={(ev) => { ev.preventDefault(); if (window.confirm("Delete this forum with all its topics?")) swap(() => api.forumDeleteBoard(b.id)); }}>delete</a>
+                  <a href="#" onClick={(ev) => { ev.preventDefault(); swap(() => api.forumEditBoard(b.id, e.name, e.kind)); }}>Изменить</a>{" "}
+                  <a href="#" onClick={(ev) => { ev.preventDefault(); if (window.confirm("Удалить этот форум вместе со всеми темами?")) swap(() => api.forumDeleteBoard(b.id)); }}>удалить</a>
                 </td>
               </tr>
             );
           })}
           <tr>
-            <td><input type="text" value={name} maxLength="60" placeholder="Create new forum" onChange={(ev) => setName(ev.target.value)} /></td>
+            <td><input type="text" value={name} maxLength="60" placeholder="Создать новый форум" onChange={(ev) => setName(ev.target.value)} /></td>
             <td>
               <select value={kind} onChange={(ev) => setKind(ev.target.value)}>
                 {Object.entries(KIND_LABEL).map(([k, label]) => <option key={k} value={k}>{label}</option>)}
               </select>
             </td>
-            <td><a href="#" onClick={(ev) => { ev.preventDefault(); swap(() => api.forumCreateBoard(name, kind)).then(() => setName("")); }}>add</a></td>
+            <td><a href="#" onClick={(ev) => { ev.preventDefault(); swap(() => api.forumCreateBoard(name, kind)).then(() => setName("")); }}>Добавить</a></td>
           </tr>
         </tbody>
       </table>

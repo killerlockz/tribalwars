@@ -51,7 +51,7 @@ function VillageEditForm({ v, world, catalog, go }) {
   const save = async (e) => {
     e.preventDefault();
     setError(null);
-    if (!name.trim()) return setError("Please give the village a name.");
+    if (!name.trim()) return setError("Укажите название деревни.");
     setSaving(true);
     try {
       const nv = await A.updateVillage(v.id, {
@@ -64,7 +64,7 @@ function VillageEditForm({ v, world, catalog, go }) {
         bonus: Number(bonus),
       });
       apply(nv);
-      toast("Village saved.");
+      toast("Деревня сохранена.");
     } catch (err) {
       setError(err.message);
     } finally {
@@ -78,7 +78,7 @@ function VillageEditForm({ v, world, catalog, go }) {
     try {
       const r = await A.finishQueues(v.id);
       apply(await A.village(v.id));
-      toast(`Finished ${r?.finishedBuilds ?? 0} construction(s) and ${r?.finishedTrainings ?? 0} recruitment(s).`);
+      toast(`Завершено: построек — ${r?.finishedBuilds ?? 0}, наймов — ${r?.finishedTrainings ?? 0}.`);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -99,85 +99,85 @@ function VillageEditForm({ v, world, catalog, go }) {
           <span className="subline">
             <span className="mono">{q.x}|{q.y}</span>
             <span>{q.worldName ?? world.name}</span>
-            {barb ? <Chip tone="barb">barbarian</Chip> : <strong>{q.ownerName}</strong>}
-            <span className="dim">village #{q.id}</span>
+            {barb ? <Chip tone="barb">варварская деревня</Chip> : <strong>{q.ownerName}</strong>}
+            <span className="dim">деревня №{q.id}</span>
           </span>
         }
-        back={{ href: "#admin/" + listPath, onClick: (e) => { e.preventDefault(); go(listPath); }, label: "Villages" }}
+        back={{ href: "#admin/" + listPath, onClick: (e) => { e.preventDefault(); go(listPath); }, label: "Деревни" }}
       />
       {error ? <ErrorNote>{error}</ErrorNote> : null}
       <div className="create-grid custom">
         <div className="col">
           <Card
-            title="Buildings"
-            actions={<Btn size="sm" icon="wand" disabled={!problems} onClick={() => setLevels((l) => fixRequirements(catalog, l, units))}>Fix requirements</Btn>}
+            title="Постройки"
+            actions={<Btn size="sm" icon="wand" disabled={!problems} onClick={() => setLevels((l) => fixRequirements(catalog, l, units))}>Исправить требования</Btn>}
           >
-            {problems ? <Notice tone="warn">{problems} {problems === 1 ? "entry has" : "entries have"} unmet requirements.</Notice> : null}
+            {problems ? <Notice tone="warn">{problems} {problems === 1 ? "запись не выполняет" : "записей не выполняют"} не соответствуют требованиям.</Notice> : null}
             <BuildingGrid catalog={catalog} levels={levels} onChange={(type, n) => setLevels((l) => ({ ...l, [type]: n }))} />
           </Card>
-          <Card title="Troops">
+          <Card title="Войска">
             <TroopList levels={levels} units={units} onChange={(type, n) => setUnits((u) => ({ ...u, [type]: n }))} />
           </Card>
         </div>
         <div className="col sticky">
-          <Card title="Details">
+          <Card title="Параметры">
             <div className="stack">
-              <Field label="Village name" htmlFor="village_name">
+              <Field label="Название деревни" htmlFor="village_name">
                 <input id="village_name" className="inp" value={name} onChange={(e) => setName(e.target.value)} />
               </Field>
-              <Field label="Bonus" hint="Bonus villages keep their bonus when conquered. It has no effect in worlds whose Bonus villages setting is off.">
+              <Field label="Бонус" hint="Бонус деревни сохраняется при захвате. Не действует в мирах, где бонусные деревни отключены.">
                 <select id="village_bonus" className="inp" value={bonus} onChange={(e) => setBonus(e.target.value)}>
-                  <option value="0">none</option>
+                  <option value="0">нет</option>
                   {Object.entries(BONUS).map(([code, b]) => <option key={code} value={code}>{b.text}</option>)}
                 </select>
               </Field>
-              <Field label="Resources">
+              <Field label="Ресурсы">
                 <ResourceFields res={res} onChange={(k, val) => setRes((o) => ({ ...o, [k]: val }))} />
               </Field>
             </div>
           </Card>
           <Card
-            title="Queues"
+            title="Очереди"
             actions={
               <Btn size="sm" icon="bolt" busy={finishing} disabled={!buildQueue.length && !trainQueue.length} onClick={finish}>
-                Finish all now
+                Завершить всё сейчас
               </Btn>
             }
           >
-            <h4 className="grp">Constructions</h4>
+            <h4 className="grp">Строительство</h4>
             {buildQueue.length ? (
               <ul className="queue">
                 {buildQueue.map((x, i) => (
                   <li key={i}>
                     <img src={buildingImg(x.type, x.targetLevel)} alt="" width="35" height="24" />
                     <span>{buildingName(x.type)}</span>
-                    <b>to level {x.targetLevel}</b>
+                    <b>до уровня {x.targetLevel}</b>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="dim">Nothing under construction.</p>
+              <p className="dim">Нет построек в очереди.</p>
             )}
-            <h4 className="grp">Recruitments</h4>
+            <h4 className="grp">Найм войск</h4>
             {trainQueue.length ? (
               <ul className="queue">
                 {trainQueue.map((x, i) => (
                   <li key={i}>
                     <img src={UNIT_BY_TYPE[x.type]?.icon} alt="" width="18" height="18" />
                     <span>{unitName(x.type)}</span>
-                    <b>{fmtInt(x.count)} units</b>
+                    <b>{fmtInt(x.count)} ед.</b>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="dim">Nothing in training.</p>
+              <p className="dim">Нет войск в очереди найма.</p>
             )}
           </Card>
         </div>
       </div>
       <div className="formbar sticky-bar">
-        <NavLink go={go} to={listPath} className="btn">Cancel</NavLink>
-        <Btn type="submit" variant="primary" icon="save" busy={saving}>Save village</Btn>
+        <NavLink go={go} to={listPath} className="btn">Отмена</NavLink>
+        <Btn type="submit" variant="primary" icon="save" busy={saving}>Сохранить деревню</Btn>
       </div>
     </form>
   );

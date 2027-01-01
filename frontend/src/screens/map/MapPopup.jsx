@@ -28,38 +28,38 @@ export function MapPopupContent({ village, morale = null, claim = null }) {
           </tr>
         )}
         <tr id="info_points_row">
-          <td width="100px">Points:</td>
+          <td width="100px">Очки:</td>
           <td id="info_points">{village.points}</td>
         </tr>
         {village.owner ? (
           <tr id="info_owner_row">
-            <td>Owner:</td>
+            <td>Владелец:</td>
             <td>
-              {village.ownerName} ({village.ownerPoints} points)
+              {village.ownerName} ({village.ownerPoints} очков)
             </td>
           </tr>
         ) : (
           <tr id="info_left_row">
-            <td colSpan={2}>abandoned</td>
+            <td colSpan={2}>Заброшена</td>
           </tr>
         )}
         {morale != null && (
           <tr id="info_moral_row">
-            <td>Morale:</td>
+            <td>Боевой дух:</td>
             <td id="info_moral">{morale}%</td>
           </tr>
         )}
         {claim && (
           <tr id="info_reservation_row">
-            <td>Claimed by:</td>
-            <td>{claim.mine ? "you" : claim.player}</td>
+            <td>Зарезервирована игроком:</td>
+            <td>{claim.mine ? "вами" : claim.player}</td>
           </tr>
         )}
         {village.tribeName && (
           <tr id="info_ally_row">
-            <td>Tribe:</td>
+            <td>Племя:</td>
             <td>
-              {village.tribeName} ({village.tribePoints} points)
+              {village.tribeName} ({village.tribePoints} очков)
             </td>
           </tr>
         )}

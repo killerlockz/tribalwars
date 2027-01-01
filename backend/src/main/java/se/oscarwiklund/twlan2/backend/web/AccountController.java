@@ -28,7 +28,7 @@ public class AccountController {
 
     private Account me() {
         Account a = AccountContext.get();
-        if (a == null) throw new AuthService.AuthException("Please log in.");
+        if (a == null) throw new AuthService.AuthException("Войдите в игру.");
         return a;
     }
 
@@ -39,7 +39,7 @@ public class AccountController {
 
     @PostMapping("/delete")
     public java.util.Map<String, Boolean> delete(@RequestBody PasswordRequest r) {
-        if (!auth.passwordMatches(me(), r.current())) throw new IllegalArgumentException("The password is wrong.");
+        if (!auth.passwordMatches(me(), r.current())) throw new IllegalArgumentException("Неверный пароль.");
         admin.deleteOwnAccount(me());
         return java.util.Map.of("deleted", true);
     }

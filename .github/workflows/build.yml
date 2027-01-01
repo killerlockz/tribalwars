@@ -4,7 +4,7 @@ name: Build
 
 on:
   push:
-    branches: [main]
+    branches: [main, work/mobile-russian-foundation]
     tags: ['v*']
   pull_request:
   workflow_dispatch:
@@ -29,6 +29,44 @@ jobs:
         working-directory: backend
         run: ./gradlew --no-daemon test
 
+      - name: Backend startup smoke test
+        working-directory: backend
+        env:
+          SPRING_DATASOURCE_URL: jdbc:h2:mem:twlan-smoke;DB_CLOSE_DELAY=-1
+          SPRING_H2_CONSOLE_ENABLED: "false"
+        run: |
+          ./gradlew --no-daemon bootRun > "$RUNNER_TEMP/twlan-backend.log" 2>&1 &
+          server_pid=$!
+          cleanup() {
+            kill "$server_pid" 2>/dev/null || true
+            wait "$server_pid" 2>/dev/null || true
+          }
+          trap cleanup EXIT
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8080/api/worlds -o "$RUNNER_TEMP/twlan-worlds.json" && jq -e 'length > 0' "$RUNNER_TEMP/twlan-worlds.json" > /dev/null; then
+              cat "$RUNNER_TEMP/twlan-worlds.json"
+              auth_response=$(curl -fsS -H "Content-Type: application/json" -d '{"username":"ci-smoke","password":"SmokeOnly-123!"}' http://127.0.0.1:8080/api/auth/register)
+              token=$(printf '%s' "$auth_response" | jq -er '.token')
+              test "$(printf '%s' "$auth_response" | jq -r '.username')" = "ci-smoke"
+              me_response=$(curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8080/api/auth/me)
+              test "$(printf '%s' "$me_response" | jq -r '.username')" = "ci-smoke"
+              world_id=$(jq -er '.[0].id' "$RUNNER_TEMP/twlan-worlds.json")
+              curl -fsS -X POST -H "Authorization: Bearer $token" "http://127.0.0.1:8080/api/worlds/$world_id/join" > "$RUNNER_TEMP/twlan-join.json"
+              curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8080/api/village > "$RUNNER_TEMP/twlan-village.json"
+              jq -e '.name == "Деревня ci-smoke" and .id != null and .x != null and .y != null' "$RUNNER_TEMP/twlan-village.json"
+              echo "Registration, authenticated API, world join and starting village passed."
+              exit 0
+            fi
+            if ! kill -0 "$server_pid" 2>/dev/null; then
+              cat "$RUNNER_TEMP/twlan-backend.log"
+              exit 1
+            fi
+            sleep 2
+          done
+          cat "$RUNNER_TEMP/twlan-backend.log"
+          echo "Backend did not become ready within 120 seconds."
+          exit 1
+
       - uses: actions/setup-node@v4
         with:
           node-version: 22
@@ -39,11 +77,15 @@ jobs:
         working-directory: frontend
         run: npm ci && npm run lint
 
+      - name: Frontend tests
+        working-directory: frontend
+        run: npm test
+
       - uses: docker/setup-qemu-action@v3
       - uses: docker/setup-buildx-action@v3
 
       - uses: docker/login-action@v3
-        if: github.event_name != 'pull_request'
+        if: github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')
         with:
           registry: ghcr.io
           username: ${{ github.actor }}
@@ -62,11 +104,56 @@ jobs:
         with:
           context: .
           platforms: linux/amd64,linux/arm64
-          push: ${{ github.event_name != 'pull_request' }}
+          push: ${{ github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v') }}
           tags: ${{ steps.meta.outputs.tags }}
           labels: ${{ steps.meta.outputs.labels }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
+
+      - name: Docker Compose build
+        run: docker compose build
+
+      - name: Docker Compose startup and browser API smoke test
+        env:
+          TWLAN_BIND_ADDRESS: 127.0.0.1
+        run: |
+          docker compose up -d
+          cleanup() {
+            docker compose down
+          }
+          trap cleanup EXIT
+          ready=false
+          for attempt in $(seq 1 60); do
+            if curl -fsS http://127.0.0.1:8092/ -o "$RUNNER_TEMP/twlan-index.html" &&
+               curl -fsS http://127.0.0.1:8092/api/worlds -o "$RUNNER_TEMP/twlan-compose-worlds.json" &&
+               jq -e 'length > 0' "$RUNNER_TEMP/twlan-compose-worlds.json" > /dev/null; then
+              ready=true
+              break
+            fi
+            sleep 2
+          done
+          if [ "$ready" != true ]; then
+            docker compose logs
+            echo "Docker Compose application did not become ready within 120 seconds."
+            exit 1
+          fi
+          auth_response=$(curl -fsS -H "Origin: http://127.0.0.1:8092" -H "Content-Type: application/json" -d '{"username":"compose-smoke","password":"SmokeOnly-123!"}' http://127.0.0.1:8092/api/auth/register)
+          token=$(printf '%s' "$auth_response" | jq -er '.token')
+          world_id=$(jq -er '.[0].id' "$RUNNER_TEMP/twlan-compose-worlds.json")
+          curl -fsS -X POST -H "Origin: http://127.0.0.1:8092" -H "Authorization: Bearer $token" "http://127.0.0.1:8092/api/worlds/$world_id/join" > /dev/null
+          curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8092/api/village > "$RUNNER_TEMP/twlan-compose-village.json"
+          jq -e '.name == "Деревня compose-smoke" and .id != null and .x != null and .y != null' "$RUNNER_TEMP/twlan-compose-village.json"
+
+          # Exercise a real gameplay mutation through the same public nginx/API path:
+          # enqueue a Farm upgrade, verify it appears in the village state, then cancel it.
+          curl -fsS -X POST -H "Origin: http://127.0.0.1:8092" -H "Authorization: Bearer $token" \
+            -H "Content-Type: application/json" -d '{"type":"FARM"}' \
+            http://127.0.0.1:8092/api/village/build > "$RUNNER_TEMP/twlan-compose-build.json"
+          build_id=$(jq -er '.buildQueue[] | select(.type == "FARM" and .targetLevel == 2) | .id' "$RUNNER_TEMP/twlan-compose-build.json")
+          curl -fsS -X DELETE -H "Origin: http://127.0.0.1:8092" -H "Authorization: Bearer $token" \
+            "http://127.0.0.1:8092/api/village/build/$build_id" > "$RUNNER_TEMP/twlan-compose-build-cancel.json"
+          jq -e '([.buildQueue[] | select(.type == "FARM" and .targetLevel == 2)] | length) == 0' "$RUNNER_TEMP/twlan-compose-build-cancel.json"
+          echo "Nginx, frontend, proxied API, registration, world join, starting village, build queue and cancellation passed."
 
       - name: GitHub release
         if: startsWith(github.ref, 'refs/tags/v')

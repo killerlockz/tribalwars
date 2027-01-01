@@ -37,7 +37,7 @@ function TemplateEditor({ templates, home, onSave }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Template</th>
+            <th>Шаблон</th>
             {UNIT_LIST.map((u) => (
               <th key={u.id} style={{ textAlign: "center" }}>
                 <img src={`/graphic/unit/unit_${u.id}.png`} title={u.name} alt={u.name} />
@@ -56,7 +56,7 @@ function TemplateEditor({ templates, home, onSave }) {
             </tr>
           ))}
           <tr>
-            <td className="grey">At home</td>
+            <td className="grey">В деревне</td>
             {UNIT_LIST.map((u) => (
               <td key={u.id} className="grey" style={{ textAlign: "center" }}>{home[u.id] ?? 0}</td>
             ))}
@@ -64,8 +64,8 @@ function TemplateEditor({ templates, home, onSave }) {
         </tbody>
       </table>
       <p>
-        <input type="submit" className="btn" value="Save templates" />{" "}
-        {saved && <span className="grey">Saved.</span>}
+        <input type="submit" className="btn" value="Сохранить шаблоны" />{" "}
+        {saved && <span className="grey">Сохранено.</span>}
       </p>
     </form>
   );
@@ -145,10 +145,9 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
   const inUse = TEMPLATE_KEYS.filter((name) => Object.keys(templates[name]).length > 0);
   return (
     <>
-      <h3>Farm Assistant</h3>
+      <h3>Помощник фарма</h3>
       <p>
-        Set up premade armies (a new one appears once the last has troops) and send one to a village with a single click. Barbarian villages are listed
-        nearest first, with what your last attack there found. Put nobles in a template to conquer with it.
+        Создавайте готовые отряды (новый шаблон появится, когда в предыдущем будут указаны войска) и отправляйте их в деревни одним нажатием. Деревни варваров показаны начиная с ближайших; рядом указаны результаты последней атаки. Добавьте дворянина в шаблон, чтобы захватить деревню.
       </p>
       <TemplateEditor key={revision} templates={templates} home={home} onSave={saveAll} />
 
@@ -156,28 +155,28 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
         <tbody>
           <tr>
             <td>
-              Distance up to{" "}
+              Расстояние до{" "}
               <input type="text" style={{ width: 36 }} value={settings.maxDistance || ""}
-                onChange={(e) => changeSettings({ maxDistance: num(e.target.value) })} /> fields
+                onChange={(e) => changeSettings({ maxDistance: num(e.target.value) })} /> полей
             </td>
             <td>
-              Points{" "}
-              <input type="text" style={{ width: 46 }} value={settings.minPoints || ""} placeholder="min"
+              Очки{" "}
+              <input type="text" style={{ width: 46 }} value={settings.minPoints || ""} placeholder="мин."
                 onChange={(e) => changeSettings({ minPoints: num(e.target.value) })} />
               {" - "}
-              <input type="text" style={{ width: 46 }} value={settings.maxPoints || ""} placeholder="max"
+              <input type="text" style={{ width: 46 }} value={settings.maxPoints || ""} placeholder="макс."
                 onChange={(e) => changeSettings({ maxPoints: num(e.target.value) })} />
             </td>
             <td>
               <label>
                 <input type="checkbox" checked={settings.npc} onChange={(e) => changeSettings({ npc: e.target.checked })} />
-                {" "}Include villages of computer players
+                {" "}Включая деревни компьютерных игроков
               </label>
             </td>
             <td>
               {hidden.length > 0 && (
                 <a href="#" onClick={(e) => { e.preventDefault(); setHiddenIds([]); }}>
-                  Show {hidden.length} hidden village{hidden.length === 1 ? "" : "s"}
+                  Показать скрытые деревни ({hidden.length})
                 </a>
               )}
             </td>
@@ -189,14 +188,14 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
         <tbody>
           <tr>
             <th />
-            <th>Last attack</th>
-            <th>Haul</th>
-            <th title="What the latest scouting saw, minus the hiding place">Resources</th>
-            <th>Wall</th>
-            <th>Village</th>
-            <th>Points</th>
-            <th>Distance</th>
-            <th>Send</th>
+            <th>Последняя атака</th>
+            <th>Добыча</th>
+            <th title="Ресурсы по последнему отчёту разведки за вычетом содержимого тайника">Ресурсы</th>
+            <th>Стена</th>
+            <th>Деревня</th>
+            <th>Очки</th>
+            <th>Расстояние</th>
+            <th>Отправить</th>
             <th />
           </tr>
           {shown.map((t) => {
@@ -214,22 +213,22 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
                       <img src={`/graphic/dots/${reportDot(battle.report)}.png`} alt="" />
                     </a>
                   ) : (
-                    <img src="/graphic/dots/grey.png" alt="" title="No report yet" />
+                    <img src="/graphic/dots/grey.png" alt="" title="Отчётов пока нет" />
                   )}
                 </td>
-                <td className="nowrap">{battle ? ago(battle.report.occurredAt, now) : h?.spy ? "scouted" : "-"}</td>
+                <td className="nowrap">{battle ? ago(battle.report.occurredAt, now) : h?.spy ? "разведка" : "-"}</td>
                 <td className="nowrap">
                   {battle && (
                     <>
                       <img src={`/graphic/max_loot/${battle.full ? 1 : 0}.png`} alt=""
-                        title={battle.full ? "Full haul" : "Partial haul"} /> {battle.loot}
+                        title={battle.full ? "Полная добыча" : "Частичная добыча"} /> {battle.loot}
                     </>
                   )}
                 </td>
                 <td className="nowrap">
                   {loot && (
                     <span className={loot.stale ? "grey" : undefined}
-                      title={`Scouted ${ago(loot.at, now)}${loot.hideKnown ? ", hiding place subtracted" : " (hiding place unknown)"}${loot.stale ? "; attacked since, so less is left" : ""}`}>
+                      title={`Разведано ${ago(loot.at, now)}${loot.hideKnown ? ", содержимое тайника вычтено" : " (содержимое тайника неизвестно)"}${loot.stale ? "; после разведки была атака, ресурсов могло остаться меньше" : ""}`}>
                       {[["wood", loot.wood], ["stone", loot.clay], ["iron", loot.iron]].map(([k, n]) => (
                         <span key={k} style={{ marginRight: 4 }}><span className={`icon header ${k}`} /> {n}</span>
                       ))}
@@ -244,7 +243,7 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
                 <td>{t.points}</td>
                 <td>{t.distance.toFixed(1)}</td>
                 <td className="nowrap">
-                  {inUse.length === 0 && <span className="grey">Set up a template above</span>}
+                  {inUse.length === 0 && <span className="grey">Сначала создайте шаблон выше</span>}
                   {inUse.map((name) => {
                     const problem = templateProblem(templates[name], home);
                     const secs = problem ? null : travelSeconds(village, t, Object.keys(templates[name]), village.travelSpeed);
@@ -252,29 +251,29 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
                       <input key={name} type="button" className="btn" value={name}
                         style={{ marginRight: 3, opacity: problem ? 0.4 : 1 }}
                         disabled={!!problem || busy || sending != null}
-                        title={problem ?? `Send template ${name}: arrives in ${fmtDuration(secs * 1000)}`}
+                        title={problem ?? `Отправить шаблон «${name}»: прибытие через ${fmtDuration(secs * 1000)}`}
                         onClick={() => farm(t, name)} />
                     );
                   })}
-                  {justSent && <span className="grey"> sent ({mark.name})</span>}
+                  {justSent && <span className="grey"> отправлено ({mark.name})</span>}
                   {arrives && (
-                    <span title="An attack is on its way">
+                    <span title="Атака уже в пути">
                       {" "}<img src="/graphic/command/attack.png" alt="" /> <Timer target={arrives} />
                     </span>
                   )}
                 </td>
                 <td className="nowrap">
-                  <a href={hashOf("place:" + t.id)} title="Give commands at the rally point" onClick={(e) => go(e, "place:" + t.id)}>Rally point</a>
+                  <a href={hashOf("place:" + t.id)} title="Отдать приказ на площади" onClick={(e) => go(e, "place:" + t.id)}>Площадь</a>
                   {" "}
-                  <a href="#" title="Hide this village" onClick={(e) => { e.preventDefault(); setHiddenIds([...hidden, t.id]); }}>
-                    <img src="/graphic/delete_small.png" alt="Hide" />
+                  <a href="#" title="Скрыть эту деревню" onClick={(e) => { e.preventDefault(); setHiddenIds([...hidden, t.id]); }}>
+                    <img src="/graphic/delete_small.png" alt="Скрыть" />
                   </a>
                 </td>
               </tr>
             );
           })}
           {shown.length === 0 && (
-            <tr><td colSpan={10}>No villages match the filters.</td></tr>
+            <tr><td colSpan={10}>Нет деревень, соответствующих фильтрам.</td></tr>
           )}
         </tbody>
       </table>

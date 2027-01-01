@@ -3,15 +3,15 @@
    popup shows graphic/bonus/<image>.png. The original computes the texts and effects in
    compiled code, so the texts and numbers here are the classic Tribal Wars ones (the backend's BonusType has the same table). */
 export const BONUS = {
-  1: { image: "wood", text: "+100% wood production", production: { wood: 2 } },
-  2: { image: "stone", text: "+100% clay production", production: { stone: 2 } },
-  3: { image: "iron", text: "+100% iron production", production: { iron: 2 } },
-  4: { image: "farm", text: "+10% population", population: 1.1 },
-  5: { image: "barracks", text: "Recruitment in the barracks is 33% faster", recruit: { building: "barracks", factor: 1 / 1.5 } },
-  6: { image: "stable", text: "Recruitment in the stable is 33% faster", recruit: { building: "stable", factor: 1 / 1.5 } },
-  7: { image: "garage", text: "Recruitment in the workshop is 50% faster", recruit: { building: "garage", factor: 0.5 } },
-  8: { image: "all", text: "+30% production of all resources", production: { wood: 1.3, stone: 1.3, iron: 1.3 } },
-  9: { image: "storage", text: "+50% storage capacity and merchants", capacity: 1.5 },
+  1: { image: "wood", text: "+100% к производству древесины", production: { wood: 2 } },
+  2: { image: "stone", text: "+100% к производству глины", production: { stone: 2 } },
+  3: { image: "iron", text: "+100% к производству железа", production: { iron: 2 } },
+  4: { image: "farm", text: "+10% к вместимости Усадьбы", population: 1.1 },
+  5: { image: "barracks", text: "Найм в Казармах на 33% быстрее", recruit: { building: "barracks", factor: 1 / 1.5 } },
+  6: { image: "stable", text: "Найм в Конюшне на 33% быстрее", recruit: { building: "stable", factor: 1 / 1.5 } },
+  7: { image: "garage", text: "Найм в Мастерской на 50% быстрее", recruit: { building: "garage", factor: 0.5 } },
+  8: { image: "all", text: "+30% к производству всех ресурсов", production: { wood: 1.3, stone: 1.3, iron: 1.3 } },
+  9: { image: "storage", text: "+50% к вместимости Склада и числу торговцев", capacity: 1.5 },
 };
 
 export const bonusOf = (code) => (code ? BONUS[code] ?? null : null);

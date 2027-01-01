@@ -10,6 +10,7 @@ import se.oscarwiklund.twlan2.backend.service.GameLock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.boot.CommandLineRunner;
+import org.springframework.core.annotation.Order;
 import org.springframework.stereotype.Component;
 import org.springframework.transaction.annotation.Transactional;
 
@@ -23,6 +24,7 @@ import java.util.stream.Collectors;
 // One-time (#128): villages NPCs conquered before they renamed their conquests still carry the old owner's name
 // ("<player>'s village", "Abandoned Camp"). Each gets the NPC's next name from NpcVillageNames, oldest village first,
 // numbered per world. Names somebody chose (in the admin panel, or a player before it was conquered) are kept.
+@Order(2)
 @Component
 public class NpcConquestNameMigration implements CommandLineRunner {
 

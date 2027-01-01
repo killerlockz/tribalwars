@@ -65,7 +65,7 @@ export const MapSector = memo(function MapSector({ sx, sy, vmap, claims }) {
             <img
               key={`r${tx}_${ty}`}
               src={`/graphic/map/reserved_${claim.mine ? "player" : "team"}.png`}
-              title={claim.mine ? "claimed by you" : `claimed by ${claim.player}`}
+              title={claim.mine ? "зарезервировано вами" : `зарезервировано игроком ${claim.player}`}
               style={{ position: "absolute", zIndex: 4, left: left + TILE[0] - 12, top: top + 1, pointerEvents: "none" }}
             />
           );

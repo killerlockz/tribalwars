@@ -67,19 +67,19 @@ public class WebConfig implements WebMvcConfigurer {
                 if (AccountContext.get() == null && !isPublic(request)) {
                     response.setStatus(HttpServletResponse.SC_UNAUTHORIZED);
                     response.setContentType("application/json");
-                    response.getWriter().write("{\"error\":\"Please log in.\"}");
+                    response.getWriter().write("{\"error\":\"Войдите в игру.\"}");
                     return false;
                 }
                 if (request.getRequestURI().startsWith("/api/admin") && !AccountContext.get().isAdmin()) {
                     response.setStatus(HttpServletResponse.SC_FORBIDDEN);
                     response.setContentType("application/json");
-                    response.getWriter().write("{\"error\":\"Admins only.\"}");
+                    response.getWriter().write("{\"error\":\"Доступ только для администратора.\"}");
                     return false;
                 }
                 if (isClosedWorldMutation(request)) {
                     response.setStatus(423); // Locked
                     response.setContentType("application/json");
-                    response.getWriter().write("{\"error\":\"This world has ended.\"}");
+                    response.getWriter().write("{\"error\":\"Этот мир завершён.\"}");
                     return false;
                 }
                 return true;

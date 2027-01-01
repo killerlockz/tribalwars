@@ -30,8 +30,8 @@ public class FarmService {
     @Transactional
     public void save(Account account, World world, String config) {
         String text = config == null ? "" : config.trim();
-        if (!text.startsWith("{") || !text.endsWith("}")) throw new IllegalArgumentException("The farm setup must be a JSON object.");
-        if (text.length() > MAX_LENGTH) throw new IllegalArgumentException("The farm setup is too large.");
+        if (!text.startsWith("{") || !text.endsWith("}")) throw new IllegalArgumentException("Настройки помощника фарма должны быть объектом JSON.");
+        if (text.length() > MAX_LENGTH) throw new IllegalArgumentException("Настройки помощника фарма слишком велики.");
         FarmConfig row = configs.findByAccountIdAndWorldId(account.getId(), world.getId()).orElseGet(() -> {
             FarmConfig n = new FarmConfig();
             n.setAccountId(account.getId());

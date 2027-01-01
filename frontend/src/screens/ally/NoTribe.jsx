@@ -12,8 +12,8 @@ export function NoTribe({ state, run, go, error, village }) {
   };
   return (
     <>
-      <h2>Tribe</h2>
-      <p>To join a tribe, you must have an invitation from that tribe, or apply to one that accepts applications (open its profile from the tribe ranking).</p>
+      <h2>Племя</h2>
+      <p>Чтобы вступить в племя, необходимо получить приглашение или подать заявку в племя, принимающее заявки (откройте его профиль из рейтинга племён).</p>
       <table width="100%">
         <tbody>
           <tr>
@@ -21,13 +21,13 @@ export function NoTribe({ state, run, go, error, village }) {
               <table width="100%" className="vis">
                 <tbody>
                   <tr>
-                    <th colSpan="3">Invitations</th>
+                    <th colSpan="3">Приглашения</th>
                   </tr>
                   {state.myInvitations.map((i) => (
                     <tr key={i.id}>
                       <td><TribeLink id={i.tribeId} tag={i.tribeName} go={go} /></td>
-                      <td align="center"><a href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeAccept(i.id)); }}>Accept</a></td>
-                      <td align="center"><a href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeReject(i.id)); }}>Decline</a></td>
+                      <td align="center"><a href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeAccept(i.id)); }}>Принять</a></td>
+                      <td align="center"><a href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeReject(i.id)); }}>Отклонить</a></td>
                     </tr>
                   ))}
                 </tbody>
@@ -38,12 +38,12 @@ export function NoTribe({ state, run, go, error, village }) {
                   <table width="100%" className="vis">
                     <tbody>
                       <tr>
-                        <th colSpan="2">Your applications</th>
+                        <th colSpan="2">Ваши заявки</th>
                       </tr>
                       {state.myApplications.map((a) => (
                         <tr key={a.id}>
                           <td><TribeLink id={a.tribeId} tag={a.tribeName} go={go} /></td>
-                          <td align="center"><a href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeWithdrawApplication(a.tribeId)); }}>Withdraw</a></td>
+                          <td align="center"><a href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeWithdrawApplication(a.tribeId)); }}>Отозвать</a></td>
                         </tr>
                       ))}
                     </tbody>
@@ -56,23 +56,23 @@ export function NoTribe({ state, run, go, error, village }) {
                   <tbody>
                     <tr>
                       {error && <font color="red">{error}</font>}
-                      <th colSpan="2">Establish tribe</th>
+                      <th colSpan="2">Создать племя</th>
                     </tr>
                     <tr>
-                      <td>Tribe name:</td>
+                      <td>Название племени:</td>
                       <td><input type="text" name="name" value={name} onChange={(e) => setName(e.target.value)} /></td>
                     </tr>
                     <tr>
                       <td>
-                        Abbreviation:
+                        Тег племени:
                         <br />
-                        (no more than 6 letters)
+                        (не более 6 символов)
                       </td>
                       <td><input type="text" maxLength="6" name="tag" value={tag} onChange={(e) => setTag(e.target.value)} /></td>
                     </tr>
                     <tr>
                       <td colSpan="2">
-                        <input type="submit" style={{ fontSize: "10pt" }} value="Establish tribe" />
+                        <input type="submit" style={{ fontSize: "10pt" }} value="Создать племя" />
                       </td>
                     </tr>
                   </tbody>

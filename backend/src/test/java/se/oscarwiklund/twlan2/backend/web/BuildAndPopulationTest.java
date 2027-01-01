@@ -177,6 +177,48 @@ class BuildAndPopulationTest {
     }
 
     @Test
+    void homeTroopPopulationDoesNotOverflowWhenUnitCountIsAtIntegerLimit() {
+        UnitStock spears = new UnitStock();
+        spears.setVillage(village);
+        spears.setType(UnitType.SPEAR);
+        spears.setCount(Integer.MAX_VALUE);
+        stocks.save(spears);
+
+        // Existing building population plus the troop count must not wrap into a negative value.
+        assertEquals(Integer.MAX_VALUE, villageService.populationUsed(village));
+    }
+
+    @Test
+    void stationedTroopPopulationDoesNotOverflowWhenDatabaseSumExceedsIntegerRange() {
+        Account firstHostOwner = new Account();
+        firstHostOwner.setUsername("buildpophost1");
+        firstHostOwner.setPasswordHash("x");
+        accounts.save(firstHostOwner);
+        Village firstHost = worlds.joinWorld(world, firstHostOwner);
+
+        Account secondHostOwner = new Account();
+        secondHostOwner.setUsername("buildpophost2");
+        secondHostOwner.setPasswordHash("x");
+        accounts.save(secondHostOwner);
+        Village secondHost = worlds.joinWorld(world, secondHostOwner);
+
+        StationedTroops first = new StationedTroops();
+        first.setOriginVillage(village);
+        first.setHostVillage(firstHost);
+        first.getUnits().put(UnitType.SPEAR, 1_500_000_000);
+        stationed.save(first);
+
+        StationedTroops second = new StationedTroops();
+        second.setOriginVillage(village);
+        second.setHostVillage(secondHost);
+        second.getUnits().put(UnitType.SPEAR, 1_500_000_000);
+        stationed.save(second);
+
+        // The database SUM is a Long (3 billion); narrowing it to int used to wrap negative.
+        assertEquals(Integer.MAX_VALUE, villageService.populationUsed(village));
+    }
+
+    @Test
     void troopsAwayFromHomeStillTakeFarmSpace() {
         Account other = new Account();
         other.setUsername("buildpopneighbour");

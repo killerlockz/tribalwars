@@ -89,15 +89,15 @@ public class NobleService {
     public void mint(Village village) {
         Account account = village.getOwner();
         World world = village.getWorld();
-        if (account == null || world == null) throw new NobleException("This village has no owner.");
-        if ("off".equals(WorldSettings.get(world, "noblemanSystem"))) throw new NobleException("Noblemen are disabled on this world");
-        if (villageService.levelOf(village, BuildingType.ACADEMY) < 1) throw new NobleException("Requires an Academy to mint gold coins");
+        if (account == null || world == null) throw new NobleException("У этой деревни нет владельца.");
+        if ("off".equals(WorldSettings.get(world, "noblemanSystem"))) throw new NobleException("Дворяне отключены в этом мире");
+        if (villageService.levelOf(village, BuildingType.ACADEMY) < 1) throw new NobleException("Для чеканки золотых монет нужен Особняк");
         villageService.settleResources(village);
         double wood = WorldSettings.number(world, "coinWood");
         double clay = WorldSettings.number(world, "coinClay");
         double iron = WorldSettings.number(world, "coinIron");
-        if (Math.max(wood, Math.max(clay, iron)) > villageService.warehouseCapacity(village)) throw new NobleException("The warehouse is too small");
-        if (village.getWood() < wood || village.getClay() < clay || village.getIron() < iron) throw new NobleException("Not enough resources to mint a gold coin");
+        if (Math.max(wood, Math.max(clay, iron)) > villageService.warehouseCapacity(village)) throw new NobleException("Недостаточно места на складе");
+        if (village.getWood() < wood || village.getClay() < clay || village.getIron() < iron) throw new NobleException("Недостаточно ресурсов для чеканки золотой монеты");
         village.setWood(village.getWood() - wood);
         village.setClay(village.getClay() - clay);
         village.setIron(village.getIron() - iron);
@@ -109,10 +109,10 @@ public class NobleService {
     }
 
     public void checkCanEducate(Village village, int count) {
-        if ("off".equals(WorldSettings.get(village.getWorld(), "noblemanSystem"))) throw new TrainService.TrainException("Noblemen are disabled on this world");
-        if (villageService.levelOf(village, BuildingType.ACADEMY) < 1) throw new TrainService.TrainException("Requires an Academy to educate noblemen");
-        if (village.getOwner() == null) throw new TrainService.TrainException("This village has no owner.");
-        if (info(village.getOwner(), village.getWorld()).possible() < count) throw new TrainService.TrainException("No more noblemen can be produced");
+        if ("off".equals(WorldSettings.get(village.getWorld(), "noblemanSystem"))) throw new TrainService.TrainException("Дворяне отключены в этом мире");
+        if (villageService.levelOf(village, BuildingType.ACADEMY) < 1) throw new TrainService.TrainException("Для обучения дворян нужен Особняк");
+        if (village.getOwner() == null) throw new TrainService.TrainException("У этой деревни нет владельца.");
+        if (info(village.getOwner(), village.getWorld()).possible() < count) throw new TrainService.TrainException("Больше нельзя обучить дворян");
     }
 
     // Called when a village was conquered; it now counts against the conqueror's noblemen limit.

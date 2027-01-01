@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { api } from "../api";
 import { UNITS, fmtDuration, onTime } from "../lib/data";
@@ -117,12 +117,12 @@ function extraInfo(b, ctx) {
   const end = queueEnd(b, village, now);
   const ends = [buildEnd, end].filter((t, i, all) => t != null && all.indexOf(t) === i);
   if (ends.length) {
-    const show = (t) => (t <= now ? <span className="warn">overdue</span> : <Timer target={new Date(t).toISOString()} />);
+    const show = (t) => (t <= now ? <span className="warn">просрочено</span> : <Timer target={new Date(t).toISOString()} />);
     return ends.length === 1 ? show(ends[0]) : (
       <>
         {show(ends[0])}
         <br />
-        <span title="Whole queue">{show(ends[1])}</span>
+        <span title="Вся очередь">{show(ends[1])}</span>
       </>
     );
   }
@@ -134,7 +134,7 @@ function extraInfo(b, ctx) {
       [village.iron, village.ironPerHour],
     ];
     if (rows.some(([v]) => v >= cap)) {
-      return strong ? <strong className="warn">full</strong> : <span className="warn">full</span>;
+      return strong ? <strong className="warn">заполнено</strong> : <span className="warn">заполнено</span>;
     }
     const secs = Math.min(...rows.filter(([, r]) => r > 0).map(([v, r]) => ((cap - v) / r) * 3600));
     if (!Number.isFinite(secs)) return null;
@@ -148,8 +148,8 @@ function upgradeLabelHtml(b, info, surcharge) {
   return (
     resSpan("wood", info.nextWood) + " " + resSpan("stone", info.nextClay) + " " + resSpan("iron", info.nextIron) +
     (surcharge > 0 ? ` <span style="color:#b40000;font-size:0.85em">(+${surcharge}%)</span>` : "") +
-    `<br />Villagers needed: ${popCost(b, next + (info.queuedLevels ?? 0))}` +
-    `<br />Building time: ${fmtDuration(info.nextSeconds * 1000)}`
+    `<br />Население: ${popCost(b, next + (info.queuedLevels ?? 0))}` +
+    `<br />Время строительства: ${fmtDuration(info.nextSeconds * 1000)}`
   );
 }
 
@@ -157,6 +157,24 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
   const { village } = ctx;
   const [tipProps, tipNode] = useTip();
   const night = village.night ?? isNight();
+  const [sceneScale, setSceneScale] = useState(1);
+  const sceneViewport = useRef(null);
+  useEffect(() => {
+    const viewport = sceneViewport.current;
+    if (!viewport) return;
+    const measure = () => {
+      const available = viewport.getBoundingClientRect().width;
+      if (available > 0) setSceneScale(Math.min(1, Math.max(0.45, (available - 10) / 610)));
+    };
+    measure();
+    if (typeof ResizeObserver !== "undefined") {
+      const observer = new ResizeObserver(measure);
+      observer.observe(viewport);
+      return () => observer.disconnect();
+    }
+    window.addEventListener("resize", measure);
+    return () => window.removeEventListener("resize", measure);
+  }, []);
   // at night the village scene uses the original's graphic/visual_night set (two files only exist by day)
   const dir = night ? "visual_night" : "visual";
   const dayFallback = (e) => {
@@ -166,9 +184,12 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
   const christmas = d.getMonth() === 11 && d.getDate() >= 23;
   return (
     <div className="widget_content" style={{ display: "block" }}>
-      <div id="buildings_visual" ref={rawStyle("position:relative; margin: 5px; width: 600px;")}>
+      <div ref={sceneViewport} className="village-scene-fit" style={{ width: "100%", height: 428 * sceneScale, overflow: "hidden" }}>
+        <div
+          id="buildings_visual"
+          ref={(el) => rawStyle("position:relative; margin:5px; width:600px; transform:scale(" + sceneScale + "); transform-origin:top left;")(el)}
+        >
         <img width="600" height="418" src={`/graphic/${dir}/back_none.jpg`} alt="" onError={dayFallback} />
-        <img className="p_church" src={`/graphic/${dir}/church_disabled.png`} alt="" onError={dayFallback} />
         {christmas && <img className="christmas_tree" src={`/graphic/${dir}/christmas_tree.png`} alt="" onError={dayFallback} />}
         {SCENE.flatMap((b) =>
           visualImages(b, levels[b.id].level, animatedNow(b, village), levels[b.id].queued).map(([cls, file]) => (
@@ -243,6 +264,7 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
           );
         })}
         {tipNode}
+        </div>
       </div>
     </div>
   );
@@ -260,9 +282,9 @@ function ClassicalOverview({ ctx, levels, canUpgrade, go, onUpgrade }) {
           {built.map((b) => {
             const { level, queued, info } = levels[b.id];
             const html = canUpgrade[b.id]
-              ? `Wood: ${info.nextWood}, Clay: ${info.nextClay}, Iron: ${info.nextIron}` +
+              ? `Дерево: ${info.nextWood}, глина: ${info.nextClay}, железо: ${info.nextIron}` +
                 (ctx.village.buildQueueSurcharge > 0 ? ` <span style="color:#b40000">(+${ctx.village.buildQueueSurcharge}%)</span>` : "") +
-                `, <br/>Population: ${popCost(b, level + queued + 1)} <br/>Building time: ${info.nextSeconds}`
+                `, <br/>Население: ${popCost(b, level + queued + 1)} <br/>Время строительства: ${fmtDuration(info.nextSeconds * 1000)}`
               : "";
             return (
               <tr key={b.id} id={"l_" + b.id}>
@@ -276,7 +298,7 @@ function ClassicalOverview({ ctx, levels, canUpgrade, go, onUpgrade }) {
                         {...tipProps(html)}
                         onClick={(e) => { e.preventDefault(); onUpgrade(b); }}
                       >
-                        <img src="/graphic/overview/build.png" alt="Construct" />
+                        <img src="/graphic/overview/build.png" alt="Построить" />
                       </a>
                     )}
                   </td>
@@ -286,7 +308,7 @@ function ClassicalOverview({ ctx, levels, canUpgrade, go, onUpgrade }) {
                     <img src={`/graphic/buildings/${b.id}.png`} alt="" />
                     {" " + b.name + " "}
                   </a>
-                  {`(Level ${level}`}
+                  {`(уровень ${level}`}
                   <small id={"order_level_" + b.id}>{absInt(queued)}</small>
                   {")"}
                 </td>
@@ -328,7 +350,7 @@ function Summary({ ctx, levels, go, onBuild, busy, visual, setVisual, showLevels
               setVisual(true);
             }}
           >
-            switch to graphical village overview
+            Переключиться на графический обзор деревни
           </a>
         </div>
       </>
@@ -347,7 +369,7 @@ function Summary({ ctx, levels, go, onBuild, busy, visual, setVisual, showLevels
                   setShowLevels(!showLevels);
                 }}
               >
-                {showLevels ? "Hide upgrade levels" : "Show upgrade levels"}
+                {showLevels ? "Скрыть уровни улучшений" : "Показать уровни улучшений"}
               </a>
             </td>
             <td style={{ textAlign: "center" }}>
@@ -360,7 +382,7 @@ function Summary({ ctx, levels, go, onBuild, busy, visual, setVisual, showLevels
                   setUpgradeMode(!upgradeMode);
                 }}
               >
-                Upgrade buildings
+                Режим улучшения зданий
               </a>
             </td>
             <td align="right">
@@ -371,7 +393,7 @@ function Summary({ ctx, levels, go, onBuild, busy, visual, setVisual, showLevels
                   setVisual(false);
                 }}
               >
-                to classical village overview
+                К классическому обзору деревни
               </a>
             </td>
           </tr>
@@ -397,9 +419,9 @@ function Prod({ village }) {
     <table width="100%">
       <tbody>
         {[
-          ["wood", "Wood", village.woodPerHour],
-          ["stone", "Clay", village.clayPerHour],
-          ["iron", "Iron", village.ironPerHour],
+          ["wood", "Дерево", village.woodPerHour],
+          ["stone", "Глина", village.clayPerHour],
+          ["iron", "Железо", village.ironPerHour],
         ].map(([icon, label, perHour]) => {
           const { unit, value } = prodUnit(perHour, village.prodToSeconds, village.prodToMinutes);
           return (
@@ -414,7 +436,7 @@ function Prod({ village }) {
                     typeof p === "string" ? p : <span key={p.key} className="grey">.</span>,
                   )}
                 </strong>
-                {` per ${unit} `}
+                {` в ${unit === "second" ? "сек." : unit === "minute" ? "мин." : "час"} `}
               </td>
             </tr>
           );
@@ -444,7 +466,7 @@ function Units({ village, go }) {
                 {support[type] > 0 && (
                   <>
                     {" "}
-                    <a href={hashOf("place:units")} title={`${village.units[type] ?? 0} own, ${support[type]} support from other villages`}
+                    <a href={hashOf("place:units")} title={`Собственные: ${village.units[type] ?? 0}; поддержка из других деревень: ${support[type]}`}
                       onClick={(e) => go(e, "place:units")}>
                       ({support[type]})
                     </a>
@@ -456,7 +478,7 @@ function Units({ village, go }) {
           ))}
         <tr>
           <td>
-            <a href={hashOf("train")} onClick={(e) => go(e, "train")}>» recruit</a>
+            <a href={hashOf("train")} onClick={(e) => go(e, "train")}>» Нанять</a>
           </td>
         </tr>
       </tbody>
@@ -481,10 +503,10 @@ function BuildQueue({ village, onCancelBuild }) {
                 <img width="40" src={"/graphic/big_buildings/" + bigImageFile(b, q.targetLevel)} alt={b.name} />
               </td>
               <td>
-                {q.demolish ? `${b.name} (demolish)` : b.name}
+                {q.demolish ? `${b.name} (снос)` : b.name}
                 <br />
                 <span className={active ? (remaining <= 0 ? "warn small" : "timer small") : "small"}>
-                  {active ? (remaining <= 0 ? "overdue" : fmtDuration(remaining)) : fmtDuration(waitingSecs * 1000)}
+                  {active ? (remaining <= 0 ? "просрочено" : fmtDuration(remaining)) : fmtDuration(waitingSecs * 1000)}
                 </span>
               </td>
               <td align="center">
@@ -516,8 +538,8 @@ function Commands({ rows, go, title, onRename }) {
             <span className="command-list-count">{rows.length}</span>
             {")"}
           </th>
-          <th width="33%">Arrival</th>
-          <th width="15%">Arrival in</th>
+          <th width="33%">Прибытие</th>
+          <th width="15%">Прибудет через</th>
         </tr>
         {rows.map((m) => (
           <tr key={m.type + m.id}>
@@ -565,7 +587,7 @@ function Notes({ villageId }) {
         {draft == null ? (
           <tr>
             <td>
-              <a id="edit_notes_link" href="#" onClick={(e) => { e.preventDefault(); setDraft(text); }}>» edit</a>
+              <a id="edit_notes_link" href="#" onClick={(e) => { e.preventDefault(); setDraft(text); }}>» Изменить</a>
             </td>
           </tr>
         ) : (
@@ -574,8 +596,8 @@ function Notes({ villageId }) {
               {error && <div className="error">{error}</div>}
               <textarea id="village_note_text" rows={6} style={{ width: "97%" }} maxLength={4000} autoFocus value={draft} onChange={(e) => setDraft(e.target.value)} />
               <br />
-              <input type="button" className="btn" id="village_note_save" value="Save" onClick={save} />{" "}
-              <a href="#" onClick={(e) => { e.preventDefault(); setDraft(null); setError(null); }}>Cancel</a>
+              <input type="button" className="btn" id="village_note_save" value="Сохранить" onClick={save} />{" "}
+              <a href="#" onClick={(e) => { e.preventDefault(); setDraft(null); setError(null); }}>Отмена</a>
             </td>
           </tr>
         )}
@@ -606,14 +628,14 @@ function Groups({ village, groups, go }) {
         {draft == null ? (
           <tr>
             <td>
-              {mine.length ? mine.map((g) => g.name).join(", ") : <span className="grey">No groups</span>}
+              {mine.length ? mine.map((g) => g.name).join(", ") : <span className="grey">Нет групп</span>}
             </td>
           </tr>
         ) : (
           <tr>
             <td>
               {error && <div className="error">{error}</div>}
-              {all.length === 0 && <p className="small">You have no groups yet.</p>}
+              {all.length === 0 && <p className="small">У вас пока нет групп.</p>}
               {all.map((g) => (
                 <label key={g.id} style={{ display: "block" }}>
                   <input
@@ -624,8 +646,8 @@ function Groups({ village, groups, go }) {
                   {g.name}
                 </label>
               ))}
-              {all.length > 0 && <input type="button" className="btn" id="overview_groups_save" value="Save" onClick={save} />}{" "}
-              <a href="#" onClick={(e) => { e.preventDefault(); setDraft(null); setError(null); }}>Cancel</a>
+              {all.length > 0 && <input type="button" className="btn" id="overview_groups_save" value="Сохранить" onClick={save} />}{" "}
+              <a href="#" onClick={(e) => { e.preventDefault(); setDraft(null); setError(null); }}>Отмена</a>
             </td>
           </tr>
         )}
@@ -633,10 +655,10 @@ function Groups({ village, groups, go }) {
           <td>
             {draft == null && (
               <>
-                <a id="overview_groups_edit" href="#" onClick={(e) => { e.preventDefault(); setDraft(mine.map((g) => g.id)); }}>» edit</a>{" "}
+                <a id="overview_groups_edit" href="#" onClick={(e) => { e.preventDefault(); setDraft(mine.map((g) => g.id)); }}>» Изменить</a>{" "}
               </>
             )}
-            <a id="overview_groups_manage" href={hashOf("overview_villages:groups")} onClick={(e) => go(e, "overview_villages:groups")}>» manage groups</a>
+            <a id="overview_groups_manage" href={hashOf("overview_villages:groups")} onClick={(e) => go(e, "overview_villages:groups")}>» Управление группами</a>
           </td>
         </tr>
       </tbody>
@@ -648,13 +670,26 @@ function Groups({ village, groups, go }) {
 export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRenameCommand, groups, fetchedAt }) {
   const [visual, setVisualState] = useState(() => lsGet("twlan_ov_visual", true));
   const [showLevels, setShowLevelsState] = useState(() => lsGet("twlan_ov_labels", true));
-  const [order, setOrder] = useState(() => lsGet("twlan_ov_order", DEFAULT_ORDER));
+  const [order, setOrder] = useState(() => {
+    const saved = lsGet("twlan_ov_order", DEFAULT_ORDER);
+    return {
+      leftcolumn: (Array.isArray(saved?.leftcolumn) ? saved.leftcolumn : DEFAULT_ORDER.leftcolumn).filter((id) => id !== "belief"),
+      rightcolumn: (Array.isArray(saved?.rightcolumn) ? saved.rightcolumn : DEFAULT_ORDER.rightcolumn).filter((id) => id !== "belief"),
+    };
+  });
   const [collapsed, setCollapsed] = useState(() => lsGet("twlan_ov_collapsed", {}));
   const [dragId, setDragId] = useState(null);
 
   const setVisual = (v) => { setPref("twlan_ov_visual", v); setVisualState(v); };
   const setShowLevels = (v) => { setPref("twlan_ov_labels", v); setShowLevelsState(v); };
-  const saveOrder = (o) => { lsSet("twlan_ov_order", o); setOrder(o); };
+  const saveOrder = (o) => {
+    const clean = {
+      leftcolumn: (o.leftcolumn || []).filter((id) => id !== "belief"),
+      rightcolumn: (o.rightcolumn || []).filter((id) => id !== "belief"),
+    };
+    lsSet("twlan_ov_order", clean);
+    setOrder(clean);
+  };
   const toggle = (id) => {
     const next = { ...collapsed, [id]: !collapsed[id] };
     lsSet("twlan_ov_collapsed", next);
@@ -690,9 +725,9 @@ export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRe
           ),
         };
       case "outgoingUnits":
-        return own.length > 0 ? { active: true, body: <Commands rows={own} go={go} title="Own commands" onRename={onRenameCommand} /> } : null;
+        return own.length > 0 ? { active: true, body: <Commands rows={own} go={go} title="Свои команды" onRename={onRenameCommand} /> } : null;
       case "incomingUnits":
-        return incoming.length > 0 ? { active: true, body: <Commands rows={incoming} go={go} title="Incoming troops" onRename={onRenameCommand} /> } : null;
+        return incoming.length > 0 ? { active: true, body: <Commands rows={incoming} go={go} title="Входящие войска" onRename={onRenameCommand} /> } : null;
       case "prod":
         return { active: true, body: <Prod village={village} /> };
       case "units":
@@ -706,7 +741,7 @@ export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRe
       case "notes":
         return { active: true, body: <Notes villageId={village.id} /> };
       default:
-        return { active: false }; // newbie, loyalty, belief, flags
+        return { active: false }; // newbie, loyalty, flags
     }
   };
 
@@ -781,7 +816,7 @@ export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRe
                   setCollapsed({});
                 }}
               >
-                » Reset overview
+                » Сбросить настройки обзора
               </a>
             </td>
           </tr>

@@ -2,27 +2,41 @@ import { useCallback, useEffect, useState } from "react";
 import { api } from "../api";
 import { hashOf } from "../lib/nav";
 
-/* Profile > Inventory and Daily Bonus. The original TWLan only has the menu entry (screen=inventory), so the layout follows
-   the live game (item grid with a detail panel; 9 daily chests) using game.css classes; item art is a placeholder for now. */
+/* Profile > Inventory and Daily Bonus. Uses the original TWLan item and village-bonus artwork where it matches the item. */
 
 const MODES = [
-  ["inventory", "Inventory"],
-  ["daily", "Daily Bonus"],
+  ["inventory", "Инвентарь"],
+  ["daily", "Ежедневный бонус"],
 ];
-const PLACEHOLDER = "/graphic/items/placeholder.png";
 const SLOTS = 20;
+const ITEM_ART = {
+  WELCOME: "/graphic/items/3006.png",
+  RES_1: "/graphic/resources.png",
+  RES_5: "/graphic/resources.png",
+  RES_10: "/graphic/resources.png",
+  RES_25: "/graphic/resources.png",
+  BOOST_POP: "/graphic/bonus/farm.png",
+  BOOST_WOOD: "/graphic/bonus/wood.png",
+  BOOST_CLAY: "/graphic/bonus/stone.png",
+  BOOST_IRON: "/graphic/bonus/iron.png",
+  BOOST_ALL: "/graphic/bonus/all.png",
+  BOOST_BARRACKS: "/graphic/bonus/barracks.png",
+  BOOST_STABLE: "/graphic/bonus/stable.png",
+  BOOST_WORKSHOP: "/graphic/bonus/garage.png",
+  BOOST_STORAGE: "/graphic/bonus/storage.png",
+};
 
-// what to print over the placeholder so items can be told apart: "+10%" for packages, "Wood" etc. for boosts
-function tag(item) {
-  const pct = item.name.match(/\((\d+%)\)/)?.[1];
-  return pct ? "+" + pct : item.code === "WELCOME" ? "+10%" : item.name.split(" ")[0];
+function ItemImage({ item, size = 92 }) {
+  const src = ITEM_ART[item?.code] ?? (item?.category === "Наборы ресурсов"
+    ? "/graphic/resources.png"
+    : "/graphic/items/placeholder.png");
+  return <img src={src} alt={item?.name ?? "Предмет"} width={size} height={size} style={{ objectFit: "contain" }} />;
 }
 
 function ItemIcon({ item, size = 92 }) {
   return (
-    <span className="inv-icon" style={{ width: size, height: size }}>
-      <img src={PLACEHOLDER} alt="" width={size} height={size} />
-      <span className="inv-tag">{tag(item)}</span>
+    <span className="inv-icon" style={{ width: size, height: size, display: "inline-flex", alignItems: "center", justifyContent: "center" }}>
+      <ItemImage item={item} size={size - 8} />
     </span>
   );
 }
@@ -32,16 +46,16 @@ function ItemInfo({ item, amount }) {
     <>
       <tr>
         <td>
-          <img src={PLACEHOLDER} alt="" width={60} height={60} style={{ float: "right" }} />
+          <span style={{ float: "right" }}><ItemImage item={item} size={60} /></span>
           <b>{item.name}</b>
           <br />
-          Consumable
+          Предмет инвентаря
           <br />
           {item.category}
           {amount != null && (
             <>
               <br />
-              Owned: {amount}
+              В наличии: {amount}
             </>
           )}
         </td>
@@ -88,12 +102,12 @@ function Inventory({ onChanged }) {
           <tr>
             <td>
               <select value={category} onChange={(e) => setCategory(e.target.value)}>
-                <option value="">All items</option>
+                <option value="">Все предметы</option>
                 {data.categories.map((c) => (
                   <option key={c} value={c}>{c}</option>
                 ))}
               </select>{" "}
-              <input type="text" placeholder="Start typing to search..." value={search} onChange={(e) => setSearch(e.target.value)} />
+              <input type="text" placeholder="Начните вводить текст для поиска..." value={search} onChange={(e) => setSearch(e.target.value)} />
             </td>
           </tr>
         </tbody>
@@ -108,7 +122,7 @@ function Inventory({ onChanged }) {
                   {i && (
                     <>
                       <ItemIcon item={i} />
-                      {i.fresh && <span className="inv-new">New</span>}
+                      {i.fresh && <span className="inv-new">Новое</span>}
                       {i.amount > 1 && <span className="inv-amount">{i.amount}</span>}
                     </>
                   )}
@@ -117,20 +131,20 @@ function Inventory({ onChanged }) {
             })}
           </div>
           <a href={hashOf("inventory")} onClick={toggleChanges}>
-            <b>View recent changes</b>
+            <b>Посмотреть последние изменения</b>
           </a>
           {changes && (
             <table className="vis" style={{ marginTop: 4 }}>
               <tbody>
                 <tr>
-                  <th>Date</th>
-                  <th>Item</th>
-                  <th>Change</th>
-                  <th>Reason</th>
+                  <th>Дата</th>
+                  <th>Предмет</th>
+                  <th>Изменение</th>
+                  <th>Причина</th>
                 </tr>
                 {changes.map((c, n) => (
                   <tr key={n}>
-                    <td>{new Date(c.at).toLocaleString()}</td>
+                    <td>{new Date(c.at).toLocaleString("ru-RU")}</td>
                     <td>{c.name}</td>
                     <td>{c.delta > 0 ? "+" + c.delta : c.delta}</td>
                     <td>{c.reason}</td>
@@ -138,7 +152,7 @@ function Inventory({ onChanged }) {
                 ))}
                 {changes.length === 0 && (
                   <tr>
-                    <td colSpan={4}>No changes yet.</td>
+                    <td colSpan={4}>Пока нет изменений.</td>
                   </tr>
                 )}
               </tbody>
@@ -152,7 +166,7 @@ function Inventory({ onChanged }) {
               <tr>
                 <td>
                   <a href="#" className="btn" onClick={(e) => { e.preventDefault(); use(item.code); }}>
-                    Use
+                    Использовать
                   </a>
                 </td>
               </tr>
@@ -178,23 +192,23 @@ function DailyBonus({ onChanged }) {
   const [y, m, d] = data.resetsOn.split("-");
   return (
     <div style={{ textAlign: "center" }}>
-      <h3>Daily Login Bonus</h3>
-      <p>Rewards reset: on {d}.{m}.{y}</p>
+      <h3>Ежедневная награда за вход</h3>
+      <p>Сброс наград: {d}.{m}.{y}</p>
       {error && <div className="error_box">{error}</div>}
       {got && (
         <div className="info_box">
-          You received: <b>{got.name}</b>. It is waiting in your <a href={hashOf("inventory")}>inventory</a>.
+          Вы получили: <b>{got.name}</b>. Предмет находится в разделе <a href={hashOf("inventory")}>инвентаря</a>.
         </div>
       )}
       <div className="daily-grid">
         {data.chests.map((c) => (
-          <div key={c.day} className={"daily-chest" + (c.day === 9 ? " gold" : "") + (c.opened ? " opened" : "")}>
+          <div key={c.day} className={"daily-chest" + (c.day === 9 ? " gold" : "") + (c.opened ? " opened" : "")} tabIndex={0} role="group" aria-label={`Награда за день ${c.day}: ${c.item.name}`}>
             <span className="daily-day">{c.day}</span>
-            <img src={PLACEHOLDER} alt="" width={92} height={92} />
-            {c.opened && <span className="daily-state">Opened</span>}
+            <img src="/graphic/items/3006.png" alt="Сундук с наградой" width={92} height={92} />
+            {c.opened && <span className="daily-state">Получено</span>}
             {!c.opened && c.unlocked && (
               <a href="#" className="btn daily-open" onClick={(e) => { e.preventDefault(); open(c.day); }}>
-                Open
+                Открыть
               </a>
             )}
             <table className="vis daily-tip">
@@ -213,7 +227,7 @@ export function InventoryScreen({ mode, go, onChanged }) {
   const current = mode === "daily" ? "daily" : "inventory";
   return (
     <>
-      <h2>Profile</h2>
+      <h2>Профиль</h2>
       <table className="vis modemenu" style={{ marginBottom: 10 }}>
         <tbody>
           <tr>

@@ -195,7 +195,7 @@ public class TribeService {
     @Transactional(readOnly = true)
     public Row row(Long tribeId, World world) {
         return ranking(world).stream().filter(r -> r.id().equals(tribeId)).findFirst()
-                .orElseThrow(() -> new TribeException("Tribe not found"));
+                .orElseThrow(() -> new TribeException("Племя не найдено"));
     }
 
     // ---- views ---------------------------------------------------------------------------------------------------
@@ -311,7 +311,7 @@ public class TribeService {
 
     @Transactional(readOnly = true)
     public Profile profile(Long tribeId, Account viewer, World world) {
-        Tribe t = tribes.findById(tribeId).filter(x -> world.getId().equals(x.getWorldId())).orElseThrow(() -> new TribeException("Tribe not found"));
+        Tribe t = tribes.findById(tribeId).filter(x -> world.getId().equals(x.getWorldId())).orElseThrow(() -> new TribeException("Племя не найдено"));
         boolean own = membership(viewer, world).map(m -> m.getTribeId().equals(tribeId)).orElse(false);
         boolean free = viewer != null && membership(viewer, world).isEmpty();
         boolean full = members.findByTribeId(tribeId).size() >= memberLimit(world);
@@ -327,12 +327,12 @@ public class TribeService {
     // ---- actions -------------------------------------------------------------------------------------------------
 
     private void requirePlayer(Account account, World world) {
-        if (account == null || villages.findByWorldAndOwner(world, account).isEmpty()) throw new TribeException("You have no village in this world");
+        if (account == null || villages.findByWorldAndOwner(world, account).isEmpty()) throw new TribeException("У вас нет деревни в этом мире");
     }
 
     private TribeMember require(Account actor, World world, TribeRole role) {
-        TribeMember m = membership(actor, world).orElseThrow(() -> new TribeException("You do not belong to a tribe"));
-        if (role != null && !m.has(role)) throw new TribeException("You do not have the privilege to do that");
+        TribeMember m = membership(actor, world).orElseThrow(() -> new TribeException("Вы не состоите в племени"));
+        if (role != null && !m.has(role)) throw new TribeException("У вас недостаточно прав для этого действия");
         return m;
     }
 
@@ -366,27 +366,27 @@ public class TribeService {
     // Matches the founding form's own validation: 6 letters at most for the tag, no angle brackets.
     static void checkNameAndTag(String name, String tag) {
         if (name.isEmpty() || tag.isEmpty() || name.length() > 60 || tag.length() > 6 || name.matches(".*[<>].*") || tag.matches(".*[<>].*")) {
-            throw new TribeException("Invalid input");
+            throw new TribeException("Недопустимые данные");
         }
     }
 
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public Tribe found(Account founder, World world, String rawName, String rawTag) {
         requirePlayer(founder, world);
-        if (membership(founder, world).isPresent()) throw new TribeException("You already belong to a tribe");
+        if (membership(founder, world).isPresent()) throw new TribeException("Вы уже состоите в племени");
         String name = clean(rawName, 61), tag = clean(rawTag, 7);
         checkNameAndTag(name, tag);
         if (tribes.findByWorldIdAndTagLower(world.getId(), tag.toLowerCase()).isPresent()
                 || tribes.findByWorldIdAndNameLower(world.getId(), name.toLowerCase()).isPresent()) {
-            throw new TribeException("This ID is already being used by another tribe.");
+            throw new TribeException("Этот идентификатор уже используется другим племенем.");
         }
         Tribe t = new Tribe();
         t.setWorldId(world.getId());
         t.setName(name);
         t.setTag(tag);
         String owner = founder.getUsername();
-        t.setDescription("If you have questions please contact [player=" + owner + "][/player].[br][br][i]This text can be changed by the tribal diplomats.[/i]");
-        t.setAnnouncement("For questions please contact  [player=" + owner + "][/player][br][br][i]This text may be changed by the tribal aristocracy.[/i]");
+        t.setDescription("Если у вас есть вопросы, обратитесь к игроку [player=" + owner + "][/player].[br][br][i]Этот текст могут изменить дипломаты племени.[/i]");
+        t.setAnnouncement("По всем вопросам обращайтесь к игроку [player=" + owner + "][/player][br][br][i]Этот текст может быть изменён аристократией племени.[/i]");
         t = tribes.save(t);
         TribeMember m = new TribeMember();
         m.setTribeId(t.getId());
@@ -403,10 +403,10 @@ public class TribeService {
     public void invite(Account actor, World world, String playerName) {
         TribeMember me = require(actor, world, TribeRole.INVITE);
         Account target = accounts.findByUsernameLower(playerName == null ? "" : playerName.trim().toLowerCase()).orElse(null);
-        if (target == null || villages.findByWorldAndOwner(world, target).isEmpty()) throw new TribeException("Player does not exist");
-        if (target.getId().equals(actor.getId())) throw new TribeException("You cannot invite yourself.");
-        if (membership(target, world).isPresent()) throw new TribeException("This player already belongs to a tribe.");
-        if (invitations.findByTribeIdAndAccountId(me.getTribeId(), target.getId()).isPresent()) throw new TribeException("This player has already received an invitation.");
+        if (target == null || villages.findByWorldAndOwner(world, target).isEmpty()) throw new TribeException("Игрок не существует");
+        if (target.getId().equals(actor.getId())) throw new TribeException("Нельзя отправить приглашение самому себе.");
+        if (membership(target, world).isPresent()) throw new TribeException("Этот игрок уже состоит в племени.");
+        if (invitations.findByTribeIdAndAccountId(me.getTribeId(), target.getId()).isPresent()) throw new TribeException("Этому игроку уже отправлено приглашение.");
         TribeInvitation i = new TribeInvitation();
         i.setTribeId(me.getTribeId());
         i.setWorldId(world.getId());
@@ -419,7 +419,7 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void withdrawInvitation(Account actor, World world, Long playerId) {
         TribeMember me = require(actor, world, TribeRole.INVITE);
-        TribeInvitation i = invitations.findByTribeIdAndAccountId(me.getTribeId(), playerId).orElseThrow(() -> new TribeException("No such invitation"));
+        TribeInvitation i = invitations.findByTribeIdAndAccountId(me.getTribeId(), playerId).orElseThrow(() -> new TribeException("Такого приглашения не существует"));
         invitations.delete(i);
         log(me.getTribeId(), 8, actor.getId(), playerId, null);
     }
@@ -427,9 +427,9 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void accept(Account account, World world, Long invitationId) {
         TribeInvitation i = invitations.findById(invitationId).filter(x -> x.getAccountId().equals(account.getId()) && world.getId().equals(x.getWorldId()))
-                .orElseThrow(() -> new TribeException("No such invitation"));
-        if (membership(account, world).isPresent()) throw new TribeException("You already belong to a tribe");
-        Tribe t = tribes.findById(i.getTribeId()).orElseThrow(() -> new TribeException("Tribe not found"));
+                .orElseThrow(() -> new TribeException("Такого приглашения не существует"));
+        if (membership(account, world).isPresent()) throw new TribeException("Вы уже состоите в племени");
+        Tribe t = tribes.findById(i.getTribeId()).orElseThrow(() -> new TribeException("Племя не найдено"));
         join(account, world, t);
     }
 
@@ -437,7 +437,7 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void join(Account account, World world, Tribe tribe) {
         requirePlayer(account, world);
-        if (members.findByTribeId(tribe.getId()).size() >= memberLimit(world)) throw new TribeException("This tribe is full");
+        if (members.findByTribeId(tribe.getId()).size() >= memberLimit(world)) throw new TribeException("В этом племени нет свободных мест");
         TribeMember m = new TribeMember();
         m.setTribeId(tribe.getId());
         m.setWorldId(world.getId());
@@ -451,7 +451,7 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void reject(Account account, World world, Long invitationId) {
         TribeInvitation i = invitations.findById(invitationId).filter(x -> x.getAccountId().equals(account.getId()) && world.getId().equals(x.getWorldId()))
-                .orElseThrow(() -> new TribeException("No such invitation"));
+                .orElseThrow(() -> new TribeException("Такого приглашения не существует"));
         invitations.delete(i);
         log(i.getTribeId(), 14, account.getId(), null, null);
     }
@@ -483,19 +483,19 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void apply(Account account, World world, Long tribeId, String rawText) {
         requirePlayer(account, world);
-        if (membership(account, world).isPresent()) throw new TribeException("You already belong to a tribe");
-        Tribe t = tribes.findById(tribeId).filter(x -> world.getId().equals(x.getWorldId())).orElseThrow(() -> new TribeException("Tribe not found"));
-        if (!t.isAllowApply()) throw new TribeException("This tribe does not accept applications.");
-        if (members.findByTribeId(t.getId()).size() >= memberLimit(world)) throw new TribeException("This tribe is full");
-        if (invitations.findByTribeIdAndAccountId(t.getId(), account.getId()).isPresent()) throw new TribeException("This tribe has already invited you: accept the invitation instead.");
-        if (applications.findByTribeIdAndAccountId(t.getId(), account.getId()).isPresent()) throw new TribeException("You have already applied to this tribe.");
+        if (membership(account, world).isPresent()) throw new TribeException("Вы уже состоите в племени");
+        Tribe t = tribes.findById(tribeId).filter(x -> world.getId().equals(x.getWorldId())).orElseThrow(() -> new TribeException("Племя не найдено"));
+        if (!t.isAllowApply()) throw new TribeException("Это племя не принимает заявки.");
+        if (members.findByTribeId(t.getId()).size() >= memberLimit(world)) throw new TribeException("В этом племени нет свободных мест");
+        if (invitations.findByTribeIdAndAccountId(t.getId(), account.getId()).isPresent()) throw new TribeException("Это племя уже пригласило вас. Вместо заявки примите приглашение.");
+        if (applications.findByTribeIdAndAccountId(t.getId(), account.getId()).isPresent()) throw new TribeException("Вы уже подали заявку в это племя.");
         int required = requiredPoints(world, t.getId(), null);
         if (required > 0) {
             int mine = standings(world).getOrDefault(account.getId(), new Standing(0, 0, 0)).points();
-            if (mine < required) throw new TribeException("This tribe asks for at least " + required + " points to join (you have " + mine + ").");
+            if (mine < required) throw new TribeException("Для вступления в это племя требуется не менее " + required + " очков (у вас " + mine + ").");
         }
         if (applications.findByWorldIdAndAccountIdOrderByCreatedAtDesc(world.getId(), account.getId()).size() >= MAX_PENDING_APPLICATIONS) {
-            throw new TribeException("You can have at most " + MAX_PENDING_APPLICATIONS + " open applications: withdraw one first.");
+            throw new TribeException("Можно иметь не более " + MAX_PENDING_APPLICATIONS + " активных заявок. Сначала отзовите одну из них.");
         }
         TribeApplication a = new TribeApplication();
         a.setTribeId(t.getId());
@@ -510,7 +510,7 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void withdrawApplication(Account account, World world, Long tribeId) {
         TribeApplication a = applications.findByTribeIdAndAccountId(tribeId, account.getId()).filter(x -> world.getId().equals(x.getWorldId()))
-                .orElseThrow(() -> new TribeException("No such application"));
+                .orElseThrow(() -> new TribeException("Такой заявки не существует"));
         applications.delete(a);
         if (live.listening()) tellTribe(tribeId, account.getId(), null);
     }
@@ -519,11 +519,11 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void acceptApplication(Account actor, World world, Long applicationId) {
         TribeMember me = require(actor, world, TribeRole.INVITE);
-        TribeApplication a = applications.findById(applicationId).filter(x -> x.getTribeId().equals(me.getTribeId())).orElseThrow(() -> new TribeException("No such application"));
+        TribeApplication a = applications.findById(applicationId).filter(x -> x.getTribeId().equals(me.getTribeId())).orElseThrow(() -> new TribeException("Такой заявки не существует"));
         Account applicant = accounts.findById(a.getAccountId()).orElse(null);
         if (applicant == null || membership(applicant, world).isPresent()) {
             applications.delete(a);
-            throw new TribeException("This player already belongs to a tribe.");
+            throw new TribeException("Этот игрок уже состоит в племени.");
         }
         join(applicant, world, tribes.findById(me.getTribeId()).orElseThrow());
     }
@@ -531,7 +531,7 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void rejectApplication(Account actor, World world, Long applicationId) {
         TribeMember me = require(actor, world, TribeRole.INVITE);
-        TribeApplication a = applications.findById(applicationId).filter(x -> x.getTribeId().equals(me.getTribeId())).orElseThrow(() -> new TribeException("No such application"));
+        TribeApplication a = applications.findById(applicationId).filter(x -> x.getTribeId().equals(me.getTribeId())).orElseThrow(() -> new TribeException("Такой заявки не существует"));
         applications.delete(a);
         if (live.listening()) tellTribe(me.getTribeId(), null, a.getAccountId());
     }
@@ -552,7 +552,7 @@ public class TribeService {
             return;
         }
         if (me.isFounder() && all.stream().filter(TribeMember::isFounder).count() == 1) {
-            throw new TribeException("You are the only duke: name another duke before you leave, or disband the tribe");
+            throw new TribeException("Вы единственный герцог. Назначьте другого герцога перед выходом или распустите племя.");
         }
         members.delete(me);
         log(me.getTribeId(), 10, account.getId(), null, null);
@@ -563,9 +563,9 @@ public class TribeService {
     public void kick(Account actor, World world, Long memberAccountId) {
         TribeMember me = require(actor, world, TribeRole.LEAD);
         TribeMember target = members.findByWorldIdAndAccountId(world.getId(), memberAccountId)
-                .filter(m -> m.getTribeId().equals(me.getTribeId())).orElseThrow(() -> new TribeException("This player is not in your tribe"));
-        if (target.getAccountId().equals(actor.getId())) throw new TribeException("Use 'Leave tribe' to leave");
-        if (target.isLeader() && !me.isFounder()) throw new TribeException("Only a duke can dismiss a baron or a duke");
+                .filter(m -> m.getTribeId().equals(me.getTribeId())).orElseThrow(() -> new TribeException("Этот игрок не состоит в вашем племени"));
+        if (target.getAccountId().equals(actor.getId())) throw new TribeException("Чтобы выйти из племени, используйте пункт «Покинуть племя»");
+        if (target.isLeader() && !me.isFounder()) throw new TribeException("Только герцог может исключить барона или другого герцога");
         members.delete(target);
         log(me.getTribeId(), 11, actor.getId(), memberAccountId, null);
         publisher.publishEvent(new MembershipEnded(world.getId(), me.getTribeId(), memberAccountId));
@@ -575,7 +575,7 @@ public class TribeService {
     public void editRights(Account actor, World world, Long memberAccountId, RightsEdit edit) {
         TribeMember me = require(actor, world, TribeRole.LEAD);
         TribeMember target = members.findByWorldIdAndAccountId(world.getId(), memberAccountId)
-                .filter(m -> m.getTribeId().equals(me.getTribeId())).orElseThrow(() -> new TribeException("This player is not in your tribe"));
+                .filter(m -> m.getTribeId().equals(me.getTribeId())).orElseThrow(() -> new TribeException("Этот игрок не состоит в вашем племени"));
         int wanted = 0;
         for (String key : edit.roles() == null ? List.<String>of() : edit.roles()) {
             TribeRole r = TribeRole.ofKey(key);
@@ -586,12 +586,12 @@ public class TribeService {
         int current = target.getRoles();
         boolean touchesLeadership = ((wanted ^ current) & (TribeRole.FOUND.bit() | TribeRole.LEAD.bit())) != 0;
         if (!me.isFounder()) {
-            if (touchesLeadership) throw new TribeException("Only a duke can name dukes and barons");
-            if (target.isLeader()) throw new TribeException("Only a duke can change the privileges of a baron or a duke");
+            if (touchesLeadership) throw new TribeException("Только герцог может назначать герцогов и баронов");
+            if (target.isLeader()) throw new TribeException("Только герцог может изменять права барона или герцога");
         }
         if (target.isFounder() && (wanted & TribeRole.FOUND.bit()) == 0
                 && members.findByTribeId(me.getTribeId()).stream().filter(TribeMember::isFounder).count() <= 1) {
-            throw new TribeException("The tribe needs at least one duke");
+            throw new TribeException("В племени должен быть хотя бы один герцог");
         }
         target.setRoles(wanted);
         target.setTitle(clean(edit.title(), 24));
@@ -607,9 +607,9 @@ public class TribeService {
         String name = clean(rawName, 61), tag = clean(rawTag, 7);
         checkNameAndTag(name, tag);
         tribes.findByWorldIdAndTagLower(world.getId(), tag.toLowerCase()).filter(o -> !o.getId().equals(t.getId()))
-                .ifPresent(o -> { throw new TribeException("This ID is already being used by another tribe."); });
+                .ifPresent(o -> { throw new TribeException("Этот идентификатор уже используется другим племенем."); });
         tribes.findByWorldIdAndNameLower(world.getId(), name.toLowerCase()).filter(o -> !o.getId().equals(t.getId()))
-                .ifPresent(o -> { throw new TribeException("This ID is already being used by another tribe."); });
+                .ifPresent(o -> { throw new TribeException("Этот идентификатор уже используется другим племенем."); });
         t.setName(name);
         t.setTag(tag);
         t.setHomepage(clean(homepage, 128));
@@ -660,9 +660,9 @@ public class TribeService {
 
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void editDescription(Account actor, World world, String text) {
-        TribeMember me = membership(actor, world).orElseThrow(() -> new TribeException("You do not belong to a tribe"));
-        if (!me.has(TribeRole.FOUND) && !me.has(TribeRole.DIPLOMACY)) throw new TribeException("You do not have the privilege to do that");
-        if (text != null && text.length() > MAX_TEXT) throw new TribeException("The text may have at most " + MAX_TEXT + " characters.");
+        TribeMember me = membership(actor, world).orElseThrow(() -> new TribeException("Вы не состоите в племени"));
+        if (!me.has(TribeRole.FOUND) && !me.has(TribeRole.DIPLOMACY)) throw new TribeException("У вас недостаточно прав для этого действия");
+        if (text != null && text.length() > MAX_TEXT) throw new TribeException("Длина текста не должна превышать " + MAX_TEXT + " символов.");
         Tribe t = tribes.findById(me.getTribeId()).orElseThrow();
         t.setDescription(text == null ? "" : text.trim());
         tribes.save(t);
@@ -672,7 +672,7 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void editAnnouncement(Account actor, World world, String text) {
         TribeMember me = require(actor, world, TribeRole.LEAD);
-        if (text != null && text.length() > MAX_TEXT) throw new TribeException("The text may have at most " + MAX_TEXT + " characters.");
+        if (text != null && text.length() > MAX_TEXT) throw new TribeException("Длина текста не должна превышать " + MAX_TEXT + " символов.");
         Tribe t = tribes.findById(me.getTribeId()).orElseThrow();
         t.setAnnouncement(text == null ? "" : text.trim());
         tribes.save(t);
@@ -724,9 +724,9 @@ public class TribeService {
     // Bypasses the invitation flow; called by the admin panel.
     @Transactional(noRollbackFor = TribeException.class)
     public void adminAddMember(World world, Long tribeId, Long accountId) {
-        Tribe tribe = tribes.findById(tribeId).filter(t -> world.getId().equals(t.getWorldId())).orElseThrow(() -> new TribeException("Tribe not found"));
-        Account account = accounts.findById(accountId).orElseThrow(() -> new TribeException("Player does not exist"));
-        if (membership(account, world).isPresent()) throw new TribeException("This player already belongs to a tribe.");
+        Tribe tribe = tribes.findById(tribeId).filter(t -> world.getId().equals(t.getWorldId())).orElseThrow(() -> new TribeException("Племя не найдено"));
+        Account account = accounts.findById(accountId).orElseThrow(() -> new TribeException("Игрок не существует"));
+        if (membership(account, world).isPresent()) throw new TribeException("Этот игрок уже состоит в племени.");
         join(account, world, tribe);
     }
 
@@ -740,12 +740,12 @@ public class TribeService {
         try {
             kind = TribeRelation.Kind.valueOf(kindName == null ? "" : kindName.trim().toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new TribeException("Invalid input");
+            throw new TribeException("Недопустимые данные");
         }
-        Tribe other = tribes.findByWorldIdAndTagLower(world.getId(), clean(tag, 30).toLowerCase()).orElseThrow(() -> new TribeException("Tribe not found"));
-        if (other.getId().equals(me.getTribeId())) throw new TribeException("Invalid input");
+        Tribe other = tribes.findByWorldIdAndTagLower(world.getId(), clean(tag, 30).toLowerCase()).orElseThrow(() -> new TribeException("Племя не найдено"));
+        if (other.getId().equals(me.getTribeId())) throw new TribeException("Недопустимые данные");
         if (relations.findByTribeIdAndOtherTribeId(me.getTribeId(), other.getId()).isPresent()) {
-            throw new TribeException("There is already a relationship to this tribe.");
+            throw new TribeException("Отношения с этим племенем уже установлены.");
         }
         TribeRelation r = new TribeRelation();
         r.setTribeId(me.getTribeId());
@@ -758,7 +758,7 @@ public class TribeService {
     @Transactional(noRollbackFor = TribeException.class) // NPCs try things that may be refused
     public void endRelation(Account actor, World world, Long otherTribeId) {
         TribeMember me = require(actor, world, TribeRole.DIPLOMACY);
-        TribeRelation r = relations.findByTribeIdAndOtherTribeId(me.getTribeId(), otherTribeId).orElseThrow(() -> new TribeException("No such relationship"));
+        TribeRelation r = relations.findByTribeIdAndOtherTribeId(me.getTribeId(), otherTribeId).orElseThrow(() -> new TribeException("Таких отношений не существует"));
         relations.delete(r);
         log(me.getTribeId(), 666, actor.getId(), null, otherTribeId);
     }

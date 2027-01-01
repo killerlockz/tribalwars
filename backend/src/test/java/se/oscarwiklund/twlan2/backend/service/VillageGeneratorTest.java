@@ -37,14 +37,15 @@ class VillageGeneratorTest {
             // troops need their buildings, population fits the farm, resources fit the warehouse
             int troopPop = 0;
             for (var e : l.units().entrySet()) {
-                troopPop += e.getKey().popCost * e.getValue();
-                switch (e.getKey()) {
-                    case SPEAR -> assertTrue(b.get(BuildingType.BARRACKS) >= 1);
-                    case SWORD -> assertTrue(b.get(BuildingType.BARRACKS) >= 1 && b.get(BuildingType.SMITHY) >= 1);
-                    case AXE -> assertTrue(b.get(BuildingType.SMITHY) >= 2);
-                    case ARCHER -> assertTrue(b.get(BuildingType.SMITHY) >= 5 && b.get(BuildingType.BARRACKS) >= 5);
-                    case SCOUT -> assertTrue(b.get(BuildingType.STABLE) >= 1);
-                }
+                UnitType unit = e.getKey();
+                int count = e.getValue();
+                assertTrue(count > 0, unit + " must not be stored with a zero count");
+                assertTrue(unit.isRegularTroop(), unit + " is not trained in a regular troop queue");
+                assertTrue(b.get(unit.recruitBuilding) >= 1,
+                        unit + " needs " + unit.recruitBuilding + " to recruit");
+                assertTrue(unit.requirementsMet(b::get),
+                        unit + " has unmet building requirements: " + unit.requirements());
+                troopPop += unit.popCost * count;
             }
             assertTrue(pop + troopPop <= BuildingType.farmCapacity(b.get(BuildingType.FARM)), "population " + (pop + troopPop));
             int cap = BuildingType.warehouseCapacity(b.get(BuildingType.WAREHOUSE));
@@ -70,6 +71,5 @@ class VillageGeneratorTest {
         assertEquals(1, l.buildings().get(BuildingType.HEADQUARTERS));
         assertTrue(l.units().values().stream().allMatch(n -> n == 0) || l.units().isEmpty());
         assertEquals(0, l.buildings().get(BuildingType.ACADEMY));
-        assertEquals(UnitType.values().length, 5);
     }
 }

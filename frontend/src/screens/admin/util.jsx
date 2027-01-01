@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from "react";
+export { plural } from "./plural.js";
 
 // load once (and again on reload()); `deps` restart the load
 export function useLoad(fn, deps) {
@@ -24,25 +25,25 @@ export function useLoad(fn, deps) {
 
 export function fmtBytes(n) {
   if (n == null) return "-";
-  if (n < 1024) return n + " B";
-  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " KB";
-  if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " MB";
-  return (n / 1024 / 1024 / 1024).toFixed(2) + " GB";
+  if (n < 1024) return n + " байт";
+  if (n < 1024 * 1024) return (n / 1024).toFixed(1) + " КБ";
+  if (n < 1024 * 1024 * 1024) return (n / 1024 / 1024).toFixed(1) + " МБ";
+  return (n / 1024 / 1024 / 1024).toFixed(2) + " ГБ";
 }
 
 export function fmtUptime(sec) {
   if (sec == null) return "-";
   const d = Math.floor(sec / 86400), h = Math.floor((sec % 86400) / 3600), m = Math.floor((sec % 3600) / 60), s = Math.floor(sec % 60);
-  return (d ? d + "d " : "") + (d || h ? h + "h " : "") + m + "m " + (d || h ? "" : s + "s");
+  return (d ? d + " дн. " : "") + (d || h ? h + " ч " : "") + m + " мин" + (d || h ? "" : " " + s + " с");
 }
 
 export function fmtDate(v) {
   if (!v) return "-";
   const d = new Date(v);
-  return isNaN(d) ? String(v) : d.toLocaleString(undefined, { dateStyle: "medium", timeStyle: "short" });
+  return isNaN(d) ? String(v) : d.toLocaleString("ru-RU", { dateStyle: "medium", timeStyle: "short" });
 }
 
-export const fmtInt = (n) => (n == null ? "-" : Math.round(Number(n)).toLocaleString("en-US"));
+export const fmtInt = (n) => (n == null ? "-" : Math.round(Number(n)).toLocaleString("ru-RU"));
 
 // "1,5" / " 3 " -> number, "" -> undefined, anything else -> NaN
 export function toNum(s) {
@@ -51,4 +52,3 @@ export function toNum(s) {
   return /^-?\d+(\.\d+)?$/.test(t) ? Number(t) : NaN;
 }
 
-export const plural = (n, one, many) => `${fmtInt(n)} ${n === 1 ? one : many ?? one + "s"}`;

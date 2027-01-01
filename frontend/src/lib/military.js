@@ -10,7 +10,7 @@ import { newTabClick } from "./nav";
 const UNIT_DATA = [
  {
   "name": "Spear fighter",
-  "desc": "The spear fighter is the most basic unit. It is good in defending against cavalry and to start plundering other villages.",
+  "desc": "Копейщик — базовый пехотинец. Он хорошо защищается от кавалерии и подходит для первых набегов на соседние деревни.",
   "wood": 50,
   "stone": 30,
   "iron": 10,
@@ -28,7 +28,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Swordsman",
-  "desc": "The swordsman is a relatively slow unit effective as defense especially against infantry.",
+  "desc": "Мечник — сравнительно медленный боец, особенно эффективный в обороне против пехоты.",
   "wood": 30,
   "stone": 30,
   "iron": 70,
@@ -46,7 +46,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Axeman",
-  "desc": "The axeman is a strong offensive unit. They easily forget to protect themselves though.",
+  "desc": "Топорщик — сильный атакующий боец, но его защита оставляет желать лучшего.",
   "wood": 60,
   "stone": 30,
   "iron": 40,
@@ -64,7 +64,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Archer",
-  "desc": "The archer is a very effective defensive unit. Their arrows destroy even the hardest armor.",
+  "desc": "Лучник — эффективный оборонительный боец. Его стрелы пробивают даже самую крепкую броню.",
   "wood": 100,
   "stone": 30,
   "iron": 60,
@@ -82,7 +82,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Scout",
-  "desc": "The scout creeps into your enemies' villages to get valuable information.",
+  "desc": "Разведчик проникает во вражеские деревни и добывает ценную информацию.",
   "wood": 50,
   "stone": 50,
   "iron": 20,
@@ -100,7 +100,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Light cavalry",
-  "desc": "The light cavalry is a good offensive unit. One of its advantages is its speed.",
+  "desc": "Лёгкая кавалерия — хороший атакующий отряд. Её главное преимущество — высокая скорость.",
   "wood": 125,
   "stone": 100,
   "iron": 250,
@@ -118,7 +118,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Mounted archer",
-  "desc": "The mounted archer is especially useful to disable your enemies archers on the Walls.",
+  "desc": "Конные лучники особенно полезны для борьбы с вражескими лучниками на стенах.",
   "wood": 250,
   "stone": 100,
   "iron": 150,
@@ -136,7 +136,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Heavy cavalry",
-  "desc": "The heavy cavalry are your elite troops. The noble knights have hardened weapons and strong armor.",
+  "desc": "Тяжёлая кавалерия — элитные всадники с высокой силой атаки и надёжной защитой.",
   "wood": 200,
   "stone": 150,
   "iron": 600,
@@ -154,7 +154,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Ram",
-  "desc": "Rams support your troops in your attacks as it damages your enemies' Wall.",
+  "desc": "Тараны поддерживают войска при атаке, разрушая вражескую стену.",
   "wood": 300,
   "stone": 200,
   "iron": 200,
@@ -172,7 +172,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Catapult",
-  "desc": "Catapults are especially good in destroying your enemies' buildings.",
+  "desc": "Катапульты особенно эффективны при разрушении вражеских зданий.",
   "wood": 320,
   "stone": 400,
   "iron": 100,
@@ -190,7 +190,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Paladin",
-  "desc": "The noble paladin protects you and your allies' villages from enemy attacks. Each player may only have one paladin.",
+  "desc": "Паладин защищает ваши деревни и деревни союзников от вражеских атак. У каждого игрока может быть только один паладин.",
   "wood": 20,
   "stone": 20,
   "iron": 20,
@@ -208,7 +208,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Nobleman",
-  "desc": "A nobleman will reduce the loyalty of your enemies' villages. If its loyalty falls under 0 you conquer that village. The costs for each nobleman increase with every conquered village and every nobleman that is available or in production.",
+  "desc": "Дворянин снижает лояльность вражеской деревни. Когда лояльность падает до нуля, деревня переходит под ваш контроль. Стоимость найма дворян растёт с каждой захваченной деревней и с каждым доступным или обучаемым дворянином.",
   "wood": 40000,
   "stone": 50000,
   "iron": 50000,
@@ -226,7 +226,41 @@ const UNIT_DATA = [
  }
 ];
 
-const PLURAL = { spear: "Spear fighters" };
+// Russian names used by the troop lists and command screens.
+const UNIT_NAMES = {
+  spear: "Копейщик",
+  sword: "Мечник",
+  axe: "Топорщик",
+  archer: "Лучник",
+  spy: "Разведчик",
+  light: "Лёгкая кавалерия",
+  marcher: "Конный лучник",
+  heavy: "Тяжёлая кавалерия",
+  ram: "Таран",
+  catapult: "Катапульта",
+  knight: "Паладин",
+  snob: "Дворянин",
+};
+const UNIT_PLURALS = {
+  spear: "Копейщики",
+  sword: "Мечники",
+  axe: "Топорщики",
+  archer: "Лучники",
+  spy: "Разведчики",
+  light: "Лёгкая кавалерия",
+  marcher: "Конные лучники",
+  heavy: "Тяжёлая кавалерия",
+  ram: "Тараны",
+  catapult: "Катапульты",
+  knight: "Паладины",
+  snob: "Дворяне",
+};
+
+for (const unit of UNIT_DATA) {
+  unit.name = UNIT_NAMES[unit.id] ?? unit.name;
+}
+
+const PLURAL = Object.fromEntries(Object.entries(UNIT_PLURALS));
 export const UNIT_LIST = UNIT_DATA.map((u) => ({ ...u, plural: PLURAL[u.id] ?? u.name }));
 export const UNIT_BY_ID = Object.fromEntries(UNIT_LIST.map((u) => [u.id, u]));
 
@@ -246,16 +280,16 @@ export const PLACE_COLUMNS = [
 
 // Requirements the original lists for units it cannot recruit (rendered text of screen=train)
 export const UNMET_REQS = {
-  spear: [["barracks", "Barracks", 1, "barracks1.png"]],
-  sword: [["smith", "Smithy", 1, "smith1.png"]],
-  axe: [["smith", "Smithy", 2, "smith1.png"]],
-  archer: [["smith", "Smithy", 5, "smith2.png"], ["barracks", "Barracks", 5, "barracks2.png"]],
-  spy: [["stable", "Stable", 1, "stable1.png"]],
-  light: [["stable", "Stable", 3, "stable1.png"]],
-  marcher: [["stable", "Stable", 5, "stable2.png"]],
-  heavy: [["stable", "Stable", 10, "stable3.png"], ["smith", "Smithy", 15, "smith3.png"]],
-  ram: [["garage", "Workshop", 1, "garage1.png"]],
-  catapult: [["garage", "Workshop", 2, "garage1.png"], ["smith", "Smithy", 12, "smith2.png"]],
+  spear: [["barracks", "Казармы", 1, "barracks1.png"]],
+  sword: [["smith", "Кузница", 1, "smith1.png"]],
+  axe: [["smith", "Кузница", 2, "smith1.png"]],
+  archer: [["smith", "Кузница", 5, "smith2.png"], ["barracks", "Казармы", 5, "barracks2.png"]],
+  spy: [["stable", "Конюшня", 1, "stable1.png"]],
+  light: [["stable", "Конюшня", 3, "stable1.png"]],
+  marcher: [["stable", "Конюшня", 5, "stable2.png"]],
+  heavy: [["stable", "Конюшня", 10, "stable3.png"], ["smith", "Кузница", 15, "smith3.png"]],
+  ram: [["garage", "Мастерская", 1, "garage1.png"]],
+  catapult: [["garage", "Мастерская", 2, "garage1.png"], ["smith", "Кузница", 12, "smith2.png"]],
 };
 
 export function unitsAtHome(village) {
@@ -329,11 +363,11 @@ export const isOwnCommand = (m) => isOutgoingCommand(m) || m.type === "RETURNING
 
 function defaultCommandInfo(m) {
   const name = villageDisplayName({ name: m.otherVillageName, x: m.otherX, y: m.otherY });
-  if (m.type === "SUPPORTING") return { icon: "support", label: `Support for ${name}` };
-  if (m.type === "SUPPORT_IN") return { icon: "support", label: `Support from ${name}` };
-  if (m.type === "INCOMING_ATTACK") return { icon: "attack", label: `Attack from ${name}` };
-  if (m.type === "RETURNING") return { icon: "return", label: `Return of ${name}` };
-  return { icon: "attack", label: `Attack on ${name}` };
+  if (m.type === "SUPPORTING") return { icon: "support", label: `Поддержка для ${name}` };
+  if (m.type === "SUPPORT_IN") return { icon: "support", label: `Поддержка от ${name}` };
+  if (m.type === "INCOMING_ATTACK") return { icon: "attack", label: `Атака от ${name}` };
+  if (m.type === "RETURNING") return { icon: "return", label: `Возвращение из ${name}` };
+  return { icon: "attack", label: `Атака на ${name}` };
 }
 
 export { continentOf };
@@ -347,9 +381,9 @@ export function fmtOnTime(target, showSeconds = true) {
   const tomorrow = new Date(now);
   tomorrow.setDate(now.getDate() + 1);
   const time = `${pad2(d.getHours())}:${pad2(d.getMinutes())}${showSeconds ? ":" + pad2(d.getSeconds()) : ""}`;
-  if (d.toDateString() === now.toDateString()) return `today at ${time}`;
-  if (d.toDateString() === tomorrow.toDateString()) return `tomorrow at ${time}`;
-  return `on ${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}. at ${time}`;
+  if (d.toDateString() === now.toDateString()) return `сегодня в ${time}`;
+  if (d.toDateString() === tomorrow.toDateString()) return `завтра в ${time}`;
+  return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)} в ${time}`;
 }
 
 // Format.buildTime(ms): "h:mm:ss" (days: "d:hh:mm:ss")
@@ -433,7 +467,7 @@ export const BUILDING_UNITS = Object.fromEntries(
 
 // original building id -> backend BuildingType
 const REQ_TYPE = { barracks: "BARRACKS", stable: "STABLE", garage: "WORKSHOP", smith: "SMITHY" };
-export const REQ_NAME = { barracks: "Barracks", stable: "Stable", garage: "Workshop", smith: "Smithy" };
+export const REQ_NAME = { barracks: "Казармы", stable: "Конюшня", garage: "Мастерская", smith: "Кузница" };
 // building image tiers (buildings.json img.level)
 const REQ_TIERS = { barracks: [[5, 2], [20, 3]], stable: [[5, 2], [10, 3]], garage: [[5, 2], [10, 3]], smith: [[5, 2], [15, 3]] };
 export const reqImage = (b, level) => `${b}${REQ_TIERS[b].reduce((t, [min, tier]) => (level >= min ? tier : t), 1)}.png`;

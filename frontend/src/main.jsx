@@ -11,8 +11,8 @@ import { ErrorBoundary } from './lib/ErrorBoundary.jsx'
 function AppCrashed({ error }) {
   return (
     <div style={{ padding: 24, font: '14px Verdana, Arial, sans-serif', color: '#3b2308' }}>
-      Something went wrong loading the game.{' '}
-      <a href="#" onClick={(e) => { e.preventDefault(); window.location.reload(); }}>Reload</a>.
+      При загрузке игры произошла ошибка.{' '}
+      <a href="#" onClick={(e) => { e.preventDefault(); window.location.reload(); }}>Перезагрузить</a>.
       {error?.message && (
         <div style={{ marginTop: 8, fontSize: 11, color: '#8a7a5f' }}>({error.message})</div>
       )}

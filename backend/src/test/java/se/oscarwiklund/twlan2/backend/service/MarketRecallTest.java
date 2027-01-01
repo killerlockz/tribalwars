@@ -30,6 +30,27 @@ class MarketRecallTest {
     }
 
     @Test
+    void droppingAVillageRemovesTransportsInBothDirections() {
+        World world = worlds.createWorld("drop-market-test", 1);
+        Account first = account("first");
+        Account second = account("second");
+        Village from = worlds.joinWorld(world, first);
+        Village target = worlds.joinWorld(world, second);
+        buildings.findByVillageAndType(from, BuildingType.MARKET).orElseThrow().setLevel(5);
+        buildings.findByVillageAndType(target, BuildingType.MARKET).orElseThrow().setLevel(5);
+        from.setWood(500);
+        target.setClay(500);
+
+        Transport outgoing = market.send(from, target, 100, 0, 0);
+        Transport incoming = market.send(target, from, 0, 100, 0);
+
+        market.dropVillage(target.getId());
+
+        assertTrue(transports.findById(outgoing.getId()).isEmpty());
+        assertTrue(transports.findById(incoming.getId()).isEmpty());
+    }
+
+    @Test
     void aFreshDeliveryTurnsAroundWithItsCargo() {
         World world = worlds.createWorld("recall-market", 1);
         Account me = account("trader"), other = account("buyer");

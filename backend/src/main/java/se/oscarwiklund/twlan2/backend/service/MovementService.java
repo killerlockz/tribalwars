@@ -72,23 +72,23 @@ public class MovementService {
     public Movement sendAttack(Village origin, Village target, Map<UnitType, Integer> requestedUnits) {
         refuseOnVacation(origin);
         if (origin.getId().equals(target.getId())) {
-            throw new MovementException("Cannot attack your own village");
+            throw new MovementException("Нельзя атаковать собственную деревню");
         }
         if (isSameOwner(origin, target) && !WorldSettings.bool(origin.getWorld(), "attackSelf")) {
-            throw new MovementException("Cannot attack your own village");
+            throw new MovementException("Нельзя атаковать собственную деревню");
         }
         boolean self = isSameOwner(origin, target); // protection and the farm rule shield a player from others
         if (!self && target.getOwner() != null && target.getOwner().isOnVacation()) {
-            throw new MovementException("This player is in vacation mode and cannot be attacked");
+            throw new MovementException("Этот игрок находится в режиме отпуска, поэтому его нельзя атаковать");
         }
         if (!self && underProtection(target)) {
-            throw new MovementException("This player is under beginner protection and cannot be attacked yet");
+            throw new MovementException("Этот игрок находится под защитой новичка, поэтому его пока нельзя атаковать");
         }
         if (!self && target.getOwnerType() == OwnerType.PLAYER && WorldSettings.bool(origin.getWorld(), "farmRule")) {
             int originPoints = worldPoints.byVillage(origin.getWorld()).getOrDefault(origin.getId(), 0);
             int targetPoints = worldPoints.byVillage(origin.getWorld()).getOrDefault(target.getId(), 0);
             if (targetPoints < originPoints / FARM_RULE_RATIO) {
-                throw new MovementException("This village is too small to attack (farm rule)");
+                throw new MovementException("Эта деревня слишком мала для атаки (ограничение по населению)");
             }
         }
         if (WorldSettings.bool(origin.getWorld(), "fakeLimit") && totalPopulation(requestedUnits) < FAKE_POP_THRESHOLD) {
@@ -99,7 +99,7 @@ public class MovementService {
                     .filter(m -> totalPopulation(m.getUnits()) < FAKE_POP_THRESHOLD)
                     .count();
             if (recentFakes >= FAKE_LIMIT_PER_TARGET) {
-                throw new MovementException("Fake attack limit reached for this village");
+                throw new MovementException("Достигнут лимит ложных атак для этой деревни");
             }
         }
         Movement m = send(origin, target, requestedUnits, MovementType.ATTACK);
@@ -107,15 +107,15 @@ public class MovementService {
         return m;
     }
 
-    private static int totalPopulation(Map<UnitType, Integer> units) {
+    static long totalPopulation(Map<UnitType, Integer> units) {
         return units.entrySet().stream()
-                .mapToInt(e -> e.getKey().popCost * (e.getValue() == null ? 0 : e.getValue()))
+                .mapToLong(e -> (long) e.getKey().popCost * (e.getValue() == null ? 0 : e.getValue()))
                 .sum();
     }
 
     private static void refuseOnVacation(Village origin) {
         if (origin.getOwner() != null && origin.getOwner().isOnVacation()) {
-            throw new MovementException("You are in vacation mode. Turn it off in the settings to send troops.");
+            throw new MovementException("Вы находитесь в режиме отпуска. Отключите его в настройках, чтобы отправлять войска.");
         }
     }
 
@@ -138,14 +138,14 @@ public class MovementService {
     public Movement sendSupport(Village origin, Village target, Map<UnitType, Integer> requestedUnits) {
         refuseOnVacation(origin);
         if (origin.getId().equals(target.getId())) {
-            throw new MovementException("The troops are already in this village");
+            throw new MovementException("Войска уже находятся в этой деревне");
         }
         if (!isSameOwner(origin, target)) {
             if (!canSupport(origin, target, tribes)) {
-                throw new MovementException("You can only send support to your own villages and to villages of your tribe members");
+                throw new MovementException("Поддержку можно отправлять только в свои деревни и деревни участников вашего племени");
             }
             if (requestedUnits.getOrDefault(UnitType.SNOB, 0) > 0) {
-                throw new MovementException("Noblemen cannot be stationed in another player's village");
+                throw new MovementException("Дворян нельзя размещать в деревне другого игрока");
             }
         }
         return send(origin, target, requestedUnits, MovementType.SUPPORT);
@@ -169,13 +169,13 @@ public class MovementService {
     private Movement send(Village origin, Village target, Map<UnitType, Integer> requestedUnits, MovementType type) {
         boolean anyPositive = requestedUnits.values().stream().anyMatch(c -> c != null && c > 0);
         if (!anyPositive) {
-            throw new MovementException("Select at least one unit to send");
+            throw new MovementException("Выберите хотя бы один тип войск для отправки");
         }
 
         if (type == MovementType.ATTACK && requestedUnits.getOrDefault(UnitType.SNOB, 0) > 0) {
             double distance = Math.hypot(origin.getX() - target.getX(), origin.getY() - target.getY());
             if (distance > WorldSettings.number(origin.getWorld(), "noblemanRange")) {
-                throw new MovementException("The target is out of the noblemen's range");
+                throw new MovementException("Цель находится вне досягаемости дворян");
             }
         }
 
@@ -185,7 +185,7 @@ public class MovementService {
             int available = unitStockRepository.findByVillageAndType(origin, entry.getKey())
                     .map(UnitStock::getCount).orElse(0);
             if (requested > available) {
-                throw new MovementException("Not enough " + entry.getKey().displayName() + " at home (have " + available + ")");
+                throw new MovementException("Недостаточно войск типа «" + entry.getKey().displayName() + "» в деревне (имеется " + available + ")");
             }
         }
 
@@ -217,7 +217,7 @@ public class MovementService {
     }
 
     // How long after sending an attack or support can still be called off: the original's 10 minutes at speed 1,
-    // divided by the world speed like every other duration, but never under a minute.
+    // divided by the world speed like every other duration, but never under a минуту.
     public static final long CANCEL_SECONDS = 600;
     public static final long MIN_CANCEL_SECONDS = 60;
 
@@ -250,13 +250,13 @@ public class MovementService {
      */
     @Transactional
     public Movement rename(Account actor, Long movementId, boolean incoming, String label) {
-        Movement m = movementRepository.findById(movementId).orElseThrow(() -> new MovementException("This command no longer exists"));
+        Movement m = movementRepository.findById(movementId).orElseThrow(() -> new MovementException("Эта команда больше не существует"));
         Village side = incoming ? m.getTargetVillage() : m.getOriginVillage();
         if (actor == null || side == null || side.getOwner() == null || !side.getOwner().getId().equals(actor.getId())) {
-            throw new MovementException("This is not your command");
+            throw new MovementException("Это не ваша команда");
         }
         if (!incoming && m.getType() != MovementType.ATTACK && m.getType() != MovementType.SUPPORT) {
-            throw new MovementException("Only attacks and support can be renamed");
+            throw new MovementException("Переименовывать можно только атаки и поддержку");
         }
         if (incoming) m.setTargetLabel(cleanLabel(label));
         else m.setLabel(cleanLabel(label));
@@ -273,16 +273,15 @@ public class MovementService {
 
     @Transactional
     public Movement cancel(Account actor, Long movementId) {
-        Movement m = movementRepository.findById(movementId).orElseThrow(() -> new MovementException("This command no longer exists"));
+        Movement m = movementRepository.findById(movementId).orElseThrow(() -> new MovementException("Эта команда больше не существует"));
         Village origin = m.getOriginVillage();
-        if (m.getType() != MovementType.ATTACK && m.getType() != MovementType.SUPPORT) throw new MovementException("Only attacks and support can be cancelled");
-        if (actor == null || origin.getOwner() == null || !origin.getOwner().getId().equals(actor.getId())) throw new MovementException("This is not your command");
+        if (m.getType() != MovementType.ATTACK && m.getType() != MovementType.SUPPORT) throw new MovementException("Отменять можно только атаки и поддержку");
+        if (actor == null || origin.getOwner() == null || !origin.getOwner().getId().equals(actor.getId())) throw new MovementException("Это не ваша команда");
         Instant now = Instant.now();
         long walked = m.getDepartedAt() == null ? Long.MAX_VALUE : java.time.Duration.between(m.getDepartedAt(), now).toSeconds();
         long window = cancelSeconds(settings.speedOf(origin));
         if (walked > window || !m.getArrivesAt().isAfter(now)) {
-            throw new MovementException("A command can only be cancelled in the first "
-                    + (window % 60 == 0 ? window / 60 + (window == 60 ? " minute" : " minutes") : window + " seconds"));
+            throw new MovementException("Команду можно отменить только в течение первых " + window + " сек.");
         }
 
         return turnBack(m, now, walked);
@@ -328,7 +327,7 @@ public class MovementService {
 
     @Transactional
     public void adminRecall(Long movementId) {
-        Movement m = movementRepository.findById(movementId).orElseThrow(() -> new MovementException("This command no longer exists"));
+        Movement m = movementRepository.findById(movementId).orElseThrow(() -> new MovementException("Эта команда больше не существует"));
         Instant now = Instant.now();
         if (m.getType() == MovementType.ATTACK || m.getType() == MovementType.SUPPORT) {
             long walked = m.getDepartedAt() == null ? 1 : java.time.Duration.between(m.getDepartedAt(), now).toSeconds();

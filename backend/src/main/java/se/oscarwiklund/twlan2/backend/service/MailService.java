@@ -56,13 +56,13 @@ public class MailService {
 
     private static String clean(String s, int max, String what) {
         String t = s == null ? "" : s.strip();
-        if (t.isEmpty()) throw new IllegalArgumentException("Please enter " + what + ".");
-        if (t.length() > max) throw new IllegalArgumentException("The " + what.replaceFirst("^(a|an) ", "") + " is too long (at most " + max + " characters).");
+        if (t.isEmpty()) throw new IllegalArgumentException("Укажите " + what + ".");
+        if (t.length() > max) throw new IllegalArgumentException("Текст слишком длинный (максимум " + max + " символов).");
         return t;
     }
 
     private static String subjectOf(String s) {
-        return clean(s == null ? null : s.replaceAll("\\s+", " "), MAX_SUBJECT, "a subject");
+        return clean(s == null ? null : s.replaceAll("\\s+", " "), MAX_SUBJECT, "тему");
     }
 
     private Map<Long, String> names(Collection<Long> ids) {
@@ -72,24 +72,24 @@ public class MailService {
     }
 
     private static String name(Map<Long, String> names, Long id) {
-        return id == null ? "System" : names.getOrDefault(id, "(deleted player)");
+        return id == null ? "Система" : names.getOrDefault(id, "(удалённый игрок)");
     }
 
     private Account player(World world, String name) {
         Account a = accounts.findByUsernameLower(name == null ? "" : name.strip().toLowerCase()).orElse(null);
         if (a == null || villages.findByWorldAndOwner(world, a).isEmpty()) {
-            throw new IllegalArgumentException("The player \"" + (name == null ? "" : name.strip()) + "\" does not exist.");
+            throw new IllegalArgumentException("Игрок \"" + (name == null ? "" : name.strip()) + "\" не существует.");
         }
         return a;
     }
 
     private MailParticipant participation(Long threadId, Account account) {
         return participants.findByThreadIdAndAccountId(threadId, account.getId()).filter(p -> !p.isDeleted())
-                .orElseThrow(() -> new IllegalArgumentException("This message does not exist."));
+                .orElseThrow(() -> new IllegalArgumentException("Это сообщение не существует."));
     }
 
     private MailThread thread(Long id, World world) {
-        return threads.findById(id).filter(t -> t.getWorldId().equals(world.getId())).orElseThrow(() -> new IllegalArgumentException("This message does not exist."));
+        return threads.findById(id).filter(t -> t.getWorldId().equals(world.getId())).orElseThrow(() -> new IllegalArgumentException("Это сообщение не существует."));
     }
 
     private MailMessage append(MailThread t, Account sender, String body) {
@@ -160,7 +160,7 @@ public class MailService {
 
     private List<Folder> folderList(Account account, World world, List<Mine> all) {
         List<Folder> out = new ArrayList<>();
-        out.add(folderRow(0L, "Mail", all));
+        out.add(folderRow(0L, "Почта", all));
         for (MailFolder f : folders.findByAccountIdAndWorldIdOrderByIdAsc(account.getId(), world.getId())) out.add(folderRow(f.getId(), f.getName(), all));
         return out;
     }
@@ -231,13 +231,13 @@ public class MailService {
         for (String n : to == null ? List.<String>of() : to) {
             if (n == null || n.isBlank()) continue;
             Account a = player(world, n);
-            if (a.getId().equals(sender.getId())) throw new IllegalArgumentException("You cannot write a message to yourself.");
+            if (a.getId().equals(sender.getId())) throw new IllegalArgumentException("Нельзя отправлять сообщение самому себе.");
             recipients.put(a.getId(), a);
         }
-        if (recipients.isEmpty()) throw new IllegalArgumentException("Please enter a recipient.");
-        if (recipients.size() > MAX_RECIPIENTS) throw new IllegalArgumentException("A message may have at most " + MAX_RECIPIENTS + " recipients.");
+        if (recipients.isEmpty()) throw new IllegalArgumentException("Укажите получателя.");
+        if (recipients.size() > MAX_RECIPIENTS) throw new IllegalArgumentException("В сообщении может быть не более " + MAX_RECIPIENTS + " получателей.");
         for (Account r : recipients.values()) {
-            if (blocks(r, world, sender)) throw new IllegalArgumentException(r.getUsername() + " does not accept messages from you.");
+            if (blocks(r, world, sender)) throw new IllegalArgumentException(r.getUsername() + " не принимает от вас сообщения.");
         }
         MailThread t = new MailThread();
         t.setWorldId(world.getId());
@@ -259,16 +259,16 @@ public class MailService {
         MailThread t = thread(id, world);
         participation(id, sender);
         if (t.isMass()) {
-            MailMessage first = messages.findByThreadIdOrderByIdAsc(id).stream().findFirst().orElseThrow(() -> new IllegalArgumentException("This message does not exist."));
-            Account author = accounts.findById(first.getSenderId()).orElseThrow(() -> new IllegalArgumentException("The sender of this circular mail no longer exists."));
-            if (author.getId().equals(sender.getId())) throw new IllegalArgumentException("You cannot answer your own circular mail.");
+            MailMessage first = messages.findByThreadIdOrderByIdAsc(id).stream().findFirst().orElseThrow(() -> new IllegalArgumentException("Это сообщение не существует."));
+            Account author = accounts.findById(first.getSenderId()).orElseThrow(() -> new IllegalArgumentException("Отправитель этого массового сообщения больше не существует."));
+            if (author.getId().equals(sender.getId())) throw new IllegalArgumentException("Нельзя отвечать на собственное массовое сообщение.");
             String subject = t.getSubject().startsWith("Re: ") ? t.getSubject() : "Re: " + t.getSubject();
             return send(sender, world, List.of(author.getUsername()), subject.length() > MAX_SUBJECT ? subject.substring(0, MAX_SUBJECT) : subject, text);
         }
         List<MailParticipant> others = participants.findByThreadId(id).stream().filter(p -> !p.getAccountId().equals(sender.getId())).toList();
         List<Account> recipients = accounts.findAllById(others.stream().map(MailParticipant::getAccountId).toList());
         for (Account r : recipients) {
-            if (blocks(r, world, sender)) throw new IllegalArgumentException(r.getUsername() + " does not accept messages from you.");
+            if (blocks(r, world, sender)) throw new IllegalArgumentException(r.getUsername() + " не принимает от вас сообщения.");
         }
         MailMessage m = append(t, sender, text);
         join(t, sender, m.getId());
@@ -319,7 +319,7 @@ public class MailService {
     public void move(Account account, World world, List<Long> ids, Long folderId) {
         long target = folderId == null ? 0 : folderId;
         if (target != 0 && folders.findById(target).filter(f -> f.getAccountId().equals(account.getId()) && f.getWorldId().equals(world.getId())).isEmpty()) {
-            throw new IllegalArgumentException("This folder does not exist.");
+            throw new IllegalArgumentException("Эта папка не существует.");
         }
         for (Long id : ids == null ? List.<Long>of() : ids) {
             participants.findByThreadIdAndAccountId(id, account.getId()).filter(p -> !p.isDeleted()).ifPresent(p -> {
@@ -335,8 +335,8 @@ public class MailService {
     public void createFolder(Account account, World world, String name) {
         String n = clean(name, MAX_FOLDER_NAME, "a name");
         List<MailFolder> mine = folders.findByAccountIdAndWorldIdOrderByIdAsc(account.getId(), world.getId());
-        if (mine.size() >= MAX_FOLDERS) throw new IllegalArgumentException("You can have at most " + MAX_FOLDERS + " folders.");
-        if (mine.stream().anyMatch(f -> f.getName().equalsIgnoreCase(n)) || n.equalsIgnoreCase("Mail")) throw new IllegalArgumentException("You already have a folder with this name.");
+        if (mine.size() >= MAX_FOLDERS) throw new IllegalArgumentException("Можно создать не более " + MAX_FOLDERS + " папок.");
+        if (mine.stream().anyMatch(f -> f.getName().equalsIgnoreCase(n)) || n.equalsIgnoreCase("Mail")) throw new IllegalArgumentException("Папка с таким названием уже существует.");
         MailFolder f = new MailFolder();
         f.setAccountId(account.getId());
         f.setWorldId(world.getId());
@@ -349,7 +349,7 @@ public class MailService {
         String n = clean(name, MAX_FOLDER_NAME, "a name");
         MailFolder f = ownFolder(account, world, id);
         if (folders.findByAccountIdAndWorldIdOrderByIdAsc(account.getId(), world.getId()).stream().anyMatch(o -> !o.getId().equals(id) && o.getName().equalsIgnoreCase(n))) {
-            throw new IllegalArgumentException("You already have a folder with this name.");
+            throw new IllegalArgumentException("Папка с таким названием уже существует.");
         }
         f.setName(n);
         folders.save(f);
@@ -370,7 +370,7 @@ public class MailService {
 
     private MailFolder ownFolder(Account account, World world, Long id) {
         return folders.findById(id).filter(f -> f.getAccountId().equals(account.getId()) && f.getWorldId().equals(world.getId()))
-                .orElseThrow(() -> new IllegalArgumentException("This folder does not exist."));
+                .orElseThrow(() -> new IllegalArgumentException("Эта папка не существует."));
     }
 
     // ---- address book and blocked senders --------------------------------------------------------------------------
@@ -386,9 +386,9 @@ public class MailService {
     @Transactional
     public void addContact(Account account, World world, String name, boolean blocked) {
         Account other = player(world, name);
-        if (other.getId().equals(account.getId())) throw new IllegalArgumentException(blocked ? "You cannot block yourself." : "You cannot add yourself to the address book.");
+        if (other.getId().equals(account.getId())) throw new IllegalArgumentException(blocked ? "Нельзя заблокировать самого себя." : "Нельзя добавить самого себя в адресную книгу.");
         if (contacts.existsByAccountIdAndWorldIdAndContactIdAndBlocked(account.getId(), world.getId(), other.getId(), blocked)) {
-            throw new IllegalArgumentException(other.getUsername() + (blocked ? " is already blocked." : " is already in your address book."));
+            throw new IllegalArgumentException(other.getUsername() + (blocked ? " уже заблокирован." : " уже есть в вашей адресной книге."));
         }
         MailContact c = new MailContact();
         c.setAccountId(account.getId());
@@ -423,13 +423,13 @@ public class MailService {
     // Goes to real members only, AI members never read mail. Returns the number of recipients.
     @Transactional
     public int sendCircular(Account sender, World world, String subject, String body) {
-        TribeMember me = tribes.membership(sender, world).orElseThrow(() -> new IllegalArgumentException("You do not belong to a tribe."));
-        if (!me.has(TribeRole.MASS_MAIL)) throw new IllegalArgumentException("You may not write circular mails.");
+        TribeMember me = tribes.membership(sender, world).orElseThrow(() -> new IllegalArgumentException("Вы не состоите в племени."));
+        if (!me.has(TribeRole.MASS_MAIL)) throw new IllegalArgumentException("У вас нет прав на отправку массовых сообщений.");
         String subj = subjectOf(subject);
         String text = clean(body, MAX_BODY, "a message");
         List<Account> recipients = accounts.findAllById(tribeMembers.findByTribeId(me.getTribeId()).stream().map(TribeMember::getAccountId).filter(id -> !id.equals(sender.getId())).toList())
                 .stream().filter(a -> !a.isNpc() && !blocks(a, world, sender)).toList();
-        if (recipients.isEmpty()) throw new IllegalArgumentException("There is nobody in your tribe who could receive this.");
+        if (recipients.isEmpty()) throw new IllegalArgumentException("В вашем племени нет получателей этого сообщения.");
         MailThread t = new MailThread();
         t.setWorldId(world.getId());
         t.setSubject(subj);
@@ -455,7 +455,7 @@ public class MailService {
             Account a = v.getOwner();
             if (a != null && !a.isNpc() && !a.getId().equals(sender.getId())) recipients.putIfAbsent(a.getId(), a);
         }
-        if (recipients.isEmpty()) throw new IllegalArgumentException("Nobody in this world could receive this.");
+        if (recipients.isEmpty()) throw new IllegalArgumentException("В этом мире нет получателей этого сообщения.");
         MailThread t = new MailThread();
         t.setWorldId(world.getId());
         t.setSubject(subj);

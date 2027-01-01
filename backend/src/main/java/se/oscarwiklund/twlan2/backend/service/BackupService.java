@@ -88,7 +88,7 @@ public class BackupService {
         try {
             Files.createDirectories(dir);
         } catch (IOException e) {
-            throw new IllegalStateException("Could not create the backup folder", e);
+            throw new IllegalStateException("Не удалось создать папку резервных копий", e);
         }
         String name = "twlan-" + LocalDateTime.now(ZoneId.systemDefault()).format(DateTimeFormatter.ofPattern("yyyyMMdd-HHmmss")) + suffix + ".zip";
         Path p = dir.resolve(name).toAbsolutePath();
@@ -96,7 +96,7 @@ public class BackupService {
         try {
             return new Backup(name, Files.size(p), Instant.now());
         } catch (IOException e) {
-            throw new IllegalStateException("Backup file missing", e);
+            throw new IllegalStateException("Файл резервной копии не найден", e);
         }
     }
 
@@ -121,9 +121,9 @@ public class BackupService {
 
     // Only names this service wrote: no path tricks.
     public Path file(String name) {
-        if (name == null || !NAME.matcher(name).matches()) throw new IllegalArgumentException("Unknown backup.");
+        if (name == null || !NAME.matcher(name).matches()) throw new IllegalArgumentException("Неизвестная резервная копия.");
         Path p = dir.resolve(name);
-        if (!Files.isRegularFile(p)) throw new IllegalArgumentException("Unknown backup.");
+        if (!Files.isRegularFile(p)) throw new IllegalArgumentException("Неизвестная резервная копия.");
         return p;
     }
 
@@ -134,7 +134,7 @@ public class BackupService {
         try {
             Files.writeString(dir.resolve(PENDING), name);
         } catch (IOException e) {
-            throw new IllegalStateException("Could not mark the restore", e);
+            throw new IllegalStateException("Не удалось запланировать восстановление", e);
         }
         LOG.warn("Restore of {} scheduled for the next start (current state saved as {})", name, safety.name());
         return safety;
@@ -144,7 +144,7 @@ public class BackupService {
         try {
             Files.deleteIfExists(dir.resolve(PENDING));
         } catch (IOException e) {
-            throw new IllegalStateException("Could not cancel the restore", e);
+            throw new IllegalStateException("Не удалось отменить восстановление", e);
         }
     }
 

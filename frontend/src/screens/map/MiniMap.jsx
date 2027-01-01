@@ -95,8 +95,9 @@ export function MiniMap({ mapPos, sizePx, miniPx, vmap, vsig, playerId, villageI
           backgroundImage: "url('graphic/map/empty.png')",
           cursor: "move",
           MozUserSelect: "none",
+          touchAction: "none",
         }}
-        onMouseDown={mover.onMouseDown}
+        onPointerDown={mover.onPointerDown}
       />
       <ResizeHandle
         getSize={() => miniPx}

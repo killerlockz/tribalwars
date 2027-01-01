@@ -10,8 +10,8 @@ import { hashOf } from "../../lib/nav";
    The counters (coins, limit, existing/educating noblemen, conquered villages) come from the backend (village.nobles). */
 
 const MODES = [
-  ["train", "Create"],
-  ["coin", "Mint gold coins"],
+  ["train", "Найм дворянина"],
+  ["coin", "Чеканить монеты"],
 ];
 
 /* The template drops an <input type="hidden"> straight into the <tr>; the HTML parser keeps it there. */
@@ -56,7 +56,7 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
   const COIN = coinCost(village);
   const now = useNowTick();
   const possible = Math.max(0, NOBLE.possible);
-  const errorAg = possible <= 0 ? "No more noblemen can be produced" : null;
+  const errorAg = possible <= 0 ? "Больше нельзя нанять дворян" : null;
   const coinsMissing = NOBLE.coinsMissing;
   const coinsAlready = NOBLE.coinsAlready;
   const events = queueEvents(village, now).filter((e) => e.unit === "snob");
@@ -64,10 +64,10 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
   const cap = village.warehouseCapacity;
   const enough = Object.entries(COIN).every(([r, v]) => live[r] >= v);
   let coinError = null;
-  if (Math.max(...Object.values(COIN)) > cap) coinError = "The warehouse is too small";
+  if (Math.max(...Object.values(COIN)) > cap) coinError = "Недостаточно места на складе";
   else if (!enough) {
     const secs = Math.max(...Object.entries(COIN).map(([r, v]) => ((v - live[r]) * 3600) / live.rate[r]));
-    coinError = `Resources available ${formatWhen(live.now + secs * 1000)}`;
+    coinError = `Ресурсы будут доступны ${formatWhen(live.now + secs * 1000)}`;
   }
   const plural = (n, one, many) => `${n} ${n === 1 ? one : many}`;
   const unitTime = Math.max(1, Math.round(nobleRecruitSeconds(SNOB_UNIT.time, level) / (village.worldSpeed || 1)));
@@ -78,9 +78,9 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
   const produce = (e) => {
     e.preventDefault();
     if (village.wood < SNOB_UNIT.wood || village.clay < SNOB_UNIT.stone || village.iron < SNOB_UNIT.iron) {
-      showMessage("Not enough resources available", "error");
+      showMessage("Недостаточно ресурсов", "error");
     } else if (village.populationCapacity - village.populationUsed < SNOB_UNIT.population) {
-      showMessage("Farm too small", "error");
+      showMessage("Недостаточно места в усадьбе", "error");
     } else {
       onTrain?.("SNOB", 1);
     }
@@ -92,15 +92,15 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
       <table className="vis">
         <tbody>
           <tr>
-            <th>Unit</th>
-            <th>Requirements</th>
-            <th>In the village/total</th>
-            <th>Produce</th>
+            <th>Юнит</th>
+            <th>Требования</th>
+            <th>В деревне/всего</th>
+            <th>Произвести</th>
           </tr>
           <tr ref={snobHidden}>
             <td className="nowrap">
               <a href="#" className="unit_link" onClick={(e) => popup.open(e, "snob")}>
-                <img src="/graphic/unit/unit_snob.png" title="Nobleman" alt="Nobleman" />
+                <img src="/graphic/unit/unit_snob.png" title="Дворянин" alt="Дворянин" />
                 {" " + UNIT_BY_ID.snob.name}
               </a>
             </td>
@@ -116,7 +116,7 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
             {errorAg == null ? (
               <td>
                 <a href="#" className="btn btn-recruit" onClick={produce}>
-                  Produce Unit
+                  Нанять дворянина
                 </a>
               </td>
             ) : (
@@ -126,27 +126,27 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
         </tbody>
       </table>
       <br />
-      <h4>Number of nobleman that can be educated</h4>
+      <h4>Количество доступных дворян</h4>
       <table className="vis">
         <tbody>
           <tr>
-            <td>Noblemen limit:</td>
+            <td>Лимит дворян:</td>
             <td>{NOBLE.limit}</td>
           </tr>
           <tr>
-            <td>- Existing noblemen:</td>
+            <td>- Уже имеющиеся дворяне:</td>
             <td>{NOBLE.existing}</td>
           </tr>
           <tr>
-            <td>- Noblemen in education:</td>
+            <td>- Дворяне в очереди:</td>
             <td>{NOBLE.inProduction}</td>
           </tr>
           <tr>
-            <td>- Number of conquered villages:</td>
+            <td>- Количество захваченных деревень:</td>
             <td>{NOBLE.conquered}</td>
           </tr>
           <tr>
-            <th>You can still educate:</th>
+            <th>Можно нанять ещё:</th>
             <th>{possible}</th>
           </tr>
         </tbody>
@@ -156,12 +156,12 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
         <tbody>
           <tr>
             <td>
-              <img src="/graphic/gold_big.png" alt="Coins" />
+              <img src="/graphic/gold_big.png" alt="Монеты" />
             </td>
             <td>
-              <h4>Coins</h4>
+              <h4>Монеты</h4>
               <p>
-                To educate more noblemen you have to mint gold coins. The more gold coins you have, the more villages you can have.
+                Чтобы нанять больше дворян, чеканьте золотые монеты. Чем больше у вас монет, тем больше деревень вы сможете захватить.
               </p>
             </td>
           </tr>
@@ -172,11 +172,11 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
         <tbody>
           <tr>
             <th colSpan="2" width="350">
-              Coins
+              Монеты
             </th>
           </tr>
           <tr>
-            <td>Overall:</td>
+            <td>Всего:</td>
             <td>{NOBLE.coins}</td>
           </tr>
           <tr>
@@ -186,16 +186,16 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
             <th colSpan="2">{UNIT_BY_ID.snob.name}</th>
           </tr>
           <tr>
-            <td>Current limit of noblemen:</td>
+            <td>Текущий лимит дворян:</td>
             <td>{NOBLE.limit}</td>
           </tr>
           <tr>
-            <td>{`Still missing for the limit of noblemen ${NOBLE.limit + 1}:`}</td>
-            <td className="nowrap">{plural(coinsMissing, "Coin", "Coins")}</td>
+            <td>{`Не хватает до следующего дворянина ${NOBLE.limit + 1}:`}</td>
+            <td className="nowrap">{plural(coinsMissing, "Монета", "Монеты")}</td>
           </tr>
           <tr>
-            <td>{`Already saved for the limit of noblemen ${NOBLE.limit + 1}:`}</td>
-            <td className="nowrap">{plural(coinsAlready, "Coin", "Coins")}</td>
+            <td>{`Уже накоплено для следующего дворянина ${NOBLE.limit + 1}:`}</td>
+            <td className="nowrap">{plural(coinsAlready, "Монета", "Монеты")}</td>
           </tr>
         </tbody>
       </table>
@@ -203,8 +203,8 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
       <table className="vis">
         <tbody>
           <tr>
-            <th>Requirements</th>
-            <th>Mint</th>
+            <th>Требования</th>
+            <th>Чеканить</th>
           </tr>
           <tr>
             <td>
@@ -217,7 +217,7 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
             <td>
               {coinError == null ? (
                 <a href="#" className="btn" onClick={mint}>
-                  Mint gold coins
+                  Чеканить золотые монеты
                 </a>
               ) : (
                 <span className="inactive">{coinError}</span>
@@ -267,7 +267,7 @@ function CoinMode({ village, go, onMintCoin }) {
     const next = {};
     for (const v of villages) {
       if (v.maxGm <= 0) continue;
-      // Snob.Coin.setCoinAmount(): select option index `a` (negative: counted from the end)
+      // Snob.Монета.setМонетаAmount(): select option index `a` (negative: counted from the end)
       let at = a < 0 ? v.maxGm + a : a > v.maxGm ? v.maxGm : a;
       if (at < 0) at = 0;
       next[v.id] = at;
@@ -276,9 +276,9 @@ function CoinMode({ village, go, onMintCoin }) {
   };
 
   const mint = async () => {
-    // the original's "Mint gold coins" submits every chosen village; one request per village here
+    // the original's "Чеканить золотые монеты" submits every chosen village; one request per village here
     const chosen = villages.filter((v) => (picked[v.id] ?? 0) > 0);
-    if (chosen.length === 0) return showMessage("No villages selected", "error");
+    if (chosen.length === 0) return showMessage("Не выбраны деревни", "error");
     for (const v of chosen) if ((await onMintCoin?.(picked[v.id], v.id)) !== true) break;
     setPicked({});
   };
@@ -290,7 +290,7 @@ function CoinMode({ village, go, onMintCoin }) {
   return (
     <>
       <div className="vis_item" style={{ textAlign: "center" }}>
-        <strong className="group_tooltip">&gt;all&lt;</strong>
+        <strong className="group_tooltip">Все деревни</strong>
       </div>
 
       <table className="vis" width="100%">
@@ -309,10 +309,10 @@ function CoinMode({ village, go, onMintCoin }) {
               })}
               {from >= 0 ? (
                 <a className="paged-nav-item" href="#" onClick={(e) => nav(e, -1)}>
-                  [all]
+                  [все]
                 </a>
               ) : (
-                <strong>&gt;all&lt;</strong>
+                <strong>Все деревни</strong>
               )}
             </td>
           </tr>
@@ -323,26 +323,26 @@ function CoinMode({ village, go, onMintCoin }) {
         <tbody>
           <tr>
             <td colSpan="3">
-              <input className="mint_multi_button btn" type="button" value="Mint gold coins" onClick={mint} />
+              <input className="mint_multi_button btn" type="button" value="Чеканить золотые монеты" onClick={mint} />
               (<span id="selectedBunches_top">{sum}</span> x <img alt="" className="" src="/graphic/gold.png" title="" />)
             </td>
             <td>
               <select className="coin_amount" name="coin_amount" value={amount} onChange={(e) => setAmount(e.target.value)}>
                 {amountOptions.map((c) => (
                   <option key={c} value={String(c)}>
-                    {c >= 0 ? `${c}x` : `Max ${c}x`}
+                    {c >= 0 ? `${c}x` : `Макс. ${c}x`}
                   </option>
                 ))}
               </select>
-              <input className="btn" id="select_anchor_top" type="button" value="Chose" onClick={choose} />
+              <input className="btn" id="select_anchor_top" type="button" value="Выбрать" onClick={choose} />
             </td>
           </tr>
 
           <tr>
-            <th>Village</th>
-            <th>Resources</th>
-            <th>Warehouse</th>
-            <th>Choose Amount</th>
+            <th>Деревня</th>
+            <th>Ресурсы</th>
+            <th>Склад</th>
+            <th>Количество монет</th>
           </tr>
 
           {villages.map((v) => (
@@ -372,7 +372,7 @@ function CoinMode({ village, go, onMintCoin }) {
                     value={String(picked[v.id] ?? 0)}
                     onChange={(e) => setPicked({ ...picked, [v.id]: parseInt(e.target.value, 10) })}
                   >
-                    <option value="0">- None -</option>
+                    <option value="0">—</option>
                     {Array.from({ length: v.maxGm }, (_, i) => i + 1).map((c) => (
                       <option key={c} value={String(c)}>
                         {`${c}x (${Object.values(COIN).map((p) => p * c).join(", ")})`}
@@ -401,7 +401,7 @@ function CoinMode({ village, go, onMintCoin }) {
         <table className="vis">
           <tbody>
             <tr>
-              <th colSpan="2">Villages per page:</th>
+              <th colSpan="2">Деревень на странице:</th>
               <td>
                 <input
                   name="page_size"

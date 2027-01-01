@@ -5,9 +5,9 @@ import { api } from "../../api";
 import { TribeLink } from "./common";
 
 const TYPES = [
-  ["PARTNER", "Allies"],
-  ["NAP", "Non-Aggression-Pact (NAP)"],
-  ["ENEMY", "Enemies"],
+  ["PARTNER", "Союзники"],
+  ["NAP", "Пакт о ненападении (ПОН)"],
+  ["ENEMY", "Враги"],
 ];
 
 export function Diplomacy({ state, run, go }) {
@@ -16,8 +16,7 @@ export function Diplomacy({ state, run, go }) {
   return (
     <div id="ally_content">
       <p>
-        On this page your relations with other tribes are administered. The settings are <strong>non-binding within the game</strong>, but
-        villages will be coloured accordingly on the map. The status is visible only to tribe members and may be changed by tribal diplomats only.
+        Здесь вы можете управлять отношениями с другими племенами. Эти договорённости <strong>не имеют игровых последствий</strong>, но соответствующим образом окрашивают деревни на карте. Статус виден только участникам племени и может изменяться только дипломатами.
       </p>
       <table width="100%" className="vis" id="partners">
         <tbody>
@@ -27,7 +26,7 @@ export function Diplomacy({ state, run, go }) {
                 <tr key={r.tribeId}>
                   <td><TribeLink id={r.tribeId} tag={r.tag} go={go} /></td>
                   <td>
-                    <a className="btn" href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeEndRelation(r.tribeId)); }}>terminate</a>
+                    <a className="btn" href="#" onClick={(e) => { e.preventDefault(); run(() => api.tribeEndRelation(r.tribeId)); }}>Расторгнуть</a>
                   </td>
                 </tr>
               ))}
@@ -36,14 +35,14 @@ export function Diplomacy({ state, run, go }) {
         </tbody>
       </table>
       <br style={{ clear: "both" }} />
-      <h3>Add relationship</h3>
+      <h3>Добавить отношение</h3>
       <form method="post" onSubmit={(e) => { e.preventDefault(); run(() => api.tribeAddRelation(tag, kind)).then((ok) => ok && setTag("")); }}>
-        <label htmlFor="tag">Tribe tag:</label>{" "}
+        <label htmlFor="tag">Тег племени:</label>{" "}
         <input type="text" maxLength="30" style={{ width: 60 }} name="tag" value={tag} onChange={(e) => setTag(e.target.value)} />{" "}
         <select name="type" value={kind} onChange={(e) => setKind(e.target.value)}>
           {TYPES.map(([type, label]) => <option key={type} value={type}>{label}</option>)}
         </select>{" "}
-        <button className="btn">OK</button>
+        <button className="btn">ОК</button>
       </form>
     </div>
   );

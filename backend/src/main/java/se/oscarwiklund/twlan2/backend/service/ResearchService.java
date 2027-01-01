@@ -99,20 +99,23 @@ public class ResearchService implements CommandLineRunner {
 
     @Transactional(noRollbackFor = ResearchException.class)
     public ResearchQueueItem start(Village village, UnitType unit) {
+        if ("off".equals(WorldSettings.get(village.getWorld(), "researchSystem"))) {
+            throw new ResearchException("Исследования отключены в этом мире.");
+        }
         Tech tech = TECHS.get(unit);
-        if (tech == null) throw new ResearchException(unit.displayName() + " cannot be researched");
-        if (villageService.levelOf(village, BuildingType.SMITHY) < 1) throw new ResearchException("Requires a Smithy");
-        if (!unit.requirementsMet(t -> villageService.levelOf(village, t))) throw new ResearchException("Building requirements unmet");
-        if (researched.existsByVillageAndUnit(village, unit)) throw new ResearchException("Technology fully researched");
+        if (tech == null) throw new ResearchException(unit.displayName() + " нельзя исследовать.");
+        if (villageService.levelOf(village, BuildingType.SMITHY) < 1) throw new ResearchException("Для исследования нужна Кузница");
+        if (!unit.requirementsMet(t -> villageService.levelOf(village, t))) throw new ResearchException("Не выполнены требования к зданиям");
+        if (researched.existsByVillageAndUnit(village, unit)) throw new ResearchException("Эта технология уже полностью исследована");
         List<ResearchQueueItem> items = queue.findByVillageOrderByPositionAsc(village);
-        if (items.stream().anyMatch(i -> i.getUnit() == unit)) throw new ResearchException(unit.displayName() + " is already being researched");
+        if (items.stream().anyMatch(i -> i.getUnit() == unit)) throw new ResearchException(unit.displayName() + " уже исследуется.");
 
         villageService.settleResources(village);
         if (village.getWood() < tech.wood() || village.getClay() < tech.clay() || village.getIron() < tech.iron()) {
-            throw new ResearchException("Not enough resources");
+            throw new ResearchException("Недостаточно ресурсов");
         }
         int capacity = villageService.warehouseCapacity(village);
-        if (Math.max(tech.wood(), Math.max(tech.clay(), tech.iron())) > capacity) throw new ResearchException("Warehouse too small");
+        if (Math.max(tech.wood(), Math.max(tech.clay(), tech.iron())) > capacity) throw new ResearchException("Недостаточно места на складе");
         village.setWood(village.getWood() - tech.wood());
         village.setClay(village.getClay() - tech.clay());
         village.setIron(village.getIron() - tech.iron());
@@ -136,7 +139,7 @@ public class ResearchService implements CommandLineRunner {
         villageService.settleResources(village);
         ResearchQueueItem item = queue.findByVillageOrderByPositionAsc(village).stream()
                 .filter(i -> i.getId().equals(itemId)).findFirst()
-                .orElseThrow(() -> new ResearchException("No such research order"));
+                .orElseThrow(() -> new ResearchException("Такого задания на исследование не существует"));
         Tech tech = TECHS.get(item.getUnit());
         int capacity = villageService.warehouseCapacity(village);
         village.setWood(Math.max(village.getWood(), Math.min(capacity, village.getWood() + tech.wood())));

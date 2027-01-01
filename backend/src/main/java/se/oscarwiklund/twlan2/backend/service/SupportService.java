@@ -58,8 +58,8 @@ public class SupportService {
     // units == null takes all of them back home.
     @Transactional
     public Movement withdraw(Account actor, Long armyId, Map<UnitType, Integer> units) {
-        StationedTroops row = stationed.findById(armyId).orElseThrow(() -> new MovementService.MovementException("These troops are no longer there"));
-        if (!isOwner(actor, row.getOriginVillage())) throw new MovementService.MovementException("These are not your troops");
+        StationedTroops row = stationed.findById(armyId).orElseThrow(() -> new MovementService.MovementException("Эти войска больше не находятся здесь"));
+        if (!isOwner(actor, row.getOriginVillage())) throw new MovementService.MovementException("Это не ваши войска");
         Movement back = returnTroops(row, units);
         reports.support(ReportService.SUPPORT_WITHDRAWN, back.getTargetVillage(), back.getOriginVillage(), back.getUnits());
         return back;
@@ -67,8 +67,8 @@ public class SupportService {
 
     @Transactional
     public Movement sendBack(Account actor, Long armyId) {
-        StationedTroops row = stationed.findById(armyId).orElseThrow(() -> new MovementService.MovementException("These troops are no longer there"));
-        if (!isOwner(actor, row.getHostVillage())) throw new MovementService.MovementException("These troops are not stationed in your village");
+        StationedTroops row = stationed.findById(armyId).orElseThrow(() -> new MovementService.MovementException("Эти войска больше не находятся здесь"));
+        if (!isOwner(actor, row.getHostVillage())) throw new MovementService.MovementException("Эти войска не размещены в вашей деревне");
         Movement back = returnTroops(row, null);
         reports.support(ReportService.SUPPORT_SENT_BACK, back.getTargetVillage(), back.getOriginVillage(), back.getUnits());
         return back;
@@ -87,12 +87,12 @@ public class SupportService {
                 int n = e.getValue() == null ? 0 : e.getValue();
                 if (n <= 0) continue;
                 if (n > row.getUnits().getOrDefault(e.getKey(), 0)) {
-                    throw new MovementService.MovementException("Not enough " + e.getKey().displayName() + " stationed there");
+                    throw new MovementService.MovementException("В этой деревне недостаточно войск типа «" + e.getKey().displayName() + "»");
                 }
                 going.put(e.getKey(), n);
             }
         }
-        if (going.isEmpty()) throw new MovementService.MovementException("Select at least one unit to withdraw");
+        if (going.isEmpty()) throw new MovementService.MovementException("Выберите хотя бы один отряд для возвращения");
         going.forEach((t, n) -> {
             int left = row.getUnits().getOrDefault(t, 0) - n;
             if (left > 0) row.getUnits().put(t, left);

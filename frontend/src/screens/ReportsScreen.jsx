@@ -24,16 +24,16 @@ import { VillageContext } from "./VillageContext";
 import { hashOf, newTabClick } from "../lib/nav";
 
 export const REPORT_MODES = [
-  ["all", "all"],
-  ["attack", "attacks"],
-  ["defense", "Defenses"],
-  ["support", "support"],
-  ["trade", "trade"],
-  ["other", "other"],
-  ["forwarded", "forwarded"],
-  ["public", "public"],
-  ["filter", "Filter"],
-  ["groups", "Ordner"],
+  ["all", "Все"],
+  ["attack", "Атаки"],
+  ["defense", "Оборона"],
+  ["support", "Подкрепления"],
+  ["trade", "Торговля"],
+  ["other", "Прочее"],
+  ["forwarded", "Пересланные"],
+  ["public", "Опубликованные"],
+  ["filter", "Фильтр"],
+  ["groups", "Папки"],
 ];
 
 /* Deleting goes to the server (/api/reports/delete). Before that existed, deleted reports were only hidden in the
@@ -42,7 +42,7 @@ export const REPORT_MODES = [
 const LS_PAGE_SIZE = "twlan_reports_page_size";
 const LS_DELETED = "twlan2.reports.deleted";
 const LS_READ = "twlan2.reports.read";
-const LS_HIDDEN_DOTS = "twlan2.reports.hiddenDots"; // dot colours unticked in the list's "Show:" filter
+const LS_HIDDEN_DOTS = "twlan2.reports.hiddenDots"; // dot colours unticked in the list's "Показать:" filter
 const loadSet = (key) => {
   try {
     return new Set(JSON.parse(window.localStorage.getItem(key) || "[]"));
@@ -80,7 +80,7 @@ function ReportTitle({ r, label }) {
       <span className="quickedit" data-id={r.id}>
         <span className="quickedit-edit">
           <input type="text" value={editing} maxLength={80} autoFocus onChange={(e) => setEditing(e.target.value)} onKeyDown={(e) => { if (e.key === "Enter") save(e); if (e.key === "Escape") setEditing(null); }} />{" "}
-          <input type="button" className="btn" value="OK" onClick={save} />
+          <input type="button" className="btn" value="ОК" onClick={save} />
         </span>
       </span>
     );
@@ -89,7 +89,7 @@ function ReportTitle({ r, label }) {
     <span className="quickedit" data-id={r.id}>
       <span className="quickedit-content">
         {label}
-        {ctx && <> <a className="rename-icon" href="#" title="rename" onClick={(e) => { e.preventDefault(); setEditing(r.title ?? ""); }} /></>}
+        {ctx && <> <a className="rename-icon" href="#" title="Переименовать" onClick={(e) => { e.preventDefault(); setEditing(r.title ?? ""); }} /></>}
       </span>
     </span>
   );
@@ -104,13 +104,13 @@ function ReportMetaRows({ r }) {
     <>
       {from && (
         <tr>
-          <td>Forwarded by</td>
+          <td>Переслано игроком</td>
           <td>{from}</td>
         </tr>
       )}
       {token && (
         <tr>
-          <td>Public link</td>
+          <td>Публичная ссылка</td>
           <td><input type="text" readOnly size={40} value={`${location.origin}${location.pathname}#report_public:${token}`} onFocus={(e) => e.target.select()} /></td>
         </tr>
       )}
@@ -139,16 +139,16 @@ function inMode(r, mode, meta) {
 
 // "conquers" for the battle that took the village, as in the original (#121)
 function battleVerb(r) {
-  return r.conquered ? "conquers" : "attacks";
+  return r.conquered ? "захватывает" : "атакует";
 }
 
 // support and trade reports: the "from" village is the attacker side, the "to" village the defender side
 function reportSubject(r, fromName, toName) {
   switch (r.event) {
-    case "SUPPORT_ARRIVED": return `${attackerName(r)} (${fromName}) supports ${toName}`;
-    case "SUPPORT_SENT_BACK": return `${toName} sent the support from ${fromName} back`;
-    case "SUPPORT_WITHDRAWN": return `${attackerName(r)} (${fromName}) withdrew the support from ${toName}`;
-    case "TRADE_DELIVERED": return `${fromName} delivers resources to ${toName}`;
+    case "SUPPORT_ARRIVED": return `${attackerName(r)} (${fromName}) оказывает поддержку деревне ${toName}`;
+    case "SUPPORT_SENT_BACK": return `${toName} вернула подкрепление из деревни ${fromName}`;
+    case "SUPPORT_WITHDRAWN": return `${attackerName(r)} (${fromName}) отозвал подкрепление из деревни ${toName}`;
+    case "TRADE_DELIVERED": return `${fromName} доставляет ресурсы в деревню ${toName}`;
     default: return isBattle(r) ? `${attackerName(r)} (${fromName}) ${battleVerb(r)} ${toName}` : `${fromName} - ${toName}`;
   }
 }
@@ -204,19 +204,19 @@ const toIdMap = (byType) => {
 
 /* ---------------- list (overview.php) ---------------- */
 const DOTS = [
-  ["green", "no losses"],
-  ["yellow", "won with losses"],
-  ["red", "lost"],
-  ["blue", "support, trade"],
+  ["green", "Без потерь"],
+  ["yellow", "Победа с потерями"],
+  ["red", "Поражение"],
+  ["blue", "Подкрепление, торговля"],
 ];
 
-// "Show:" row above the list: one checkbox per report dot colour
+// "Показать:" row above the list: one checkbox per report dot colour
 function DotFilter({ hidden, onToggle }) {
   return (
     <table className="vis" style={{ marginBottom: 4 }}>
       <tbody>
         <tr>
-          <td>Show:</td>
+          <td>Показать:</td>
           {DOTS.map(([color, label]) => (
             <td key={color} className="nowrap">
               <label>
@@ -267,7 +267,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
         <tbody>
           <tr>
             <td align="center">
-              {folder == null ? <strong>&gt;All&lt;</strong> : <a href="#" onClick={(e) => { e.preventDefault(); setFolder(null); setPage(0); }}>[All]</a>}{" "}
+              {folder == null ? <strong>&gt;Все&lt;</strong> : <a href="#" onClick={(e) => { e.preventDefault(); setFolder(null); setPage(0); }}>[Все]</a>}{" "}
               {folders.map((f) => (
                 <span key={f.id}>
                   {folder === f.id ? <strong>&gt;{f.name}&lt;</strong> : <a href="#" onClick={(e) => { e.preventDefault(); setFolder(f.id); setPage(0); }}>[{f.name}]</a>}{" "}
@@ -275,7 +275,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
               ))}
             </td>
             <td width="140">
-              <a href={hashOf("report:groups")} onClick={(e) => go(e, "report:groups")}>» Create folder</a>
+              <a href={hashOf("report:groups")} onClick={(e) => go(e, "report:groups")}>» Создать папку</a>
             </td>
           </tr>
         </tbody>
@@ -284,7 +284,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
         <table className="vis" style={{ marginBottom: 4 }}>
           <tbody>
             <tr>
-              <td>Subject or player:</td>
+              <td>Тема или игрок:</td>
               <td><input type="text" value={search} onChange={(e) => { setSearch(e.target.value); setPage(0); }} /></td>
             </tr>
           </tbody>
@@ -304,8 +304,8 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
         <table id="report_list" className="vis" width="100%">
           <tbody>
             <tr>
-              <th colSpan="2">Subject</th>
-              <th>Received</th>
+              <th colSpan="2">Тема</th>
+              <th>Получено</th>
             </tr>
             {reports.map((r) => {
               const fromName = reportVillage(r, "attacker", villages).label;
@@ -332,7 +332,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
                           <a href={hashOf(`report:${mode}:${r.id}`)} onClick={(e) => go(e, `report:${mode}:${r.id}`)}>
                             <span className="quickedit-label">{r.title ?? reportSubject(r, fromName, toName)}</span>
                           </a>
-                          {!readIds.has(r.id) && "(new)"}
+                          {!readIds.has(r.id) && "(новый)"}
                         </>
                       }
                     />
@@ -343,12 +343,12 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
             })}
             {all.length === 0 && (
               <tr>
-                <td colSpan="3">No reports.</td>
+                <td colSpan="3">Нет отчётов.</td>
               </tr>
             )}
             {matching.length === 0 && all.length > 0 && (
               <tr>
-                <td colSpan="3">No reports match the filter. Tick a colour above to show its reports.</td>
+                <td colSpan="3">Нет отчётов, соответствующих фильтру. Выберите цвет выше, чтобы показать отчёты.</td>
               </tr>
             )}
             <tr>
@@ -361,7 +361,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
                   checked={allSelected}
                   onChange={(e) => setSel(Object.fromEntries(reports.map((r) => [r.id, e.target.checked])))}
                 />{" "}
-                <label htmlFor="select_all">select all</label>
+                <label htmlFor="select_all">Выбрать всё</label>
               </th>
               <th />
             </tr>
@@ -394,26 +394,26 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
                 <input type="hidden" value="0" name="from" readOnly />
                 <input type="hidden" value={String(reports.length)} name="num_reports" readOnly />
                 <input type="hidden" value="0" name="current_group_id" readOnly />
-                <input className="btn btn-cancel" type="submit" value="Delete" name="del" />{" "}
-                <input className="btn" type="button" value={mode === "public" ? "Unpublish" : "Publish"} name="forward"
+                <input className="btn btn-cancel" type="submit" value="Удалить" name="del" />{" "}
+                <input className="btn" type="button" value={mode === "public" ? "Снять публикацию" : "Опубликовать"} name="forward"
                   onClick={() => { const ids = picked(); if (ids.length) act(() => api.publishReports(ids, mode !== "public")).then(() => setSel({})); }} />{" "}
-                <input className="btn" type="button" value="Forward" name="real_forward" onClick={() => setForwardTo(forwardTo == null ? "" : null)} />
+                <input className="btn" type="button" value="Переслать" name="real_forward" onClick={() => setForwardTo(forwardTo == null ? "" : null)} />
                 {forwardTo != null && (
                   <>
-                    {" "}to <input type="text" size={14} value={forwardTo} placeholder="player" onChange={(e) => setForwardTo(e.target.value)} />{" "}
-                    <input className="btn" type="button" value="OK" onClick={() => {
+                    {" "}игроку <input type="text" size={14} value={forwardTo} placeholder="Игрок" onChange={(e) => setForwardTo(e.target.value)} />{" "}
+                    <input className="btn" type="button" value="ОК" onClick={() => {
                       const ids = picked();
-                      if (ids.length && forwardTo.trim()) act(() => api.forwardReports(ids, forwardTo.trim()).then(() => api.reportState()), `Forwarded to ${forwardTo.trim()}.`).then((ok) => { if (ok) { setSel({}); setForwardTo(null); } });
+                      if (ids.length && forwardTo.trim()) act(() => api.forwardReports(ids, forwardTo.trim()).then(() => api.reportState()), `Отчёт отправлен игроку ${forwardTo.trim()}.`).then((ok) => { if (ok) { setSel({}); setForwardTo(null); } });
                     }} />
                   </>
                 )}
               </td>
               <td>
                 <select name="group_id" value={moveTo} onChange={(e) => setMoveTo(e.target.value)}>
-                  <option value="">No folder</option>
+                  <option value="">Без папки</option>
                   {folders.map((f) => <option key={f.id} value={f.id}>{f.name}</option>)}
                 </select>{" "}
-                <input className="btn" type="button" value="Move" name="arch"
+                <input className="btn" type="button" value="Переместить" name="arch"
                   onClick={() => { const ids = picked(); if (ids.length) act(() => api.moveReports(ids, moveTo === "" ? null : Number(moveTo))).then(() => setSel({})); }} />
               </td>
             </tr>
@@ -435,7 +435,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
         <table className="vis nowrap" align="left" style={{ float: "left" }}>
           <tbody>
             <tr>
-              <th colSpan="2">Reports per page:</th>
+              <th colSpan="2">Отчётов на странице:</th>
               <td>
                 <input name="page_size" type="text" style={{ width: 50 }} value={pageSize} onChange={(e) => setPageSize(e.target.value)} />
               </td>
@@ -468,7 +468,7 @@ function UnitRows({ id, before, after, popup }) {
           ))}
         </tr>
         <tr>
-          <td width="20%">Amount:</td>
+          <td width="20%">Количество:</td>
           {UNIT_LIST.map((u) => (
             <td style={{ textAlign: "center" }} className={"unit-item" + (before[u.id] === 0 ? " hidden" : "")} key={u.id}>
               {before[u.id]}
@@ -476,7 +476,7 @@ function UnitRows({ id, before, after, popup }) {
           ))}
         </tr>
         <tr>
-          <td align="left" width="20%">losses:</td>
+          <td align="left" width="20%">Потери:</td>
           {UNIT_LIST.map((u) => {
             const lost = before[u.id] - after[u.id];
             return (
@@ -530,10 +530,10 @@ function SpyInfo({ spy, popup }) {
       <table id="attack_spy" width="100%" style={{ border: "1px solid #DED3B9" }}>
         <tbody>
           <tr>
-            <th colSpan="3">Espionage</th>
+            <th colSpan="3">Разведка</th>
           </tr>
           <tr>
-            <th>Resources:</th>
+            <th>Ресурсы:</th>
             <td colSpan="2">
               {[["wood", spy.wood], ["stone", spy.clay], ["iron", spy.iron]].map(([k, n]) => (
                 <span className="nowrap" key={k}>
@@ -545,16 +545,16 @@ function SpyInfo({ spy, popup }) {
           </tr>
           {spy.level >= 2 && (
             <tr>
-              <th>Buildings:</th>
+              <th>Здания:</th>
               <td colSpan="2">
                 {Object.entries(spy.buildings ?? {}).map(([type, level]) => (
-                  <div key={type}>{`${buildingTypeName(type)} (Level ${level})`}</div>
+                  <div key={type}>{`${buildingTypeName(type)} (уровень ${level})`}</div>
                 ))}
               </td>
             </tr>
           )}
-          {spy.level >= 3 && troopRow("Troops in the village:", "spy_units_home", spy.unitsHome ?? {})}
-          {spy.level >= 4 && troopRow("Troops outside:", "spy_units_away", spy.unitsAway ?? {})}
+          {spy.level >= 3 && troopRow("Войска в деревне:", "spy_units_home", spy.unitsHome ?? {})}
+          {spy.level >= 4 && troopRow("Войска за пределами деревни:", "spy_units_away", spy.unitsAway ?? {})}
         </tbody>
       </table>
     </>
@@ -566,7 +566,7 @@ function ReportStep({ r, reports, mode, go, dir }) {
   const idx = reports.findIndex((x) => x.id === r.id);
   const to = idx < 0 ? null : reports[idx + dir];
   const newer = dir < 0;
-  const label = newer ? "Newer report" : "Older report";
+  const label = newer ? "Более новый отчёт" : "Более старый отчёт";
   const img = <img src={`/graphic/arrow_${newer ? "left" : "right"}.png`} style={{ verticalAlign: -2 }} alt="" />;
   if (!to) return <span className="grey" id={newer ? "report-prev" : "report-next"}>{newer ? <>{img} {label}</> : <>{label} {img}</>}</span>;
   return (
@@ -576,7 +576,7 @@ function ReportStep({ r, reports, mode, go, dir }) {
   );
 }
 
-// "Delete" and newer / older report above a single report
+// "Удалить" and newer / older report above a single report
 function ReportActions({ r, reports, mode, go, onDelete }) {
   return (
     <table align="center" className="vis" width="100%" style={{ marginTop: -2 }}>
@@ -592,9 +592,7 @@ function ReportActions({ r, reports, mode, go, onDelete }) {
                 onDelete([r.id]);
                 go(e, "report:" + mode);
               }}
-            >
-              Delete
-            </a>
+            >Удалить</a>
           </td>
           <td align="center" width="33%">
             <ReportStep r={r} reports={reports} mode={mode} go={go} dir={1} />
@@ -647,14 +645,14 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
             <table className="vis" width="100%">
               <tbody>
                 <tr>
-                  <th width="140">Subject</th>
+                  <th width="140">Тема</th>
                   <th>
                     <img src={`/graphic/dots/${dotColor(r)}.png`} alt="" />{" "}
                     <img src={reportIcon(r)} alt="" /> <ReportTitle r={r} label={r.title ?? reportSubject(r, from.label, to.label)} />
                   </th>
                 </tr>
                 <tr>
-                  <td>Time</td>
+                  <td>Время</td>
                   <td>{fmtOnTime(r.occurredAt)}</td>
                 </tr>
                 <ReportMetaRows r={r} />
@@ -663,19 +661,19 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
                     <table width="100%" style={{ border: "1px solid #DED3B9" }}>
                       <tbody>
                         <tr>
-                          <th style={{ width: "20%" }}>{trade ? "Sender:" : "Supporter:"}</th>
+                          <th style={{ width: "20%" }}>{trade ? "Отправитель:" : "Поддерживающий:"}</th>
                           <th><PlayerCell name={r.attackerPlayer} go={go} /></th>
                         </tr>
                         <tr>
-                          <td>origin:</td>
+                          <td>Откуда:</td>
                           <td><VillageCell side={from} go={go} /></td>
                         </tr>
                         <tr>
-                          <th>{trade ? "Recipient:" : "Supported:"}</th>
+                          <th>{trade ? "Получатель:" : "Поддерживаемый:"}</th>
                           <th><PlayerCell name={r.defenderPlayer} go={go} /></th>
                         </tr>
                         <tr>
-                          <td>target:</td>
+                          <td>Куда:</td>
                           <td><VillageCell side={to} go={go} /></td>
                         </tr>
                       </tbody>
@@ -685,12 +683,12 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
                       <table width="100%" style={{ border: "1px solid #DED3B9" }}>
                         <tbody>
                           <tr>
-                            <th style={{ width: "20%" }}>Delivered:</th>
+                            <th style={{ width: "20%" }}>Доставлено:</th>
                             <td><Resources wood={r.lootWood} clay={r.lootClay} iron={r.lootIron} /></td>
                           </tr>
                           {hasBack && (
                             <tr>
-                              <th>Bringing back:</th>
+                              <th>Возвращается:</th>
                               <td><Resources wood={back.wood} clay={back.clay} iron={back.iron} /></td>
                             </tr>
                           )}
@@ -710,7 +708,7 @@ function OtherReportView({ report: r, reports, mode, villages, go, popup, onDele
                             ))}
                           </tr>
                           <tr>
-                            <td width="20%">Units:</td>
+                            <td width="20%">Войска:</td>
                             {UNIT_LIST.map((u) => (
                               <td style={{ textAlign: "center" }} className={"unit-item" + (units[u.id] === 0 ? " hidden" : "")} key={u.id}>
                                 {units[u.id]}
@@ -770,7 +768,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
     go(e, "place:" + enemy.id);
   };
   const [exporting, setExporting] = useState(false);
-  const winner = won ? attackerName(r) : defenderOf(r, to) ?? "Defender";
+  const winner = won ? attackerName(r) : defenderOf(r, to) ?? "Защитник";
   const exportCode = exporting
     ? reportBBCode(r, {
         subject, time: fmtOnTime(r.occurredAt), winner, luck, showDefenderTroops, ids: toIdMap,
@@ -793,11 +791,11 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                   <tr>
                     <td align="center" width="20%" style={{ display: "none" }}>
                       {/* TODO */}
-                      <a href="#" onClick={(e) => e.preventDefault()}>Weiterleiten</a>
+                      <a href="#" onClick={(e) => e.preventDefault()}>Переслать</a>
                     </td>
                     <td align="center" width="20%" style={{ display: "none" }}>
                       {/* TODO */}
-                      <a href="#" onClick={(e) => e.preventDefault()}>Verschieben</a>
+                      <a href="#" onClick={(e) => e.preventDefault()}>Переместить</a>
                     </td>
                     <td align="center" width="20%">
                       <ReportStep r={r} reports={reports} mode={mode} go={go} dir={-1} />
@@ -809,9 +807,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                           onDelete([r.id]);
                           go(e, "report:" + mode);
                         }}
-                      >
-                        Delete
-                      </a>
+                      >Удалить</a>
                     </td>
                     <td align="center" width="20%">
                       <a
@@ -821,9 +817,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                           e.preventDefault();
                           setExporting((x) => !x);
                         }}
-                      >
-                        Export
-                      </a>
+                      >Экспорт</a>
                     </td>
                     <td align="center" width="20%">
                       <ReportStep r={r} reports={reports} mode={mode} go={go} dir={1} />
@@ -834,9 +828,9 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                     <td align="center" colSpan="4">
                       <form method="POST" onSubmit={(e) => e.preventDefault()}>
                         <select name="group_id">
-                          <option value="127">Archiv</option>
+                          <option value="127">Архив</option>
                         </select>
-                        <input className="btn" type="submit" value="Verschieben" />
+                        <input className="btn" type="submit" value="Переместить" />
                       </form>
                     </td>
                   </tr>
@@ -847,28 +841,28 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
               <table className="vis">
                 <tbody>
                   <tr>
-                    <th width="140">Subject</th>
+                    <th width="140">Тема</th>
                     <th width="400">
                       <img src={`/graphic/dots/${dotColor(r)}.png`} className="" />{" "}
                       <ReportTitle r={r} label={<span className="quickedit-label">{subject}</span>} />
                     </th>
                   </tr>
                   <tr>
-                    <td>Time</td>
+                    <td>Время</td>
                     <td>{fmtOnTime(r.occurredAt)}</td>
                   </tr>
                   <ReportMetaRows r={r} />
                   <tr>
                     <td colSpan="2" valign="top" height="160" style={{ border: "solid 1px black", padding: 4 }}>
-                      <h3>{`${winner} has won`}</h3>
+                      <h3>{`${winner} одержал победу`}</h3>
                       <div className="report_image image_attack_won">
                         <div className="report_transparent_overlay">
-                          <h4>Attackerluck</h4>
+                          <h4>Удача атакующего</h4>
                           <table id="attack_luck">
                             <tbody>
                               <tr>
                                 <td className="nobg">
-                                  <img src={`/graphic/rabe${luck < 0 ? "" : "_grau"}.png`} alt="bad luck" className="" />
+                                  <img src={`/graphic/rabe${luck < 0 ? "" : "_grau"}.png`} alt="неудача" className="" />
                                 </td>
                                 <td className="nobg">
                                   <table className="luck" cellSpacing="0" cellPadding="0">
@@ -889,7 +883,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                                   </table>
                                 </td>
                                 <td className="nobg">
-                                  <img src={`/graphic/klee${luck > 0 ? "" : "_grau"}.png`} alt="luck" className="" />
+                                  <img src={`/graphic/klee${luck > 0 ? "" : "_grau"}.png`} alt="удача" className="" />
                                 </td>
                                 <td className="nobg">
                                   <b>{`${luck}%`}</b>
@@ -897,9 +891,9 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                               </tr>
                             </tbody>
                           </table>
-                          {r.morale != null && <h4>{`Morale: ${r.morale}%`}</h4>}
+                          {r.morale != null && <h4>{`Боевой дух: ${r.morale}%`}</h4>}
                           {r.nightBonus != null && r.nightBonus > 100 && (
-                            <h4>{`Night bonus: defence x${r.nightBonus / 100}`}</h4>
+                            <h4>{`Ночной бонус: защита ×${r.nightBonus / 100}`}</h4>
                           )}
                         </div>
                       </div>
@@ -907,13 +901,13 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                       <table id="attack_info_att" width="100%" style={{ border: "1px solid #DED3B9" }}>
                         <tbody>
                           <tr>
-                            <th style={{ width: "20%" }}>Attacker:</th>
+                            <th style={{ width: "20%" }}>Атакующий:</th>
                             <th>
                               <a href={hashOf(r.attackerPlayer ? "info_player:p_" + r.attackerPlayer : "info_player")} onClick={(e) => navigateTo(e, r.attackerPlayer ? "info_player:p_" + r.attackerPlayer : "info_player", go)}>{attackerName(r)}</a>
                             </th>
                           </tr>
                           <tr>
-                            <td>origin:</td>
+                            <td>Откуда:</td>
                             <td>
                               <span className="village_anchor contexted" data-player="2" data-id={from?.id ?? ""}>
                                 <a href={hashOf(from?.id ? "info_village:" + from.id : "info_village")} onClick={(e) => navigateTo(e, from?.id ? "info_village:" + from.id : "info_village", go)}>{fromName}</a>{" "}
@@ -933,11 +927,11 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                       <table id="attack_info_def" width="100%" style={{ border: "1px solid #DED3B9" }}>
                         <tbody>
                           <tr>
-                            <th style={{ width: "20%" }}>Defender:</th>
+                            <th style={{ width: "20%" }}>Защитник:</th>
                             <th>{defenderOf(r, to) ? <a href={hashOf("info_player:p_" + defenderOf(r, to))} onClick={(e) => navigateTo(e, "info_player:p_" + defenderOf(r, to), go)}>{defenderOf(r, to)}</a> : "---"}</th>
                           </tr>
                           <tr>
-                            <td>target:</td>
+                            <td>Куда:</td>
                             <td>
                               <span className="village_anchor contexted" data-player="0" data-id={toSide.id ?? ""}>
                                 <a href={hashOf(toSide.id ? "info_village:" + toSide.id : "info_village")} onClick={(e) => navigateTo(e, toSide.id ? "info_village:" + toSide.id : "info_village", go)}>{toName}</a>{" "}
@@ -948,8 +942,8 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                           {!showDefenderTroops ? (
                             <tr>
                               <td colSpan="2">
-                                None of your troops have returned.
-                                <br /> No information about the strength of your enemy's army could be collected
+                                Ни один из ваших отрядов не вернулся.
+                                <br /> Не удалось получить сведения о численности войск противника.
                               </td>
                             </tr>
                           ) : (
@@ -966,7 +960,7 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                         <tbody>
                           {won && !scoutsOnly(r) && (
                             <tr>
-                              <th>Loot:</th>
+                              <th>Добыча:</th>
                               <td width="250">
                                 {["wood", "stone", "iron"].map((k) => (
                                   <span className="nowrap" key={k}>
@@ -980,9 +974,9 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                           )}
                           {r.wallBefore != null && r.wallAfter != null && r.wallAfter < r.wallBefore && (
                             <tr>
-                              <th>Wall:</th>
+                              <th>Стена:</th>
                               <td colSpan="2">
-                                Wall damaged from level <b>{r.wallBefore}</b> to <b>{r.wallAfter}</b>
+                                Уровень стены снижен с <b>{r.wallBefore}</b> до <b>{r.wallAfter}</b>
                               </td>
                             </tr>
                           )}
@@ -990,21 +984,21 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                             .filter(([type]) => type !== "WALL")
                             .map(([type, levels]) => (
                               <tr key={type}>
-                                <th>Damage:</th>
+                                <th>Урон:</th>
                                 <td colSpan="2">
-                                  <b>{buildingTypeName(type)}</b> was damaged by <b>{levels}</b> {levels === 1 ? "level" : "levels"}
+                                  <b>{buildingTypeName(type)}</b> повреждено на <b>{levels}</b> {levels === 1 ? "уровень" : "уровня"}
                                 </td>
                               </tr>
                             ))}
                           {r.loyaltyFrom != null && r.loyaltyTo != null && (
                             <tr>
-                              <th>Loyalty:</th>
+                              <th>Верность:</th>
                               <td colSpan="2">
-                                Loyalty loss from <b>{Math.ceil(r.loyaltyFrom)}</b> to <b>{Math.ceil(r.loyaltyTo)}</b>
+                                Верность снизилась с <b>{Math.ceil(r.loyaltyFrom)}</b> до <b>{Math.ceil(r.loyaltyTo)}</b>
                                 {r.conquered && (
                                   <>
                                     <br />
-                                    <b>The village has been conquered.</b>
+                                    <b>Деревня захвачена.</b>
                                   </>
                                 )}
                               </td>
@@ -1015,27 +1009,27 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
                       {r.spy && <SpyInfo spy={r.spy} popup={popup} />}
                       <br />
                       <a id="sim_insert_all" href="#" onClick={(e) => toSim(e, beforeA, beforeD, r.wallBefore)}>
-                        » Insert troops into the simulator
+                        » Вставить войска в симулятор
                       </a>
                       <br />
                       <a id="sim_insert_survivors" href="#" onClick={(e) => toSim(e, afterA, afterD, r.wallAfter ?? r.wallBefore)}>
-                        » Insert surviving troops into the simulator
+                        » Вставить выжившие войска в симулятор
                       </a>
                       <hr />
                       {enemy.live && !own(enemy) && (
                         <a id="report_attack" href="#" onClick={(e) => attackFrom(e, canRepeat ? from.id : null)}>
-                          » Attack this village
+                          » Атаковать эту деревню
                         </a>
                       )}
                       {canRepeat && enemy.live && (
                         <>
                           <br />
                           <a id="report_attack_same" href="#" onClick={(e) => attackFrom(e, from.id, beforeA)}>
-                            » Attack again with the same troops
+                            » Повторить атаку теми же войсками
                           </a>
                           <br />
                           <a id="report_attack_all" href="#" onClick={(e) => attackFrom(e, from.id, "all")}>
-                            » Attack again with all troops
+                            » Повторить атаку всеми войсками
                           </a>
                         </>
                       )}
@@ -1055,11 +1049,11 @@ function ReportView({ report: r, reports, mode, villages, go, popup, onDelete, o
         <table className="vis" width="470" id="report_export_box">
           <tbody>
             <tr>
-              <th>Export as BB code</th>
+              <th>Экспорт в BB-код</th>
             </tr>
             <tr>
               <td>
-                <p style={{ margin: "2px 0 4px" }}>Copy this into a forum post, tribe mail or message to show the report there.</p>
+                <p style={{ margin: "2px 0 4px" }}>Скопируйте этот код в сообщение на форуме, письмо племени или личное сообщение, чтобы показать отчёт.</p>
                 <textarea
                   cols="55"
                   rows="12"
@@ -1090,7 +1084,7 @@ export function ReportsScreen({ reports = [], mode = "all", go, onReportsChanged
   // "report:<mode>:<id>" -> single report view (original: &mode=all&view=<id>)
   const parts = hashParts();
   const viewId = parts[0] === "report" && parts[2] ? Number(parts[2]) : null;
-  // "attacks" / "Defenses" split the battles by the side the viewer was on; "support" / "trade" by kind
+  // "attacks" / "Оборона" split the battles by the side the viewer was on; "support" / "trade" by kind
   const visible = reports
     .filter((r) => !deleted.has(r.id) && inMode(r, mode, meta))
     .map((r) => (meta?.titles?.[r.id] ? { ...r, title: meta.titles[r.id] } : r));
@@ -1135,7 +1129,7 @@ export function ReportsScreen({ reports = [], mode = "all", go, onReportsChanged
       if (done) setNotice(done);
       return true;
     } catch (err) {
-      setDeleteError(err?.message ?? "That did not work.");
+      setDeleteError(err?.message ?? "Не удалось выполнить действие.");
       return false;
     }
   };
@@ -1147,7 +1141,7 @@ export function ReportsScreen({ reports = [], mode = "all", go, onReportsChanged
       .then(() => onReportsChanged?.())
       .catch((err) => {
         setDeleted((d) => new Set([...d].filter((i) => !ids.includes(i))));
-        setDeleteError(err?.message ?? "The reports could not be deleted.");
+        setDeleteError(err?.message ?? "Не удалось удалить отчёты.");
       });
   };
   // reports only hidden by an older version of this page: delete the ones of this world's list on the server
@@ -1176,7 +1170,7 @@ export function ReportsScreen({ reports = [], mode = "all", go, onReportsChanged
 
   return (
     <>
-      <h2>Reports</h2>
+      <h2>Отчёты</h2>
       {deleteError && <div className="error_box">{deleteError}</div>}
       {notice && <div className="info_box">{notice}</div>}
 
@@ -1229,20 +1223,20 @@ function ReportFolders({ meta, act }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Folder</th>
-            <th>Reports</th>
+            <th>Папка</th>
+            <th>Отчёты</th>
             <th />
           </tr>
           {folders.map((f) => (
             <tr key={f.id}>
               <td>{f.name}</td>
               <td>{count(f.id)}</td>
-              <td><a href="#" onClick={(e) => { e.preventDefault(); act(() => api.deleteReportFolder(f.id)); }}>» Delete</a></td>
+              <td><a href="#" onClick={(e) => { e.preventDefault(); act(() => api.deleteReportFolder(f.id)); }}>» Удалить</a></td>
             </tr>
           ))}
           {folders.length === 0 && (
             <tr>
-              <td colSpan="3">No folders yet.</td>
+              <td colSpan="3">Папок пока нет.</td>
             </tr>
           )}
         </tbody>
@@ -1251,14 +1245,14 @@ function ReportFolders({ meta, act }) {
         <table className="vis">
           <tbody>
             <tr>
-              <th>Create folder:</th>
+              <th>Создать папку:</th>
               <td><input type="text" maxLength={40} value={name} onChange={(e) => setName(e.target.value)} /></td>
-              <td><input className="btn" type="submit" value="OK" /></td>
+              <td><input className="btn" type="submit" value="ОК" /></td>
             </tr>
           </tbody>
         </table>
       </form>
-      <p>Deleting a folder keeps its reports; they go back to the main list.</p>
+      <p>При удалении папки отчёты сохраняются и возвращаются в общий список.</p>
     </>
   );
 }
@@ -1274,7 +1268,7 @@ export function PublicReportScreen({ token, go }) {
   }, [token]);
   return (
     <>
-      <h2>Reports</h2>
+      <h2>Отчёты</h2>
       {error && <div className="error_box">{error}</div>}
       {report && (isBattle(report)
         ? <ReportView report={report} reports={[report]} mode="all" villages={villages} go={go} popup={popup} />

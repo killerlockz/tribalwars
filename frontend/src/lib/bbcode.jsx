@@ -50,7 +50,7 @@ function Spoiler({ title, children }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="spoiler">
-      <input type="button" value={open ? "Hide" : "Show"} onClick={() => setOpen(!open)} /> <b>{title || "Spoiler"}</b>
+      <input type="button" value={open ? "Скрыть" : "Показать"} onClick={() => setOpen(!open)} /> <b>{title || "Спойлер"}</b>
       <div style={{ display: open ? "block" : "none" }}>{children}</div>
     </div>
   );
@@ -103,7 +103,7 @@ function renderNodes(nodes, go) {
       case "quote":
         return (
           <div key={key} className="quote">
-            {n.arg && <div className="quote_author">{n.arg} wrote:</div>}
+            {n.arg && <div className="quote_author">{n.arg} написал:</div>}
             <div className="quote_message">{kids()}</div>
           </div>
         );
@@ -137,25 +137,25 @@ export function BB({ text, go }) {
 // ---- toolbar (templates/bbcode.php) -----------------------------------------------------------------------------
 
 const BUTTONS = [
-  ["bold", "Bold", 0, "[b]", "[/b]"],
-  ["italic", "Italic", -20, "[i]", "[/i]"],
-  ["underline", "Under scored", -40, "[u]", "[/u]"],
-  ["strikethrough", "Crossed out", -60, "[s]", "[/s]"],
-  ["quote", "Quote", -140, "[quote=Author]\n", "\n[/quote]"],
-  ["spoiler", "Spoiler", -260, "[spoiler=Spoiler]", "[/spoiler]"],
-  ["url", "Address", -160, "[url]", "[/url]"],
-  ["player", "Player", -80, "[player]", "[/player]"],
-  ["tribe", "Tribe", -100, "[ally]", "[/ally]"],
-  ["coord", "Coordinate", -120, "[coord]", "[/coord]"],
-  ["report_display", "Report", -240, "[report_display]", "[/report_display]"],
-  ["size", "Font size", -220],
-  ["image", "Picture", -180, "[img]", "[/img]"],
-  ["color", "Color", -200],
-  ["table", "List", -280, "[table]\n[**]head1", "[||]head2[/**]\n[*]test1[|]test2\n[/table]"],
-  ["units", "Unit", -300],
-  ["building", "Building", -320],
+  ["bold", "Жирный", 0, "[b]", "[/b]"],
+  ["italic", "Курсив", -20, "[i]", "[/i]"],
+  ["underline", "Подчёркнутый", -40, "[u]", "[/u]"],
+  ["strikethrough", "Зачёркнутый", -60, "[s]", "[/s]"],
+  ["quote", "Цитата", -140, "[quote=Автор]\n", "\n[/quote]"],
+  ["spoiler", "Спойлер", -260, "[spoiler=Спойлер]", "[/spoiler]"],
+  ["url", "Ссылка", -160, "[url]", "[/url]"],
+  ["player", "Игрок", -80, "[player]", "[/player]"],
+  ["tribe", "Племя", -100, "[ally]", "[/ally]"],
+  ["coord", "Координаты", -120, "[coord]", "[/coord]"],
+  ["report_display", "Отчёт", -240, "[report_display]", "[/report_display]"],
+  ["size", "Размер шрифта", -220],
+  ["image", "Изображение", -180, "[img]", "[/img]"],
+  ["color", "Цвет", -200],
+  ["table", "Таблица", -280, "[table]\n[**]head1", "[||]head2[/**]\n[*]test1[|]test2\n[/table]"],
+  ["units", "Войска", -300],
+  ["building", "Здание", -320],
 ];
-const SIZES = [["Very small", 6], ["Small", 7], ["Normal", 9], ["Large", 12], ["Very large", 20]];
+const SIZES = [["Очень мелкий", 6], ["Мелкий", 7], ["Обычный", 9], ["Крупный", 12], ["Очень крупный", 20]];
 const COLORS = ["#f00", "#ff0", "#0f0", "#0ff", "#00f", "#f0f"];
 const UNIT_IDS = ["spear", "sword", "axe", "archer", "spy", "light", "marcher", "heavy", "ram", "catapult", "knight", "snob"];
 const BUILDING_IDS = ["main", "barracks", "stable", "garage", "snob", "smith", "place", "statue", "market", "wood", "stone", "iron", "farm", "storage", "hide", "wall"];
@@ -209,7 +209,7 @@ export function BBToolbar({ area, onChange }) {
       {popup === "color" && (
         <div id="bb_color_picker" className="bb_color_picker" style={{ position: "static", clear: "both", display: "block" }}>
           <div className="popup_menu" style={{ cursor: "default" }}>
-            <a href="#" onClick={(e) => { e.preventDefault(); setPopup(null); }}>Close</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); setPopup(null); }}>Закрыть</a>
           </div>
           <div id="bb_color_picker_colors">
             {COLORS.map((c, i) => (
@@ -217,9 +217,9 @@ export function BBToolbar({ area, onChange }) {
             ))}
             <br />
           </div>
-          <div id="bb_color_picker_preview" style={{ color }}>Text</div>
+          <div id="bb_color_picker_preview" style={{ color }}>Текст</div>
           <input type="text" id="bb_color_picker_tx" value={color} onChange={(e) => setColor(e.target.value)} />
-          <input type="button" value="OK" id="bb_color_picker_ok" onClick={() => { insert(`[color=${color}]`, "[/color]"); setPopup(null); }} />
+          <input type="button" value="ОК" id="bb_color_picker_ok" onClick={() => { insert(`[color=${color}]`, "[/color]"); setPopup(null); }} />
         </div>
       )}
       {(popup === "units" || popup === "building") && (

@@ -20,7 +20,7 @@ public class RankingController {
 
     private void requireLogin() {
         Account a = AccountContext.get();
-        if (a == null) throw new AuthService.AuthException("Please log in.");
+        if (a == null) throw new AuthService.AuthException("Войдите в игру.");
     }
 
     // sort = points (default) | kills | kills_att | kills_def | kills_sup; continent = map continent number (45 = K45), omitted = whole world.

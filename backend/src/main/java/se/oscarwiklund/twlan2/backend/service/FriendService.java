@@ -42,9 +42,9 @@ public class FriendService {
     @Transactional
     public void request(Account me, String name) {
         Account other = accounts.findByUsernameLower(name == null ? "" : name.trim().toLowerCase())
-                .orElseThrow(() -> new IllegalArgumentException("There is no player with this name"));
-        if (other.getId().equals(me.getId())) throw new IllegalArgumentException("You cannot add yourself");
-        if (other.isNpc()) throw new IllegalArgumentException(other.getUsername() + " does not accept friend requests");
+                .orElseThrow(() -> new IllegalArgumentException("Игрок с таким именем не найден"));
+        if (other.getId().equals(me.getId())) throw new IllegalArgumentException("Нельзя добавить самого себя");
+        if (other.isNpc()) throw new IllegalArgumentException(other.getUsername() + " не принимает запросы в друзья");
         var incoming = friendships.findByRequesterIdAndTargetId(other.getId(), me.getId());
         if (incoming.isPresent()) { // they already asked: this answers it
             incoming.get().setAccepted(true);
@@ -52,10 +52,10 @@ public class FriendService {
             return;
         }
         if (friendships.findByRequesterIdAndTargetId(me.getId(), other.getId()).isPresent()) {
-            throw new IllegalArgumentException("You already sent " + other.getUsername() + " a request");
+            throw new IllegalArgumentException("Вы уже отправили игроку " + other.getUsername() + " запрос в друзья");
         }
         if (friendships.findByRequesterIdOrTargetId(me.getId(), me.getId()).size() >= MAX) {
-            throw new IllegalArgumentException("You can have at most " + MAX + " friends and requests");
+            throw new IllegalArgumentException("Можно иметь не более " + MAX + " друзей и запросов в друзья");
         }
         Friendship f = new Friendship();
         f.setRequesterId(me.getId());
@@ -67,7 +67,7 @@ public class FriendService {
     @Transactional
     public void accept(Account me, Long id) {
         Friendship f = friendships.findById(id).filter(x -> x.getTargetId().equals(me.getId()))
-                .orElseThrow(() -> new IllegalArgumentException("No such friend request"));
+                .orElseThrow(() -> new IllegalArgumentException("Такого запроса в друзья не существует"));
         f.setAccepted(true);
         friendships.save(f);
     }
@@ -77,7 +77,7 @@ public class FriendService {
     public void remove(Account me, Long id) {
         Friendship f = friendships.findById(id)
                 .filter(x -> x.getTargetId().equals(me.getId()) || x.getRequesterId().equals(me.getId()))
-                .orElseThrow(() -> new IllegalArgumentException("No such friend"));
+                .orElseThrow(() -> new IllegalArgumentException("Такого друга не существует"));
         friendships.delete(f);
     }
 }

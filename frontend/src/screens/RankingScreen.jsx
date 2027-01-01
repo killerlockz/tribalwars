@@ -19,14 +19,14 @@ import { hashOf } from "../lib/nav";
    /api/ranking/players|tribes; lists longer than PAGE rows are paged (a rank search jumps to its page). */
 
 export const RANKING_MODES = [
-  ["ally", "Tribes"],
-  ["player", "Players"],
-  ["con_ally", "Continent Tribes"],
-  ["con_player", "Continent Players"],
-  ["kill_ally", "Opponents defeated tribal ranking"],
-  ["kill_player", "Opponents defeated"],
-  ["awards", "Achievements"],
-  ["wars", "Wars"],
+  ["ally", "Рейтинг племён"],
+  ["player", "Рейтинг игроков"],
+  ["con_ally", "Племена по континенту"],
+  ["con_player", "Игроки по континенту"],
+  ["kill_ally", "Рейтинг племён по уничтоженным противникам"],
+  ["kill_player", "Уничтоженные противники"],
+  ["awards", "Достижения"],
+  ["wars", "Войны"],
 ];
 
 const PLAYER_MODES = ["player", "con_player", "kill_player"];
@@ -42,7 +42,7 @@ function RankSearchForm({ mode, label, name, inputProps, onSubmit, cellStyle, ch
         <input type="hidden" name="mode" value={mode} readOnly /> {label}
         {children}
         <input name={name} type="text" defaultValue="" {...inputProps} />
-        <input className="btn" type="submit" value="OK" />
+        <input className="btn" type="submit" value="ОК" />
       </form>
     </td>
   );
@@ -57,8 +57,8 @@ function AutocompleteStatus() {
 export function rankPlayers(village, villages) {
   const byName = new Map();
   const add = (name, points, tribe) => {
-    const p = byName.get(name) ?? { name, tag: "", tribeId: null, points: 0, villages: 0 };
-    if (tribe) { p.tag = tribe.tag; p.tribeId = tribe.id; }
+    const p = byName.get(name) ?? { name, tribeTag: "", tribeId: null, points: 0, villages: 0 };
+    if (tribe) { p.tribeTag = tribe.tag; p.tribeId = tribe.id; }
     p.points += points;
     p.villages += 1;
     byName.set(name, p);
@@ -76,7 +76,7 @@ export function rankPlayers(village, villages) {
   return ranked;
 }
 
-const LOAD_FAILED = "The ranking could not be loaded (is the backend up to date?)";
+const LOAD_FAILED = "Не удалось загрузить рейтинг. Возможно, серверная часть устарела.";
 const PAGE = 100; // rows per page; the podium only shows on the first page
 
 // fetches a ranking and refreshes it every 10 s; `load` is called again whenever `key` changes
@@ -171,7 +171,7 @@ function ContinentForm({ continents, value, onChange }) {
         <tr>
           <td style={{ paddingRight: 10 }}>
             <form action="#" method="get" onSubmit={(e) => e.preventDefault()}>
-              Continent:{" "}
+              Континент:{" "}
               <select value={value} onChange={(e) => onChange(Number(e.target.value))}>
                 {continents.map((c) => <option key={c} value={c}>{continentName(c)}</option>)}
               </select>
@@ -185,10 +185,10 @@ function ContinentForm({ continents, value, onChange }) {
 
 // Opponents defeated in total or only as attacker / defender / supporter (classic ODA/ODD/ODS).
 const KILL_TYPES = [
-  ["kills", "All"],
-  ["kills_att", "As attacker"],
-  ["kills_def", "As defender"],
-  ["kills_sup", "As supporter"],
+  ["kills", "Всего"],
+  ["kills_att", "В атаке"],
+  ["kills_def", "В обороне"],
+  ["kills_sup", "В поддержке"],
 ];
 
 function KillTypeMenu({ value, onChange }) {
@@ -226,14 +226,14 @@ function PlayerRanking({ mode, village, go }) {
       <table id="player_ranking_table" className="vis" width="100%">
         <tbody>
           <tr>
-            <th width="60">rank</th>
-            <th width="180">name</th>
-            <th width="100">Tribe</th>
-            {kills ? <th>Opponents defeated</th> : (
+            <th width="60">Место</th>
+            <th width="180">Игрок</th>
+            <th width="100">Племя</th>
+            {kills ? <th>Уничтожено противников</th> : (
               <>
-                <th width="60">Points</th>
-                <th>Villages</th>
-                <th>Points per village</th>
+                <th width="60">Очки</th>
+                <th>Деревни</th>
+                <th>Очков на деревню</th>
               </>
             )}
           </tr>
@@ -254,7 +254,7 @@ function PlayerRanking({ mode, village, go }) {
             </tr>
           ))}
           {data && view.all.length === 0 && (
-            <tr><td className="lit-item" colSpan={kills ? 4 : 6}>{data.failed ? LOAD_FAILED : "No players found."}</td></tr>
+            <tr><td className="lit-item" colSpan={kills ? 4 : 6}>{data.failed ? LOAD_FAILED : "Игроки не найдены."}</td></tr>
           )}
         </tbody>
       </table>
@@ -262,9 +262,9 @@ function PlayerRanking({ mode, village, go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <RankSearchForm mode={mode} label="rank:" name="rank" cellStyle={{ paddingRight: 10 }}
+            <RankSearchForm mode={mode} label="Место:" name="rank" cellStyle={{ paddingRight: 10 }}
               inputProps={{ size: 6 }} onSubmit={view.submit("rank")} />
-            <RankSearchForm mode={mode} label="Search:" name="name" cellStyle={{ paddingRight: 10 }}
+            <RankSearchForm mode={mode} label="Поиск:" name="name" cellStyle={{ paddingRight: 10 }}
               inputProps={{ size: 20, className: "autocomplete ui-autocomplete-input", "data-type": "player", autoComplete: "off" }}
               onSubmit={view.submit("name")}>
               <AutocompleteStatus />
@@ -296,15 +296,15 @@ function AllyRanking({ mode, village, go }) {
       <table id="ally_ranking_table" className="vis" width="100%">
         <tbody>
           <tr>
-            <th width="60">rank</th>
-            <th width="60">Tribe name</th>
-            {kills ? <th>Opponents defeated</th> : (
+            <th width="60">Место</th>
+            <th width="60">Название племени</th>
+            {kills ? <th>Уничтожено противников</th> : (
               <>
-                <th width="60">Total points</th>
-                <th width="100">Members</th>
-                <th width="100">Points per player</th>
-                <th width="60">Villages</th>
-                <th width="100">Points per village</th>
+                <th width="60">Всего очков</th>
+                <th width="100">Участники</th>
+                <th width="100">Очков на игрока</th>
+                <th width="60">Деревни</th>
+                <th width="100">Очков на деревню</th>
               </>
             )}
           </tr>
@@ -324,7 +324,7 @@ function AllyRanking({ mode, village, go }) {
             </tr>
           ))}
           {data && view.all.length === 0 && (
-            <tr><td className="lit-item" colSpan={kills ? 3 : 7}>{data.failed ? LOAD_FAILED : "No tribes found."}</td></tr>
+            <tr><td className="lit-item" colSpan={kills ? 3 : 7}>{data.failed ? LOAD_FAILED : "Племена не найдены."}</td></tr>
           )}
         </tbody>
       </table>
@@ -332,13 +332,13 @@ function AllyRanking({ mode, village, go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <RankSearchForm mode={mode} label="rank" name="rank" cellStyle={{ paddingRight: 10 }}
+            <RankSearchForm mode={mode} label="Место" name="rank" cellStyle={{ paddingRight: 10 }}
               inputProps={{ size: 6 }} onSubmit={view.submit("rank")} />
-            <RankSearchForm mode={mode} label="Tribe tag" name="tag" cellStyle={{ paddingRight: 3 }}
+            <RankSearchForm mode={mode} label="Тег племени" name="tag" cellStyle={{ paddingRight: 3 }}
               inputProps={{ style: { width: 40 }, ...acInput }} onSubmit={view.submit("tag")}>
               <AutocompleteStatus />
             </RankSearchForm>
-            <RankSearchForm mode={mode} label="Tribe name" name="name" cellStyle={{ paddingRight: 3 }}
+            <RankSearchForm mode={mode} label="Название племени" name="name" cellStyle={{ paddingRight: 3 }}
               inputProps={{ size: 20 }} onSubmit={view.submit("name")} />
           </tr>
         </tbody>
@@ -358,10 +358,10 @@ function AwardsRanking({ go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th width="60">rank</th>
-            <th>name</th>
-            <th>Achievements</th>
-            <th>Levels</th>
+            <th width="60">Место</th>
+            <th>Игрок</th>
+            <th>Достижения</th>
+            <th>Уровни</th>
           </tr>
           {(rows ?? []).map((p, i) => (
             <tr key={p.player} className={p.player === PLAYER_NAME ? "lit" : undefined}>
@@ -375,7 +375,7 @@ function AwardsRanking({ go }) {
           ))}
         </tbody>
       </table>
-      {rows && rows.length === 0 && <p>Nobody has earned an achievement yet.</p>}
+      {rows && rows.length === 0 && <p>Пока никто не получил достижений.</p>}
     </>
   );
 }
@@ -384,7 +384,7 @@ export function RankingScreen({ village, mode, go }) {
   const current = RANKING_MODES.some(([m]) => m === mode) ? mode : "player";
   return (
     <>
-      <h2>Ranking</h2>
+      <h2>Рейтинг</h2>
       <table width="100%">
         <tbody>
           <tr>

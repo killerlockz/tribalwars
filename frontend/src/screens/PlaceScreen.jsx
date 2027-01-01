@@ -26,7 +26,7 @@ export function PlaceScreen({ village, villages = [], reports = [], onAttack, on
   const [targetType, setTargetType] = useState("coord");
   const [text, setText] = useState("");
   const [confirmedTarget, setConfirmedTarget] = useState(null);
-  // "place:<villageId>" (the map's "Attack" / screen=place&target=ID of the original): the village is preselected as target
+  // "place:<villageId>" (the map's "Атака" / screen=place&target=ID of the original): the village is preselected as target
   const [presetId, setPresetId] = useState(null);
   const wantedId = /^\d+$/.test(parts[0] ?? "") ? Number(parts[0]) : null;
   if (wantedId != null && wantedId !== presetId) {
@@ -79,22 +79,22 @@ export function PlaceScreen({ village, villages = [], reports = [], onAttack, on
         if (n > home[u.id]) tooMany = true;
       }
     }
-    if (sum === 0) return setError("No units selected");
-    if (tooMany) return setError("Not enough units available");
+    if (sum === 0) return setError("Войска не выбраны");
+    if (tooMany) return setError("Недостаточно доступных войск");
     const target = resolveTarget();
-    if (target === null) return setError("You need to enter the x and y coordinates of the destination");
-    if (target === "invalid") return setError("Target does not exist");
+    if (target === null) return setError("Необходимо указать координаты цели X и Y");
+    if (target === "invalid") return setError("Цель не существует");
     const isOwn = (village.myVillages ?? []).some((v) => v.id === target.id);
     if (target.id === village.id) {
-      return setError(button === "support" ? "The troops are already in this village" : "Cannot attack your own village");
+      return setError(button === "support" ? "Войска уже находятся в этой деревне" : "Нельзя атаковать собственную деревню");
     }
     // support goes to any village; on worlds set to "tribe" only to the player's own villages and their tribe's
     // (the tribe of a village's owner comes with the village list). Same rule as MovementService.canSupport.
     const myTribe = villages.find((v) => v.id === village.id)?.ownerTribeId;
     const sameTribe = !!myTribe && target.ownerTribeId === myTribe;
-    if (button === "support" && !isOwn && village.supportTribeOnly && !sameTribe) return setError("You can only send support to your own villages and to villages of your tribe members");
-    if (button === "support" && !isOwn && units.snob > 0) return setError("Noblemen cannot be stationed in another player's village");
-    if (button !== "support" && isOwn && !village.attackSelf) return setError("Cannot attack your own village");
+    if (button === "support" && !isOwn && village.supportTribeOnly && !sameTribe) return setError("Поддержку можно отправлять только в свои деревни и деревни участников вашего племени");
+    if (button === "support" && !isOwn && units.snob > 0) return setError("Дворян нельзя отправлять в поддержку в чужую деревню");
+    if (button !== "support" && isOwn && !village.attackSelf) return setError("Нельзя атаковать собственную деревню");
     setError(null);
     setConfirm({ target, units, isAttack: button !== "support" });
   };
@@ -120,7 +120,7 @@ export function PlaceScreen({ village, villages = [], reports = [], onAttack, on
   if (mode === "secrets") {
     return (
       <>
-        <PreErrorBox text="Secrets not implemented" />
+        <PreErrorBox text="Секреты пока не реализованы" />
         {popup.node}
       </>
     );

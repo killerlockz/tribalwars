@@ -51,11 +51,11 @@ public class GroupService {
 
     private String cleanName(String raw, Account account, World world, Long ownId) {
         String name = raw == null ? "" : raw.trim();
-        if (name.isEmpty()) throw new IllegalArgumentException("Please enter a group name");
-        if (name.length() > MAX_NAME) throw new IllegalArgumentException("The group name may have at most " + MAX_NAME + " characters");
-        if (name.equalsIgnoreCase("all")) throw new IllegalArgumentException("A group with this name already exists");
+        if (name.isEmpty()) throw new IllegalArgumentException("Укажите название группы");
+        if (name.length() > MAX_NAME) throw new IllegalArgumentException("Название группы не может быть длиннее " + MAX_NAME + " символов");
+        if (name.equalsIgnoreCase("all")) throw new IllegalArgumentException("Группа с таким названием уже существует");
         for (VillageGroup g : groups.findByWorldIdAndAccountIdOrderByIdAsc(world.getId(), account.getId())) {
-            if (!g.getId().equals(ownId) && g.getName().equalsIgnoreCase(name)) throw new IllegalArgumentException("A group with this name already exists");
+            if (!g.getId().equals(ownId) && g.getName().equalsIgnoreCase(name)) throw new IllegalArgumentException("Группа с таким названием уже существует");
         }
         return name;
     }
@@ -63,14 +63,14 @@ public class GroupService {
     private VillageGroup own(Long id, Account account, World world) {
         return groups.findById(id)
                 .filter(g -> g.getAccountId().equals(account.getId()) && g.getWorldId().equals(world.getId()))
-                .orElseThrow(() -> new IllegalArgumentException("Group not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Группа не найдена"));
     }
 
     @Transactional
     public List<Group> create(Account account, World world, String name) {
         String clean = cleanName(name, account, world, null);
         if (groups.findByWorldIdAndAccountIdOrderByIdAsc(world.getId(), account.getId()).size() >= MAX_GROUPS) {
-            throw new IllegalArgumentException("You cannot have more than " + MAX_GROUPS + " groups");
+            throw new IllegalArgumentException("Нельзя создать более " + MAX_GROUPS + " групп");
         }
         VillageGroup g = new VillageGroup();
         g.setWorldId(world.getId());
@@ -99,9 +99,9 @@ public class GroupService {
     // Backs the checkboxes of "» edit".
     @Transactional
     public List<Group> assign(Account account, World world, Long villageId, Collection<Long> groupIds) {
-        Village v = villages.findById(villageId).orElseThrow(() -> new IllegalArgumentException("Village not found"));
+        Village v = villages.findById(villageId).orElseThrow(() -> new IllegalArgumentException("Деревня не найдена"));
         if (v.getOwner() == null || !v.getOwner().getId().equals(account.getId()) || v.getWorld() == null || !v.getWorld().getId().equals(world.getId())) {
-            throw new IllegalArgumentException("This is not your village");
+            throw new IllegalArgumentException("Это не ваша деревня");
         }
         Set<Long> wanted = new HashSet<>(groupIds == null ? List.of() : groupIds);
         for (VillageGroup g : groups.findByWorldIdAndAccountIdOrderByIdAsc(world.getId(), account.getId())) {

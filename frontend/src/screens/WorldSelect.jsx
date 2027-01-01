@@ -86,20 +86,20 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
   return (
     <>
       <noscript>
-        <p>Please enable JavaScript before using this website</p>
+        <p>Пожалуйста, включите JavaScript, чтобы пользоваться сайтом.</p>
       </noscript>
       <div className={"tw2-page" + (spin ? " spin" : "")}>
         <div className="tw2-topbar">
-          <span className="tw2-brand">Tribal Wars Lan</span>
+          <span className="tw2-brand">Войны племён</span>
           <div className="tw2-topbar-links">
             {account?.admin && (
               <a id="headerlink-admin" href="/admin" onClick={(e) => { e.preventDefault(); if (onAdmin) onAdmin(); }}>
-                Admin Panel
+                Панель администратора
               </a>
             )}
             {account && (
               <a id="headerlink-logout" href="/page/logout" onClick={logout}>
-                Logout
+                Выйти
               </a>
             )}
           </div>
@@ -107,7 +107,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
 
         <div className="tw2-banner">
           <h1>
-            Tribal Wars Lan
+            Войны племён LAN
           </h1>
         </div>
 
@@ -144,7 +144,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
           </div>
         </div>
 
-        <div className="tw2-footer">Tribal Wars Lan</div>
+        <div className="tw2-footer">Войны племён</div>
       </div>
       <NoticeBox notice={notice} />
     </>
@@ -152,7 +152,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
 }
 
 // Old entry point (logged-in world list only): kept as a thin alias.
-export function WorldSelect({ playerName = "Player", worlds = [], onSelect, onLogout }) {
+export function WorldSelect({ playerName = "Игрок", worlds = [], onSelect, onLogout }) {
   return (
     <StartPage
       account={{ id: 0, username: playerName }}

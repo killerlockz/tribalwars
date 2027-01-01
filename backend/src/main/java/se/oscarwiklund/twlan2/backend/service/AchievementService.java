@@ -374,9 +374,9 @@ public class AchievementService {
     @Transactional
     public void setLevel(Account account, World world, String key, int level) {
         AchievementCatalog.Def d = AchievementCatalog.all().stream().filter(x -> x.key().equals(key)).findFirst()
-                .orElseThrow(() -> new IllegalArgumentException("Unknown achievement: " + key));
-        if (!d.tracked() || COMPUTED.contains(d.metric())) throw new IllegalArgumentException("This achievement can't be set by hand.");
-        if (level < 0 || level > d.thresholds().length) throw new IllegalArgumentException("Level is 0 to " + d.thresholds().length);
+                .orElseThrow(() -> new IllegalArgumentException("Достижение с таким идентификатором не найдено: " + key));
+        if (!d.tracked() || COMPUTED.contains(d.metric())) throw new IllegalArgumentException("Это достижение нельзя установить вручную.");
+        if (level < 0 || level > d.thresholds().length) throw new IllegalArgumentException("Уровень должен быть от 0 до " + d.thresholds().length + ".");
         long now = counters.findByAccountIdAndWorldIdAndCounterKey(account.getId(), world.getId(), d.metric()).map(AchievementCounter::getValue).orElse(0L);
         long value = DAILY_REPEATS.contains(key) ? (level > 0 ? Math.max(now, 2) : Math.min(now, 1))
                 : level == 0 ? 0 : d.thresholds()[level - 1];

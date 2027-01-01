@@ -34,13 +34,13 @@ import { MassTrain } from "./military/MassTrain";
 import { hashOf } from "../lib/nav";
 
 const MODES = [
-  ["train", "Recruitment"],
-  ["decommission", "Decommissioning"],
-  ["mass", "Mass Recruitment"],
-  ["mass_decommission", "Mass Decommissioning"],
+  ["train", "Найм войск"],
+  ["decommission", "Роспуск войск"],
+  ["mass", "Массовый найм"],
+  ["mass_decommission", "Массовый роспуск"],
 ];
 const RES_KEYS = ["wood", "stone", "iron", "pop"];
-const DRAG_TITLE = "Here you can change the order of your queue by dragging them to the desired location with your mouse.";
+const DRAG_TITLE = "Здесь можно изменить порядок очереди, перетащив заказы на нужное место.";
 
 // `background: none !important` cannot be expressed in a React style object
 function ImportantNoBg({ as: Tag = "th", className, children }) {
@@ -103,11 +103,11 @@ function cancelText(list, village) {
     }
   }
   if (units === 0) return "";
-  const fmtRes = (o) => `${o.wood} wood, ${o.stone} clay, ${o.iron} iron`;
-  let text = ` You get back 90% of the resources for the ${units} ${units === 1 ? "unit" : "units"} not yet recruited: ${fmtRes(back)}. Lost: ${fmtRes(lost)}.`;
+  const fmtRes = (o) => `${o.wood} дерева, ${o.stone} глины, ${o.iron} железа`;
+  let text = ` Вы получите обратно 90% ресурсов за ещё не обученные войска (${units}): ${fmtRes(back)}. Потеряно: ${fmtRes(lost)}.`;
   const have = village && { wood: village.wood, stone: village.clay, iron: village.iron };
   if (have && ["wood", "stone", "iron"].some((r) => have[r] + back[r] > village.warehouseCapacity)) {
-    text += " Your warehouse can't hold all of it; the rest is lost too.";
+    text += " Склад не вместит все возвращённые ресурсы — остаток будет потерян.";
   }
   return text;
 }
@@ -131,7 +131,7 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
             <tr>
               {next && (
                 <>
-                  <th width="250">{`Completion of the next unit (${UNIT_BY_ID[next.unit].name}):`}</th>
+                  <th width="250">{`Завершение обучения следующего войска (${UNIT_BY_ID[next.unit].name}):`}</th>
                   <th>
                     <span className="timer">{fmtBuildTime(Math.max(1000, next.nextAt - now))}</span>
                   </th>
@@ -144,10 +144,10 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
           <table className="vis">
             <tbody id={`trainqueue_${bid}`} className="ui-sortable">
               <tr>
-                <th width="150">Training</th>
-                <th width="120">Duration</th>
-                <th width="150">Completion</th>
-                <th width="100">Cancel *</th>
+                <th width="150">Обучение</th>
+                <th width="120">Длительность</th>
+                <th width="150">Завершение</th>
+                <th width="100">Отмена *</th>
                 <ImportantNoBg />
               </tr>
               {events.map((e, i) => {
@@ -170,10 +170,10 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
                         href="#"
                         onClick={(ev) => {
                           ev.preventDefault();
-                          if (onCancel) confirmBox(`Are you sure you want to cancel this ${e.decommission ? "decommissioning" : "recruitment"} order?${cancelText([e], village)}`, () => onCancel(e));
+                          if (onCancel) confirmBox(`Вы действительно хотите отменить этот приказ: ${e.decommission ? "роспуск войск" : "вербовка"}?${cancelText([e], village)}`, () => onCancel(e));
                         }}
                       >
-                        cancel
+                        отменить
                       </a>
                     </td>
                     <ImportantNoBg as="td" className={cls}>
@@ -198,10 +198,10 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
                       href="#"
                       onClick={(ev) => {
                         ev.preventDefault();
-                        if (onCancel) confirmBox(`Are you sure you want to cancel all recruitment orders?${cancelText(events, village)}`, async () => { for (const e of events) await onCancel(e); });
+                        if (onCancel) confirmBox(`Вы действительно хотите отменить все приказы на вербовку?${cancelText(events, village)}`, async () => { for (const e of events) await onCancel(e); });
                       }}
                     >
-                      cancel all
+                      отменить все
                     </a>
                   </td>
                   <ImportantNoBg />
@@ -210,7 +210,7 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
             </tbody>
           </table>
         </div>
-        <div style={{ fontSize: "7pt" }}>* (ninety percent of the used resources are refunded to your storage unit)</div>
+        <div style={{ fontSize: "7pt" }}>* При отмене на склад возвращается 90% потраченных ресурсов.</div>
         <br />
       </div>
     </div>
@@ -222,17 +222,17 @@ function affordability(village, cost, now) {
   const have = { wood: village.wood, stone: village.clay, iron: village.iron };
   if (have.wood >= cost.wood && have.stone >= cost.stone && have.iron >= cost.iron) return { ok: true };
   const storage = village.warehouseCapacity;
-  if (cost.wood > storage || cost.stone > storage || cost.iron > storage) return { ok: false, text: "Warehouse too small" };
+  if (cost.wood > storage || cost.stone > storage || cost.iron > storage) return { ok: false, text: "Склад переполнен" };
   const prod = { wood: village.woodPerHour, stone: village.clayPerHour, iron: village.ironPerHour };
   let maxTime = 0;
   for (const k of ["wood", "stone", "iron"]) {
     const missing = cost[k] - have[k];
     if (missing > 0) maxTime = Math.max(maxTime, prod[k] > 0 ? (missing / prod[k]) * 3600 : Infinity);
   }
-  if (!isFinite(maxTime)) return { ok: false, text: "Warehouse too small" };
+  if (!isFinite(maxTime)) return { ok: false, text: "Склад переполнен" };
   if (maxTime <= 120)
-    return { ok: false, timer: fmtBuildTime(Math.round(maxTime) * 1000), text: "Resources available " };
-  return { ok: false, text: `Resources available ${fmtOnTime(now + maxTime * 1000, false)}` };
+    return { ok: false, timer: fmtBuildTime(Math.round(maxTime) * 1000), text: "Доступные ресурсы: " };
+  return { ok: false, text: `Ресурсы будут доступны ${fmtOnTime(now + maxTime * 1000, false)}` };
 }
 
 /* ---- train/building.php: queue + recruit form + "not available" table for the units of `buildings` ---- */
@@ -287,7 +287,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
       let ok = true;
       for (const [id, n] of orders) ok = (await send(ID_TO_TYPE[id], n)) === true && ok;
       setCounts({});
-      if (ok) showMessage(isTrain ? "Recruitment started" : "Decommissioning started", "success");
+      if (ok) showMessage(isTrain ? "Обучение началось" : "Роспуск войск начался", "success");
     } finally {
       setTimeout(() => setSending(false), 500);
     }
@@ -305,10 +305,10 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                   <table className="vis" style={{ width: "100%" }}>
                     <tbody>
                       <tr>
-                        <th style={{ width: "25%" }}>Unit</th>
-                        <th style={{ width: "40%" }}>Requirements</th>
-                        <th>In the village/total</th>
-                        <th style={{ width: 150 }}>Recruit</th>
+                        <th style={{ width: "25%" }}>Войско</th>
+                        <th style={{ width: "40%" }}>Требования</th>
+                        <th>В деревне/всего</th>
+                        <th style={{ width: 150 }}>Нанять</th>
                       </tr>
                       {available.map((id) => {
                         const u = UNIT_BY_ID[id];
@@ -381,7 +381,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                             className="btn btn-recruit"
                             style={{ float: "inherit" }}
                             type="submit"
-                            value={isTrain ? "Recruit" : "Decomission"}
+                            value={isTrain ? "Нанять" : "Распустить"}
                             tabIndex="4"
                             disabled={sending || busy}
                           />
@@ -396,8 +396,8 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                 <table className="vis" style={{ width: "100%" }}>
                   <tbody>
                     <tr>
-                      <th style={{ width: "25%" }}>recruit</th>
-                      <th>Requirements</th>
+                      <th style={{ width: "25%" }}>Нанять</th>
+                      <th>Требования</th>
                     </tr>
                     {notAvailable.map((id) => {
                       const u = UNIT_BY_ID[id];
@@ -414,7 +414,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                                 <span key={b}>
                                   <span>
                                     <img src={`/graphic/buildings/mid/${reqImage(b, level)}`} style={{ verticalAlign: "middle" }} alt="" />{" "}
-                                    <span>{`${REQ_NAME[b]} (Level ${level})`}</span>
+                                    <span>{`${REQ_NAME[b]} (уровень ${level})`}</span>
                                   </span>
                                 </span>
                               ))}
@@ -423,7 +423,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                               <img src="/graphic/overview/research.png?79f5f" style={{ verticalAlign: "middle" }} alt="" />
                               &nbsp;
                               <a href={hashOf("smith")} style={{ float: "right" }} onClick={(e) => navigateTo(e, "smith", go)}>
-                                Research
+                                Исследовать
                               </a>
                             </span>
                           </td>
@@ -450,10 +450,10 @@ export function TrainScreen({ village, onTrain, onDecommission, onCancelTrain, o
 
   return (
     <>
-      <h2>Recruitment</h2>
+      <h2>Найм войск</h2>
       <p>
-        In this overview you can recruit all types of units if you have constructed the required buildings and
-        researched the needed technologies.
+        В этом обзоре можно нанимать все типы войск, если построены необходимые здания и
+        изучены нужные технологии.
       </p>
 
       <table className="vis">
@@ -550,7 +550,7 @@ export function TrainBuildingScreen({ village, id, onTrain, onDecommission, onCa
               <img src={bigImg(id, level)} alt={b.name} />
             </td>
             <td width="100%">
-              <h2>{`${b.name} (${level > 0 ? `Level ${level}` : "not constructed"})`}</h2>
+              <h2>{`${b.name} (${level > 0 ? `уровень ${level}` : "не построено"})`}</h2>
               {b.text}
             </td>
           </tr>

@@ -19,49 +19,49 @@ export function TribeProfile({ tribe, description, members, own, go, homepage, i
               <table width="100%" className="vis">
                 <tbody>
                   <tr>
-                    <th colSpan="2">Properties</th>
+                    <th colSpan="2">Сведения</th>
                   </tr>
                   <tr>
-                    <td width="100">Tribe name</td>
+                    <td width="100">Название племени</td>
                     <td>{tribe.name}</td>
                   </tr>
                   <tr>
-                    <td>Abbreviation</td>
+                    <td>Тег племени</td>
                     <td>{tribe.tag}</td>
                   </tr>
                   <tr>
-                    <td>Number of members</td>
+                    <td>Количество участников</td>
                     <td>{tribe.members}</td>
                   </tr>
                   <tr>
-                    <td>Points of the best 40 players</td>
+                    <td>Очки 40 лучших игроков</td>
                     <td>{members ? thousands(best40) : ""}</td>
                   </tr>
                   <tr>
-                    <td>Total points:</td>
+                    <td>Всего очков:</td>
                     <td>{thousands(tribe.points)}</td>
                   </tr>
                   <tr>
-                    <td>Average points:</td>
+                    <td>Среднее количество очков:</td>
                     <td>{thousands(tribe.pointsPerPlayer)}</td>
                   </tr>
                   <tr>
-                    <td>rank</td>
+                    <td>Место в рейтинге</td>
                     <td>{tribe.rank}</td>
                   </tr>
                   <tr>
-                    <td>Opponents defeated:</td>
+                    <td>Уничтожено противников:</td>
                     <td className="tooltip" id="kill_info">{thousands(tribe.kills)}</td>
                   </tr>
                   {homepage && (
                     <tr>
-                      <td>Homepage:</td>
+                      <td>Сайт:</td>
                       <td><a href={/^https?:\/\//i.test(homepage) ? homepage : undefined} target="_blank" rel="noreferrer">{homepage}</a></td>
                     </tr>
                   )}
                   {irc && (
                     <tr>
-                      <td>IRC-Channel:</td>
+                      <td>IRC-канал:</td>
                       <td>{irc}</td>
                     </tr>
                   )}
@@ -69,7 +69,7 @@ export function TribeProfile({ tribe, description, members, own, go, homepage, i
                     <td align="center" colSpan="2">
                       <a href={hashOf("ally:members")} onClick={(e) => (own ? go(e, "ally:members") : e.preventDefault())}>
                         {" "}
-                        Members{" "}
+                        Участники{" "}
                       </a>
                     </td>
                   </tr>
@@ -87,7 +87,7 @@ export function TribeProfile({ tribe, description, members, own, go, homepage, i
                 <table width="300" className="vis" style={{ marginBottom: 6 }}>
                   <tbody>
                     <tr>
-                      <th>Coat of arms</th>
+                      <th>Герб племени</th>
                     </tr>
                     <tr>
                       <td>
@@ -102,7 +102,7 @@ export function TribeProfile({ tribe, description, members, own, go, homepage, i
               <table width="300" className="vis">
                 <tbody>
                   <tr>
-                    <th>Description</th>
+                    <th>Описание</th>
                   </tr>
                   <tr>
                     <td align="center"><BB text={description} go={go} /></td>
@@ -122,17 +122,17 @@ function ApplyBox({ profile, reload }) {
   const [text, setText] = useState(profile.applyTemplate ?? "");
   const [error, setError] = useState(null);
   const act = (fn) => fn().then(reload).catch((e) => setError(e.message));
-  if (profile.invited) return <p>This tribe has invited you. Accept the invitation on the Tribe page.</p>;
+  if (profile.invited) return <p>Это племя пригласило вас. Примите приглашение на странице «Племя».</p>;
   if (profile.applied) {
     return (
       <p>
-        You have applied to this tribe and are waiting for an answer.{" "}
-        <a href="#" onClick={(e) => { e.preventDefault(); act(() => api.tribeWithdrawApplication(profile.tribe.id)); }}>Withdraw application</a>
+        Вы подали заявку в это племя и ожидаете ответа.{" "}
+        <a href="#" onClick={(e) => { e.preventDefault(); act(() => api.tribeWithdrawApplication(profile.tribe.id)); }}>Отозвать заявку</a>
       </p>
     );
   }
   const asks = profile.requiredPoints > 0 && (
-    <p>This tribe asks for at least {thousands(profile.requiredPoints)} points to join. You have {thousands(profile.yourPoints)}.</p>
+    <p>Для вступления в это племя требуется не менее {thousands(profile.requiredPoints)} очков. У вас {thousands(profile.yourPoints)} очков.</p>
   );
   if (!profile.canApply) return asks || null;
   return (
@@ -142,7 +142,7 @@ function ApplyBox({ profile, reload }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Apply to this tribe</th>
+            <th>Подать заявку в племя</th>
           </tr>
           <tr>
             <td>
@@ -150,7 +150,7 @@ function ApplyBox({ profile, reload }) {
             </td>
           </tr>
           <tr>
-            <td><input className="btn" type="submit" value="Apply" /></td>
+            <td><input className="btn" type="submit" value="Подать заявку" /></td>
           </tr>
         </tbody>
       </table>
@@ -172,7 +172,7 @@ export function InfoAllyScreen({ id, go }) {
     const resolve = id && id.startsWith("t_")
       ? api.tribes().then((rows) => {
           const row = rows.find((r) => r.tag.toLowerCase() === id.slice(2).toLowerCase());
-          if (!row) throw new Error("Tribe not found");
+          if (!row) throw new Error("Племя не найдено.");
           return row.id;
         })
       : Promise.resolve(id);
@@ -181,7 +181,7 @@ export function InfoAllyScreen({ id, go }) {
   }, [id, version]);
 
   if (error) return <div className="error_box">{error}</div>;
-  if (!profile) return <p>Loading…</p>;
+  if (!profile) return <p>Загрузка…</p>;
   return (
     <>
       <h2>{profile.tribe.name}</h2>
@@ -190,9 +190,9 @@ export function InfoAllyScreen({ id, go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>name</th>
-            <th>Points</th>
-            <th>Villages</th>
+            <th>Игрок</th>
+            <th>Очки</th>
+            <th>Деревни</th>
           </tr>
           {profile.members.map((m) => (
             <tr key={m.id}>

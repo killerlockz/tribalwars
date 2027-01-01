@@ -12,18 +12,18 @@ const NONE = { status: "none", message: "", shown: false };
 function validateField(type, value) {
   const v = value || "";
   if (type === "name") {
-    if (v.length < 4) return "The name has to contain at least 4 characters!";
-    if (v.length > 50) return "The name may not exceed 50 characters!";
+    if (v.length < 4) return "Имя должно содержать не менее 4 символов!";
+    if (v.length > 50) return "Имя не должно превышать 50 символов!";
   } else {
-    if (v.length < 8) return "The password has to contain at least 8 characters!";
-    if (v.length > 50) return "The password may not exceed 50 characters!";
+    if (v.length < 8) return "Пароль должен содержать не менее 8 символов!";
+    if (v.length > 50) return "Пароль не должен превышать 50 символов!";
   }
   return null;
 }
 
 // which field does a backend message belong to (register.* language strings)
 function fieldOfMessage(msg) {
-  return /password/i.test(msg) && !/user ?name/i.test(msg) ? "password" : "name";
+  return /парол|password/i.test(msg) && !/имя пользователя|user ?name/i.test(msg) ? "password" : "name";
 }
 
 export function RegisterBox({ onRegister, onNotice }) {
@@ -94,14 +94,14 @@ export function RegisterBox({ onRegister, onNotice }) {
 
   return (
     <div className="register">
-      <h2>Create a new account</h2>
+      <h2>Создать аккаунт</h2>
       <form action="#" method="post" id="register" ref={form} onSubmit={submit}>
         {/* prevent browsers from autocompleting register form with login data */}
         <input type="text" name="un" className="hidden" style={{ display: "none" }} />
         <input type="password" name="pa" className="hidden" style={{ display: "none" }} />
         <input type="hidden" name="server" value="zz1" readOnly />
         <div className="tw2-field" id="form-element-name">
-          <label htmlFor="register_username">User name:</label>
+          <label htmlFor="register_username">Имя пользователя:</label>
           <div className="field-wrap">
             <input
               type="text"
@@ -123,7 +123,7 @@ export function RegisterBox({ onRegister, onNotice }) {
           )}
         </div>
         <div className="tw2-field" id="form-element-password">
-          <label htmlFor="register_password">Password:</label>
+          <label htmlFor="register_password">Пароль:</label>
           <div className="field-wrap">
             <input
               type="password"
@@ -146,7 +146,7 @@ export function RegisterBox({ onRegister, onNotice }) {
           )}
         </div>
         <button
-          title="Register now!"
+          title="Зарегистрироваться"
           id="register-button"
           type="submit"
           className="tw2-btn-big"
@@ -154,7 +154,7 @@ export function RegisterBox({ onRegister, onNotice }) {
           disabled={busy}
         >
           <span className="cap left" />
-          <span className="mid">{busy ? "Working..." : "Register now!"}</span>
+          <span className="mid">{busy ? "Выполняется..." : "Зарегистрироваться"}</span>
           <span className="cap right" />
         </button>
       </form>

@@ -3,16 +3,16 @@ import { useState } from "react";
 import { api } from "../../api";
 import { RIGHT_ROLES } from "./common";
 
-const LABEL = { found: "Founder", lead: "Leader", invite: "Invite", diplomacy: "Cancel", mass_mail: "Mass Mail",
-  forum_mod: "Moderator of internal forum", internal_forum: "Internal Forum", trusted_member: "Trusted Member" };
+const LABEL = { found: "Основатель", lead: "Лидер", invite: "Приглашения", diplomacy: "Дипломатия", mass_mail: "Рассылка",
+  forum_mod: "Модератор внутреннего форума", internal_forum: "Внутренний форум", trusted_member: "Доверенный участник" };
 // the original left these three descriptions as untranslated "Lang todos" placeholders; short real texts here
 const DESC = {
-  invite: "May invite players into the tribe and withdraw invitations.",
-  diplomacy: "May set the relations to other tribes and change the tribe description.",
-  mass_mail: "May write circular mails to the tribe (Mail > Circular mail).",
-  forum_mod: "May moderate the internal forum: edit and delete posts, close and move threads.",
-  internal_forum: "May read and write in the internal forum.",
-  trusted_member: "Sees the hidden forums of the tribe.",
+  invite: "Может приглашать игроков в племя и отзывать приглашения.",
+  diplomacy: "Может управлять отношениями с другими племенами и изменять описание племени.",
+  mass_mail: "Может отправлять всем участникам племени круговые письма (Почта → Круговое письмо).",
+  forum_mod: "Может модерировать внутренний форум: редактировать и удалять сообщения, закрывать и перемещать темы.",
+  internal_forum: "Может читать и писать во внутреннем форуме.",
+  trusted_member: "Имеет доступ к скрытым форумам племени.",
 };
 
 export function Rights({ state, memberId, run, back }) {
@@ -46,31 +46,31 @@ export function Rights({ state, memberId, run, back }) {
   );
   return (
     <div id="ally_content">
-      <h3>Change privileges on Player {member.name}</h3>
-      <p>Here you can set the privileges for the players in your tribe. The duke privileges should only be given to players you know VERY well and that you can fully trust.</p>
+      <h3>Изменение прав игрока {member.name}</h3>
+      <p>Здесь можно назначать права участникам племени. Права основателя следует давать только тем игрокам, которых вы очень хорошо знаете и которым полностью доверяете.</p>
       <form method="post" onSubmit={submit}>
         {box("found", false)}
-        <p>Sets status to duke. A duke possesses all tribal privileges, can disband or rename the tribe, set the homepage and chat-channel, administer the tribal forum and name other members dukes.</p>
+        <p>Назначает игрока основателем. Основатель обладает всеми правами племени: может распустить или переименовать племя, указать сайт и IRC-канал, управлять форумом и назначать других участников основателями.</p>
         {box("lead", founder)}
-        <p>Barons can set privileges and titles of other members and disband members. They can receive other privileges as well that can be given by the dukes.</p>
+        <p>Лидеры могут назначать права и звания другим участникам, а также исключать их из племени. Они также могут получать дополнительные права от основателя.</p>
         {RIGHT_ROLES.map((role) => (
           <div key={role}>
             {box(role, leader)}
             <p>{DESC[role]}</p>
           </div>
         ))}
-        <h3>title</h3>
+        <h3>Звание</h3>
         <p>
-          Tribal status: <input type="text" value={title} maxLength="24" name="player[title]" onChange={(e) => setTitle(e.target.value)} />
+          Звание в племени: <input type="text" value={title} maxLength="24" name="player[title]" onChange={(e) => setTitle(e.target.value)} />
         </p>
         <label>
           <h5>
             <input type="checkbox" checked={outside} id="player[external_title]" name="player[external_title]" onChange={(e) => setOutside(e.target.checked)} />
-            Tribal status visible to outsiders
+            Показывать звание другим игрокам
           </h5>
         </label>
         <p>
-          <input className="btn" type="submit" value="OK" />
+          <input className="btn" type="submit" value="ОК" />
         </p>
       </form>
     </div>

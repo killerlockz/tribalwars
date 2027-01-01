@@ -32,15 +32,15 @@ export function BuildingGrid({ catalog, levels, onChange }) {
                     </span>
                     <div className="bt-name">
                       <strong>{BUILDING_BY_TYPE[type]?.name ?? type}</strong>
-                      <span>max {max}</span>
+                      <span>макс. {max}</span>
                     </div>
                   </div>
-                  <Stepper value={level} min={0} max={max} onChange={(n) => onChange(type, n)} ariaLabel={buildingName(type) + " level"} />
+                  <Stepper value={level} min={0} max={max} onChange={(n) => onChange(type, n)} ariaLabel={buildingName(type) + ": уровень"} />
                   {missing.length ? (
-                    <div className="bt-warn" title={"Missing: " + describeMissing(missing)}>
+                    <div className="bt-warn" title={"Не хватает: " + describeMissing(missing)}>
                       <Icon name="alert" size={13} />
                       <span>
-                        Needs {missing.map((m, i) => (
+                        Не хватает: {missing.map((m, i) => (
                           <span key={m.type}>{i ? ", " : ""}{buildingName(m.type)} <b>{m.need}</b></span>
                         ))}
                       </span>
@@ -70,14 +70,14 @@ export function TroopList({ levels, units, onChange }) {
               <strong>{u.name}</strong>
               {missing.length ? (
                 <span className="tr-need">
-                  <Icon name={locked ? "lock" : "alert"} size={12} /> {locked ? "Locked: needs " : "Needs "}
+                  <Icon name={locked ? "lock" : "alert"} size={12} /> {locked ? "Заблокировано: требуется " : "Требуется "}
                   {describeMissing(missing)}
                 </span>
               ) : (
-                <span className="tr-ok">Ready to train</span>
+                <span className="tr-ok">Готово к найму</span>
               )}
             </div>
-            <Stepper value={count} min={0} max={1000000} step={10} disabled={locked} onChange={(n) => onChange(u.type, n)} ariaLabel={u.name + " count"} />
+            <Stepper value={count} min={0} max={1000000} step={10} disabled={locked} onChange={(n) => onChange(u.type, n)} ariaLabel={u.name + ": количество"} />
           </div>
         );
       })}

@@ -29,18 +29,18 @@ public enum UnitType {
 
     public String displayName() {
         return switch (this) {
-            case SPEAR -> "Spear fighter";
-            case SWORD -> "Swordsman";
-            case AXE -> "Axeman";
-            case ARCHER -> "Archer";
-            case SCOUT -> "Scout";
-            case PALADIN -> "Paladin";
-            case SNOB -> "Nobleman";
-            case LIGHT -> "Light cavalry";
-            case MARCHER -> "Mounted archer";
-            case HEAVY -> "Heavy cavalry";
-            case RAM -> "Ram";
-            case CATAPULT -> "Catapult";
+            case SPEAR -> "Копейщик";
+            case SWORD -> "Мечник";
+            case AXE -> "Топорщик";
+            case ARCHER -> "Лучник";
+            case SCOUT -> "Разведчик";
+            case PALADIN -> "Паладин";
+            case SNOB -> "Дворянин";
+            case LIGHT -> "Лёгкая кавалерия";
+            case MARCHER -> "Конный лучник";
+            case HEAVY -> "Тяжёлая кавалерия";
+            case RAM -> "Таран";
+            case CATAPULT -> "Катапульта";
         };
     }
 

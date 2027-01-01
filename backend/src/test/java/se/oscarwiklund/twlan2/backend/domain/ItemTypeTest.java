@@ -44,7 +44,7 @@ class ItemTypeTest {
 
     @Test
     void resourcePackagesDescribeTheirShare() {
-        assertTrue(ItemType.WELCOME.text.endsWith("Adds 10% of your Warehouse capacity in resources to all of your villages."));
+        assertTrue(ItemType.WELCOME.text.endsWith("Добавляет 10% вместимости склада в виде ресурсов в каждую вашу деревню."));
         assertEquals(InventoryService.DAYS, InventoryService.REWARDS.size());
     }
 }

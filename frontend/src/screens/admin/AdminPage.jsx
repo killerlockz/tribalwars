@@ -72,15 +72,15 @@ function WorldNav({ world, route, go }) {
   const b = "w/" + world.id;
   const open = String(route.worldId) === String(world.id);
   const items = [
-    ["Settings", b],
-    ["Players", b + "/players"],
-    ["NPC players", b + "/players/npcs"],
-    ["NPC AI", b + "/npc-ai"],
-    ["Tribes", b + "/tribes"],
-    ["Mail all players", b + "/mail"],
-    ["Troop movements", b + "/movements"],
-    ["Villages", b + "/villages"],
-    ["Create villages", b + "/villages/create"],
+    ["Настройки", b],
+    ["Игроки", b + "/players"],
+    ["Игроки NPC", b + "/players/npcs"],
+    ["ИИ NPC", b + "/npc-ai"],
+    ["Племена", b + "/tribes"],
+    ["Рассылка игрокам", b + "/mail"],
+    ["Передвижение войск", b + "/movements"],
+    ["Деревни", b + "/villages"],
+    ["Создать деревни", b + "/villages/create"],
   ];
   return (
     <div className={"nav-w" + (open ? " open" : "")}>
@@ -103,30 +103,30 @@ function WorldNav({ world, route, go }) {
 }
 
 function crumbs(route, world) {
-  const home = ["Dashboard"];
+  const home = ["Главная"];
   switch (route.page) {
-    case "accounts": return ["Accounts"];
-    case "health": return ["Health"];
-    case "admin_log": return ["Admin log"];
-    case "create_world": return ["Worlds", "New world"];
+    case "accounts": return ["Учётные записи"];
+    case "health": return ["Состояние сервера"];
+    case "admin_log": return ["Журнал администратора"];
+    case "create_world": return ["Миры", "Новый мир"];
     case "dashboard": return home;
     default: {
-      const w = world ? world.name : "World";
+      const w = world ? world.name : "Мир";
       const t = {
-        world: ["Settings"],
-        w_players: ["Players"],
-        delete_player: ["Players", "Remove"],
-        player_data: ["Players", "Data"],
-        w_mail: ["Mail all players"],
-        w_movements: ["Troop movements"],
-        npcs: ["NPC players"],
-        npc_ai: ["NPC AI"],
-        w_tribes: ["Tribes"],
-        w_villages: ["Villages"],
-        v_create: ["Villages", "Create"],
-        v_edit: ["Villages", "Edit"],
+        world: ["Настройки"],
+        w_players: ["Игроки"],
+        delete_player: ["Игроки", "Удаление"],
+        player_data: ["Игроки", "Данные"],
+        w_mail: ["Рассылка игрокам"],
+        w_movements: ["Передвижение войск"],
+        npcs: ["Игроки NPC"],
+        npc_ai: ["ИИ NPC"],
+        w_tribes: ["Племена"],
+        w_villages: ["Деревни"],
+        v_create: ["Деревни", "Создание"],
+        v_edit: ["Деревни", "Редактирование"],
       }[route.page] ?? [];
-      return ["Worlds", w, ...t];
+      return ["Миры", w, ...t];
     }
   }
 }
@@ -195,7 +195,7 @@ export function AdminPage({ account, onExit }) {
   if (!adminKnown && account) {
     content = <Loading />;
   } else if (!isAdmin) {
-    content = <Notice tone="bad">Insufficient permissions. This area is only for administrators.</Notice>;
+    content = <Notice tone="bad">Недостаточно прав. Этот раздел доступен только администраторам.</Notice>;
   } else if (loadError && !worlds) {
     content = <Notice tone="bad">{loadError}</Notice>;
   } else if (!worlds || !catalog) {
@@ -219,7 +219,7 @@ export function AdminPage({ account, onExit }) {
         break;
       default: {
         if (!world) {
-          content = <Notice tone="warn">This world does not exist (any more).</Notice>;
+          content = <Notice tone="warn">Такого мира больше не существует.</Notice>;
           break;
         }
         const key = world.id + ":" + path;
@@ -247,42 +247,42 @@ export function AdminPage({ account, onExit }) {
           <span className="brand-mark" aria-hidden="true">N</span>
           <div>
             <strong>Tribal Wars</strong>
-            <small>Tribal Wars Lan admin</small>
+            <small>Панель администратора Tribal Wars Lan</small>
           </div>
         </div>
-        <nav className="nav" aria-label="Admin navigation">
-          <div className="nav-t">Overview</div>
-          <NavItem to="" active={route.nav === ""} go={go} icon="dashboard">Dashboard</NavItem>
-          <NavItem to="players" active={route.nav === "players"} go={go} icon="users">Accounts</NavItem>
-          <NavItem to="health" active={route.nav === "health"} go={go} icon="bolt">Health</NavItem>
-          <NavItem to="log" active={route.nav === "log"} go={go} icon="edit">Admin log</NavItem>
-          <div className="nav-t">Worlds</div>
+        <nav className="nav" aria-label="Навигация администратора">
+          <div className="nav-t">Обзор</div>
+          <NavItem to="" active={route.nav === ""} go={go} icon="dashboard">Главная</NavItem>
+          <NavItem to="players" active={route.nav === "players"} go={go} icon="users">Учётные записи</NavItem>
+          <NavItem to="health" active={route.nav === "health"} go={go} icon="bolt">Состояние сервера</NavItem>
+          <NavItem to="log" active={route.nav === "log"} go={go} icon="edit">Журнал администратора</NavItem>
+          <div className="nav-t">Миры</div>
           {(worlds ?? []).map((w) => (
             <WorldNav key={w.id} world={w} route={route} go={go} />
           ))}
-          <NavItem to="create_world" active={route.nav === "create_world"} go={go} icon="plus">New world</NavItem>
+          <NavItem to="create_world" active={route.nav === "create_world"} go={go} icon="plus">Создать мир</NavItem>
         </nav>
         <div className="side-f">
           <div className="me">
             <span className="avatar">{(account?.username ?? "?").slice(0, 1).toUpperCase()}</span>
             <div>
               <strong>{account?.username ?? "-"}</strong>
-              <small>Administrator</small>
+              <small>Администратор</small>
             </div>
           </div>
           <a href="#overview" className="nav-i exit" onClick={(e) => { e.preventDefault(); onExit(); }}>
             <Icon name="logout" />
-            <span>Back to game</span>
+            <span>Вернуться в игру</span>
           </a>
         </div>
       </aside>
       <div className="scrim" onClick={() => setNavOpen(false)} />
       <div className="main">
         <header className="top">
-          <button type="button" className="hamb" onClick={() => setNavOpen((o) => !o)} aria-label="Menu">
+          <button type="button" className="hamb" onClick={() => setNavOpen((o) => !o)} aria-label="Меню">
             <Icon name="menu" size={20} />
           </button>
-          <nav className="crumbs" aria-label="Breadcrumb">
+          <nav className="crumbs" aria-label="Навигационная цепочка">
             {trail.map((c, i) => (
               <span key={i} className={i === trail.length - 1 ? "last" : ""}>
                 {c}

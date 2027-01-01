@@ -98,7 +98,7 @@ async function request(path, options) {
   });
   if (!res.ok) {
     const body = await res.json().catch(() => ({}));
-    const err = new Error(body.error || `Request failed: ${res.status}`);
+    const err = new Error(body.error || `Ошибка запроса: ${res.status}`);
     err.status = res.status;
     throw err;
   }
@@ -212,7 +212,7 @@ export const api = {
     const headers = requestHeaders();
     delete headers["Content-Type"]; // fetch supplies the multipart boundary.
     return request("/tribe/logo", { method: "POST", headers, body }).catch((err) => {
-      if (err.status === 413) err.message = "The logo must be no larger than 256 KiB.";
+      if (err.status === 413) err.message = "Размер логотипа не должен превышать 256 КиБ.";
       throw err;
     });
   },
@@ -221,7 +221,7 @@ export const api = {
     const res = await fetch(BASE + "/tribes/" + encodeURIComponent(id) + "/logo", {
       headers: requestHeaders(), signal, cache: "no-store",
     });
-    if (!res.ok) throw new Error("Could not load the tribe logo.");
+    if (!res.ok) throw new Error("Не удалось загрузить логотип племени.");
     return res.blob();
   },
   tribeAnnouncement: (text) => request("/tribe/announcement", { method: "PUT", body: JSON.stringify({ text }) }),
@@ -319,7 +319,7 @@ async function adminRequest(path, method = "GET", body) {
     data = null;
   }
   if (!res.ok) {
-    const err = new Error((data && data.error) || `Request failed: ${res.status}`);
+    const err = new Error((data && data.error) || `Ошибка запроса: ${res.status}`);
     err.status = res.status;
     throw err;
   }
@@ -334,7 +334,7 @@ api.admin = {
   // a plain link can't send the login token, so fetch the file and hand it to the browser
   downloadBackup: async (name) => {
     const res = await fetch(BASE + "/admin/backups/" + encodeURIComponent(name), { headers: { Authorization: "Bearer " + getToken() } });
-    if (!res.ok) throw new Error(`Download failed: ${res.status}`);
+    if (!res.ok) throw new Error(`Не удалось скачать файл: ${res.status}`);
     const url = URL.createObjectURL(await res.blob());
     const a = Object.assign(document.createElement("a"), { href: url, download: name });
     a.click();

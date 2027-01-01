@@ -113,4 +113,160 @@
 .daily-state { position: absolute; bottom: 4px; right: 6px; color: #f4e4bc; font-weight: bold; }
 .daily-open { position: absolute; bottom: 4px; right: 4px; }
 .daily-tip { display: none; position: absolute; top: 0%; left: 30%; width: 280px; z-index: 10; text-align: left; }
-.daily-chest:hover .daily-tip { display: table; }
+.daily-chest:hover .daily-tip,
+.daily-chest:focus .daily-tip,
+.daily-chest:focus-within .daily-tip { display: table; }
+.daily-chest:focus-visible { outline: 2px solid #7d1a1a; outline-offset: 2px; }
+
+
+/* Mobile layout: preserve the original 900px game canvas and allow touch-friendly horizontal scrolling. */
+@media (max-width: 899px) {
+  html, body, #root { min-width: 0; }
+  body { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #main_layout { transform-origin: top center; }
+  #main_layout input, #main_layout select, #main_layout textarea, #main_layout button { max-width: 100%; }
+  #main_layout a, #main_layout button { touch-action: manipulation; }
+}
+
+
+/* Mobile refinements for custom panels; original village/map artwork keeps its native dimensions. */
+@media (max-width: 600px) {
+  .inv-layout {
+    flex-direction: column;
+    width: 100%;
+    gap: 10px;
+  }
+  .inv-grid {
+    width: 100%;
+    box-sizing: border-box;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: 4px;
+  }
+  .inv-slot {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+  }
+  .inv-slot img,
+  .daily-chest img {
+    max-width: 100%;
+    height: auto;
+  }
+  .inv-detail {
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+  }
+  .daily-grid {
+    width: 100%;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+  .daily-chest {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 1;
+    box-sizing: border-box;
+  }
+  .daily-chest > img {
+    width: 72%;
+  }
+  .daily-tip {
+    left: 0;
+    width: min(280px, 90vw);
+  }
+  .map-grid {
+    touch-action: pan-x pan-y;
+  }
+}
+
+/* Native game tables have desktop minimum widths; allow deliberate horizontal touch scrolling. */
+@media (max-width: 899px) {
+  body {
+    overscroll-behavior-x: contain;
+  }
+  #content_value {
+    -webkit-overflow-scrolling: touch;
+  }
+  #main_layout {
+    margin-left: 0;
+    margin-right: 0;
+  }
+  #topContainer,
+  #topTable {
+    -webkit-overflow-scrolling: touch;
+  }
+}
+
+
+/* On narrow phones the original two-column village overview becomes a single column.
+   Keep each widget at the available width; the village artwork itself is scaled independently. */
+@media (max-width: 600px) {
+  #overviewtable {
+    display: block;
+    width: 100%;
+  }
+  #overviewtable > tbody,
+  #overviewtable > tbody > tr {
+    display: block;
+    width: 100%;
+  }
+  #overviewtable > tbody > tr {
+    display: flex;
+    flex-direction: column;
+  }
+  #overviewtable > tbody > tr > td {
+    display: block;
+    width: 100% !important;
+    max-width: 620px;
+    box-sizing: border-box;
+  }
+}
+
+/* The original map tiles retain their native size; on phones the map gets its own horizontal viewport. */
+@media (max-width: 600px) {
+  #map_whole {
+    max-width: calc(100vw - 24px);
+    overflow-x: auto;
+    overflow-y: hidden;
+    -webkit-overflow-scrolling: touch;
+  }
+  #map_big {
+    max-width: calc(100vw - 12px);
+  }
+  #map_mover, #minimap_mover {
+    touch-action: none;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+  #map_config input, #map_config select {
+    min-height: 32px;
+  }
+}
+
+@media (max-width: 600px) {
+  .map-screen-layout,
+  .map-screen-layout > tbody {
+    display: block;
+    width: 100%;
+  }
+  .map-screen-layout > tbody > tr {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .map-screen-layout #map_big,
+  .map-screen-layout #map_topo {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .map-screen-layout #map_topo {
+    padding-top: 8px;
+  }
+  .map-screen-layout #minimap_whole,
+  .map-screen-layout #map_config {
+    max-width: calc(100vw - 24px);
+  }
+}

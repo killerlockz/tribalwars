@@ -91,12 +91,12 @@ tribalwars/
 ## Run with Docker
 
 ```bash
-docker run -d --name twlan2 -p 8080:8080 -v twlan2:/data --restart unless-stopped ghcr.io/wklnd/tribalwars
+docker run -d --name twlan2 -p 127.0.0.1:8080:8080 -v twlan2:/data --restart unless-stopped ghcr.io/wklnd/tribalwars
 ```
 
 Open **http://localhost:8080**. The first account you register becomes the admin. The world is saved in the `twlan2` volume; back it up before updating (`docker pull ghcr.io/wklnd/tribalwars`, then recreate the container with the same volume).
 
-`-p 8080:8080` lets others on your LAN join. To keep it to your own computer use `-p 127.0.0.1:8080:8080`. Don't expose it to the internet.
+The command above binds the game to your own computer only. To let another device on your trusted home network connect, replace `-p 127.0.0.1:8080:8080` with `-p 8080:8080` and allow the port through your firewall only on the private network. Do not configure router port forwarding or expose this unauthenticated local service to the public internet.
 
 ## Running Locally
 
@@ -138,6 +138,16 @@ docker compose up --build
 The Compose setup builds the Java backend and React frontend, with the frontend served through nginx.
 
 The project is intended for personal and private use.
+
+### Open the game on a phone (same Wi-Fi)
+
+The Compose setup binds to `127.0.0.1` by default, so it is available only on the computer running Docker. To let a phone on your private home Wi-Fi connect to that computer, start Compose with an explicit LAN bind address:
+
+```bash
+TWLAN_BIND_ADDRESS=0.0.0.0 docker compose up --build -d
+```
+
+Then open `http://<computer-LAN-IP>:8092` on the phone (for example, `http://192.168.1.20:8092`). Find the computer's private IPv4 address in its network settings. Allow the port through the computer's firewall only on the private network if prompted. Both devices must be on the same trusted Wi-Fi. Do not configure router port forwarding or expose this unauthenticated local service to the public internet. For computer-only access, omit `TWLAN_BIND_ADDRESS`; the default remains loopback-only.
 
 ## Special Thanks
 - Elliandr

@@ -6,18 +6,18 @@ import { api } from "../api";
 import { hashOf } from "../lib/nav";
 
 const RANGES = [
-  ["hour", "Last hour"],
-  ["day", "Last 24 hours"],
-  ["week", "Last 7 days"],
-  ["all", "Whole world"],
+  ["hour", "Последний час"],
+  ["day", "Последние 24 часа"],
+  ["week", "Последние 7 дней"],
+  ["all", "Весь мир"],
 ];
-const fmt = (n) => Number(n).toLocaleString("de-DE");
+const fmt = (n) => Number(n).toLocaleString("ru-RU");
 
 function timeLabel(ms, span) {
   const d = new Date(ms);
-  if (span <= 10 * 60e3) return d.toLocaleTimeString("en-GB");
-  if (span <= 36 * 3600e3) return d.toLocaleTimeString("en-GB", { hour: "2-digit", minute: "2-digit" });
-  return d.toLocaleDateString("en-GB", { day: "numeric", month: "short" });
+  if (span <= 10 * 60e3) return d.toLocaleTimeString("ru-RU");
+  if (span <= 36 * 3600e3) return d.toLocaleTimeString("ru-RU", { hour: "2-digit", minute: "2-digit" });
+  return d.toLocaleDateString("ru-RU", { day: "numeric", month: "short" });
 }
 
 /** A step line chart. `invert` draws small numbers at the top (ranks: 1 is best). */
@@ -84,26 +84,26 @@ export function StatsScreen({ name, go }) {
   if (error) {
     return (
       <>
-        <h2>Statistics</h2>
+        <h2>Статистика</h2>
         <div className="error_box">{error}</div>
       </>
     );
   }
-  if (!stats) return <p>Loading…</p>;
+  if (!stats) return <p>Загрузка…</p>;
 
   const s = stats;
   const from = range === "all" ? s.series[0].t : s.from;
   const series = (pick) => s.series.map((p) => ({ t: p.t, v: pick(p) }));
   const charts = [
-    ["Points", (p) => p.points, false, "#7d510f", "points"],
-    ["Rank", (p) => p.rank, true, "#2f5f9f", "rank"],
-    ["Villages", (p) => p.villages, false, "#2f7f2f", "villages"],
-    ["Opponents defeated", (p) => p.kills, false, "#a02020", "kills"],
+    ["Очки", (p) => p.points, false, "#7d510f", "points"],
+    ["Место", (p) => p.rank, true, "#2f5f9f", "rank"],
+    ["Деревни", (p) => p.villages, false, "#2f7f2f", "villages"],
+    ["Побеждённые противники", (p) => p.kills, false, "#a02020", "kills"],
   ];
 
   return (
     <>
-      <h2>Statistics of {s.name}</h2>
+      <h2>Статистика игрока {s.name}</h2>
       <p>
         {RANGES.map(([r, label], i) => (
           <span key={r}>
@@ -116,8 +116,8 @@ export function StatsScreen({ name, go }) {
         <tbody>
           <tr>
             <th />
-            <th>Now</th>
-            <th>Change ({RANGES.find(([r]) => r === range)[1].toLowerCase()})</th>
+            <th>Сейчас</th>
+            <th>Изменение ({RANGES.find(([r]) => r === range)[1].toLowerCase()})</th>
           </tr>
           {charts.map(([label, pick, invert, , key]) => (
             <tr key={key}>
@@ -151,7 +151,7 @@ export function StatsScreen({ name, go }) {
         </tbody>
       </table>
       <p>
-        <a href={hashOf(name ? "info_player:p_" + name : "info_player")} onClick={(e) => go(e, name ? "info_player:p_" + name : "info_player")}>» Back to the profile</a>
+        <a href={hashOf(name ? "info_player:p_" + name : "info_player")} onClick={(e) => go(e, name ? "info_player:p_" + name : "info_player")}>» Вернуться в профиль</a>
       </p>
     </>
   );

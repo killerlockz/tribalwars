@@ -50,7 +50,7 @@ public class ForumService {
     // ---- access ------------------------------------------------------------------------------------------------
 
     private TribeMember member(Account account, World world) {
-        return tribes.membership(account, world).orElseThrow(() -> new TribeService.TribeException("You do not belong to a tribe"));
+        return tribes.membership(account, world).orElseThrow(() -> new TribeService.TribeException("Вы не состоите в племени"));
     }
 
     private static boolean canSee(ForumBoard b, TribeMember m) {
@@ -62,13 +62,13 @@ public class ForumService {
     }
 
     private ForumBoard board(Long id, TribeMember m) {
-        ForumBoard b = boards.findById(id).filter(x -> x.getTribeId().equals(m.getTribeId())).orElseThrow(() -> new TribeService.TribeException("Forum not found"));
-        if (!canSee(b, m)) throw new TribeService.TribeException("You may not enter this forum");
+        ForumBoard b = boards.findById(id).filter(x -> x.getTribeId().equals(m.getTribeId())).orElseThrow(() -> new TribeService.TribeException("Форум не найден"));
+        if (!canSee(b, m)) throw new TribeService.TribeException("У вас нет доступа к этому форуму");
         return b;
     }
 
     private ForumThread thread(Long id, TribeMember m) {
-        ForumThread t = threads.findById(id).orElseThrow(() -> new TribeService.TribeException("Thread not found"));
+        ForumThread t = threads.findById(id).orElseThrow(() -> new TribeService.TribeException("Тема не найдена"));
         board(t.getBoardId(), m);
         return t;
     }
@@ -78,8 +78,8 @@ public class ForumService {
         List<ForumBoard> all = boards.findByTribeIdOrderByPositionAscIdAsc(m.getTribeId());
         if (all.isEmpty()) {
             all = new ArrayList<>();
-            all.add(newBoard(m.getTribeId(), "General", ForumBoard.Kind.PUBLIC, 0));
-            all.add(newBoard(m.getTribeId(), "Internal", ForumBoard.Kind.PRIVATE, 1));
+            all.add(newBoard(m.getTribeId(), "Общий", ForumBoard.Kind.PUBLIC, 0));
+            all.add(newBoard(m.getTribeId(), "Внутренний", ForumBoard.Kind.PRIVATE, 1));
         }
         return all.stream().filter(b -> canSee(b, m)).toList();
     }
@@ -218,8 +218,8 @@ public class ForumService {
 
     private static String text(String s, int max, String what) {
         String t = s == null ? "" : s.trim();
-        if (t.isEmpty()) throw new TribeService.TribeException("Please enter " + what);
-        if (t.length() > max) throw new TribeService.TribeException("The " + what.replace("a ", "") + " may have at most " + max + " characters.");
+        if (t.isEmpty()) throw new TribeService.TribeException("Укажите " + what);
+        if (t.length() > max) throw new TribeService.TribeException("" + what.replace("a ", "") + " не может быть длиннее " + max + " символов.");
         return t;
     }
 
@@ -229,15 +229,15 @@ public class ForumService {
         ForumBoard b = board(boardId, m);
         ForumThread t = new ForumThread();
         t.setBoardId(b.getId());
-        t.setTitle(text(req.title(), 120, "a title"));
+        t.setTitle(text(req.title(), 120, "название темы"));
         t.setAuthorId(account.getId());
-        String body = text(req.body(), 8000, "a message");
+        String body = text(req.body(), 8000, "сообщение");
         PollRequest poll = req.poll();
         List<String> opts = new ArrayList<>();
         if (poll != null && poll.question() != null && !poll.question().isBlank()) {
-            t.setPollQuestion(text(poll.question(), 200, "a question"));
-            for (String o : poll.options() == null ? List.<String>of() : poll.options()) if (o != null && !o.isBlank()) opts.add(text(o, 120, "an option"));
-            if (opts.size() < 2 || opts.size() > 10) throw new TribeService.TribeException("A poll needs 2 to 10 options");
+            t.setPollQuestion(text(poll.question(), 200, "вопрос"));
+            for (String o : poll.options() == null ? List.<String>of() : poll.options()) if (o != null && !o.isBlank()) opts.add(text(o, 120, "вариант ответа"));
+            if (opts.size() < 2 || opts.size() > 10) throw new TribeService.TribeException("В опросе должно быть от 2 до 10 вариантов ответа");
             if (poll.days() != null && poll.days() > 0) t.setPollEndsAt(Instant.now().plus(Duration.ofDays(Math.min(poll.days(), 365))));
             t.setPollShowResults(Boolean.TRUE.equals(poll.showResults()));
         }
@@ -270,18 +270,18 @@ public class ForumService {
     public void reply(Account account, World world, Long threadId, String body) {
         TribeMember m = member(account, world);
         ForumThread t = thread(threadId, m);
-        if (t.isClosed() && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("This thread is closed");
-        addPost(t, account, text(body, 8000, "a message"));
+        if (t.isClosed() && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("Эта тема закрыта");
+        addPost(t, account, text(body, 8000, "сообщение"));
     }
 
     @Transactional
     public void editPost(Account account, World world, Long postId, String body) {
         TribeMember m = member(account, world);
-        ForumPost p = posts.findById(postId).orElseThrow(() -> new TribeService.TribeException("Post not found"));
+        ForumPost p = posts.findById(postId).orElseThrow(() -> new TribeService.TribeException("Сообщение не найдено"));
         ForumThread t = thread(p.getThreadId(), m);
-        if (!p.getAuthorId().equals(account.getId()) && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("You may not edit this post");
-        if (t.isClosed() && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("This thread is closed");
-        p.setBody(text(body, 8000, "a message"));
+        if (!p.getAuthorId().equals(account.getId()) && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("У вас нет прав на изменение этого сообщения");
+        if (t.isClosed() && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("Эта тема закрыта");
+        p.setBody(text(body, 8000, "сообщение"));
         p.setEditedBy(account.getId());
         p.setEditedAt(Instant.now());
         posts.save(p);
@@ -291,9 +291,9 @@ public class ForumService {
     @Transactional
     public Long deletePost(Account account, World world, Long postId) {
         TribeMember m = member(account, world);
-        ForumPost p = posts.findById(postId).orElseThrow(() -> new TribeService.TribeException("Post not found"));
+        ForumPost p = posts.findById(postId).orElseThrow(() -> new TribeService.TribeException("Сообщение не найдено"));
         ForumThread t = thread(p.getThreadId(), m);
-        if (!p.getAuthorId().equals(account.getId()) && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("You may not delete this post");
+        if (!p.getAuthorId().equals(account.getId()) && !m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("У вас нет прав на удаление этого сообщения");
         List<ForumPost> all = posts.findByThreadIdOrderByIdAsc(t.getId());
         if (all.get(0).getId().equals(p.getId())) {
             removeThread(t);
@@ -319,7 +319,7 @@ public class ForumService {
     public void deleteThread(Account account, World world, Long threadId) {
         TribeMember m = member(account, world);
         ForumThread t = thread(threadId, m);
-        if (!m.has(TribeRole.FORUM_MOD) && !t.getAuthorId().equals(account.getId())) throw new TribeService.TribeException("You may not delete this thread");
+        if (!m.has(TribeRole.FORUM_MOD) && !t.getAuthorId().equals(account.getId())) throw new TribeService.TribeException("У вас нет прав на удаление этой темы");
         removeThread(t);
     }
 
@@ -328,13 +328,13 @@ public class ForumService {
     public void moderate(Account account, World world, Long threadId, String what) {
         TribeMember m = member(account, world);
         ForumThread t = thread(threadId, m);
-        if (!m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("You do not have the privilege to do that");
+        if (!m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("У вас недостаточно прав для этого действия");
         switch (what) {
             case "close" -> t.setClosed(true);
             case "open" -> t.setClosed(false);
             case "pin" -> t.setPinned(true);
             case "unpin" -> t.setPinned(false);
-            default -> throw new TribeService.TribeException("Invalid input");
+            default -> throw new TribeService.TribeException("Недопустимые данные");
         }
         threads.save(t);
     }
@@ -343,7 +343,7 @@ public class ForumService {
     public void move(Account account, World world, Long threadId, Long boardId) {
         TribeMember m = member(account, world);
         ForumThread t = thread(threadId, m);
-        if (!m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("You do not have the privilege to do that");
+        if (!m.has(TribeRole.FORUM_MOD)) throw new TribeService.TribeException("У вас недостаточно прав для этого действия");
         t.setBoardId(board(boardId, m).getId());
         threads.save(t);
     }
@@ -353,9 +353,9 @@ public class ForumService {
         TribeMember m = member(account, world);
         ForumThread t = thread(threadId, m);
         Poll poll = poll(t, account);
-        if (poll == null) throw new TribeService.TribeException("This thread has no poll");
-        if (!poll.canVote()) throw new TribeService.TribeException(poll.ended() ? "This poll has ended" : "You have already voted");
-        if (options.findByThreadIdOrderByPositionAsc(t.getId()).stream().noneMatch(o -> o.getId().equals(optionId))) throw new TribeService.TribeException("Invalid input");
+        if (poll == null) throw new TribeService.TribeException("В этой теме нет опроса");
+        if (!poll.canVote()) throw new TribeService.TribeException(poll.ended() ? "Этот опрос завершён" : "Вы уже проголосовали");
+        if (options.findByThreadIdOrderByPositionAsc(t.getId()).stream().noneMatch(o -> o.getId().equals(optionId))) throw new TribeService.TribeException("Недопустимые данные");
         ForumPollVote v = new ForumPollVote();
         v.setThreadId(t.getId());
         v.setOptionId(optionId);
@@ -367,7 +367,7 @@ public class ForumService {
 
     private TribeMember admin(Account account, World world) {
         TribeMember m = member(account, world);
-        if (!m.has(TribeRole.FOUND)) throw new TribeService.TribeException("Only a duke can administer the forum");
+        if (!m.has(TribeRole.FOUND)) throw new TribeService.TribeException("Управлять форумом может только герцог");
         return m;
     }
 
@@ -375,7 +375,7 @@ public class ForumService {
         try {
             return ForumBoard.Kind.valueOf(s == null ? "" : s.toUpperCase());
         } catch (IllegalArgumentException e) {
-            throw new TribeService.TribeException("Invalid input");
+            throw new TribeService.TribeException("Недопустимые данные");
         }
     }
 
@@ -383,19 +383,19 @@ public class ForumService {
     public void createBoard(Account account, World world, BoardRequest req) {
         TribeMember m = admin(account, world);
         visibleBoards(m); // makes sure the defaults exist first
-        String name = text(req.name(), 60, "a name");
+        String name = text(req.name(), 60, "название форума");
         List<ForumBoard> all = boards.findByTribeIdOrderByPositionAscIdAsc(m.getTribeId());
-        if (all.stream().anyMatch(b -> b.getName().equalsIgnoreCase(name))) throw new TribeService.TribeException("A forum with that name already exists");
+        if (all.stream().anyMatch(b -> b.getName().equalsIgnoreCase(name))) throw new TribeService.TribeException("Форум с таким названием уже существует");
         newBoard(m.getTribeId(), name, kind(req.kind()), all.size());
     }
 
     @Transactional
     public void editBoard(Account account, World world, Long boardId, BoardRequest req) {
         TribeMember m = admin(account, world);
-        ForumBoard b = boards.findById(boardId).filter(x -> x.getTribeId().equals(m.getTribeId())).orElseThrow(() -> new TribeService.TribeException("Forum not found"));
-        String name = text(req.name(), 60, "a name");
+        ForumBoard b = boards.findById(boardId).filter(x -> x.getTribeId().equals(m.getTribeId())).orElseThrow(() -> new TribeService.TribeException("Форум не найден"));
+        String name = text(req.name(), 60, "название форума");
         if (boards.findByTribeIdOrderByPositionAscIdAsc(m.getTribeId()).stream().anyMatch(o -> !o.getId().equals(b.getId()) && o.getName().equalsIgnoreCase(name))) {
-            throw new TribeService.TribeException("A forum with that name already exists");
+            throw new TribeService.TribeException("Форум с таким названием уже существует");
         }
         b.setName(name);
         b.setKind(kind(req.kind()));
@@ -405,7 +405,7 @@ public class ForumService {
     @Transactional
     public void deleteBoard(Account account, World world, Long boardId) {
         TribeMember m = admin(account, world);
-        ForumBoard b = boards.findById(boardId).filter(x -> x.getTribeId().equals(m.getTribeId())).orElseThrow(() -> new TribeService.TribeException("Forum not found"));
+        ForumBoard b = boards.findById(boardId).filter(x -> x.getTribeId().equals(m.getTribeId())).orElseThrow(() -> new TribeService.TribeException("Форум не найден"));
         for (ForumThread t : threads.findByBoardId(b.getId())) removeThread(t);
         boards.delete(b);
     }

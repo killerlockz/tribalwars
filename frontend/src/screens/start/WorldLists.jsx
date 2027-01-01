@@ -11,7 +11,7 @@ function speedLabel(w) {
 function WorldLink({ world, onClick }) {
   const hint = speedLabel(world);
   return (
-    <a href="#" title={hint ? "Speed " + hint : undefined} onClick={(e) => { e.preventDefault(); onClick(world); }}>
+    <a href="#" title={hint ? "Скорость " + hint : undefined} onClick={(e) => { e.preventDefault(); onClick(world); }}>
       {world.name}
       {hint && (
         <>
@@ -45,15 +45,15 @@ export function WorldLists({ account, worlds, onPlay, onChoose, onLogout }) {
   return (
     <div id="world-select">
       <div className="tw2-welcome">
-        <p>{`Welcome, ${account.username}`}</p>
+        <p>{`Добро пожаловать, ${account.username}`}</p>
         <p className="logout-link">
           <a href="#" id="world-select-logout" onClick={(e) => { stop(e); if (onLogout) onLogout(); }}>
-            {`Not ${account.username}? Click here to logout.`}
+            {`Вы не ${account.username}? Нажмите здесь, чтобы выйти.`}
           </a>
         </p>
       </div>
-      {current.length > 0 && <Section cls="entered" title="Current worlds" items={current} onClick={onPlay} />}
-      {available.length > 0 && <Section cls="suggested" title="Available worlds" items={available} onClick={onChoose} />}
+      {current.length > 0 && <Section cls="entered" title="Текущие миры" items={current} onClick={onPlay} />}
+      {available.length > 0 && <Section cls="suggested" title="Доступные миры" items={available} onClick={onChoose} />}
     </div>
   );
 }

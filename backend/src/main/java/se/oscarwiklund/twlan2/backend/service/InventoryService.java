@@ -45,7 +45,7 @@ public class InventoryService {
     // A player's first look at the inventory brings the welcome package.
     @Transactional
     public List<InventoryItem> list(Account a, World w) {
-        if (!changes.existsByAccountIdAndWorldId(a.getId(), w.getId())) give(a, w, ItemType.WELCOME, 1, "Welcome");
+        if (!changes.existsByAccountIdAndWorldId(a.getId(), w.getId())) give(a, w, ItemType.WELCOME, 1, "Приветственный набор");
         return items.findByAccountIdAndWorldIdOrderById(a.getId(), w.getId());
     }
 
@@ -84,9 +84,9 @@ public class InventoryService {
     public void use(Account a, World w, ItemType type, Long villageId) {
         Village village = villages.findById(villageId).orElseThrow();
         InventoryItem row = items.findByAccountIdAndWorldIdAndCode(a.getId(), w.getId(), type.name())
-                .filter(r -> r.getAmount() > 0).orElseThrow(() -> new IllegalArgumentException("You don't own that item."));
+                .filter(r -> r.getAmount() > 0).orElseThrow(() -> new IllegalArgumentException("У вас нет этого предмета."));
         if (type.bit >= 0) {
-            if (ItemType.has(village, type)) throw new IllegalArgumentException("This village already has that boost.");
+            if (ItemType.has(village, type)) throw new IllegalArgumentException("В этой деревне уже действует этот бонус.");
             villageService.settleResources(village); // production so far at the old rate
             village.setItemBoosts((village.getItemBoosts() == null ? 0 : village.getItemBoosts()) | (1 << type.bit));
         } else {
@@ -102,7 +102,7 @@ public class InventoryService {
         row.setFresh(false);
         if (row.getAmount() == 1) items.delete(row);
         else row.setAmount(row.getAmount() - 1);
-        log(a, w, type, -1, "Used");
+        log(a, w, type, -1, "Использовано");
     }
 
     // ---- daily bonus ----------------------------------------------------------------------------------------------------
@@ -126,12 +126,12 @@ public class InventoryService {
     @Transactional
     public ItemType open(Account a, World w, int day) {
         DailyBonus d = cycle(a, w);
-        if (day < 1 || day > unlocked(d)) throw new IllegalArgumentException("This chest can't be opened yet.");
-        if ((d.getOpened() & (1 << (day - 1))) != 0) throw new IllegalArgumentException("This chest is already open.");
+        if (day < 1 || day > unlocked(d)) throw new IllegalArgumentException("Этот сундук пока нельзя открыть.");
+        if ((d.getOpened() & (1 << (day - 1))) != 0) throw new IllegalArgumentException("Этот сундук уже открыт.");
         d.setOpened(d.getOpened() | (1 << (day - 1)));
         Reward r = REWARDS.get(day - 1);
         ItemType item = r.item() != null ? r.item() : randomBoost();
-        give(a, w, item, r.amount(), "Daily bonus, day " + day);
+        give(a, w, item, r.amount(), "Ежедневная награда, день " + day);
         return item;
     }
 

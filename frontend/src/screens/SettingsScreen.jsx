@@ -11,13 +11,13 @@ import { QUICKBAR_PRESETS, saveQuickbar, useQuickbar } from "../lib/quickbar";
 export const ISSUES_URL = "https://github.com/wklnd/tribalwars/issues";
 
 const MODES = [
-  ["profile", "Profile"],
-  ["settings", "Settings"],
-  ["change_passwd", "Change password"],
-  ["vacation", "Vacation mode"],
-  ["delete", "Delete account"],
-  ["block", "Block player"],
-  ["quickbar", "Edit quick bar"],
+  ["profile", "Профиль"],
+  ["settings", "Настройки"],
+  ["change_passwd", "Сменить пароль"],
+  ["vacation", "Режим отпуска"],
+  ["delete", "Удалить аккаунт"],
+  ["block", "Заблокировать игрока"],
+  ["quickbar", "Настроить панель быстрого доступа"],
 ];
 
 function ProfileForm({ go }) {
@@ -29,7 +29,7 @@ function ProfileForm({ go }) {
     api.player("me").then((p) => setForm({ description: p.description, location: p.location, birthday: p.birthday })).catch((e) => setError(e.message));
   }, []);
 
-  if (!form) return error ? <div className="error_box">{error}</div> : <p>Loading…</p>;
+  if (!form) return error ? <div className="error_box">{error}</div> : <p>Загрузка…</p>;
   const set = (k) => (e) => setForm({ ...form, [k]: e.target.value });
   const save = async (e) => {
     e.preventDefault();
@@ -37,7 +37,7 @@ function ProfileForm({ go }) {
     setMessage(null);
     try {
       await api.editProfile(form);
-      setMessage("Your profile was saved.");
+      setMessage("Профиль сохранён.");
     } catch (err) {
       setError(err.message);
     }
@@ -50,25 +50,25 @@ function ProfileForm({ go }) {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th colSpan="2">Profile</th>
+            <th colSpan="2">Профиль</th>
           </tr>
           <tr>
-            <td width="130">Birthday:</td>
+            <td width="130px">Дата рождения:</td>
             <td><input type="date" value={form.birthday} onChange={set("birthday")} /></td>
           </tr>
           <tr>
-            <td>Location:</td>
+            <td>Местоположение:</td>
             <td><input type="text" maxLength="60" size="30" value={form.location} onChange={set("location")} /></td>
           </tr>
           <tr>
-            <td valign="top">Profile text:</td>
+            <td valign="top">Текст профиля:</td>
             <td><textarea rows="12" cols="60" maxLength="4000" value={form.description} onChange={set("description")} /></td>
           </tr>
           <tr>
             <td />
             <td>
-              <input className="btn" type="submit" value="Save" />{" "}
-              <a href={hashOf("info_player")} onClick={(e) => go(e, "info_player")}>» View profile</a>
+              <input className="btn" type="submit" value="Сохранить" />{" "}
+              <a href={hashOf("info_player")} onClick={(e) => go(e, "info_player")}>» Посмотреть профиль</a>
             </td>
           </tr>
         </tbody>
@@ -109,7 +109,7 @@ function PrefsForm() {
     <table className="vis" width="100%">
       <tbody>
         <tr>
-          <th>Settings</th>
+          <th>Настройки</th>
         </tr>
         {PREFS.map(([k, label]) => (
           <tr key={k}>
@@ -144,7 +144,7 @@ function QuickbarForm() {
       <table className="vis" width="100%">
         <tbody>
           <tr>
-            <th>Entry</th>
+            <th>Запись</th>
             <th colSpan="3" />
           </tr>
           {items.map((q, i) => (
@@ -152,12 +152,12 @@ function QuickbarForm() {
               <td>{q.icon && <img src={`/graphic/buildings/${q.icon}.png`} className="middle" alt="" />} {q.name}</td>
               <td>{i > 0 && <a href="#" onClick={(e) => { e.preventDefault(); move(i, -1); }}>▲</a>}</td>
               <td>{i < items.length - 1 && <a href="#" onClick={(e) => { e.preventDefault(); move(i, 1); }}>▼</a>}</td>
-              <td><a href="#" onClick={(e) => { e.preventDefault(); save(items.filter((_, j) => j !== i)); }}>» Delete</a></td>
+              <td><a href="#" onClick={(e) => { e.preventDefault(); save(items.filter((_, j) => j !== i)); }}>» Удалить</a></td>
             </tr>
           ))}
           {items.length === 0 && (
             <tr>
-              <td colSpan="4">The quick bar is empty, so it is hidden.</td>
+              <td colSpan="4">Панель быстрого доступа пуста и скрыта.</td>
             </tr>
           )}
         </tbody>
@@ -166,13 +166,13 @@ function QuickbarForm() {
         <table className="vis">
           <tbody>
             <tr>
-              <th>Add entry:</th>
+              <th>Добавить запись:</th>
               <td>
                 <select value={pick} onChange={(e) => setPick(e.target.value)}>
                   {QUICKBAR_PRESETS.map(([name, screen]) => <option key={screen} value={screen}>{name}</option>)}
                 </select>
               </td>
-              <td><input className="btn" type="submit" value="Add" /></td>
+              <td><input className="btn" type="submit" value="Добавить" /></td>
             </tr>
           </tbody>
         </table>
@@ -185,11 +185,11 @@ function PasswordForm({ onChanged }) {
   const [f, setF] = useState({ current: "", password: "", confirm: "" });
   const set = (k) => (e) => setF({ ...f, [k]: e.target.value });
   const [submit, boxes] = useSubmit(async () => {
-    if (f.password !== f.confirm) throw new Error("The password must be entered twice, and be exactly the same.");
+    if (f.password !== f.confirm) throw new Error("Необходимо дважды ввести одинаковый пароль.");
     const { token } = await api.changePassword(f.current, f.password);
     onChanged?.(token);
     setF({ current: "", password: "", confirm: "" });
-    return "Your password was changed. Other browsers have been logged out.";
+    return "Пароль изменён. В остальных браузерах выполнен выход из аккаунта.";
   });
   return (
     <form onSubmit={submit}>
@@ -197,23 +197,23 @@ function PasswordForm({ onChanged }) {
       <table className="vis">
         <tbody>
           <tr>
-            <th colSpan="2">Change password</th>
+            <th colSpan="2">Сменить пароль</th>
           </tr>
           <tr>
-            <td>Current password:</td>
+            <td>Текущий пароль:</td>
             <td><input type="password" autoComplete="current-password" value={f.current} onChange={set("current")} /></td>
           </tr>
           <tr>
-            <td>New password:</td>
+            <td>Новый пароль:</td>
             <td><input type="password" autoComplete="new-password" maxLength="50" value={f.password} onChange={set("password")} /></td>
           </tr>
           <tr>
-            <td>Repeat password:</td>
+            <td>Повторите пароль:</td>
             <td><input type="password" autoComplete="new-password" maxLength="50" value={f.confirm} onChange={set("confirm")} /></td>
           </tr>
           <tr>
             <td />
-            <td><input className="btn" type="submit" value="Change" /></td>
+            <td><input className="btn" type="submit" value="Изменить" /></td>
           </tr>
         </tbody>
       </table>
@@ -229,29 +229,29 @@ function VacationForm() {
   const [submit, boxes] = useSubmit(async () => {
     const v = await api.setVacation(!since);
     setSince(v.since ?? null);
-    return v.on ? "Vacation mode is on." : "Vacation mode is off.";
+    return v.on ? "Режим отпуска включён." : "Режим отпуска выключен.";
   });
-  if (since === undefined) return <p>Loading…</p>;
+  if (since === undefined) return <p>Загрузка…</p>;
   return (
     <form onSubmit={submit}>
       {boxes}
       <table className="vis">
         <tbody>
           <tr>
-            <th>Vacation mode</th>
+            <th>Режим отпуска</th>
           </tr>
           <tr>
             <td>
-              While vacation mode is on, nobody can attack your villages and they are never taken over as abandoned.
-              Production and queues keep running, but you can't send attacks or support yourself. It can't be turned on
-              while attacks are on the way to you.
+              Во время отпуска никто не сможет атаковать ваши деревни, и они не будут заброшены.
+              Производство и очереди продолжают работать, но вы не сможете отправлять атаки и поддержку.
+              Режим нельзя включить, если к вам уже направляются атаки.
             </td>
           </tr>
           <tr>
-            <td>{since ? <>Vacation mode is <b>on</b> since {new Date(since).toLocaleString()}.</> : <>Vacation mode is <b>off</b>.</>}</td>
+            <td>{since ? <>Режим отпуска <b>включён</b> с {new Date(since).toLocaleString()}.</> : <>Режим отпуска is <b>выключен</b>.</>}</td>
           </tr>
           <tr>
-            <td><input className="btn" type="submit" value={since ? "Turn off" : "Turn on"} /></td>
+            <td><input className="btn" type="submit" value={since ? "Выключить" : "Включить"} /></td>
           </tr>
         </tbody>
       </table>
@@ -262,7 +262,7 @@ function VacationForm() {
 function DeleteForm({ onDeleted }) {
   const [password, setPassword] = useState("");
   const [submit, boxes] = useSubmit(async () => {
-    if (!window.confirm("Do you really want to delete your account? This cannot be undone.")) return null;
+    if (!window.confirm("Вы действительно хотите удалить аккаунт? Это действие нельзя отменить.")) return null;
     await api.deleteAccount(password);
     onDeleted?.();
     return null;
@@ -273,21 +273,21 @@ function DeleteForm({ onDeleted }) {
       <table className="vis">
         <tbody>
           <tr>
-            <th colSpan="2">Delete account</th>
+            <th colSpan="2">Удалить аккаунт</th>
           </tr>
           <tr>
             <td colSpan="2">
-              Your account is deleted in every world. Your villages stay on the map as barbarian villages; you leave your
-              tribes, and your mail, reports and friends are removed.
+              Ваш аккаунт будет удалён во всех мирах. Ваши деревни останутся на карте как деревни варваров; вы покинете
+              племена, а почта, отчёты и список друзей будут удалены.
             </td>
           </tr>
           <tr>
-            <td>Password:</td>
+            <td>Пароль:</td>
             <td><input type="password" autoComplete="current-password" value={password} onChange={(e) => setPassword(e.target.value)} /></td>
           </tr>
           <tr>
             <td />
-            <td><input className="btn" type="submit" value="Delete account" /></td>
+            <td><input className="btn" type="submit" value="Удалить аккаунт" /></td>
           </tr>
         </tbody>
       </table>
@@ -302,7 +302,7 @@ export function SettingsScreen({ mode, go, onPasswordChanged, onDeleted }) {
   const unavailable = mode && !known;
   return (
     <>
-      <h2>Settings</h2>
+      <h2>Настройки</h2>
       <table width="100%">
         <tbody>
           <tr>
@@ -312,11 +312,11 @@ export function SettingsScreen({ mode, go, onPasswordChanged, onDeleted }) {
             <td valign="top">
               {mode === "ticket" ? (
                 <div className="info_box">
-                  Found a bug or have an idea? Report it on{" "}
+                  Нашли ошибку или есть предложение? Сообщите об этом на 
                   <a href={ISSUES_URL} target="_blank" rel="noreferrer">GitHub</a>.
                 </div>
               ) : unavailable ? (
-                <div className="error_box">This page is not available in this game.</div>
+                <div className="error_box">Эта страница недоступна в данной игре.</div>
               ) : current === "profile" ? (
                 <ProfileForm go={go} />
               ) : current === "block" ? (

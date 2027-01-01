@@ -38,7 +38,7 @@ public class NpcAdminService {
         this.log = log;
     }
 
-    private World world(Long id) { return worlds.findById(id).orElseThrow(() -> new IllegalArgumentException("Unknown world " + id)); }
+    private World world(Long id) { return worlds.findById(id).orElseThrow(() -> new IllegalArgumentException("Мир с таким идентификатором не найден: " + id)); }
 
     private static List<ArchetypeInfo> archetypes() {
         return Arrays.stream(NpcArchetype.values()).map(a -> new ArchetypeInfo(a.name(), a.label)).toList();
@@ -81,8 +81,8 @@ public class NpcAdminService {
 
     @Transactional
     public NpcRow update(Long accountId, String archetype, Integer skill) {
-        Account npc = accounts.findById(accountId).orElseThrow(() -> new IllegalArgumentException("Unknown account " + accountId));
-        if (!npc.isNpc()) throw new IllegalArgumentException("This is not an NPC");
+        Account npc = accounts.findById(accountId).orElseThrow(() -> new IllegalArgumentException("Учётная запись с таким идентификатором не найдена: " + accountId));
+        if (!npc.isNpc()) throw new IllegalArgumentException("Эта учётная запись не является NPC-игроком.");
         profiles.update(npc, archetype, skill);
         var mine = villages.findByOwner(npc);
         World w = mine.isEmpty() ? null : mine.get(0).getWorld();

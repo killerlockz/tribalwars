@@ -10,7 +10,7 @@ import { AwardImage } from "./achievements/AchievementsScreen";
 import { hashOf } from "../lib/nav";
 
 const fmt = (n) => Number(n).toLocaleString("de-DE");
-const fmtDay = (iso) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "");
+const fmtDay = (iso) => (iso ? new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) : "");
 
 export const profileTarget = (name) => "info_player:p_" + name;
 
@@ -29,7 +29,7 @@ export function ProfileScreen({ name, go }) {
   }, [name]);
 
   if (error) return <div className="error_box">{error}</div>;
-  if (!profile) return <p>Loading…</p>;
+  if (!profile) return <p>Загрузка…</p>;
 
   const p = profile;
   const paragraphs = (p.description || "").split(/\n/);
@@ -43,13 +43,13 @@ export function ProfileScreen({ name, go }) {
               <table className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th colSpan="2">Player</th>
+                    <th colSpan="2">Игрок</th>
                   </tr>
-                  <tr><td width="110">Name:</td><td>{p.name}</td></tr>
-                  <tr><td>Rank:</td><td>{p.rank} of {p.players}</td></tr>
-                  <tr><td>Points:</td><td>{fmt(p.points)}</td></tr>
+                  <tr><td width="110">Имя:</td><td>{p.name}</td></tr>
+                  <tr><td>Место:</td><td>{p.rank} из {p.players}</td></tr>
+                  <tr><td>Очки:</td><td>{fmt(p.points)}</td></tr>
                   <tr>
-                    <td>Tribe:</td>
+                    <td>Племя:</td>
                     <td>
                       {p.tribeId ? (
                         <>
@@ -59,20 +59,20 @@ export function ProfileScreen({ name, go }) {
                       ) : "—"}
                     </td>
                   </tr>
-                  <tr><td>Villages:</td><td>{(p.villages ?? []).length}</td></tr>
-                  <tr><td>Opponents defeated:</td><td>{fmt(p.kills)}</td></tr>
-                  <tr><td>Player since:</td><td>{fmtDay(p.memberSince)}</td></tr>
-                  {p.birthday && <tr><td>Birthday:</td><td>{fmtDay(p.birthday)}</td></tr>}
-                  {p.location && <tr><td>Location:</td><td>{p.location}</td></tr>}
+                  <tr><td>Деревни:</td><td>{(p.villages ?? []).length}</td></tr>
+                  <tr><td>Побеждённые противники:</td><td>{fmt(p.kills)}</td></tr>
+                  <tr><td>В игре с:</td><td>{fmtDay(p.memberSince)}</td></tr>
+                  {p.birthday && <tr><td>Дата рождения:</td><td>{fmtDay(p.birthday)}</td></tr>}
+                  {p.location && <tr><td>Местоположение:</td><td>{p.location}</td></tr>}
                 </tbody>
               </table>
               <br />
               <table className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th>Villages</th>
-                    <th>Coordinates</th>
-                    <th>Points</th>
+                    <th>Деревни</th>
+                    <th>Координаты</th>
+                    <th>Очки</th>
                   </tr>
                   {(p.villages ?? []).map((v) => (
                     <tr key={v.id}>
@@ -84,17 +84,17 @@ export function ProfileScreen({ name, go }) {
                 </tbody>
               </table>
               <p>
-                <a href={hashOf(p.own ? "info_player:stats_own" : "info_player:s_" + p.name)} onClick={(e) => go(e, p.own ? "info_player:stats_own" : "info_player:s_" + p.name)}>» Statistics</a>
+                <a href={hashOf(p.own ? "info_player:stats_own" : "info_player:s_" + p.name)} onClick={(e) => go(e, p.own ? "info_player:stats_own" : "info_player:s_" + p.name)}>» Статистика</a>
                 {!p.own && (
                   <>
                     <br />
-                    <a href={hashOf("mail:new_" + p.name)} onClick={(e) => go(e, "mail:new_" + p.name)}>» Send message</a>
+                    <a href={hashOf("mail:new_" + p.name)} onClick={(e) => go(e, "mail:new_" + p.name)}>» Отправить сообщение</a>
                   </>
                 )}
                 {p.own && (
                   <>
                     <br />
-                    <a href={hashOf("settings:profile")} onClick={(e) => go(e, "settings:profile")}>» Edit profile</a>
+                    <a href={hashOf("settings:profile")} onClick={(e) => go(e, "settings:profile")}>» Изменить профиль</a>
                   </>
                 )}
               </p>
@@ -103,11 +103,11 @@ export function ProfileScreen({ name, go }) {
               <table className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th>Profile text</th>
+                    <th>Текст профиля</th>
                   </tr>
                   <tr>
                     <td>
-                      {p.description ? paragraphs.map((line, i) => <div key={i}>{line || " "}</div>) : <span className="inactive">{p.own ? "You have not written anything about yourself yet." : "This player has not written anything yet."}</span>}
+                      {p.description ? paragraphs.map((line, i) => <div key={i}>{line || " "}</div>) : <span className="inactive">{p.own ? "Вы пока ничего не рассказали о себе." : "Этот игрок пока ничего не рассказал о себе."}</span>}
                     </td>
                   </tr>
                 </tbody>
@@ -116,13 +116,13 @@ export function ProfileScreen({ name, go }) {
               <table className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th>Achievements ({p.achievements.reduce((n, a) => n + a.level, 0)} levels)</th>
+                    <th>Достижения ({p.achievements.reduce((n, a) => n + a.level, 0)} уровней)</th>
                   </tr>
                   <tr>
                     <td>
-                      {p.achievements.length === 0 && <span className="inactive">No achievements earned yet.</span>}
+                      {p.achievements.length === 0 && <span className="inactive">Пока нет достижений.</span>}
                       {p.achievements.map((a) => (
-                        <span key={a.key} title={`${a.name} (level ${a.level}/${a.maxLevel})`} style={{ display: "inline-block", marginRight: 4, cursor: "pointer" }}
+                        <span key={a.key} title={`${a.name} (уровень ${a.level}/${a.maxLevel})`} style={{ display: "inline-block", marginRight: 4, cursor: "pointer" }}
                           onClick={(e) => p.own && go(e, "info_player:awards")}>
                           <AwardImage icon={a.icon} level={a.level} />
                         </span>
@@ -132,7 +132,7 @@ export function ProfileScreen({ name, go }) {
                   </tr>
                   {p.own && (
                     <tr>
-                      <td><a href={hashOf("info_player:awards")} onClick={(e) => go(e, "info_player:awards")}>» All achievements</a></td>
+                      <td><a href={hashOf("info_player:awards")} onClick={(e) => go(e, "info_player:awards")}>» Все достижения</a></td>
                     </tr>
                   )}
                 </tbody>

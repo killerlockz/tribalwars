@@ -1,4 +1,4 @@
-// The "Achievement unlocked!" popup of the original (UI.Notification -> .side-notification, bottom right): polls the
+// The "Получено достижение!" popup of the original (UI.Notification -> .side-notification, bottom right): polls the
 // server for levels earned since the last look and shows each one for a few seconds; a click opens the achievements page.
 import { useEffect, useRef, useState } from "react";
 import { api } from "../../api";
@@ -56,12 +56,12 @@ export function AchievementToasts({ enabled, go }) {
             <AwardImage icon={iconOf({ key: t.key, icon: t.icon }, t.level)} level={t.level} />
           </div>
           <div className="content">
-            <strong>Achievement unlocked!</strong>
+            <strong>Получено достижение!</strong>
             <p>
               {t.name}
-              {t.level > 1 || t.level === 1 ? ` (Level ${t.level})` : ""}
+              {t.level > 1 || t.level === 1 ? ` (уровень ${t.level})` : ""}
               <br />
-              {(t.description ?? "").replace("{n}", Number(t.threshold).toLocaleString("de-DE"))}
+              {(t.description ?? "").replace("{n}", Number(t.threshold).toLocaleString("ru-RU"))}
             </p>
           </div>
         </div>
@@ -73,7 +73,7 @@ export function AchievementToasts({ enabled, go }) {
           onClick={() => { setToasts([]); go?.(null, "info_player:awards"); }}
         >
           <div className="content">
-            <strong>{more === 1 ? "1 more achievement" : `${more} more achievements`} unlocked!</strong>
+            <strong>{more === 1 ? "Открыто ещё одно достижение!" : `Дополнительных достижений открыто: ${more}`}</strong>
           </div>
         </div>
       )}

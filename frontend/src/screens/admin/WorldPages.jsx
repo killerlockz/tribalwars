@@ -18,7 +18,7 @@ function Stat({ label, value }) {
 
 const OwnerChips = ({ v }) =>
   v.ownerType === "BARBARIAN" || !v.ownerName ? (
-    <Chip tone="barb">barbarian</Chip>
+    <Chip tone="barb">варварская</Chip>
   ) : (
     <>
       <strong>{v.ownerName}</strong>
@@ -40,14 +40,14 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
   const [deleting, setDeleting] = useState(false);
   const [confirmingCompact, setConfirmingCompact] = useState(false);
   const [compacting, setCompacting] = useState(false);
-  const [roundName, setRoundName] = useState(`${world.name} (new round)`);
+  const [roundName, setRoundName] = useState(`${world.name} (новый раунд)`);
   const [copying, setCopying] = useState(false);
 
   const newRound = async () => {
     setCopying(true);
     try {
       const w = await A.copyWorld(world.id, roundName);
-      toast(`"${w.name}" is open. Players join it from the world list.`);
+      toast(`Мир «${w.name}» открыт. Игроки могут присоединиться к нему из списка миров.`);
       await reloadWorlds?.();
       go("w/" + w.id);
     } catch (err) {
@@ -61,7 +61,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     setCompacting(true);
     try {
       const r = await A.compactWorld(world.id);
-      toast(`${plural(r.villages, "village")} moved into a disc of radius ${r.radius}.`);
+      toast(`${plural(r.villages, "village")} размещены в круге радиусом ${r.radius}.`);
     } catch (err) {
       toast(err.message, "bad");
     } finally {
@@ -74,12 +74,12 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     e.preventDefault();
     setError(null);
     const sp = toNum(speed);
-    if (!name.trim()) return setError("Please give the world a name.");
-    if (sp === undefined || Number.isNaN(sp) || sp <= 0) return setError("Speed must be a positive number.");
+    if (!name.trim()) return setError("Укажите название мира.");
+    if (sp === undefined || Number.isNaN(sp) || sp <= 0) return setError("Скорость должна быть положительным числом.");
     setSaving(true);
     try {
       await A.updateWorld(world.id, { name: name.trim(), speed: sp, settings: values, victoryType: victory.type, victoryParams: victory.params });
-      toast("Settings saved.");
+      toast("Настройки сохранены.");
       reloadWorlds();
     } catch (err) {
       setError(err.message);
@@ -92,7 +92,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     setDeleting(true);
     try {
       await A.deleteWorld(world.id);
-      toast(`World "${world.name}" deleted.`);
+      toast(`Мир «${world.name}» удалён.`);
       await reloadWorlds();
       go("");
     } catch (err) {
@@ -107,28 +107,28 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
   return (
     <form onSubmit={save} className="narrow">
       <PageHead
-        title={<>{world.name} {world.victoryWonAt ? <Chip tone="muted">closed</Chip> : null} <VictoryBadge world={world} /></>}
-        sub={`World #${world.id}, created ${fmtDate(world.createdAt)}`}
+        title={<>{world.name} {world.victoryWonAt ? <Chip tone="muted">закрыт</Chip> : null} <VictoryBadge world={world} /></>}
+        sub={`Мир №${world.id}, создан ${fmtDate(world.createdAt)}`}
         actions={
           <>
-            <NavLink go={go} to={b + "/players"} className="btn">Players</NavLink>
-            <NavLink go={go} to={b + "/villages/create"} className="btn primary">Create villages</NavLink>
+            <NavLink go={go} to={b + "/players"} className="btn">Игроки</NavLink>
+            <NavLink go={go} to={b + "/villages/create"} className="btn primary">Создать деревни</NavLink>
           </>
         }
       />
       <div className="stats">
-        <Stat label="Players" value={fmtInt(world.players)} />
-        <Stat label="NPC players" value={fmtInt(world.npcs)} />
-        <Stat label="Villages" value={fmtInt(world.villages)} />
-        <Stat label="Barbarian villages" value={fmtInt(world.barbarians)} />
+        <Stat label="Игроки" value={fmtInt(world.players)} />
+        <Stat label="Игроки NPC" value={fmtInt(world.npcs)} />
+        <Stat label="Деревни" value={fmtInt(world.villages)} />
+        <Stat label="Варварские деревни" value={fmtInt(world.barbarians)} />
       </div>
       {error ? <ErrorNote>{error}</ErrorNote> : null}
-      <Card title="World" sub="Name and game speed">
+      <Card title="Мир" sub="Название и скорость игры">
         <div className="fgrid">
-          <Field label="Name" htmlFor="world_name">
+          <Field label="Название" htmlFor="world_name">
             <input id="world_name" className="inp" type="text" value={name} onChange={(e) => setName(e.target.value)} />
           </Field>
-          <Field label="Game speed" htmlFor="world_speed" hint="1 = normal, 100 = a hundred times faster.">
+          <Field label="Скорость мира" htmlFor="world_speed" hint="1 — обычная скорость, 100 — в сто раз быстрее.">
             <input id="world_speed" className="inp" type="text" inputMode="decimal" value={speed} onChange={(e) => setSpeed(e.target.value)} />
           </Field>
         </div>
@@ -136,59 +136,59 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
       <SettingsGroups catalog={catalog} values={values} onChange={(k, v) => setValues((o) => ({ ...o, [k]: v }))} />
       <VictorySettings value={victory} onChange={setVictory} />
       <div className="formbar">
-        <Btn type="submit" variant="primary" icon="save" busy={saving}>Save settings</Btn>
+        <Btn type="submit" variant="primary" icon="save" busy={saving}>Сохранить настройки</Btn>
       </div>
-      <Card title="Layout" sub="Where the villages of this world stand">
+      <Card title="Расположение" sub="Расположение деревень в этом мире">
         <div className="dz">
           <div>
-            <strong>Compact world</strong>
-            <p>Moves every village (players, NPCs and barbarians) to a new random spot in one dense disc around the centre, like the original's world map. Only the coordinates change; nothing else is touched.</p>
+            <strong>Уплотнить карту мира</strong>
+            <p>Перемещает все деревни (игроков, NPC и варваров) в новые случайные точки внутри плотного круга вокруг центра, как на карте оригинальной игры. Меняются только координаты.</p>
           </div>
-          <Btn icon="map" onClick={() => setConfirmingCompact(true)}>Compact world</Btn>
+          <Btn icon="map" onClick={() => setConfirmingCompact(true)}>Уплотнить карту</Btn>
         </div>
       </Card>
-      <Card title="New round" sub="Start this world over without touching it">
+      <Card title="Новый раунд" sub="Начать новый раунд, сохранив текущий мир">
         <div className="dz">
           <div>
-            <strong>Open a new round</strong>
-            <p>Opens a new, empty world with the same speed, settings and victory condition. This world stays as it is; delete it below when you no longer need it.</p>
-            <input className="inp" value={roundName} onChange={(e) => setRoundName(e.target.value)} aria-label="Name of the new world" />
+            <strong>Открыть новый раунд</strong>
+            <p>Создаёт новый пустой мир с той же скоростью, настройками и условием победы. Текущий мир останется без изменений; при необходимости его можно удалить ниже.</p>
+            <input className="inp" value={roundName} onChange={(e) => setRoundName(e.target.value)} aria-label="Название нового мира" />
           </div>
-          <Btn icon="plus" busy={copying} onClick={newRound}>Open new round</Btn>
+          <Btn icon="plus" busy={copying} onClick={newRound}>Открыть новый раунд</Btn>
         </div>
       </Card>
-      <Card title="Danger zone" className="danger-zone">
+      <Card title="Опасная зона" className="danger-zone">
         <div className="dz">
           <div>
-            <strong>Delete this world</strong>
-            <p>Removes the world with every village and every player village in it. This cannot be undone.</p>
+            <strong>Удалить этот мир</strong>
+            <p>Удаляет мир вместе со всеми деревнями и игроками. Это действие нельзя отменить.</p>
           </div>
-          <Btn variant="danger" icon="trash" onClick={() => { setTyped(""); setConfirming(true); }}>Delete world</Btn>
+          <Btn variant="danger" icon="trash" onClick={() => { setTyped(""); setConfirming(true); }}>Удалить мир</Btn>
         </div>
       </Card>
       {confirmingCompact ? (
         <ConfirmDialog
-          title={`Compact "${world.name}"?`}
-          confirmLabel="Compact world"
+          title={`Уплотнить карту мира «${world.name}»?`}
+          confirmLabel="Уплотнить карту"
           busy={compacting}
           onCancel={() => setConfirmingCompact(false)}
           onConfirm={compact}
         >
-          <p>All {plural(world.villages, "village")} get new coordinates, including any player's home village. Marches on their way keep their arrival times, so travel distances may no longer match.</p>
+          <p>Все деревни ({plural(world.villages, "village")}), включая домашние деревни игроков, получат новые координаты. Время прибытия уже отправленных войск не изменится, поэтому расстояния могут перестать соответствовать времени в пути.</p>
         </ConfirmDialog>
       ) : null}
       {confirming ? (
         <ConfirmDialog
-          title={`Delete "${world.name}"?`}
+          title={`Удалить мир «${world.name}»?`}
           danger
-          confirmLabel="Delete world"
+          confirmLabel="Удалить мир"
           busy={deleting}
           disabled={typed.trim() !== world.name}
           onCancel={() => setConfirming(false)}
           onConfirm={del}
         >
-          <p>{plural(world.villages, "village")} and {plural(world.players + world.npcs, "player")} will be removed for good.</p>
-          <Field label={`Type "${world.name}" to confirm`} htmlFor="del_world_confirm">
+          <p>Будут безвозвратно удалены {plural(world.villages, "village")} и {plural(world.players + world.npcs, "player")}.</p>
+          <Field label={`Введите «${world.name}» для подтверждения`} htmlFor="del_world_confirm">
             <input id="del_world_confirm" className="inp" autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} />
           </Field>
         </ConfirmDialog>
@@ -206,19 +206,19 @@ export function WorldPlayers({ world, go }) {
   return (
     <>
       <PageHead
-        title="Players"
-        sub={`${plural(data.length, "player")} in ${world.name}.`}
-        actions={<NavLink go={go} to={`w/${world.id}/players/npcs`} className="btn primary"><Icon name="plus" /> NPC players</NavLink>}
+        title="Игроки"
+        sub={`${plural(data.length, "player")} в мире ${world.name}.`}
+        actions={<NavLink go={go} to={`w/${world.id}/players/npcs`} className="btn primary"><Icon name="plus" /> Игроки NPC</NavLink>}
       />
       <Card flush>
         {data.length ? (
           <table className="tbl">
             <thead>
               <tr>
-                <th className="num">Rank</th>
-                <th>Player</th>
-                <th className="num">Points</th>
-                <th className="num">Villages</th>
+                <th className="num">Место</th>
+                <th>Игрок</th>
+                <th className="num">Очки</th>
+                <th className="num">Деревни</th>
                 <th />
               </tr>
             </thead>
@@ -229,20 +229,20 @@ export function WorldPlayers({ world, go }) {
                   <td>
                     <strong>{p.name}</strong>
                     {p.npc ? <Chip tone="npc">NPC</Chip> : null}
-                    {p.admin ? <Chip tone="admin">admin</Chip> : null}
+                    {p.admin ? <Chip tone="admin">администратор</Chip> : null}
                   </td>
                   <td className="num">{fmtInt(p.points)}</td>
                   <td className="num">{fmtInt(p.villages)}</td>
                   <td className="acts">
-                    <NavLink go={go} to={`w/${world.id}/players/${p.accountId}`} className="btn sm"><Icon name="db" size={14} /> Data</NavLink>{" "}
-                    <NavLink go={go} to={`w/${world.id}/players/delete/${p.accountId}`} className="btn sm danger-ghost"><Icon name="trash" size={14} /> Remove</NavLink>
+                    <NavLink go={go} to={`w/${world.id}/players/${p.accountId}`} className="btn sm"><Icon name="db" size={14} /> Данные</NavLink>{" "}
+                    <NavLink go={go} to={`w/${world.id}/players/delete/${p.accountId}`} className="btn sm danger-ghost"><Icon name="trash" size={14} /> Удалить</NavLink>
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         ) : (
-          <Empty title="Nobody has joined this world yet">Create NPC players to get some life on the map.</Empty>
+          <Empty title="В этом мире пока никого нет">Создайте игроков NPC, чтобы оживить карту.</Empty>
         )}
       </Card>
     </>
@@ -251,9 +251,9 @@ export function WorldPlayers({ world, go }) {
 
 // ---- Remove a player -----------------------------------------------------------------------------------------
 const HANDLING = [
-  ["delete", "Delete their villages", "The villages disappear from the map."],
-  ["move", "Transfer to another player", "Everything stays as it is, under a new owner."],
-  ["barbarian", "Make them barbarian villages", "The villages stay on the map without an owner."],
+  ["delete", "Удалить деревни", "Деревни исчезнут с карты."],
+  ["move", "Передать другому игроку", "Все деревни останутся на карте, но сменят владельца."],
+  ["barbarian", "Сделать варварскими деревнями", "Деревни останутся на карте без владельца."],
 ];
 
 export function DeletePlayer({ world, accountId, go }) {
@@ -274,7 +274,7 @@ export function DeletePlayer({ world, accountId, go }) {
   const ask = (e) => {
     e.preventDefault();
     setProblem(null);
-    if (handle === "move" && !moveUser.trim()) return setProblem("Enter the name of the player who receives the villages.");
+    if (handle === "move" && !moveUser.trim()) return setProblem("Введите имя игрока, которому будут переданы деревни.");
     setAsking(true);
   };
 
@@ -284,8 +284,8 @@ export function DeletePlayer({ world, accountId, go }) {
       const body = { villageHandling: handle === "move" ? "transfer" : handle };
       if (handle === "move") body.transferTo = moveUser.trim();
       const r = await A.removePlayer(world.id, accountId, body);
-      setDone({ text: `${player ? player.name : accountId} was removed from ${world.name}; ${plural(r?.removedVillages ?? 0, "village")} handled.` });
-      toast("Player removed.");
+      setDone({ text: `${player ? player.name : accountId} удалён из мира ${world.name}; обработано деревень: ${plural(r?.removedVillages ?? 0, "village")}.` });
+      toast("Игрок удалён.");
     } catch (err) {
       setProblem(err.message);
     } finally {
@@ -294,28 +294,28 @@ export function DeletePlayer({ world, accountId, go }) {
     }
   };
 
-  const backLink = { href: "#admin/" + back, onClick: (e) => { e.preventDefault(); go(back); }, label: "Players" };
+  const backLink = { href: "#admin/" + back, onClick: (e) => { e.preventDefault(); go(back); }, label: "Игроки" };
   if (done) {
     return (
       <>
-        <PageHead title="Player removed" back={backLink} />
-        <Notice tone="ok" action={<NavLink go={go} to={back} className="btn sm">Back to players</NavLink>}>{done.text}</Notice>
+        <PageHead title="Игрок удалён" back={backLink} />
+        <Notice tone="ok" action={<NavLink go={go} to={back} className="btn sm">Назад к игрокам</NavLink>}>{done.text}</Notice>
       </>
     );
   }
   if (!player) {
     return (
       <>
-        <PageHead title="Remove player" back={backLink} />
-        <Notice tone="warn">This player is not in {world.name} (any more).</Notice>
+        <PageHead title="Удалить игрока" back={backLink} />
+        <Notice tone="warn">Этого игрока больше нет в мире {world.name}.</Notice>
       </>
     );
   }
   return (
     <form onSubmit={ask} className="narrow">
-      <PageHead title={`Remove ${player.name}`} sub={`Takes ${player.name} out of ${world.name}. The account itself is kept.`} back={backLink} />
+      <PageHead title={`Удалить игрока ${player.name}`} sub={`Игрок ${player.name} будет удалён из мира ${world.name}. Его учётная запись сохранится.`} back={backLink} />
       {problem ? <ErrorNote>{problem}</ErrorNote> : null}
-      <Card title="What should happen to their villages?" sub={`${plural(player.villages, "village")}, ${fmtInt(player.points)} points`}>
+      <Card title="Что сделать с его деревнями?" sub={`${plural(player.villages, "village")}, ${fmtInt(player.points)} очков`}>
         <div className="choices">
           {HANDLING.map(([value, title, text]) => (
             <label key={value} className={"choice" + (handle === value ? " on" : "")}>
@@ -328,23 +328,23 @@ export function DeletePlayer({ world, accountId, go }) {
           ))}
         </div>
         {handle === "move" ? (
-          <Field label="Receiving player" htmlFor="input_move_user" className="mt">
-            <input id="input_move_user" className="inp" type="text" value={moveUser} onChange={(e) => setMoveUser(e.target.value)} placeholder="Username" />
+          <Field label="Игрок-получатель" htmlFor="input_move_user" className="mt">
+            <input id="input_move_user" className="inp" type="text" value={moveUser} onChange={(e) => setMoveUser(e.target.value)} placeholder="Имя пользователя" />
           </Field>
         ) : null}
       </Card>
       <div className="formbar">
-        <NavLink go={go} to={back} className="btn">Cancel</NavLink>
-        <Btn type="submit" variant="danger" icon="trash">Remove player</Btn>
+        <NavLink go={go} to={back} className="btn">Отмена</NavLink>
+        <Btn type="submit" variant="danger" icon="trash">Удалить игрока</Btn>
       </div>
       {asking ? (
-        <ConfirmDialog title={`Remove ${player.name}?`} danger confirmLabel="Remove player" busy={busy} onCancel={() => setAsking(false)} onConfirm={run}>
+        <ConfirmDialog title={`Удалить игрока ${player.name}?`} danger confirmLabel="Удалить игрока" busy={busy} onCancel={() => setAsking(false)} onConfirm={run}>
           <p>
             {handle === "delete"
-              ? `${plural(player.villages, "village")} will be deleted.`
+              ? `${plural(player.villages, "village")} будут удалены.`
               : handle === "move"
-                ? `${plural(player.villages, "village")} will be transferred to ${moveUser.trim()}.`
-                : `${plural(player.villages, "village")} will become barbarian villages.`}
+                ? `${plural(player.villages, "village")} будут переданы игроку ${moveUser.trim()}.`
+                : `${plural(player.villages, "village")} станут варварскими деревнями.`}
           </p>
         </ConfirmDialog>
       ) : null}
@@ -352,7 +352,7 @@ export function DeletePlayer({ world, accountId, go }) {
   );
 }
 
-// ---- NPC players -----------------------------------------------------------------------------------------------
+// ---- Игроки NPC -----------------------------------------------------------------------------------------------
 export function CreateNpcs({ world, go }) {
   const toast = useToast();
   const [count, setCount] = useState(3);
@@ -377,7 +377,7 @@ export function CreateNpcs({ world, go }) {
       if (skill != null) body.skill = skill;
       const r = await A.createNpcs(world.id, body);
       setCreated(r.created ?? []);
-      toast(`${plural((r.created ?? []).length, "NPC player")} created.`);
+      toast(`Создано: ${plural((r.created ?? []).length, "NPC-игрок")}.`);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -387,47 +387,47 @@ export function CreateNpcs({ world, go }) {
 
   return (
     <form onSubmit={submit} className="narrow">
-      <PageHead title="NPC players" sub={`AI-controlled players build, recruit and attack on their own. Each one gets a new village in ${world.name}.`} />
+      <PageHead title="Игроки NPC" sub={`Игроки под управлением ИИ самостоятельно строят здания, нанимают войска и атакуют. Каждый получит новую деревню в мире ${world.name}.`} />
       {error ? <ErrorNote>{error}</ErrorNote> : null}
-      <Card title="Create NPC players">
+      <Card title="Создать игроков NPC">
         <div className="fgrid">
-          <Field label="Amount" htmlFor="npc_count">
+          <Field label="Количество" htmlFor="npc_count">
             <Stepper id="npc_count" value={count} onChange={setCount} min={1} max={200} big />
           </Field>
-          <Field label="Name prefix" htmlFor="npc_prefix" hint="Optional. Leave empty for generated names.">
+          <Field label="Префикс имени" htmlFor="npc_prefix" hint="Необязательно. Оставьте пустым для автоматически созданных имён.">
             <input id="npc_prefix" className="inp" type="text" value={prefix} onChange={(e) => setPrefix(e.target.value)} />
           </Field>
         </div>
         <div className="fgrid">
-          <Field label="Archetype" htmlFor="npc_arch" hint="The role the NPCs play (what they build, recruit and attack). Random gives every NPC its own.">
+          <Field label="Архетип" htmlFor="npc_arch" hint="Роль NPC (что он строит, кого нанимает и на кого нападает). При случайном выборе каждому NPC назначается своя роль.">
             <select id="npc_arch" className="inp" value={archetype} onChange={(e) => setArchetype(e.target.value)}>
-              <option value="random">Random</option>
-              {["FARMER", "RAIDER", "TURTLE", "CONQUEROR", "TRADER", "BALANCED"].map((a) => <option key={a} value={a}>{a.charAt(0) + a.slice(1).toLowerCase()}</option>)}
+              <option value="random">Случайно</option>
+              {["FARMER", "RAIDER", "TURTLE", "CONQUEROR", "TRADER", "BALANCED"].map((a) => <option key={a} value={a}>{NPC_ARCHETYPE_LABELS[a]}</option>)}
             </select>
           </Field>
-          <Field label="Skill" htmlFor="npc_skill" hint="0 to 100, scales the world's difficulty for these NPCs. Empty = random per NPC.">
-            <input id="npc_skill" className="inp" type="number" min="0" max="100" value={skill ?? ""} placeholder="random"
+          <Field label="Навык" htmlFor="npc_skill" hint="От 0 до 100; влияет на сложность поведения NPC. Пустое значение — случайный навык для каждого NPC.">
+            <input id="npc_skill" className="inp" type="number" min="0" max="100" value={skill ?? ""} placeholder="случайно"
               onChange={(e) => setSkill(e.target.value === "" ? null : Math.max(0, Math.min(100, Number(e.target.value) || 0)))} />
           </Field>
         </div>
-        <Field label={`Starting development · ${lo}% to ${hi}%`} hint="Every NPC gets its own randomized village within this range (0% is a fresh village, 100% is fully grown), placed at a random spot near the centre.">
+        <Field label={`Начальное развитие · от ${lo}% до ${hi}%`} hint="Каждый NPC получит собственную случайно сгенерированную деревню в этом диапазоне (0% — только что основанная, 100% — полностью развитая), расположенную в случайной точке рядом с центром.">
           <DualRange lo={lo} hi={hi} onChange={(a, b) => { setLo(a); setHi(b); }} />
         </Field>
         <div className="formbar inline">
-          <Btn type="submit" variant="primary" icon="plus" busy={busy}>Create {plural(count, "NPC player")}</Btn>
+          <Btn type="submit" variant="primary" icon="plus" busy={busy}>Создать: {plural(count, "NPC player")}</Btn>
         </div>
       </Card>
       {created.length ? (
-        <Card title={`Created ${plural(created.length, "player")}`} flush>
+        <Card title={`Создано: ${plural(created.length, "player")}`} flush>
           <table className="tbl">
             <thead>
-              <tr><th>Name</th><th>Village</th></tr>
+              <tr><th>Имя</th><th>Деревня</th></tr>
             </thead>
             <tbody>
               {created.map((c) => (
                 <tr key={c.accountId}>
                   <td><strong>{c.name}</strong><Chip tone="npc">NPC</Chip></td>
-                  <td><NavLink go={go} to={`w/${world.id}/villages/edit/${c.villageId}`}>Village {c.villageId}</NavLink></td>
+                  <td><NavLink go={go} to={`w/${world.id}/villages/edit/${c.villageId}`}>Деревня №{c.villageId}</NavLink></td>
                 </tr>
               ))}
             </tbody>
@@ -457,9 +457,9 @@ export function WorldVillages({ world, go }) {
   const f = filter.trim().toLowerCase();
   const rows = data.filter((v) => {
     if (kind === "barbarian" && !isBarb(v)) return false;
-    if (kind === "player" && (isBarb(v) || v.npc)) return false;
+    if (kind === "игрок" && (isBarb(v) || v.npc)) return false;
     if (kind === "npc" && !v.npc) return false;
-    return !f || `${v.id} ${v.name} ${v.x}|${v.y} ${v.ownerName ?? "barbarian"}`.toLowerCase().includes(f);
+    return !f || `${v.id} ${v.name} ${v.x}|${v.y} ${v.ownerName ?? "варварская деревня"}`.toLowerCase().includes(f);
   });
   const count = (fn) => data.filter(fn).length;
 
@@ -467,7 +467,7 @@ export function WorldVillages({ world, go }) {
     setBusy(true);
     try {
       await A.deleteVillage(confirm.id);
-      toast(`Village ${confirm.name} (${confirm.x}|${confirm.y}) deleted.`);
+      toast(`Деревня ${confirm.name} (${confirm.x}|${confirm.y}) удалена.`);
       setConfirm(null);
       reload();
     } catch (err) {
@@ -478,37 +478,37 @@ export function WorldVillages({ world, go }) {
   };
 
   const filters = [
-    ["all", "All", data.length],
-    ["player", "Players", count((v) => !isBarb(v) && !v.npc)],
+    ["all", "Все", data.length],
+    ["игрок", "Игроки", count((v) => !isBarb(v) && !v.npc)],
     ["npc", "NPC", count((v) => v.npc)],
-    ["barbarian", "Barbarian", count(isBarb)],
+    ["barbarian", "Варварские", count(isBarb)],
   ];
 
   return (
     <>
       <PageHead
-        title="Villages"
-        sub={`${plural(data.length, "village")} in ${world.name}.`}
-        actions={<NavLink go={go} to={`w/${world.id}/villages/create`} className="btn primary"><Icon name="plus" /> Create villages</NavLink>}
+        title="Деревни"
+        sub={`${plural(data.length, "village")} в мире ${world.name}.`}
+        actions={<NavLink go={go} to={`w/${world.id}/villages/create`} className="btn primary"><Icon name="plus" />Создать деревни</NavLink>}
       />
       <Card flush>
         <div className="toolbar">
-          <div className="seg" role="group" aria-label="Owner filter">
+          <div className="seg" role="group" aria-label="Фильтр по владельцу">
             {filters.map(([value, label, n]) => (
               <button key={value} type="button" className={kind === value ? "on" : ""} onClick={() => { setKind(value); setLimit(PAGE); }}>
                 {label} <span className="seg-n">{fmtInt(n)}</span>
               </button>
             ))}
           </div>
-          <input className="inp search" placeholder="Search name, owner or x|y" aria-label="Search villages" value={filter} onChange={(e) => { setFilter(e.target.value); setLimit(PAGE); }} />
+          <input className="inp search" placeholder="Поиск по названию, владельцу или x|y" aria-label="Поиск деревень" value={filter} onChange={(e) => { setFilter(e.target.value); setLimit(PAGE); }} />
         </div>
         <table className="tbl">
           <thead>
             <tr>
               <th className="num">ID</th>
-              <th>Village</th>
-              <th>Coordinates</th>
-              <th>Owner</th>
+              <th>Деревня</th>
+              <th>Координаты</th>
+              <th>Владелец</th>
               <th />
             </tr>
           </thead>
@@ -520,24 +520,24 @@ export function WorldVillages({ world, go }) {
                 <td className="mono">{v.x}|{v.y}</td>
                 <td><OwnerChips v={v} /></td>
                 <td className="acts">
-                  <NavLink go={go} to={`w/${world.id}/villages/edit/${v.id}`} className="btn sm"><Icon name="edit" size={14} /> Edit</NavLink>
-                  <Btn size="sm" variant="danger-ghost" icon="trash" aria-label={"Delete " + v.name} onClick={() => setConfirm(v)} />
+                  <NavLink go={go} to={`w/${world.id}/villages/edit/${v.id}`} className="btn sm"><Icon name="edit" size={14} /> Изменить</NavLink>
+                  <Btn size="sm" variant="danger-ghost" icon="trash" aria-label={"Удалить " + v.name} onClick={() => setConfirm(v)} />
                 </td>
               </tr>
             ))}
           </tbody>
         </table>
-        {!rows.length ? <Empty title="No villages found">{data.length ? "Try a different filter." : "Use “Create villages” to populate this world."}</Empty> : null}
+        {!rows.length ? <Empty title="Деревни не найдены">{data.length ? "Попробуйте изменить фильтр." : "Используйте «Создать деревни», чтобы заселить этот мир."}</Empty> : null}
         {rows.length > limit ? (
           <div className="more">
-            Showing {fmtInt(limit)} of {fmtInt(rows.length)}
-            <Btn size="sm" onClick={() => setLimit((l) => l + PAGE * 5)}>Show more</Btn>
+            Показано {fmtInt(limit)} из {fmtInt(rows.length)}
+            <Btn size="sm" onClick={() => setLimit((l) => l + PAGE * 5)}>Показать ещё</Btn>
           </div>
         ) : null}
       </Card>
       {confirm ? (
-        <ConfirmDialog title="Delete this village?" danger confirmLabel="Delete village" busy={busy} onCancel={() => setConfirm(null)} onConfirm={del}>
-          <p><strong>{confirm.name}</strong> ({confirm.x}|{confirm.y}) will be removed from the map. This cannot be undone.</p>
+        <ConfirmDialog title="Удалить эту деревню?" danger confirmLabel="Удалить деревню" busy={busy} onCancel={() => setConfirm(null)} onConfirm={del}>
+          <p><strong>{confirm.name}</strong> ({confirm.x}|{confirm.y}) будет удалена с карты. Это действие нельзя отменить.</p>
         </ConfirmDialog>
       ) : null}
     </>
