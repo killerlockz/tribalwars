@@ -81,10 +81,10 @@ export function VictorySettings({ value, onChange }) {
 
       {type === "RUNE" ? (
         <div className="fgrid mt">
-          <Field label="Рунные деревни needed" htmlFor="vc_total" hint="Сколько деревень племя должно удерживать одновременно.">
+          <Field label="Необходимое число рунных деревень" htmlFor="vc_total" hint="Сколько деревень племя должно удерживать одновременно.">
             <input id="vc_total" className="inp" type="number" min="1" value={params.totalTarget} onChange={set("totalTarget")} />
           </Field>
-          <Field label="Удерживать (дней)" htmlFor="vc_rune_hold" hint="Consecutive days the requirement must be held.">
+          <Field label="Удерживать (дней)" htmlFor="vc_rune_hold" hint="Сколько дней подряд необходимо выполнять это условие.">
             <input id="vc_rune_hold" className="inp" type="number" min="1" value={params.holdDays} onChange={set("holdDays")} />
           </Field>
           <Field label="Вероятность появления" htmlFor="vc_spawn" hint="Вероятность того, что новая варварская деревня станет рунной (от 0 до 1).">
