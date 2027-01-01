@@ -139,7 +139,7 @@ public class AdminService {
 
     @Transactional
     public AdminDto.WorldRow createWorld(WorldRequest req) {
-        if (req.name() == null || req.name().isBlank()) throw new IllegalArgumentException("A world needs a name");
+        if (req.name() == null || req.name().isBlank()) throw new IllegalArgumentException("Укажите название мира");
         double speed = req.speed() == null ? 1.0 : req.speed();
         World w = worldService.createWorld(req.name(), speed);
         WorldSettings.apply(w, req.settings());
@@ -152,7 +152,7 @@ public class AdminService {
     @Transactional
     public AdminDto.WorldRow copyWorld(Long id, String name) {
         World old = world(id);
-        String n = name == null || name.isBlank() ? old.getName() + " (new round)" : name.trim();
+        String n = name == null || name.isBlank() ? old.getName() + " (новый раунд)" : name.trim();
         World w = worldService.createWorld(n, old.getSpeed());
         w.getSettings().putAll(old.getSettings());
         worlds.save(w);
@@ -200,11 +200,11 @@ public class AdminService {
     public AdminDto.WorldRow updateWorld(Long id, WorldRequest req) {
         World w = world(id);
         if (req.name() != null) {
-            if (req.name().isBlank()) throw new IllegalArgumentException("A world needs a name");
+            if (req.name().isBlank()) throw new IllegalArgumentException("Укажите название мира");
             w.setName(req.name().trim());
         }
         if (req.speed() != null) {
-            if (!(req.speed() >= 1 && req.speed() <= 100_000)) throw new IllegalArgumentException("Speed must be between 1 and 100000");
+            if (!(req.speed() >= 1 && req.speed() <= 100_000)) throw new IllegalArgumentException("Скорость должна быть от 1 до 100000");
             if (req.speed() != w.getSpeed()) changeSpeed(w, req.speed());
         }
         WorldSettings.apply(w, req.settings());
@@ -304,17 +304,17 @@ public class AdminService {
     @Transactional
     public RemovePlayerResult removePlayer(Long worldId, Long accountId, RemovePlayerRequest req) {
         World w = world(worldId);
-        Account account = accounts.findById(accountId).orElseThrow(() -> new IllegalArgumentException("Player was not found!"));
+        Account account = accounts.findById(accountId).orElseThrow(() -> new IllegalArgumentException("Игрок не найден."));
         List<Village> owned = villages.findByWorldAndOwner(w, account);
-        if (owned.isEmpty()) throw new IllegalArgumentException("Player was not found!");
+        if (owned.isEmpty()) throw new IllegalArgumentException("Игрок не найден.");
         String handling = req.villageHandling() == null ? "delete" : req.villageHandling();
         switch (handling) {
             case "delete" -> owned.forEach(this::deleteVillageData);
             case "transfer" -> {
                 String to = req.transferTo() == null ? "" : req.transferTo().trim().toLowerCase();
                 Account target = accounts.findByUsernameLower(to)
-                        .orElseThrow(() -> new IllegalArgumentException("Given player '" + req.transferTo() + "' not found!"));
-                if (target.getId().equals(account.getId())) throw new IllegalArgumentException("Choose another player");
+                        .orElseThrow(() -> new IllegalArgumentException("Игрок для передачи деревень не найден: '" + req.transferTo() + "'"));
+                if (target.getId().equals(account.getId())) throw new IllegalArgumentException("Выберите другого игрока");
                 owned.forEach(v -> { v.setOwner(target); villages.save(v); });
             }
             case "barbarian" -> owned.forEach(v -> {
@@ -322,10 +322,10 @@ public class AdminService {
                 support.villageAbandoned(v);
                 v.setOwner(null);
                 v.setOwnerType(OwnerType.BARBARIAN);
-                v.setName("Abandoned Camp");
+                v.setName("Заброшенный лагерь");
                 villages.save(v);
             });
-            default -> throw new IllegalArgumentException("Unknown village handling: " + handling);
+            default -> throw new IllegalArgumentException("Неизвестный способ обработки деревень: " + handling);
         }
         if (villages.findByWorldAndOwner(w, account).isEmpty()) {
             tribes.leaveWorld(account, w);
@@ -338,14 +338,14 @@ public class AdminService {
     public NpcResult createNpcs(Long worldId, NpcRequest req) {
         World w = world(worldId);
         int count = req.count();
-        if (count < 1 || count > 200) throw new IllegalArgumentException("Create 1 to 200 NPC players at a time");
+        if (count < 1 || count > 200) throw new IllegalArgumentException("Можно создать от 1 до 200 NPC-игроков за один раз");
         String prefix = req.namePrefix() == null ? "" : req.namePrefix().trim();
         if (!prefix.isEmpty() && !prefix.matches("[A-Za-z0-9_.-]{1,40}")) {
-            throw new IllegalArgumentException("The name prefix may only contain letters, digits, '_', '-' and '.'");
+            throw new IllegalArgumentException("Префикс имени может содержать только буквы, цифры и символы «_», «-», «.»");
         }
         int min = clampPct(req.minDevelopment() == null ? 0 : req.minDevelopment());
         int max = clampPct(req.maxDevelopment() == null ? 40 : req.maxDevelopment());
-        if (min > max) throw new IllegalArgumentException("The minimum development cannot be above the maximum");
+        if (min > max) throw new IllegalArgumentException("Минимальный уровень развития не может превышать максимальный");
         Random rnd = new Random();
         List<CreatedNpc> created = new ArrayList<>();
         int seq = 0;
@@ -385,7 +385,7 @@ public class AdminService {
     @Transactional
     public BarbarianResult createBarbarians(Long worldId, BarbarianRequest req) {
         World w = world(worldId);
-        if (req.amount() < 1 || req.amount() > 500) throw new IllegalArgumentException("Create 1 to 500 villages at a time");
+        if (req.amount() < 1 || req.amount() > 500) throw new IllegalArgumentException("Можно создать от 1 до 500 деревень за один раз");
         Map<String, Integer> b = req.buildings() == null ? Map.of() : req.buildings();
         Map<String, Integer> u = req.units() == null ? Map.of() : req.units();
         for (var e : b.entrySet()) {
@@ -394,7 +394,7 @@ public class AdminService {
         }
         for (var e : u.entrySet()) {
             unitType(e.getKey());
-            if (e.getValue() < 0 || e.getValue() > 1_000_000) throw new IllegalArgumentException("Unit amounts must be 0-1000000");
+            if (e.getValue() < 0 || e.getValue() > 1_000_000) throw new IllegalArgumentException("Количество войск должно быть от 0 до 1000000");
         }
         Map<String, Double> res = req.resources() == null ? Map.of() : req.resources();
         Integer spread = req.spread() == null ? null : Math.max(2, Math.min(req.spread(), 500));
@@ -407,7 +407,7 @@ public class AdminService {
             int x = spot[0], y = spot[1];
 
             Village v = new Village();
-            v.setName("Abandoned Camp");
+            v.setName("Заброшенный лагерь");
             v.setWorld(w);
             v.setOwnerType(OwnerType.BARBARIAN);
             v.setX(x);
@@ -431,10 +431,10 @@ public class AdminService {
     @Transactional
     public RandomBarbarianResult createRandomBarbarians(Long worldId, RandomBarbarianRequest req) {
         World w = world(worldId);
-        if (req.amount() < 1 || req.amount() > 500) throw new IllegalArgumentException("Create 1 to 500 villages at a time");
+        if (req.amount() < 1 || req.amount() > 500) throw new IllegalArgumentException("Можно создать от 1 до 500 деревень за один раз");
         int min = clampPct(req.minDevelopment() == null ? 0 : req.minDevelopment());
         int max = clampPct(req.maxDevelopment() == null ? 100 : req.maxDevelopment());
-        if (min > max) throw new IllegalArgumentException("The minimum development cannot be above the maximum");
+        if (min > max) throw new IllegalArgumentException("Минимальный уровень развития не может превышать максимальный");
         Integer spread = req.spread() == null ? null : Math.max(2, Math.min(req.spread(), 500));
 
         Set<String> taken = villages.findByWorld(w).stream().map(v -> v.getX() + "|" + v.getY()).collect(Collectors.toCollection(HashSet::new));
@@ -452,7 +452,7 @@ public class AdminService {
                     : (min + (max - min) * rnd.nextDouble()) / 100.0;
             VillageGenerator.Layout layout = VillageGenerator.generate(rnd, development);
             Village v = new Village();
-            v.setName("Abandoned Camp");
+            v.setName("Заброшенный лагерь");
             v.setWorld(w);
             v.setOwnerType(OwnerType.BARBARIAN);
             v.setX(x);
@@ -498,14 +498,14 @@ public class AdminService {
     public VillageDetail updateVillage(Long id, VillageUpdate req) {
         Village v = village0(id);
         if (req.name() != null) {
-            if (req.name().isBlank() || req.name().length() > 60) throw new IllegalArgumentException("Village names need 1-60 characters");
+            if (req.name().isBlank() || req.name().length() > 60) throw new IllegalArgumentException("Название деревни должно содержать от 1 до 60 символов");
             v.setName(req.name().trim());
         }
         if (req.wood() != null) v.setWood(nonNegative(req.wood()));
         if (req.clay() != null) v.setClay(nonNegative(req.clay()));
         if (req.iron() != null) v.setIron(nonNegative(req.iron()));
         if (req.bonus() != null) {
-            if (req.bonus() != 0 && BonusType.byCode(req.bonus()) == null) throw new IllegalArgumentException("Unknown bonus " + req.bonus());
+            if (req.bonus() != 0 && BonusType.byCode(req.bonus()) == null) throw new IllegalArgumentException("Неизвестный бонус: " + req.bonus());
             v.setBonusCode(req.bonus() == 0 ? null : req.bonus());
         }
         if (req.rune() != null) v.setRune(req.rune());
@@ -527,7 +527,7 @@ public class AdminService {
         if (req.units() != null) {
             for (var e : req.units().entrySet()) {
                 UnitType t = unitType(e.getKey());
-                if (e.getValue() < 0 || e.getValue() > 1_000_000) throw new IllegalArgumentException("Unit amounts must be 0-1000000");
+                if (e.getValue() < 0 || e.getValue() > 1_000_000) throw new IllegalArgumentException("Количество войск должно быть от 0 до 1000000");
                 UnitStock row = unitStock.findByVillageAndType(v, t).orElseGet(() -> {
                     UnitStock ns = new UnitStock();
                     ns.setVillage(v);
@@ -626,8 +626,8 @@ public class AdminService {
     @Transactional
     public AccountRow setAdmin(Long id, boolean admin, Account actor) {
         Account a = account(id);
-        if (a.isNpc()) throw new IllegalArgumentException("NPC players cannot be admins");
-        if (!admin && a.getId().equals(actor.getId())) throw new IllegalArgumentException("You cannot remove your own admin rights");
+        if (a.isNpc()) throw new IllegalArgumentException("NPC-игрокам нельзя назначать права администратора");
+        if (!admin && a.getId().equals(actor.getId())) throw new IllegalArgumentException("Нельзя снять с себя права администратора");
         a.setAdmin(admin);
         accounts.save(a);
         return accounts().stream().filter(r -> r.id().equals(id)).findFirst().orElseThrow();
@@ -636,9 +636,9 @@ public class AdminService {
     @Transactional
     public AccountRow setBanned(Long id, boolean banned, Account actor) {
         Account a = account(id);
-        if (a.getId().equals(actor.getId())) throw new IllegalArgumentException("You cannot ban yourself");
-        if (a.isNpc()) throw new IllegalArgumentException("NPC players cannot be banned");
-        if (banned && a.isAdmin()) throw new IllegalArgumentException("Take the admin rights away first");
+        if (a.getId().equals(actor.getId())) throw new IllegalArgumentException("Нельзя заблокировать собственную учётную запись");
+        if (a.isNpc()) throw new IllegalArgumentException("NPC-игроков нельзя блокировать");
+        if (banned && a.isAdmin()) throw new IllegalArgumentException("Сначала снимите права администратора");
         a.setBanned(banned);
         accounts.save(a);
         if (banned) sessions.deleteByAccountId(a.getId());
@@ -648,8 +648,8 @@ public class AdminService {
     @Transactional
     public void setPassword(Long id, String password) {
         Account a = account(id);
-        if (a.isNpc()) throw new IllegalArgumentException("NPC players have no password");
-        if (password == null || password.length() < 4 || password.length() > 50) throw new IllegalArgumentException("The password must be 4 to 50 characters long.");
+        if (a.isNpc()) throw new IllegalArgumentException("У NPC-игроков нет пароля");
+        if (password == null || password.length() < 4 || password.length() > 50) throw new IllegalArgumentException("Пароль должен содержать от 4 до 50 символов.");
         a.setPasswordHash(PasswordHasher.hash(password));
         accounts.save(a);
         sessions.deleteByAccountId(a.getId());
@@ -658,7 +658,7 @@ public class AdminService {
     @Transactional
     public void deleteAccount(Long id, Account actor) {
         Account a = account(id);
-        if (a.getId().equals(actor.getId())) throw new IllegalArgumentException("You cannot delete your own account");
+        if (a.getId().equals(actor.getId())) throw new IllegalArgumentException("Нельзя удалить собственную учётную запись");
         purgeAccount(a, false);
     }
 
@@ -666,7 +666,7 @@ public class AdminService {
     @Transactional
     public void deleteOwnAccount(Account me) {
         Account a = account(me.getId());
-        if (a.isAdmin()) throw new IllegalArgumentException("The admin account cannot be deleted.");
+        if (a.isAdmin()) throw new IllegalArgumentException("Учётную запись администратора нельзя удалить.");
         purgeAccount(a, true);
     }
 
@@ -709,16 +709,16 @@ public class AdminService {
     // ---- helpers -------------------------------------------------------------------------------------------
 
     private boolean isNpc(Village v) { return v.getOwner() != null && v.getOwner().isNpc(); }
-    private double nonNegative(double d) { if (d < 0 || d > 1e9) throw new IllegalArgumentException("Resources must be 0-1000000000"); return d; }
-    private World world(Long id) { return worlds.findById(id).orElseThrow(() -> new IllegalArgumentException("Unknown world " + id)); }
-    private Village village0(Long id) { return villages.findById(id).orElseThrow(() -> new IllegalArgumentException("Unknown village " + id)); }
-    private Account account(Long id) { return accounts.findById(id).orElseThrow(() -> new IllegalArgumentException("Unknown account " + id)); }
+    private double nonNegative(double d) { if (d < 0 || d > 1e9) throw new IllegalArgumentException("Количество ресурсов должно быть от 0 до 1000000000"); return d; }
+    private World world(Long id) { return worlds.findById(id).orElseThrow(() -> new IllegalArgumentException("Мир с таким идентификатором не найден: " + id)); }
+    private Village village0(Long id) { return villages.findById(id).orElseThrow(() -> new IllegalArgumentException("Деревня с таким идентификатором не найдена: " + id)); }
+    private Account account(Long id) { return accounts.findById(id).orElseThrow(() -> new IllegalArgumentException("Учётная запись с таким идентификатором не найдена: " + id)); }
 
     private BuildingType buildingType(String s) {
-        try { return BuildingType.valueOf(s); } catch (RuntimeException e) { throw new IllegalArgumentException("Unknown building type: " + s); }
+        try { return BuildingType.valueOf(s); } catch (RuntimeException e) { throw new IllegalArgumentException("Неизвестный тип здания: " + s); }
     }
 
     private UnitType unitType(String s) {
-        try { return UnitType.valueOf(s); } catch (RuntimeException e) { throw new IllegalArgumentException("Unknown unit type: " + s); }
+        try { return UnitType.valueOf(s); } catch (RuntimeException e) { throw new IllegalArgumentException("Неизвестный тип войск: " + s); }
     }
 }
