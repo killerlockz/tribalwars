@@ -45,6 +45,12 @@ jobs:
           for attempt in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:8080/api/worlds -o "$RUNNER_TEMP/twlan-worlds.json"; then
               cat "$RUNNER_TEMP/twlan-worlds.json"
+              auth_response=$(curl -fsS -H "Content-Type: application/json" -d '{"username":"ci-smoke","password":"SmokeOnly-123!"}' http://127.0.0.1:8080/api/auth/register)
+              token=$(printf '%s' "$auth_response" | jq -er '.token')
+              test "$(printf '%s' "$auth_response" | jq -r '.username')" = "ci-smoke"
+              me_response=$(curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8080/api/auth/me)
+              test "$(printf '%s' "$me_response" | jq -r '.username')" = "ci-smoke"
+              echo "Registration and authenticated /api/auth/me passed."
               exit 0
             fi
             if ! kill -0 "$server_pid" 2>/dev/null; then
