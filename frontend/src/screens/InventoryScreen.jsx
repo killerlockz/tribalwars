@@ -152,7 +152,7 @@ function Inventory({ onChanged }) {
               <tr>
                 <td>
                   <a href="#" className="btn" onClick={(e) => { e.preventDefault(); use(item.code); }}>
-                    Use
+                    Использовать
                   </a>
                 </td>
               </tr>
@@ -190,11 +190,11 @@ function DailyBonus({ onChanged }) {
         {data.chests.map((c) => (
           <div key={c.day} className={"daily-chest" + (c.day === 9 ? " gold" : "") + (c.opened ? " opened" : "")}>
             <span className="daily-day">{c.day}</span>
-            <img src={PLACEHOLDER} alt="" width={92} height={92} />
+            <img src="/graphic/items/3006.png" alt="Сундук с наградой" width={92} height={92} />
             {c.opened && <span className="daily-state">Получено</span>}
             {!c.opened && c.unlocked && (
               <a href="#" className="btn daily-open" onClick={(e) => { e.preventDefault(); open(c.day); }}>
-                Open
+                Открыть
               </a>
             )}
             <table className="vis daily-tip">
