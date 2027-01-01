@@ -353,7 +353,7 @@ public class ForumService {
         TribeMember m = member(account, world);
         ForumThread t = thread(threadId, m);
         Poll poll = poll(t, account);
-        if (poll == null) throw new TribeService.TribeException("This thread has no poll");
+        if (poll == null) throw new TribeService.TribeException("В этой теме нет опроса");
         if (!poll.canVote()) throw new TribeService.TribeException(poll.ended() ? "Этот опрос завершён" : "Вы уже проголосовали");
         if (options.findByThreadIdOrderByPositionAsc(t.getId()).stream().noneMatch(o -> o.getId().equals(optionId))) throw new TribeService.TribeException("Недопустимые данные");
         ForumPollVote v = new ForumPollVote();
