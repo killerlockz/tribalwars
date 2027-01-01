@@ -105,7 +105,7 @@ export function ShipmentsTable({ shipments, go, title = "Купцы в пути"
               <td>
                 <a href={hashOf("info_village:" + otherId)} onClick={(e) => go(e, "info_village:" + otherId)}>{`${s.outgoing ? (s.returning ? "Возвращение из " : "В деревню ") : "Из деревни "}${otherName} (${x}|${y})`}</a>
                 {act && s.outgoing && s.cancellableUntil && new Date(s.cancellableUntil) > new Date() && (
-                  <> <a href="#" onClick={(e) => { e.preventDefault(); act(() => api.marketRecall(s.id)); }}>» Cancel</a></>
+                  <> <a href="#" onClick={(e) => { e.preventDefault(); act(() => api.marketRecall(s.id)); }}>» Отменить</a></>
                 )}
               </td>
               <td><Cargo wood={s.wood} clay={s.clay} iron={s.iron} /></td>
@@ -162,9 +162,9 @@ function SendMode({ village, villages, market, go, presetId }) {
     e.preventDefault();
     market.setError(null);
     if (!target) return market.setError("You need to enter the x and y coordinates of the destination");
-    if (sum <= 0) return market.setError("You have to enter the resources to send");
-    if (RESOURCES.some(([r]) => num(r) > have[r])) return market.setError("Not enough resources");
-    if (needed > merchants.available) return market.setError(`Not enough merchants (${needed} needed, ${merchants.available} available)`);
+    if (sum <= 0) return market.setError("Укажите количество ресурсов для отправки");
+    if (RESOURCES.some(([r]) => num(r) > have[r])) return market.setError("Недостаточно ресурсов");
+    if (needed > merchants.available) return market.setError(`Недостаточно купцов (требуется ${needed}, доступно ${merchants.available})`);
     setConfirm({ target, wood: num("WOOD"), clay: num("CLAY"), iron: num("IRON") });
   };
   const seconds = (t) => {
@@ -288,7 +288,7 @@ const SORT_KEYS = {
 };
 const FIRST_DIR = { offer: -1, request: 1, ratio: -1, distance: 1, remaining: -1 };
 
-// "All" or one resource, as a row of links (the chosen one bold)
+// "Все" or one resource, as a row of links (the chosen one bold)
 function ResPicker({ value, onChange }) {
   const link = (r, label) => (
     <a href="#" style={{ fontWeight: value === r ? "bold" : "normal", marginRight: 6, textDecoration: value === r ? "underline" : "none" }}
@@ -360,10 +360,10 @@ function BuyMode({ village, market, go }) {
             <th>Деревня</th>
             {head("offer", "Предложение")}
             {head("request", "Запрос")}
-            {head("ratio", "Ratio")}
-            {head("distance", "Distance")}
+            {head("ratio", "Соотношение")}
+            {head("distance", "Расстояние")}
             <th>Купцы</th>
-            {head("remaining", "Available")}
+            {head("remaining", "Доступно")}
             <th>Принять</th>
           </tr>
           {offers.map((o) => {
@@ -397,7 +397,7 @@ function BuyMode({ village, market, go }) {
           })}
           {offers.length === 0 && (
             <tr>
-              <td colSpan="8">{all.length === 0 ? "There are no offers at the moment." : `None of the ${all.length} offers match the filter.`}</td>
+              <td colSpan="8">{all.length === 0 ? "Сейчас нет предложений." : `Ни одно из ${all.length} предложений не соответствует фильтру.`}</td>
             </tr>
           )}
         </tbody>
@@ -435,11 +435,11 @@ function SellMode({ market, go }) {
               <th colSpan="2">Создать предложение</th>
             </tr>
             <tr>
-              <td>I offer:</td>
+              <td>Я предлагаю:</td>
               <td><input type="text" size="6" value={form.sellAmount} onChange={digits("sellAmount")} /> {select("sell")}</td>
             </tr>
             <tr>
-              <td>I want:</td>
+              <td>Я хочу получить:</td>
               <td><input type="text" size="6" value={form.buyAmount} onChange={digits("buyAmount")} /> {select("buy")}</td>
             </tr>
             <tr>
@@ -448,12 +448,12 @@ function SellMode({ market, go }) {
             </tr>
             <tr>
               <td>Максимальное расстояние:</td>
-              <td><input type="text" size="3" value={form.maxDistance} onChange={digits("maxDistance")} /> fields (0 = unlimited)</td>
+              <td><input type="text" size="3" value={form.maxDistance} onChange={digits("maxDistance")} /> полей (0 = без ограничений)</td>
             </tr>
           </tbody>
         </table>
-        <p>The offered goods leave your village when you make the offer; you get them back if you cancel it.</p>
-        <input type="submit" className="btn" value="Create" />
+        <p>Предлагаемые товары покидают деревню сразу после создания предложения; при отмене они возвращаются.</p>
+        <input type="submit" className="btn" value="Создать" />
       </form>
       <br />
       <table className="vis" width="100%">
@@ -476,7 +476,7 @@ function SellMode({ market, go }) {
               <td className="nowrap"><ResIcon r={o.buyResource} /> {fmt(o.buyAmount)}</td>
               <td>{o.remaining}×</td>
               <td>{o.maxDistance || "-"}</td>
-              <td><a href="#" onClick={(e) => { e.preventDefault(); act(() => api.marketCancelOffer(o.id)); }}>» Cancel</a></td>
+              <td><a href="#" onClick={(e) => { e.preventDefault(); act(() => api.marketCancelOffer(o.id)); }}>» Отменить</a></td>
             </tr>
           ))}
           {own.length === 0 && (
@@ -509,7 +509,7 @@ export function MarketScreen({ village, villages = [], go }) {
               <img src={`/graphic/big_buildings/market${img}.png`} alt="Market" />
             </td>
             <td width="100%">
-              <h2>{`Market (Level ${level})`}</h2>
+              <h2>{`Рынок (уровень ${level})`}</h2>
               On the market you can trade with other players.
             </td>
           </tr>
