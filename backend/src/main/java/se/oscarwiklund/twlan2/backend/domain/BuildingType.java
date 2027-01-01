@@ -120,22 +120,22 @@ public enum BuildingType {
     // From the original's English language file.
     public String displayName() {
         return switch (this) {
-            case HEADQUARTERS -> "Headquarters";
-            case TIMBER_CAMP -> "Timber camp";
-            case CLAY_PIT -> "Clay pit";
-            case IRON_MINE -> "Iron mine";
-            case FARM -> "Farm";
-            case WAREHOUSE -> "Warehouse";
-            case BARRACKS -> "Barracks";
-            case WALL -> "Wall";
-            case STABLE -> "Stable";
-            case WORKSHOP -> "Workshop";
-            case ACADEMY -> "Academy";
-            case SMITHY -> "Smithy";
-            case RALLY_POINT -> "Rally point";
-            case STATUE -> "Statue";
-            case MARKET -> "Market";
-            case HIDING_PLACE -> "Hiding place";
+            case HEADQUARTERS -> "Ратуша";
+            case TIMBER_CAMP -> "Лесопилка";
+            case CLAY_PIT -> "Глиняный карьер";
+            case IRON_MINE -> "Железная шахта";
+            case FARM -> "Усадьба";
+            case WAREHOUSE -> "Склад";
+            case BARRACKS -> "Казармы";
+            case WALL -> "Стена";
+            case STABLE -> "Конюшня";
+            case WORKSHOP -> "Мастерская";
+            case ACADEMY -> "Особняк";
+            case SMITHY -> "Кузница";
+            case RALLY_POINT -> "Площадь";
+            case STATUE -> "Статуя";
+            case MARKET -> "Рынок";
+            case HIDING_PLACE -> "Тайник";
         };
     }
 
