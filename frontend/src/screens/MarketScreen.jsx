@@ -103,7 +103,7 @@ export function ShipmentsTable({ shipments, go, title = "Купцы в пути"
                 </td>
               )}
               <td>
-                <a href={hashOf("info_village:" + otherId)} onClick={(e) => go(e, "info_village:" + otherId)}>{`${s.outgoing ? (s.returning ? "Return from " : "To ") : "From "}${otherName} (${x}|${y})`}</a>
+                <a href={hashOf("info_village:" + otherId)} onClick={(e) => go(e, "info_village:" + otherId)}>{`${s.outgoing ? (s.returning ? "Возвращение из " : "В деревню ") : "Из деревни "}${otherName} (${x}|${y})`}</a>
                 {act && s.outgoing && s.cancellableUntil && new Date(s.cancellableUntil) > new Date() && (
                   <> <a href="#" onClick={(e) => { e.preventDefault(); act(() => api.marketRecall(s.id)); }}>» Cancel</a></>
                 )}
@@ -192,23 +192,23 @@ function SendMode({ village, villages, market, go, presetId }) {
         <table className="vis">
           <tbody>
             <tr>
-              <td>Target:</td>
+              <td>Цель:</td>
               <td><a href={hashOf("info_village:" + confirm.target.id)} onClick={(e) => go(e, "info_village:" + confirm.target.id)}>{villageDisplayName(confirm.target)}</a></td>
             </tr>
             <tr>
-              <td>Resources:</td>
+              <td>Ресурсы:</td>
               <td><Cargo wood={confirm.wood} clay={confirm.clay} iron={confirm.iron} /></td>
             </tr>
             <tr>
-              <td>Merchants:</td>
+              <td>Купцы:</td>
               <td>{Math.ceil((confirm.wood + confirm.clay + confirm.iron) / merchants.capacity)}</td>
             </tr>
             <tr>
-              <td>Duration:</td>
+              <td>Длительность:</td>
               <td>{fmtBuildTime(secs * 1000)}</td>
             </tr>
             <tr>
-              <td>Arrival:</td>
+              <td>Прибытие:</td>
               <td>{fmtOnTime(new Date(Date.now() + secs * 1000))}</td>
             </tr>
           </tbody>
@@ -339,9 +339,9 @@ function BuyMode({ village, market, go }) {
       <table className="vis" style={{ marginBottom: 4 }}>
         <tbody>
           <tr>
-            <td>Offered:</td>
+            <td>Предлагается:</td>
             <td><ResPicker value={f.offer} onChange={(r) => update({ offer: r })} /></td>
-            <td>Requested:</td>
+            <td>Запрашивается:</td>
             <td><ResPicker value={f.request} onChange={(r) => update({ request: r })} /></td>
             <td className="nowrap">
               Max. distance: <input type="text" size="3" value={f.maxDistance} onChange={(e) => update({ maxDistance: e.target.value.replace(/\D/g, "") })} /> fields
@@ -402,7 +402,7 @@ function BuyMode({ village, market, go }) {
           )}
         </tbody>
       </table>
-      <p>Merchants: <b>{merchants.available}/{merchants.total}</b> — you pay the requested resource and your merchants bring the offered one back.</p>
+      <p>Купцы: <b>{merchants.available}/{merchants.total}</b> — you pay the requested resource and your merchants bring the offered one back.</p>
       <ShipmentsTable shipments={state?.shipments} go={go} villageId={village.id} act={act} />
     </>
   );
@@ -443,11 +443,11 @@ function SellMode({ market, go }) {
               <td><input type="text" size="6" value={form.buyAmount} onChange={digits("buyAmount")} /> {select("buy")}</td>
             </tr>
             <tr>
-              <td>Number of offers:</td>
+              <td>Количество предложений:</td>
               <td><input type="text" size="3" value={form.times} onChange={digits("times")} /></td>
             </tr>
             <tr>
-              <td>Maximum distance:</td>
+              <td>Максимальное расстояние:</td>
               <td><input type="text" size="3" value={form.maxDistance} onChange={digits("maxDistance")} /> fields (0 = unlimited)</td>
             </tr>
           </tbody>
@@ -481,7 +481,7 @@ function SellMode({ market, go }) {
           ))}
           {own.length === 0 && (
             <tr>
-              <td colSpan="6">You have no offers.</td>
+              <td colSpan="6">У вас нет предложений.</td>
             </tr>
           )}
         </tbody>
@@ -517,7 +517,7 @@ export function MarketScreen({ village, villages = [], go }) {
       </table>
       <br />
       {level === 0 ? (
-        <p>You need to build a market first.</p>
+        <p>Сначала необходимо построить Рынок.</p>
       ) : (
         <>
           <table className="vis modemenu" width="100%">
@@ -536,7 +536,7 @@ export function MarketScreen({ village, villages = [], go }) {
           {mode === "other_offer" && <BuyMode village={village} market={market} go={go} />}
           {mode === "own_offer" && <SellMode market={market} go={go} />}
           {mode === "traders" && <ShipmentsTable shipments={market.state?.shipments} go={go} title="Транспорт" villageId={village.id} act={market.act} />}
-          {mode === "traders" && market.state && !market.state.shipments.some((s) => s.originVillageId === village.id || (s.targetVillageId === village.id && !s.returning)) && <p>No merchants are on the road.</p>}
+          {mode === "traders" && market.state && !market.state.shipments.some((s) => s.originVillageId === village.id || (s.targetVillageId === village.id && !s.returning)) && <p>Купцы не находятся в пути.</p>}
         </>
       )}
     </>
