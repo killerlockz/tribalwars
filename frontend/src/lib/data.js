@@ -1,9 +1,7 @@
-import { BUILDING_NAMES, UNIT_NAMES } from "./ru";
-
 export const BUILDINGS = {
   HEADQUARTERS: {
     id: "main",
-    name: "Village Headquarters",
+    name: "Ратуша",
     ext: "png",
     tiers: [[15, "3"], [5, "2"], [1, "1"]],
     shape: "373,187,417,129,407,72,329,65,306,99,311,150",
@@ -11,7 +9,7 @@ export const BUILDINGS = {
   },
   TIMBER_CAMP: {
     id: "wood",
-    name: "Timber camp",
+    name: "Лесопилка",
     ext: "gif",
     tiers: [[20, "3"], [10, "2"], [1, "1"]],
     shape: "472,379,523,417,583,373,528,330",
@@ -19,7 +17,7 @@ export const BUILDINGS = {
   },
   CLAY_PIT: {
     id: "stone",
-    name: "Clay pit",
+    name: "Глиняный карьер",
     ext: "gif",
     tiers: [[20, "3"], [10, "2"], [1, "1"]],
     shape: "34,300,0,349,15,399,67,417,91,402,92,341",
@@ -27,7 +25,7 @@ export const BUILDINGS = {
   },
   IRON_MINE: {
     id: "iron",
-    name: "Iron mine",
+    name: "Железная шахта",
     ext: "gif",
     tiers: [[20, "3"], [10, "2"], [1, "1"]],
     shape: "0,55,45,90,93,58,89,6,39,9",
@@ -35,7 +33,7 @@ export const BUILDINGS = {
   },
   FARM: {
     id: "farm",
-    name: "Farm",
+    name: "Усадьба",
     ext: "png",
     tiers: [[20, "3"], [10, "2"]],
     shape: "456,0,477,41,526,75,583,88,597,18,597,0",
@@ -43,7 +41,7 @@ export const BUILDINGS = {
   },
   WAREHOUSE: {
     id: "storage",
-    name: "Warehouse",
+    name: "Склад",
     ext: "png",
     tiers: [[20, "3"], [10, "2"], [1, "1"]],
     shape: "96,192,153,218,195,215,193,148,133,121",
@@ -51,7 +49,7 @@ export const BUILDINGS = {
   },
   BARRACKS: {
     id: "barracks",
-    name: "Barracks",
+    name: "Казармы",
     ext: "png",
     tiers: [[20, "3"], [5, "2"], [1, "1"]],
     shape: "392,289,444,313,506,283,481,235,442,216,392,252",
@@ -59,7 +57,7 @@ export const BUILDINGS = {
   },
   WALL: {
     id: "wall",
-    name: "Wall",
+    name: "Стена",
     ext: "png",
     tiers: [[15, "3"], [5, "2"], [1, "1"]],
     shape: "464,12,444,70,534,112,566,49",
@@ -71,7 +69,7 @@ export const BUILDING_ORDER = Object.keys(BUILDINGS);
 
 export const PLACE = {
   id: "place",
-  name: "Rally point",
+  name: "Площадь",
   shape: "315,271,379,275,401,229,375,206,343,207",
   screen: "place",
 };
@@ -79,18 +77,18 @@ export const PLACE = {
 export const MAIN_FLAG_TIERS = [[15, "mainflag3.gif"], [5, "mainflag2.gif"], [1, "mainflag1.gif"]];
 
 export const UNITS = {
-  SPEAR: { id: "spear", name: "Spear fighter" },
-  SWORD: { id: "sword", name: "Swordsman" },
-  AXE: { id: "axe", name: "Axeman" },
-  ARCHER: { id: "archer", name: "Archer" },
-  SCOUT: { id: "spy", name: "Scout" },
-  LIGHT: { id: "light", name: "Light cavalry" },
-  MARCHER: { id: "marcher", name: "Mounted archer" },
-  HEAVY: { id: "heavy", name: "Heavy cavalry" },
-  RAM: { id: "ram", name: "Ram" },
-  CATAPULT: { id: "catapult", name: "Catapult" },
-  PALADIN: { id: "knight", name: "Paladin" },
-  SNOB: { id: "snob", name: "Nobleman" },
+  SPEAR: { id: "spear", name: "Копейщик" },
+  SWORD: { id: "sword", name: "Мечник" },
+  AXE: { id: "axe", name: "Топорщик" },
+  ARCHER: { id: "archer", name: "Лучник" },
+  SCOUT: { id: "spy", name: "Разведчик" },
+  LIGHT: { id: "light", name: "Лёгкая кавалерия" },
+  MARCHER: { id: "marcher", name: "Конный лучник" },
+  HEAVY: { id: "heavy", name: "Тяжёлая кавалерия" },
+  RAM: { id: "ram", name: "Таран" },
+  CATAPULT: { id: "catapult", name: "Катапульта" },
+  PALADIN: { id: "knight", name: "Паладин" },
+  SNOB: { id: "snob", name: "Дворянин" },
 };
 
 for (const [id, name] of Object.entries(BUILDING_NAMES)) {
