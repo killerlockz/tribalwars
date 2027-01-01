@@ -158,6 +158,15 @@ export const DEFAULT_ORDER = {
   rightcolumn: ["newbie", "prod", "units", "loyalty", "flags", "buildqueue", "groups", "notes"],
 };
 
+// Drop the removed faith widget from layouts saved by older versions.
+export function normalizeWidgetOrder(order) {
+  const source = order && typeof order === "object" ? order : DEFAULT_ORDER;
+  return {
+    leftcolumn: (Array.isArray(source.leftcolumn) ? source.leftcolumn : DEFAULT_ORDER.leftcolumn).filter((id) => id !== "belief"),
+    rightcolumn: (Array.isArray(source.rightcolumn) ? source.rightcolumn : DEFAULT_ORDER.rightcolumn).filter((id) => id !== "belief"),
+  };
+}
+
 export const WIDGET_TITLES = {
   summary: "Здания",
   outgoingUnits: "Ваши войска",
