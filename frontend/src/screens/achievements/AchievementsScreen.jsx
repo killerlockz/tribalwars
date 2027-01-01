@@ -8,7 +8,7 @@ import { api } from "../../api";
 export const CATEGORIES = ["Daily", "Combat", "Social", "Growth", "Other"];
 const CATEGORY_LABELS = { Daily: "Ежедневные", Combat: "Боевые", Social: "Общественные", Growth: "Развитие", Other: "Другие" };
 
-const fmt = (n) => Number(n).toLocaleString("de-DE"); // "10.000" like the knowledge-base page
+const fmt = (n) => Number(n).toLocaleString("ru-RU"); // "10.000" like the knowledge-base page
 
 /** The description with the target of the level being worked on. */
 export function describe(e, level = e.level) {
