@@ -122,7 +122,7 @@ export function ProfileScreen({ name, go }) {
                     <td>
                       {p.achievements.length === 0 && <span className="inactive">Пока нет достижений.</span>}
                       {p.achievements.map((a) => (
-                        <span key={a.key} title={`${a.name} (level ${a.level}/${a.maxLevel})`} style={{ display: "inline-block", marginRight: 4, cursor: "pointer" }}
+                        <span key={a.key} title={`${a.name} (уровень ${a.level}/${a.maxLevel})`} style={{ display: "inline-block", marginRight: 4, cursor: "pointer" }}
                           onClick={(e) => p.own && go(e, "info_player:awards")}>
                           <AwardImage icon={a.icon} level={a.level} />
                         </span>
