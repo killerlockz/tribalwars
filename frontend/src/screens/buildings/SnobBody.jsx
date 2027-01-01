@@ -51,7 +51,7 @@ function NestedGrey({ n }) {
 /* coin_train.php counters */
 const NO_NOBLES = { coins: 0, limit: 0, existing: 0, inProduction: 0, conquered: 0, possible: 0, coinsMissing: 1, coinsAlready: 0 };
 
-function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain, onЧеканитьМонета }) {
+function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain, onMintCoin }) {
   const NOBLE = { ...NO_NOBLES, ...(village.nobles ?? {}) };
   const COIN = coinCost(village);
   const now = useNowTick();
@@ -73,7 +73,7 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
   const unitTime = Math.max(1, Math.round(nobleRecruitSeconds(SNOB_UNIT.time, level) / (village.worldSpeed || 1)));
   const mint = (e) => {
     e.preventDefault();
-    onЧеканитьМонета?.();
+    onMintCoin?.();
   };
   const produce = (e) => {
     e.preventDefault();
@@ -116,7 +116,7 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
             {errorAg == null ? (
               <td>
                 <a href="#" className="btn btn-recruit" onClick={produce}>
-                  Produce Unit
+                  Нанять дворянина
                 </a>
               </td>
             ) : (
@@ -217,7 +217,7 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
             <td>
               {coinError == null ? (
                 <a href="#" className="btn" onClick={mint}>
-                  Чеканить gold coins
+                  Чеканить золотые монеты
                 </a>
               ) : (
                 <span className="inactive">{coinError}</span>
@@ -230,7 +230,7 @@ function TrainMode({ village, level, popup, onTrain, onCancelTrain, onMoveTrain,
   );
 }
 
-function МонетаMode({ village, go, onЧеканитьМонета }) {
+function CoinMode({ village, go, onMintCoin }) {
   const COIN = coinCost(village);
   const live = useLiveRes(village);
   const [pageSize, setPageSize] = useState(5);
@@ -242,7 +242,7 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
   // every village of the player: the current one ticks live, the others show what the server last computed
   const gmOf = (r, cap) => (Math.max(...Object.values(COIN)) > cap ? 0 : Math.floor(Math.min(...Object.entries(COIN).map(([k, v]) => r[k] / v))));
   const maxGm = gmOf(live, village.warehouseCapacity);
-  const villages = (village.myДеревняs?.length ? village.myДеревняs : [{ id: vid, name: village.name }]).map((v) =>
+  const villages = (village.myVillages?.length ? village.myVillages : [{ id: vid, name: village.name }]).map((v) =>
     v.id === vid
       ? { id: vid, name: village.name, res: { wood: live.wood, stone: live.stone, iron: live.iron }, storage: village.warehouseCapacity, maxGm }
       : {
@@ -253,13 +253,13 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
           maxGm: gmOf({ wood: v.wood, stone: v.clay, iron: v.iron }, v.warehouseCapacity),
         }
   );
-  const gmSingleМакс. = Math.max(0, ...villages.map((v) => v.maxGm));
+  const gmSingleMax = Math.max(0, ...villages.map((v) => v.maxGm));
   const amount = amountSel ?? String(gmSingleMax); // the first <option> is selected by default
   const pages = Math.max(1, Math.ceil(villages.length / pageSize));
   const [from, setFrom] = useState(0);
 
   const amountOptions = [];
-  for (let c = gmSingleMax; c >= gmSingleМакс. * -1 + (gmSingleМакс. === 0 ? 0 : 1); --c) amountOptions.push(c);
+  for (let c = gmSingleMax; c >= gmSingleMax * -1 + (gmSingleMax === 0 ? 0 : 1); --c) amountOptions.push(c);
   const sum = villages.reduce((s, v) => s + (picked[v.id] ?? 0), 0);
 
   const choose = () => {
@@ -276,10 +276,10 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
   };
 
   const mint = async () => {
-    // the original's "Чеканить gold coins" submits every chosen village; one request per village here
+    // the original's "Чеканить золотые монеты" submits every chosen village; one request per village here
     const chosen = villages.filter((v) => (picked[v.id] ?? 0) > 0);
     if (chosen.length === 0) return showMessage("Не выбраны деревни", "error");
-    for (const v of chosen) if ((await onЧеканитьМонета?.(picked[v.id], v.id)) !== true) break;
+    for (const v of chosen) if ((await onMintCoin?.(picked[v.id], v.id)) !== true) break;
     setPicked({});
   };
   const nav = (e, f) => {
@@ -290,7 +290,7 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
   return (
     <>
       <div className="vis_item" style={{ textAlign: "center" }}>
-        <strong className="group_tooltip">&gt;all&lt;</strong>
+        <strong className="group_tooltip">Все деревни</strong>
       </div>
 
       <table className="vis" width="100%">
@@ -309,10 +309,10 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
               })}
               {from >= 0 ? (
                 <a className="paged-nav-item" href="#" onClick={(e) => nav(e, -1)}>
-                  [all]
+                  [все]
                 </a>
               ) : (
-                <strong>&gt;all&lt;</strong>
+                <strong>Все деревни</strong>
               )}
             </td>
           </tr>
@@ -323,7 +323,7 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
         <tbody>
           <tr>
             <td colSpan="3">
-              <input className="mint_multi_button btn" type="button" value="Чеканить gold coins" onClick={mint} />
+              <input className="mint_multi_button btn" type="button" value="Чеканить золотые монеты" onClick={mint} />
               (<span id="selectedBunches_top">{sum}</span> x <img alt="" className="" src="/graphic/gold.png" title="" />)
             </td>
             <td>
@@ -372,7 +372,7 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
                     value={String(picked[v.id] ?? 0)}
                     onChange={(e) => setPicked({ ...picked, [v.id]: parseInt(e.target.value, 10) })}
                   >
-                    <option value="0">- None -</option>
+                    <option value="0">—</option>
                     {Array.from({ length: v.maxGm }, (_, i) => i + 1).map((c) => (
                       <option key={c} value={String(c)}>
                         {`${c}x (${Object.values(COIN).map((p) => p * c).join(", ")})`}
@@ -401,7 +401,7 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
         <table className="vis">
           <tbody>
             <tr>
-              <th colSpan="2">Деревняs per page:</th>
+              <th colSpan="2">Деревень на странице:</th>
               <td>
                 <input
                   name="page_size"
@@ -423,7 +423,7 @@ function МонетаMode({ village, go, onЧеканитьМонета }) {
 }
 
 /* coin_index.php: mode menu on the left, the selected mode on the right. */
-export function SnobBody({ village, mode, go, onTrain, onCancelTrain, onMoveTrain, onЧеканитьМонета }) {
+export function SnobBody({ village, mode, go, onTrain, onCancelTrain, onMoveTrain, onMintCoin }) {
   const popup = useUnitPopup();
   const level = levelOfId(village, "snob");
   const current = MODES.some(([m]) => m === mode) ? mode : "train";
@@ -450,9 +450,9 @@ export function SnobBody({ village, mode, go, onTrain, onCancelTrain, onMoveTrai
             </td>
             <td valign="top">
               {current === "train" ? (
-                <TrainMode village={village} level={level} popup={popup} onTrain={onTrain} onCancelTrain={onCancelTrain} onMoveTrain={onMoveTrain} onЧеканитьМонета={onЧеканитьМонета} />
+                <TrainMode village={village} level={level} popup={popup} onTrain={onTrain} onCancelTrain={onCancelTrain} onMoveTrain={onMoveTrain} onMintCoin={onMintCoin} />
               ) : (
-                <МонетаMode village={village} go={go} onЧеканитьМонета={onЧеканитьМонета} />
+                <CoinMode village={village} go={go} onMintCoin={onMintCoin} />
               )}
             </td>
           </tr>
