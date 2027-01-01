@@ -157,6 +157,13 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
   const { village } = ctx;
   const [tipProps, tipNode] = useTip();
   const night = village.night ?? isNight();
+  const [sceneScale, setSceneScale] = useState(1);
+  useEffect(() => {
+    const resize = () => setSceneScale(Math.min(1, Math.max(0.45, (window.innerWidth - 24) / 610)));
+    resize();
+    window.addEventListener("resize", resize);
+    return () => window.removeEventListener("resize", resize);
+  }, []);
   // at night the village scene uses the original's graphic/visual_night set (two files only exist by day)
   const dir = night ? "visual_night" : "visual";
   const dayFallback = (e) => {
@@ -166,7 +173,11 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
   const christmas = d.getMonth() === 11 && d.getDate() >= 23;
   return (
     <div className="widget_content" style={{ display: "block" }}>
-      <div id="buildings_visual" ref={rawStyle("position:relative; margin: 5px; width: 600px;")}>
+      <div className="village-scene-fit" style={{ width: "100%", height: 418 * sceneScale, overflow: "hidden" }}>
+        <div
+          id="buildings_visual"
+          ref={(el) => rawStyle("position:relative; margin:5px; width:600px; transform:scale(" + sceneScale + "); transform-origin:top left;")(el)}
+        >
         <img width="600" height="418" src={`/graphic/${dir}/back_none.jpg`} alt="" onError={dayFallback} />
         {christmas && <img className="christmas_tree" src={`/graphic/${dir}/christmas_tree.png`} alt="" onError={dayFallback} />}
         {SCENE.flatMap((b) =>
@@ -242,6 +253,7 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
           );
         })}
         {tipNode}
+        </div>
       </div>
     </div>
   );
