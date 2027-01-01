@@ -417,7 +417,7 @@ export function TargetField({ village, villages, type, setType, text, setText, c
                   <strong>Владелец:</strong> {villageInfo(v, village, village).owner} <strong>Очки:</strong> {villageInfo(v, village, village).points}
                 </span>
                 <span className="village-distance">
-                  <strong>Расстояние:</strong> {villageInfo(v, village, village).dist} fields
+                  <strong>Расстояние:</strong> {villageInfo(v, village, village).dist} полей
                 </span>
               </div>
             ))}
