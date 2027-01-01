@@ -34,7 +34,7 @@ public class WorldController {
     // Like the original's "Do you want to join ...?" page.
     @PostMapping("/api/worlds/{id}/join")
     public WorldDto join(@PathVariable Long id) {
-        World world = worldRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Unknown world " + id));
+        World world = worldRepository.findById(id).orElseThrow(() -> new IllegalArgumentException("Мир с таким идентификатором не найден: " + id));
         worldService.joinWorld(world, AccountContext.get());
         return toDto(world);
     }
