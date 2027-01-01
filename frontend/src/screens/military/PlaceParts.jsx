@@ -1235,7 +1235,7 @@ export function SimMode({ popup, village }) {
                     setMoraleCalc((open) => !open);
                   }}
                 >
-                  » Morale calculation
+                  » Расчёт боевого духа
                 </a>
                 {moraleCalc && (
                   <>
