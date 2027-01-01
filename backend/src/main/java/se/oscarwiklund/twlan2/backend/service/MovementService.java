@@ -281,8 +281,7 @@ public class MovementService {
         long walked = m.getDepartedAt() == null ? Long.MAX_VALUE : java.time.Duration.between(m.getDepartedAt(), now).toSeconds();
         long window = cancelSeconds(settings.speedOf(origin));
         if (walked > window || !m.getArrivesAt().isAfter(now)) {
-            throw new MovementException("Команду можно отменить только в течение первых "
-                    + (window % 60 == 0 ? window / 60 + (window == 60 ? " минуту" : " минутуs") : window + " сек."));
+            throw new MovementException("Команду можно отменить только в течение первых " + window + " сек.");
         }
 
         return turnBack(m, now, walked);
