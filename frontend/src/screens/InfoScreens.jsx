@@ -14,7 +14,7 @@ import { TYPE_TO_ID, UNIT_BY_ID, cancellableUntil, commandInfo, continentOf, fmt
 import { hashOf } from "../lib/nav";
 
 const distance = (a, b) => Math.sqrt((a.x - b.x) ** 2 + (a.y - b.y) ** 2);
-const fmtDistance = (d) => (Math.round(d * 100) / 100).toString().replace(".", ",") + " fields";
+const fmtDistance = (d) => (Math.round(d * 100) / 100).toString().replace(".", ",") + " полей";
 
 const Missing = ({ text }) => (
   <>
