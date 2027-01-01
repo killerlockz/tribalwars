@@ -94,26 +94,35 @@ public class VillageService {
     // Only the current level of standing buildings; pending build orders are excluded. Troops count wherever they are:
     // at home, on the road (out or coming back) and stationed as support in other villages.
     public int populationUsed(Village village) {
-        int used = 0;
+        long used = 0;
         for (Building b : buildingRepository.findByVillage(village)) {
-            used += b.getType().popCost(b.getLevel());
+            used = addPopulation(used, 1, b.getType().popCost(b.getLevel()));
         }
         for (UnitStock stock : unitStockRepository.findByVillage(village)) {
-            used += stock.getType().popCost * stock.getCount();
+            used = addPopulation(used, stock.getCount(), stock.getType().popCost);
         }
         List<TrainQueueItem> queued = trainQueueItemRepository.findByVillageOrderByPositionAsc(village);
         for (TrainQueueItem item : queued) {
             if (item.isDecommission()) continue; // units being dismissed are still in the stock until they leave
-            used += item.getType().popCost * (item.getTotalCount() - item.getProducedCount());
+            used = addPopulation(used, (long) item.getTotalCount() - item.getProducedCount(), item.getType().popCost);
         }
-        used += popOf(movementRepository.sumUnitsAway(village, MovementType.RETURN));
-        used += popOf(stationedRepository.sumUnitsStationedAway(village));
-        return used;
+        used = addPopulation(used, popOf(movementRepository.sumUnitsAway(village, MovementType.RETURN)), 1);
+        used = addPopulation(used, popOf(stationedRepository.sumUnitsStationedAway(village)), 1);
+        return (int) Math.min(Integer.MAX_VALUE, used);
     }
 
-    private static int popOf(List<Object[]> countsByType) {
-        int pop = 0;
-        for (Object[] row : countsByType) pop += ((UnitType) row[0]).popCost * ((Number) row[1]).intValue();
+    private static long popOf(List<Object[]> countsByType) {
+        long pop = 0;
+        for (Object[] row : countsByType) {
+            pop = addPopulation(pop, ((Number) row[1]).longValue(), ((UnitType) row[0]).popCost);
+        }
         return pop;
+    }
+
+    private static long addPopulation(long total, long count, int populationPerUnit) {
+        if (count <= 0 || populationPerUnit <= 0) return total;
+        if (count > Long.MAX_VALUE / populationPerUnit) return Long.MAX_VALUE;
+        long addition = count * populationPerUnit;
+        return total > Long.MAX_VALUE - addition ? Long.MAX_VALUE : total + addition;
     }
 }
