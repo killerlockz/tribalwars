@@ -165,7 +165,7 @@ function VillageEditForm({ v, world, catalog, go }) {
                   <li key={i}>
                     <img src={UNIT_BY_TYPE[x.type]?.icon} alt="" width="18" height="18" />
                     <span>{unitName(x.type)}</span>
-                    <b>{fmtInt(x.count)} units</b>
+                    <b>{fmtInt(x.count)} ед.</b>
                   </li>
                 ))}
               </ul>
