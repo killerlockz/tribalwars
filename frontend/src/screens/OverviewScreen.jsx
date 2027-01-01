@@ -173,7 +173,7 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
   const christmas = d.getMonth() === 11 && d.getDate() >= 23;
   return (
     <div className="widget_content" style={{ display: "block" }}>
-      <div className="village-scene-fit" style={{ width: "100%", height: 418 * sceneScale, overflow: "hidden" }}>
+      <div className="village-scene-fit" style={{ width: "100%", height: 428 * sceneScale, overflow: "hidden" }}>
         <div
           id="buildings_visual"
           ref={(el) => rawStyle("position:relative; margin:5px; width:600px; transform:scale(" + sceneScale + "); transform-origin:top left;")(el)}
