@@ -10,7 +10,7 @@ import { AwardImage } from "./achievements/AchievementsScreen";
 import { hashOf } from "../lib/nav";
 
 const fmt = (n) => Number(n).toLocaleString("de-DE");
-const fmtDay = (iso) => (iso ? new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric" }) : "");
+const fmtDay = (iso) => (iso ? new Date(iso).toLocaleDateString("ru-RU", { day: "numeric", month: "long", year: "numeric" }) : "");
 
 export const profileTarget = (name) => "info_player:p_" + name;
 
@@ -46,7 +46,7 @@ export function ProfileScreen({ name, go }) {
                     <th colSpan="2">Игрок</th>
                   </tr>
                   <tr><td width="110">Имя:</td><td>{p.name}</td></tr>
-                  <tr><td>Место:</td><td>{p.rank} of {p.players}</td></tr>
+                  <tr><td>Место:</td><td>{p.rank} из {p.players}</td></tr>
                   <tr><td>Очки:</td><td>{fmt(p.points)}</td></tr>
                   <tr>
                     <td>Племя:</td>
