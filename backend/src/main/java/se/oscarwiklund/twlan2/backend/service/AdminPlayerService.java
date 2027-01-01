@@ -39,8 +39,8 @@ public class AdminPlayerService {
         this.live = live;
     }
 
-    private World world(Long id) { return worlds.findById(id).orElseThrow(() -> new IllegalArgumentException("Unknown world " + id)); }
-    private Account account(Long id) { return accounts.findById(id).orElseThrow(() -> new IllegalArgumentException("Unknown account " + id)); }
+    private World world(Long id) { return worlds.findById(id).orElseThrow(() -> new IllegalArgumentException("Мир с таким идентификатором не найден: " + id)); }
+    private Account account(Long id) { return accounts.findById(id).orElseThrow(() -> new IllegalArgumentException("Учётная запись с таким идентификатором не найдена: " + id)); }
 
     @Transactional(readOnly = true)
     public PlayerData data(Long worldId, Long accountId) {
