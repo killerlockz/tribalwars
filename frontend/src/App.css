@@ -114,3 +114,13 @@
 .daily-open { position: absolute; bottom: 4px; right: 4px; }
 .daily-tip { display: none; position: absolute; top: 0%; left: 30%; width: 280px; z-index: 10; text-align: left; }
 .daily-chest:hover .daily-tip { display: table; }
+
+
+/* Mobile layout: preserve the original 900px game canvas and allow touch-friendly horizontal scrolling. */
+@media (max-width: 899px) {
+  html, body, #root { min-width: 0; }
+  body { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  #main_layout { transform-origin: top center; }
+  #main_layout input, #main_layout select, #main_layout textarea, #main_layout button { max-width: 100%; }
+  #main_layout a, #main_layout button { touch-action: manipulation; }
+}
