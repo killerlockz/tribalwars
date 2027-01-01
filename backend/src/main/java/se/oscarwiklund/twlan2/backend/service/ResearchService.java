@@ -100,12 +100,12 @@ public class ResearchService implements CommandLineRunner {
     @Transactional(noRollbackFor = ResearchException.class)
     public ResearchQueueItem start(Village village, UnitType unit) {
         Tech tech = TECHS.get(unit);
-        if (tech == null) throw new ResearchException(unit.displayName() + " cannot be researched");
+        if (tech == null) throw new ResearchException(unit.displayName() + " нельзя исследовать.");
         if (villageService.levelOf(village, BuildingType.SMITHY) < 1) throw new ResearchException("Для исследования нужна Кузница");
         if (!unit.requirementsMet(t -> villageService.levelOf(village, t))) throw new ResearchException("Не выполнены требования к зданиям");
         if (researched.existsByVillageAndUnit(village, unit)) throw new ResearchException("Эта технология уже полностью исследована");
         List<ResearchQueueItem> items = queue.findByVillageOrderByPositionAsc(village);
-        if (items.stream().anyMatch(i -> i.getUnit() == unit)) throw new ResearchException(unit.displayName() + " is already being researched");
+        if (items.stream().anyMatch(i -> i.getUnit() == unit)) throw new ResearchException(unit.displayName() + " уже исследуется.");
 
         villageService.settleResources(village);
         if (village.getWood() < tech.wood() || village.getClay() < tech.clay() || village.getIron() < tech.iron()) {
