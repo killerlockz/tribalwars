@@ -58,6 +58,13 @@ public class NpcVillageRussianNameMigration implements CommandLineRunner {
                 Set<String> inUse = owned.stream().map(Village::getName)
                         .collect(Collectors.toCollection(HashSet::new));
                 for (Village village : owned) {
+                    if (village.getOwnerType() == OwnerType.PLAYER
+                            && ("Abandoned Camp".equals(village.getName()) || "Заброшенный лагерь".equals(village.getName()))) {
+                        village.setName("Деревня варваров");
+                        villages.save(village);
+                        renamed++;
+                        continue;
+                    }
                     boolean alreadyLocalized = NpcVillageNames.isRussianOwnName(owner, village.getName());
                     boolean ownLegacyDefault = NpcVillageNames.isLegacyOwnName(owner, village.getName());
                     boolean npcConquestDefault = owner.isNpc() && NpcVillageNames.isDefaultName(village.getName());
