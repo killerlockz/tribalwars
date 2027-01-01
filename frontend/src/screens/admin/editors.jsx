@@ -32,7 +32,7 @@ export function BuildingGrid({ catalog, levels, onChange }) {
                     </span>
                     <div className="bt-name">
                       <strong>{BUILDING_BY_TYPE[type]?.name ?? type}</strong>
-                      <span>max {max}</span>
+                      <span>макс. {max}</span>
                     </div>
                   </div>
                   <Stepper value={level} min={0} max={max} onChange={(n) => onChange(type, n)} ariaLabel={buildingName(type) + " level"} />
