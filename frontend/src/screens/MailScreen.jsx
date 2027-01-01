@@ -101,7 +101,7 @@ function Inbox({ folder, go }) {
               <td>
                 {t.unread && <span className="icon header new_mail" title="Новое письмо" style={{ display: "inline-block", verticalAlign: "middle" }} />}{" "}
                 <a href={hashOf("mail:view_" + t.id)} onClick={(e) => go(e, "mail:view_" + t.id)}>{t.unread ? <b>{t.subject}</b> : t.subject}</a>
-                {t.mass && <span className="grey"> (circular mail)</span>}
+                {t.mass && <span className="grey"> (массовая рассылка)</span>}
                 {t.messages > 1 && <span className="grey"> ({t.messages})</span>}
               </td>
               <td><PlayerLink name={t.author} go={go} /></td>
