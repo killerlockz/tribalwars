@@ -107,7 +107,7 @@ function cancelText(list, village) {
   let text = ` Вы получите обратно 90% ресурсов за ещё не обученные войска (${units}): ${fmtRes(back)}. Потеряно: ${fmtRes(lost)}.`;
   const have = village && { wood: village.wood, stone: village.clay, iron: village.iron };
   if (have && ["wood", "stone", "iron"].some((r) => have[r] + back[r] > village.warehouseCapacity)) {
-    text += " Your warehouse can't hold all of it; the rest is lost too.";
+    text += " Склад не вместит все возвращённые ресурсы — остаток будет потерян.";
   }
   return text;
 }
@@ -170,10 +170,10 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
                         href="#"
                         onClick={(ev) => {
                           ev.preventDefault();
-                          if (onCancel) confirmBox(`Are you sure you want to cancel this ${e.decommission ? "decommissioning" : "recruitment"} order?${cancelText([e], village)}`, () => onCancel(e));
+                          if (onCancel) confirmBox(`Вы действительно хотите отменить этот приказ: ${e.decommission ? "роспуск войск" : "вербовка"}?${cancelText([e], village)}`, () => onCancel(e));
                         }}
                       >
-                        cancel
+                        отменить
                       </a>
                     </td>
                     <ImportantNoBg as="td" className={cls}>
@@ -198,10 +198,10 @@ export function TrainQueue({ events, bid, now, onCancel, onMove, village }) {
                       href="#"
                       onClick={(ev) => {
                         ev.preventDefault();
-                        if (onCancel) confirmBox(`Are you sure you want to cancel all recruitment orders?${cancelText(events, village)}`, async () => { for (const e of events) await onCancel(e); });
+                        if (onCancel) confirmBox(`Вы действительно хотите отменить все приказы на вербовку?${cancelText(events, village)}`, async () => { for (const e of events) await onCancel(e); });
                       }}
                     >
-                      cancel all
+                      отменить все
                     </a>
                   </td>
                   <ImportantNoBg />
