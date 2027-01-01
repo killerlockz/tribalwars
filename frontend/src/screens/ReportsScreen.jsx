@@ -400,7 +400,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
                 <input className="btn" type="button" value="Переслать" name="real_forward" onClick={() => setForwardTo(forwardTo == null ? "" : null)} />
                 {forwardTo != null && (
                   <>
-                    {" "}to <input type="text" size={14} value={forwardTo} placeholder="player" onChange={(e) => setForwardTo(e.target.value)} />{" "}
+                    {" "}игроку <input type="text" size={14} value={forwardTo} placeholder="Игрок" onChange={(e) => setForwardTo(e.target.value)} />{" "}
                     <input className="btn" type="button" value="OK" onClick={() => {
                       const ids = picked();
                       if (ids.length && forwardTo.trim()) act(() => api.forwardReports(ids, forwardTo.trim()).then(() => api.reportState()), `Отчёт отправлен игроку ${forwardTo.trim()}.`).then((ok) => { if (ok) { setSel({}); setForwardTo(null); } });
