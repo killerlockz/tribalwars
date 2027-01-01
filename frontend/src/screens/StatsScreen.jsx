@@ -89,7 +89,7 @@ export function StatsScreen({ name, go }) {
       </>
     );
   }
-  if (!stats) return <p>Loading…</p>;
+  if (!stats) return <p>Загрузка…</p>;
 
   const s = stats;
   const from = range === "all" ? s.series[0].t : s.from;
@@ -103,7 +103,7 @@ export function StatsScreen({ name, go }) {
 
   return (
     <>
-      <h2>Statistics of {s.name}</h2>
+      <h2>Статистика игрока {s.name}</h2>
       <p>
         {RANGES.map(([r, label], i) => (
           <span key={r}>
@@ -117,7 +117,7 @@ export function StatsScreen({ name, go }) {
           <tr>
             <th />
             <th>Сейчас</th>
-            <th>Change ({RANGES.find(([r]) => r === range)[1].toLowerCase()})</th>
+            <th>Изменение ({RANGES.find(([r]) => r === range)[1].toLowerCase()})</th>
           </tr>
           {charts.map(([label, pick, invert, , key]) => (
             <tr key={key}>
@@ -151,7 +151,7 @@ export function StatsScreen({ name, go }) {
         </tbody>
       </table>
       <p>
-        <a href={hashOf(name ? "info_player:p_" + name : "info_player")} onClick={(e) => go(e, name ? "info_player:p_" + name : "info_player")}>» Back to the profile</a>
+        <a href={hashOf(name ? "info_player:p_" + name : "info_player")} onClick={(e) => go(e, name ? "info_player:p_" + name : "info_player")}>» Вернуться в профиль</a>
       </p>
     </>
   );
