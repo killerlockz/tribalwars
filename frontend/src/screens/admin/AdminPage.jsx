@@ -111,7 +111,7 @@ function crumbs(route, world) {
     case "create_world": return ["Миры", "Новый мир"];
     case "dashboard": return home;
     default: {
-      const w = world ? world.name : "World";
+      const w = world ? world.name : "Мир";
       const t = {
         world: ["Настройки"],
         w_players: ["Игроки"],
