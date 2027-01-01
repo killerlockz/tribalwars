@@ -659,13 +659,26 @@ function Groups({ village, groups, go }) {
 export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRenameCommand, groups, fetchedAt }) {
   const [visual, setVisualState] = useState(() => lsGet("twlan_ov_visual", true));
   const [showLevels, setShowLevelsState] = useState(() => lsGet("twlan_ov_labels", true));
-  const [order, setOrder] = useState(() => lsGet("twlan_ov_order", DEFAULT_ORDER));
+  const [order, setOrder] = useState(() => {
+    const saved = lsGet("twlan_ov_order", DEFAULT_ORDER);
+    return {
+      leftcolumn: (Array.isArray(saved?.leftcolumn) ? saved.leftcolumn : DEFAULT_ORDER.leftcolumn).filter((id) => id !== "belief"),
+      rightcolumn: (Array.isArray(saved?.rightcolumn) ? saved.rightcolumn : DEFAULT_ORDER.rightcolumn).filter((id) => id !== "belief"),
+    };
+  });
   const [collapsed, setCollapsed] = useState(() => lsGet("twlan_ov_collapsed", {}));
   const [dragId, setDragId] = useState(null);
 
   const setVisual = (v) => { setPref("twlan_ov_visual", v); setVisualState(v); };
   const setShowLevels = (v) => { setPref("twlan_ov_labels", v); setShowLevelsState(v); };
-  const saveOrder = (o) => { lsSet("twlan_ov_order", o); setOrder(o); };
+  const saveOrder = (o) => {
+    const clean = {
+      leftcolumn: (o.leftcolumn || []).filter((id) => id !== "belief"),
+      rightcolumn: (o.rightcolumn || []).filter((id) => id !== "belief"),
+    };
+    lsSet("twlan_ov_order", clean);
+    setOrder(clean);
+  };
   const toggle = (id) => {
     const next = { ...collapsed, [id]: !collapsed[id] };
     lsSet("twlan_ov_collapsed", next);
