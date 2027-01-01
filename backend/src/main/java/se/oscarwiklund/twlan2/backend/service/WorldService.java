@@ -250,7 +250,7 @@ public class WorldService implements CommandLineRunner {
     Village createVillageFromLayout(World world, Account owner, VillageGenerator.Layout layout, Random rnd) {
         int[] spot = randomFreeSpot(occupiedSpots(world), rnd, world);
         Village home = new Village();
-        home.setName(owner.getUsername() + "'s village");
+        home.setName("Деревня " + owner.getUsername());
         home.setWorld(world);
         home.setOwner(owner);
         home.setOwnerType(OwnerType.PLAYER);
@@ -274,7 +274,7 @@ public class WorldService implements CommandLineRunner {
         int y = spot[1];
 
         Village home = new Village();
-        home.setName(account.getUsername() + "'s village");
+        home.setName("Деревня " + account.getUsername());
         home.setWorld(world);
         home.setOwner(account);
         home.setOwnerType(OwnerType.PLAYER);
@@ -300,7 +300,7 @@ public class WorldService implements CommandLineRunner {
             return home;
         }
         Village barbarian = new Village();
-        barbarian.setName("Abandoned Camp");
+        barbarian.setName("Деревня варваров");
         barbarian.setWorld(world);
         barbarian.setOwnerType(OwnerType.BARBARIAN);
         int[] near = freeSpotNear(taken, rnd, x, y, mapSize(world));
