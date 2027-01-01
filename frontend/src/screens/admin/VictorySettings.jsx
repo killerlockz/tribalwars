@@ -70,7 +70,7 @@ export function VictorySettings({ value, onChange }) {
           </Field>
           <Field label="Бонусный ресурс" htmlFor="vc_bonus_res" hint="Начисляется в родную деревню каждого выжившего участника победившего племени.">
             <select id="vc_bonus_res" className="inp" value={params.bonusResource} onChange={set("bonusResource")}>
-              {["WOOD", "CLAY", "IRON"].map((r) => <option key={r} value={r}>{r.charAt(0) + r.slice(1).toLowerCase()}</option>)}
+              {[["WOOD", "Дерево"], ["CLAY", "Глина"], ["IRON", "Железо"]].map(([r, label]) => <option key={r} value={r}>{label}</option>)}
             </select>
           </Field>
           <Field label="Размер бонуса" htmlFor="vc_bonus_amt">
