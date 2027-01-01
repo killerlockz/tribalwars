@@ -404,27 +404,27 @@ export function Accounts({ account }) {
 
       {dlg?.kind === "delete" ? (
         <ConfirmDialog
-          title={`Delete account "${dlg.acc.username}"?`}
+          title={`Удалить учётную запись «${dlg.acc.username}»?`}
           danger
           confirmLabel="Удалить учётную запись"
           busy={busy}
           onCancel={() => setDlg(null)}
-          onConfirm={() => run(() => A.deleteAccount(dlg.acc.id), `Account ${dlg.acc.username} deleted.`)}
+          onConfirm={() => run(() => A.deleteAccount(dlg.acc.id), `Учётная запись ${dlg.acc.username} удалена.`)}
         >
-          <p>All villages of this account in every world will be removed. This cannot be undone.</p>
+          <p>Все деревни этой учётной записи во всех мирах будут удалены. Это действие нельзя отменить.</p>
         </ConfirmDialog>
       ) : null}
       {dlg?.kind === "password" ? (
         <ConfirmDialog
-          title={`Reset password of "${dlg.acc.username}"`}
+          title={`Сбросить пароль для учётной записи «${dlg.acc.username}»`}
           confirmLabel="Установить пароль"
           busy={busy}
           disabled={!password}
           onCancel={() => setDlg(null)}
-          onConfirm={() => run(() => A.setPassword(dlg.acc.id, password), `Password of ${dlg.acc.username} changed.`)}
+          onConfirm={() => run(() => A.setPassword(dlg.acc.id, password), `Пароль учётной записи ${dlg.acc.username} изменён.`)}
         >
           <Field label="Новый пароль" htmlFor="new_password">
-            <input id="new_password" className="inp" type="text" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && password && run(() => A.setPassword(dlg.acc.id, password), `Password of ${dlg.acc.username} changed.`)} />
+            <input id="new_password" className="inp" type="text" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && password && run(() => A.setPassword(dlg.acc.id, password), `Пароль учётной записи ${dlg.acc.username} изменён.`)} />
           </Field>
         </ConfirmDialog>
       ) : null}
@@ -468,8 +468,8 @@ export function CreateWorld({ catalog, reloadWorlds, go }) {
     <form onSubmit={submit} className="narrow">
       <PageHead title="Новый мир" sub="Настройте новый мир. Все параметры можно будет изменить позже." />
       {created ? (
-        <Notice tone="ok" action={<NavLink go={go} to={"w/" + created.id} className="btn sm">Open {created.name}</NavLink>}>
-          The world <strong>{created.name}</strong> has been created.
+        <Notice tone="ok" action={<NavLink go={go} to={"w/" + created.id} className="btn sm">Открыть {created.name}</NavLink>}>
+          Мир <strong>{created.name}</strong> создан.
         </Notice>
       ) : null}
       {error ? <ErrorNote>{error}</ErrorNote> : null}
