@@ -148,9 +148,9 @@ export function toBackendUnits(template) {
 /** null when the template can be sent from `home` ({unitId: n}), else the reason */
 export function templateProblem(template, home) {
   const ids = Object.keys(template);
-  if (ids.length === 0) return "This template is empty";
+  if (ids.length === 0) return "Этот шаблон пуст";
   const short = ids.find((id) => (home[id] ?? 0) < template[id]);
-  return short ? "Not enough units at home" : null;
+  return short ? "В деревне недостаточно войск" : null;
 }
 
 /**
@@ -245,8 +245,8 @@ export function plunderable(entry) {
 /** "5 min ago", "3 h ago", "2 d ago" */
 export function ago(time, now = Date.now()) {
   const s = Math.max(0, Math.floor((now - new Date(time).getTime()) / 1000));
-  if (s < 90) return "just now";
-  if (s < 5400) return `${Math.round(s / 60)} min ago`;
-  if (s < 129600) return `${Math.round(s / 3600)} h ago`;
-  return `${Math.round(s / 86400)} d ago`;
+  if (s < 90) return "только что";
+  if (s < 5400) return `${Math.round(s / 60)} мин. назад`;
+  if (s < 129600) return `${Math.round(s / 3600)} ч назад`;
+  return `${Math.round(s / 86400)} дн. назад`;
 }
