@@ -43,7 +43,7 @@ jobs:
           }
           trap cleanup EXIT
           for attempt in $(seq 1 60); do
-            if curl -fsS http://127.0.0.1:8080/api/worlds -o "$RUNNER_TEMP/twlan-worlds.json"; then
+            if curl -fsS http://127.0.0.1:8080/api/worlds -o "$RUNNER_TEMP/twlan-worlds.json" && jq -e 'length > 0' "$RUNNER_TEMP/twlan-worlds.json" > /dev/null; then
               cat "$RUNNER_TEMP/twlan-worlds.json"
               auth_response=$(curl -fsS -H "Content-Type: application/json" -d '{"username":"ci-smoke","password":"SmokeOnly-123!"}' http://127.0.0.1:8080/api/auth/register)
               token=$(printf '%s' "$auth_response" | jq -er '.token')
@@ -125,7 +125,8 @@ jobs:
           ready=false
           for attempt in $(seq 1 60); do
             if curl -fsS http://127.0.0.1:8092/ -o "$RUNNER_TEMP/twlan-index.html" &&
-               curl -fsS http://127.0.0.1:8092/api/worlds -o "$RUNNER_TEMP/twlan-compose-worlds.json"; then
+               curl -fsS http://127.0.0.1:8092/api/worlds -o "$RUNNER_TEMP/twlan-compose-worlds.json" &&
+               jq -e 'length > 0' "$RUNNER_TEMP/twlan-compose-worlds.json" > /dev/null; then
               ready=true
               break
             fi
