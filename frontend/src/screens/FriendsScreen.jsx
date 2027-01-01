@@ -68,7 +68,7 @@ export function FriendsScreen({ go, onChanged }) {
       <h2>Друзья</h2>
       {error && <div className="error_box">{error}</div>}
       {list == null ? (
-        !error && <p>Loading…</p>
+        !error && <p>Загрузка…</p>
       ) : (
         <>
           {section("incoming", "Запросы в друзья", (f) => (
