@@ -147,8 +147,7 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
     <>
       <h3>Помощник фарма</h3>
       <p>
-        Set up premade armies (a new one appears once the last has troops) and send one to a village with a single click. Barbarian villages are listed
-        nearest first, with what your last attack there found. Put nobles in a template to conquer with it.
+        Создавайте готовые отряды (новый шаблон появится, когда в предыдущем будут указаны войска) и отправляйте их в деревни одним нажатием. Деревни варваров показаны начиная с ближайших; рядом указаны результаты последней атаки. Добавьте дворянина в шаблон, чтобы захватить деревню.
       </p>
       <TemplateEditor key={revision} templates={templates} home={home} onSave={saveAll} />
 
@@ -156,12 +155,12 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
         <tbody>
           <tr>
             <td>
-              Distance up to{" "}
+              Расстояние до{" "}
               <input type="text" style={{ width: 36 }} value={settings.maxDistance || ""}
                 onChange={(e) => changeSettings({ maxDistance: num(e.target.value) })} /> fields
             </td>
             <td>
-              Points{" "}
+              Очки{" "}
               <input type="text" style={{ width: 46 }} value={settings.minPoints || ""} placeholder="мин."
                 onChange={(e) => changeSettings({ minPoints: num(e.target.value) })} />
               {" - "}
@@ -171,13 +170,13 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
             <td>
               <label>
                 <input type="checkbox" checked={settings.npc} onChange={(e) => changeSettings({ npc: e.target.checked })} />
-                {" "}Include villages of computer players
+                {" "}Включая деревни компьютерных игроков
               </label>
             </td>
             <td>
               {hidden.length > 0 && (
                 <a href="#" onClick={(e) => { e.preventDefault(); setHiddenIds([]); }}>
-                  Show {hidden.length} hidden village{hidden.length === 1 ? "" : "s"}
+                  Показать скрытые деревни ({hidden.length})
                 </a>
               )}
             </td>
@@ -217,12 +216,12 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
                     <img src="/graphic/dots/grey.png" alt="" title="Отчётов пока нет" />
                   )}
                 </td>
-                <td className="nowrap">{battle ? ago(battle.report.occurredAt, now) : h?.spy ? "scouted" : "-"}</td>
+                <td className="nowrap">{battle ? ago(battle.report.occurredAt, now) : h?.spy ? "разведка" : "-"}</td>
                 <td className="nowrap">
                   {battle && (
                     <>
                       <img src={`/graphic/max_loot/${battle.full ? 1 : 0}.png`} alt=""
-                        title={battle.full ? "Full haul" : "Partial haul"} /> {battle.loot}
+                        title={battle.full ? "Полная добыча" : "Частичная добыча"} /> {battle.loot}
                     </>
                   )}
                 </td>
@@ -256,7 +255,7 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
                         onClick={() => farm(t, name)} />
                     );
                   })}
-                  {justSent && <span className="grey"> sent ({mark.name})</span>}
+                  {justSent && <span className="grey"> отправлено ({mark.name})</span>}
                   {arrives && (
                     <span title="Атака уже в пути">
                       {" "}<img src="/graphic/command/attack.png" alt="" /> <Timer target={arrives} />
