@@ -466,7 +466,7 @@ function Units({ village, go }) {
                 {support[type] > 0 && (
                   <>
                     {" "}
-                    <a href={hashOf("place:units")} title={`${village.units[type] ?? 0} own, ${support[type]} support from other villages`}
+                    <a href={hashOf("place:units")} title={`Собственные: ${village.units[type] ?? 0}; поддержка из других деревень: ${support[type]}`}
                       onClick={(e) => go(e, "place:units")}>
                       ({support[type]})
                     </a>
