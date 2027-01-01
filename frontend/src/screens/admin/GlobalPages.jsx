@@ -68,7 +68,7 @@ function TickStat({ label, t }) {
   if (!t?.samples) return <Stat label={label} value="-" sub="тики ещё не выполнялись" />;
   return (
     <Stat label={label} value={`${fmtInt(t.avgMs)} ms`} tone={t.slow ? "bad" : ""}
-      sub={`avg of last ${t.samples} · last ${fmtInt(t.lastMs)} ms · max ${fmtInt(t.maxMs)} ms · ${t.slow} over ${fmtInt(t.slowMs)} ms`} />
+      sub={`среднее за ${t.samples} тиков · последний: ${fmtInt(t.lastMs)} мс · максимум: ${fmtInt(t.maxMs)} мс · медленных: ${t.slow} (свыше ${fmtInt(t.slowMs)} мс)`} />
   );
 }
 
@@ -94,10 +94,10 @@ export function Health() {
       <div className="stats">
         <TickStat label="Игровой тик" t={data.gameTick} />
         <TickStat label="Тик NPC" t={data.npcTick} />
-        <Stat label="Память" value={fmtBytes(data.memoryUsedBytes)} sub={`of ${fmtBytes(data.memoryMaxBytes)} max`} />
+        <Stat label="Память" value={fmtBytes(data.memoryUsedBytes)} sub={`из ${fmtBytes(data.memoryMaxBytes)} доступной памяти`} />
         <Stat label="Ошибки" value={fmtInt(errors)} sub={plural(logs.length - errors, "предупреждение")} tone={errors ? "bad" : ""} />
       </div>
-      <Card title="Последние предупреждения и ошибки" sub={`Newest first, last ${logs.length}.`} flush
+      <Card title="Последние предупреждения и ошибки" sub={`Сначала новые записи. Всего: ${logs.length}.`} flush
         actions={logs.length ? <Btn size="sm" icon="trash" onClick={clear}>Очистить</Btn> : null}>
         {logs.length ? (
           <table className="tbl">
@@ -139,7 +139,7 @@ function RegistrationSwitch() {
   return (
     <label style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 12 }}>
       <input type="checkbox" checked={data.registrationOpen} onChange={toggle} />
-      Allow new accounts to register
+      Разрешить регистрацию новых аккаунтов
     </label>
   );
 }
@@ -201,8 +201,8 @@ export function Dashboard({ worlds, go }) {
         actions={<Btn icon="refresh" onClick={reload}>Обновить</Btn>}
       />
       <div className="stats">
-        <Stat label="Учётные записи" value={fmtInt(data.accounts)} sub={`plus ${fmtInt(data.npcs)} NPCs`} />
-        <Stat label="Миры" value={fmtInt(data.worlds)} sub={`${fmtInt(totalVillages)} villages in total`} />
+        <Stat label="Учётные записи" value={fmtInt(data.accounts)} sub={`в том числе NPC: ${fmtInt(data.npcs)}`} />
+        <Stat label="Миры" value={fmtInt(data.worlds)} sub={`Всего деревень: ${fmtInt(totalVillages)}`} />
         <Stat label="Строительство" value={fmtInt(data.queuedBuilds)} sub="сейчас в очереди" tone={data.queuedBuilds ? "accent" : ""} />
         <Stat label="Найм войск" value={fmtInt(data.queuedTrainings)} sub="сейчас в очереди" tone={data.queuedTrainings ? "accent" : ""} />
         <Stat label="Передвижение войск" value={fmtInt(data.movements)} sub="в пути" tone={data.movements ? "accent" : ""} />
