@@ -251,7 +251,7 @@ function SendMode({ village, villages, market, go, presetId }) {
             <label>
               Or one of your villages:{" "}
               <select value={target && ownTargets.some((v) => v.id === target.id) ? target.id : ""} onChange={(e) => pickOwn(Number(e.target.value))}>
-                <option value="">select village</option>
+                <option value="">Выберите деревню</option>
                 {ownTargets.map((v) => (
                   <option key={v.id} value={v.id}>{`${v.name} (${v.x}|${v.y})`}</option>
                 ))}
@@ -298,7 +298,7 @@ function ResPicker({ value, onChange }) {
   );
   return (
     <span className="nowrap">
-      {link(null, "All")}
+      {link(null, "Все")}
       {RESOURCES.map(([r]) => <span key={r}>{link(r, <ResIcon r={r} />)}</span>)}
     </span>
   );
@@ -384,11 +384,11 @@ function BuyMode({ village, market, go }) {
                 <td>{o.remaining}×</td>
                 <td className="nowrap">
                   {tooFar ? (
-                    <span className="grey">too far</span>
+                    <span className="grey">слишком далеко</span>
                   ) : (
                     <>
                       <input type="text" size="2" value={times[o.id] ?? "1"} onChange={(e) => setTimes({ ...times, [o.id]: e.target.value.replace(/\D/g, "") })} />{" "}
-                      <a href="#" onClick={(e) => { e.preventDefault(); act(() => api.marketAccept(o.id, n)); }}>» Accept</a>
+                      <a href="#" onClick={(e) => { e.preventDefault(); act(() => api.marketAccept(o.id, n)); }}>» Принять</a>
                     </>
                   )}
                 </td>
@@ -506,7 +506,7 @@ export function MarketScreen({ village, villages = [], go }) {
         <tbody>
           <tr>
             <td>
-              <img src={`/graphic/big_buildings/market${img}.png`} alt="Market" />
+              <img src={`/graphic/big_buildings/market${img}.png`} alt="Рынок" />
             </td>
             <td width="100%">
               <h2>{`Рынок (уровень ${level})`}</h2>
