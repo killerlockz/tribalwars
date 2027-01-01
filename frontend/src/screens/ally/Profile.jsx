@@ -172,7 +172,7 @@ export function InfoAllyScreen({ id, go }) {
     const resolve = id && id.startsWith("t_")
       ? api.tribes().then((rows) => {
           const row = rows.find((r) => r.tag.toLowerCase() === id.slice(2).toLowerCase());
-          if (!row) throw new Error("Tribe not found");
+          if (!row) throw new Error("Племя не найдено.");
           return row.id;
         })
       : Promise.resolve(id);
