@@ -31,7 +31,7 @@ class MarketRecallTest {
 
     @Test
     void droppingAVillageRemovesTransportsInBothDirections() {
-        World world = worlds.createWorld("drop-market-" + System.nanoTime(), 1);
+        World world = worlds.createWorld("drop-market-test", 1);
         Account first = account("first");
         Account second = account("second");
         Village from = worlds.joinWorld(world, first);
