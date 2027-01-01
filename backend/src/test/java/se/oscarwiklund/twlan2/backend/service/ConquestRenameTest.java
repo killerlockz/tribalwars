@@ -102,7 +102,7 @@ class ConquestRenameTest {
         villages.save(camp);
         marks.deleteById("npc-village-names-1"); // it ran when the test context started
         migration.run();
-        assertEquals("Wendel Pike's village", nameOf(home));
+        assertEquals("Деревня Wendel Pike", nameOf(home));
         assertEquals("Деревня Wendel Pike 2", nameOf(taken));
         assertEquals("Деревня Wendel Pike 3", nameOf(camp));
         assertEquals(playerName, nameOf(player));
