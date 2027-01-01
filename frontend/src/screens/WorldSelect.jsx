@@ -90,7 +90,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
       </noscript>
       <div className={"tw2-page" + (spin ? " spin" : "")}>
         <div className="tw2-topbar">
-          <span className="tw2-brand">Tribal Wars Lan</span>
+          <span className="tw2-brand">Войны племён</span>
           <div className="tw2-topbar-links">
             {account?.admin && (
               <a id="headerlink-admin" href="/admin" onClick={(e) => { e.preventDefault(); if (onAdmin) onAdmin(); }}>
@@ -144,7 +144,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
           </div>
         </div>
 
-        <div className="tw2-footer">Tribal Wars Lan</div>
+        <div className="tw2-footer">Войны племён</div>
       </div>
       <NoticeBox notice={notice} />
     </>
