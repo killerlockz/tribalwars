@@ -48,7 +48,7 @@ export function SettingsGroups({ catalog, values, onChange }) {
             <div className="setrow-l">
               <label htmlFor={id}>
                 {s.label}
-                {s.implemented === false ? <Chip tone="muted" title="Сохранено, но игра пока не использует этот параметр">not active yet</Chip> : null}
+                {s.implemented === false ? <Chip tone="muted" title="Сохранено, но игра пока не использует этот параметр">пока не действует</Chip> : null}
               </label>
               {s.help ? <p>{s.help}</p> : null}
             </div>
