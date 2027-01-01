@@ -197,7 +197,7 @@ public class MovementService {
             unitStockRepository.save(stock);
         }
 
-        long сек. = travelSeconds(origin, target, requestedUnits, settings.travelSpeedOf(origin));
+        long seconds = travelSeconds(origin, target, requestedUnits, settings.travelSpeedOf(origin));
         Instant now = Instant.now();
 
         Movement movement = new Movement();
