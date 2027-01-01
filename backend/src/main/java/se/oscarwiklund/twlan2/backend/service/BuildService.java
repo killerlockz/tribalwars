@@ -47,18 +47,18 @@ public class BuildService {
         int currentLevel = villageService.levelOf(village, type);
         List<BuildQueueItem> queue = buildQueueItemRepository.findByVillageOrderByPositionAsc(village);
         if (queue.stream().anyMatch(q -> q.getType() == type && q.isDemolish())) {
-            throw new BuildException(type.displayName() + " is being demolished");
+            throw new BuildException(type.displayName() + " сносится");
         }
         long alreadyQueuedOfType = queue.stream().filter(q -> q.getType() == type).count();
         int targetLevel = currentLevel + (int) alreadyQueuedOfType + 1;
 
         if (targetLevel > type.maxLevel) {
-            throw new BuildException(type.displayName() + " is already at its maximum level (" + type.maxLevel + ")");
+            throw new BuildException(type.displayName() + " уже достигло максимального уровня (" + type.maxLevel + ")");
         }
 
         for (var req : type.requirements().entrySet()) {
             if (villageService.levelOf(village, req.getKey()) < req.getValue()) {
-                throw new BuildException(type.displayName() + " requires " + req.getKey().displayName() + "», уровень " + req.getValue());
+                throw new BuildException(type.displayName() + " требует здание «" + req.getKey().displayName() + "» уровня " + req.getValue());
             }
         }
 
@@ -77,7 +77,7 @@ public class BuildService {
         // a level that takes no farm space (farm, warehouse) is always allowed, even with the village over its limit
         if (type.popIncrease(targetLevel) > 0 && type.popIncrease(targetLevel) > freePop) {
             throw new BuildException("Недостаточно места в усадьбе для здания «" + type.displayName() + "», уровень " + targetLevel
-                    + " (needs " + type.popIncrease(targetLevel) + " free population, only " + Math.max(0, freePop) + " left)");
+                    + " (требуется свободного населения: " + type.popIncrease(targetLevel) + " , доступно: " + Math.max(0, freePop) + " )");
         }
 
         if (village.getWood() < wood || village.getClay() < clay || village.getIron() < iron) {
@@ -132,7 +132,7 @@ public class BuildService {
         }
         List<BuildQueueItem> queue = buildQueueItemRepository.findByVillageOrderByPositionAsc(village);
         if (queue.stream().anyMatch(q -> q.getType() == type && !q.isDemolish())) {
-            throw new BuildException(type.displayName() + " is being upgraded");
+            throw new BuildException(type.displayName() + " улучшается");
         }
         long queuedDemolitions = queue.stream().filter(q -> q.getType() == type && q.isDemolish()).count();
         int targetLevel = villageService.levelOf(village, type) - (int) queuedDemolitions - 1;
