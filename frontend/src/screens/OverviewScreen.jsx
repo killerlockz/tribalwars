@@ -168,7 +168,6 @@ function VillageScene({ ctx, levels, showLevels, upgradeMode, canUpgrade, go, on
     <div className="widget_content" style={{ display: "block" }}>
       <div id="buildings_visual" ref={rawStyle("position:relative; margin: 5px; width: 600px;")}>
         <img width="600" height="418" src={`/graphic/${dir}/back_none.jpg`} alt="" onError={dayFallback} />
-        <img className="p_church" src={`/graphic/${dir}/church_disabled.png`} alt="" onError={dayFallback} />
         {christmas && <img className="christmas_tree" src={`/graphic/${dir}/christmas_tree.png`} alt="" onError={dayFallback} />}
         {SCENE.flatMap((b) =>
           visualImages(b, levels[b.id].level, animatedNow(b, village), levels[b.id].queued).map(([cls, file]) => (
