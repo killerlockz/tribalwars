@@ -73,7 +73,7 @@ public class TrainService {
             nobleService.checkCanEducate(village, count);
         } else {
             if (buildingLevel < 1) {
-                throw new TrainException("Для найма «" + type.displayName() + "» требуется здание «" + building.displayName() + "»);
+                throw new TrainException("Для найма «" + type.displayName() + "» требуется здание «" + building.displayName() + "».");
             }
             for (var req : type.requirements().entrySet()) {
                 if (villageService.levelOf(village, req.getKey()) < req.getValue()) {
@@ -148,7 +148,7 @@ public class TrainService {
         BuildingType building = type.recruitBuilding;
         int buildingLevel = villageService.levelOf(village, building);
         if (buildingLevel < 1) {
-            throw new TrainException("Для расформирования войск требуется здание «" + building.displayName() + "»);
+            throw new TrainException("Для расформирования войск требуется здание «" + building.displayName() + "».");
         }
 
         int atHome = unitStockRepository.findByVillageAndType(village, type).map(UnitStock::getCount).orElse(0);
