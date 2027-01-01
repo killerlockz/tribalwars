@@ -256,7 +256,7 @@ function PollBox({ poll, onVote }) {
         ))}
         <tr>
           <td colSpan="3" className="small grey">
-            {poll.ended ? "The poll has ended." : poll.endsAt ? "Ends " + when(poll.endsAt) : "No end date."}
+            {poll.ended ? "Опрос завершён." : poll.endsAt ? "Завершение: " + when(poll.endsAt) : "Без срока окончания."}
           </td>
         </tr>
       </tbody>
