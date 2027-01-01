@@ -77,11 +77,11 @@ public class TrainService {
             }
             for (var req : type.requirements().entrySet()) {
                 if (villageService.levelOf(village, req.getKey()) < req.getValue()) {
-                    throw new TrainException(type.displayName() + " требует здание «" + req.getKey().displayName() + "» уровня " + req.getValue());
+                    throw new TrainException("Для найма «" + type.displayName() + "» требуется здание «" + req.getKey().displayName() + "» уровня " + req.getValue() + ".");
                 }
             }
             if (!research.isResearched(village, type)) {
-                throw new TrainException(type.displayName() + " ещё не исследован в Кузнице");
+                throw new TrainException("Технология для найма «" + type.displayName() + "» ещё не исследована в Кузнице.");
             }
         }
 
@@ -143,7 +143,7 @@ public class TrainService {
             throw new TrainException("Количество должно быть больше нуля");
         }
         if (type == UnitType.PALADIN || type == UnitType.SNOB) {
-            throw new TrainException(type.displayName() + " нельзя расформировать");
+            throw new TrainException("Войска типа «" + type.displayName() + "» нельзя расформировать.");
         }
         BuildingType building = type.recruitBuilding;
         int buildingLevel = villageService.levelOf(village, building);
