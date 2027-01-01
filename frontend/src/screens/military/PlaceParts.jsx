@@ -1024,7 +1024,7 @@ function SimArmyRows({ label, army }) {
   );
 }
 
-// "» Morale calculation": the morale an attack fights with, from both players' points (BattleCalculator.morale)
+// "» Расчёт боевого духа": the morale an attack fights with, from both players' points (BattleCalculator.morale)
 function MoraleCalc({ village, onUse }) {
   const own = (village?.myVillages ?? []).reduce((sum, v) => sum + (v.points ?? 0), 0);
   const [att, setAtt] = useState(String(own || ""));
@@ -1034,10 +1034,10 @@ function MoraleCalc({ village, onUse }) {
   return (
     <span id="morale_calc">
       <label>
-        Your points <input id="morale_att_points" type="text" style={{ width: 60 }} value={att} onChange={(e) => setAtt(e.target.value)} />
+        Ваши очки <input id="morale_att_points" type="text" style={{ width: 60 }} value={att} onChange={(e) => setAtt(e.target.value)} />
       </label>{" "}
       <label>
-        Defender's points <input id="morale_def_points" type="text" style={{ width: 60 }} value={def} onChange={(e) => setDef(e.target.value)} />
+        Очки защитника <input id="morale_def_points" type="text" style={{ width: 60 }} value={def} onChange={(e) => setDef(e.target.value)} />
       </label>{" "}
       = <b>{value}%</b>{" "}
       <input type="button" className="btn" value="Использовать" onClick={() => onUse(String(value))} />
@@ -1060,8 +1060,6 @@ export function SimMode({ popup, village }) {
       moral: form.moral,
       luck: form.luck,
       night: !!form.night,
-      beliefAtt: !!form.belief_att,
-      beliefDef: !!form.belief_def,
       basicDefense: village?.basicDefense,
       nightBonus: village?.nightBonus,
       destroyBuildings: village?.destroyBuildings,
@@ -1182,22 +1180,6 @@ export function SimMode({ popup, village }) {
             </tr>
 
             <tr>
-              <td />
-              <td>
-                <label>
-                  <input name="belief_att" type="checkbox" checked={!!f.belief_att} onChange={(e) => set("belief_att", e.target.checked)} />
-                  Religious
-                </label>
-              </td>
-              <td>
-                <label>
-                  <input name="belief_def" type="checkbox" checked={!!f.belief_def} onChange={(e) => set("belief_def", e.target.checked)} />
-                  Religious
-                </label>
-              </td>
-            </tr>
-
-            <tr>
               <td>Стена</td>
               <td />
               <td colSpan="2">
@@ -1236,8 +1218,7 @@ export function SimMode({ popup, village }) {
               <td />
               <td colSpan="2">
                 <input name="def_building" style={{ width: 50 }} type="text" value={f.def_building ?? ""} onChange={(e) => set("def_building", e.target.value)} />{" "}
-                <input id="is_church" name="building" type="checkbox" value="church" checked={!!f.building} onChange={(e) => set("building", e.target.checked)} />{" "}
-                <label htmlFor="is_church">Церковь</label>
+
               </td>
             </tr>
 
@@ -1279,7 +1260,7 @@ export function SimMode({ popup, village }) {
               <td colSpan="2">
                 <label>
                   <input name="night" type="checkbox" checked={!!f.night} onChange={(e) => set("night", e.target.checked)} />{" "}
-                  {`Night bonus: defence x${village?.nightBonus ?? 2}`}
+                  {`Ночной бонус: защита ×${village?.nightBonus ?? 2}`}
                 </label>
               </td>
             </tr>
