@@ -140,7 +140,7 @@ function VillageEditForm({ v, world, catalog, go }) {
             title="Очереди"
             actions={
               <Btn size="sm" icon="bolt" busy={finishing} disabled={!buildQueue.length && !trainQueue.length} onClick={finish}>
-                Finish all now
+                Завершить всё сейчас
               </Btn>
             }
           >
