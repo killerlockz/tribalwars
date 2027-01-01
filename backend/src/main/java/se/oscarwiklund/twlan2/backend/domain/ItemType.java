@@ -10,7 +10,7 @@ public enum ItemType {
     RES_5("Набор ресурсов (5%)", Category.RESOURCES, 0.05, -1, ""),
     RES_10("Набор ресурсов (10%)", Category.RESOURCES, 0.10, -1, ""),
     RES_25("Набор ресурсов (25%)", Category.RESOURCES, 0.25, -1, ""),
-    BOOST_POP("Расширение фермы", Category.BOOSTS, 0, 0, "Permanently increase the maximum population of the current village by 10%."),
+    BOOST_POP("Расширение фермы", Category.BOOSTS, 0, 0, "Навсегда увеличивает максимальную вместимость фермы текущей деревни на 10%."),
     BOOST_WOOD("Производство дерева", Category.BOOSTS, 0, 1, "Навсегда увеличивает производство дерева в текущей деревне на 10%."),
     BOOST_CLAY("Производство глины", Category.BOOSTS, 0, 2, "Навсегда увеличивает производство глины в текущей деревне на 10%."),
     BOOST_IRON("Производство железа", Category.BOOSTS, 0, 3, "Навсегда увеличивает производство железа в текущей деревне на 10%."),
@@ -38,7 +38,7 @@ public enum ItemType {
         this.share = share;
         this.bit = bit;
         this.text = category == Category.RESOURCES
-                ? text + "Добавляет " + Math.round(share * 100) + "%% вместимости склада в виде ресурсов в каждую вашу деревню."
+                ? text + "Добавляет " + Math.round(share * 100) + "% вместимости склада в виде ресурсов в каждую вашу деревню."
                 : text;
     }
 
