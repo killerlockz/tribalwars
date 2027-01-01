@@ -5,7 +5,7 @@ const FILTERS = [
   ["barbarian", "worldmap_barbarian_toggle", "Варвары"],
   ["ally", "worldmap_ally_toggle", "Ваше племя"],
   ["partner", "worldmap_partner_toggle", "Союзники"],
-  ["nap", "worldmap_nap_toggle", "Non-Aggression-Pact (NAP)"],
+  ["nap", "worldmap_nap_toggle", "Пакт о ненападении"],
   ["enemy", "worldmap_enemy_toggle", "Враги"],
 ];
 
@@ -28,9 +28,9 @@ export function WorldMap({ open, infos, onClose, onPick }) {
   // the original prints PHP round($x, 2): 58.9, 0.01, 100 (no trailing zeros)
   const pct = (n) => (infos.length ? Math.round((n / infos.length) * 10000) / 100 : 0);
 
-  const onMouseDown = (e) => {
+  const onPointerDown = (e) => {
     // jQuery UI draggable: everything but form controls (and the close link) starts a drag
-    if (e.button !== 0 || e.target.closest("input, a, label, select, textarea")) return;
+    if ((e.pointerType === "mouse" && e.button !== 0) || e.target.closest("input, a, label, select, textarea")) return;
     const el = rootRef.current;
     const r = el.getBoundingClientRect();
     const op = el.offsetParent;
@@ -67,7 +67,7 @@ export function WorldMap({ open, infos, onClose, onPick }) {
       id="worldmap"
       className="popup_style ui-draggable"
       style={open ? { display: "block", ...(place ?? {}) } : undefined}
-      onMouseDown={onMouseDown}
+      onPointerDown={onPointerDown}
     >
       <form method="post" action="" name="worldmap" onSubmit={(e) => e.preventDefault()}>
         <div id="worldmap_header">
@@ -99,7 +99,7 @@ export function WorldMap({ open, infos, onClose, onPick }) {
           <input type="hidden" value="300" name="min_x" />
           <input type="hidden" value="300" name="min_y" />
         </div>
-        <img style={{ display: "none" }} alt="Loading..." id="worldmap-throbber" src="graphic/throbber.gif" />
+        <img style={{ display: "none" }} alt="Загрузка..." id="worldmap-throbber" src="graphic/throbber.gif" />
         <div
           id="worldmap_body"
           style={image ? { width: WORLDMAP_SIZE, height: WORLDMAP_SIZE, backgroundImage: `url(${image})` } : undefined}
