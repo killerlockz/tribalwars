@@ -195,7 +195,7 @@ export function AdminPage({ account, onExit }) {
   if (!adminKnown && account) {
     content = <Loading />;
   } else if (!isAdmin) {
-    content = <Notice tone="bad">Insufficient permissions. This area is only for administrators.</Notice>;
+    content = <Notice tone="bad">Недостаточно прав. Этот раздел доступен только администраторам.</Notice>;
   } else if (loadError && !worlds) {
     content = <Notice tone="bad">{loadError}</Notice>;
   } else if (!worlds || !catalog) {
@@ -219,7 +219,7 @@ export function AdminPage({ account, onExit }) {
         break;
       default: {
         if (!world) {
-          content = <Notice tone="warn">This world does not exist (any more).</Notice>;
+          content = <Notice tone="warn">Такого мира больше не существует.</Notice>;
           break;
         }
         const key = world.id + ":" + path;
@@ -247,32 +247,32 @@ export function AdminPage({ account, onExit }) {
           <span className="brand-mark" aria-hidden="true">N</span>
           <div>
             <strong>Tribal Wars</strong>
-            <small>Tribal Wars Lan admin</small>
+            <small>Панель администратора Tribal Wars Lan</small>
           </div>
         </div>
         <nav className="nav" aria-label="Admin navigation">
-          <div className="nav-t">Overview</div>
-          <NavItem to="" active={route.nav === ""} go={go} icon="dashboard">Dashboard</NavItem>
-          <NavItem to="players" active={route.nav === "players"} go={go} icon="users">Accounts</NavItem>
-          <NavItem to="health" active={route.nav === "health"} go={go} icon="bolt">Health</NavItem>
-          <NavItem to="log" active={route.nav === "log"} go={go} icon="edit">Admin log</NavItem>
-          <div className="nav-t">Worlds</div>
+          <div className="nav-t">Обзор</div>
+          <NavItem to="" active={route.nav === ""} go={go} icon="dashboard">Главная</NavItem>
+          <NavItem to="players" active={route.nav === "players"} go={go} icon="users">Учётные записи</NavItem>
+          <NavItem to="health" active={route.nav === "health"} go={go} icon="bolt">Состояние сервера</NavItem>
+          <NavItem to="log" active={route.nav === "log"} go={go} icon="edit">Журнал администратора</NavItem>
+          <div className="nav-t">Миры</div>
           {(worlds ?? []).map((w) => (
             <WorldNav key={w.id} world={w} route={route} go={go} />
           ))}
-          <NavItem to="create_world" active={route.nav === "create_world"} go={go} icon="plus">New world</NavItem>
+          <NavItem to="create_world" active={route.nav === "create_world"} go={go} icon="plus">Создать мир</NavItem>
         </nav>
         <div className="side-f">
           <div className="me">
             <span className="avatar">{(account?.username ?? "?").slice(0, 1).toUpperCase()}</span>
             <div>
               <strong>{account?.username ?? "-"}</strong>
-              <small>Administrator</small>
+              <small>Администратор</small>
             </div>
           </div>
           <a href="#overview" className="nav-i exit" onClick={(e) => { e.preventDefault(); onExit(); }}>
             <Icon name="logout" />
-            <span>Back to game</span>
+            <span>Вернуться в игру</span>
           </a>
         </div>
       </aside>
