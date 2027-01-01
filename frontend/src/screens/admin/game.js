@@ -5,7 +5,7 @@ import { TYPE_TO_ID, UNIT_BY_ID } from "../../lib/military";
 const ECONOMY = ["HEADQUARTERS", "TIMBER_CAMP", "CLAY_PIT", "IRON_MINE", "FARM", "WAREHOUSE", "MARKET", "HIDING_PLACE"];
 const MILITARY = ["BARRACKS", "STABLE", "WORKSHOP", "SMITHY", "ACADEMY", "WALL", "RALLY_POINT", "STATUE"];
 
-const NAMES = { HEADQUARTERS: "Headquarters", WORKSHOP: "Workshop", ACADEMY: "Academy", SMITHY: "Smithy", HIDING_PLACE: "Hiding place" };
+const NAMES = { HEADQUARTERS: "Главное здание", WORKSHOP: "Мастерская", ACADEMY: "Академия", SMITHY: "Кузница", HIDING_PLACE: "Тайник" };
 
 // { type, id (original screen id, used for the artwork), name }
 export const BUILDINGS = ORDER.filter((id) => B[id].type).map((id) => ({
@@ -17,8 +17,8 @@ export const BUILDINGS = ORDER.filter((id) => B[id].type).map((id) => ({
 }));
 export const BUILDING_BY_TYPE = Object.fromEntries(BUILDINGS.map((b) => [b.type, b]));
 export const BUILDING_GROUPS = [
-  { name: "Economy", types: ECONOMY },
-  { name: "Military and defence", types: MILITARY },
+  { name: "Экономика", types: ECONOMY },
+  { name: "Военное дело и оборона", types: MILITARY },
 ];
 
 export const buildingName = (type) => BUILDING_BY_TYPE[type]?.name ?? type;
@@ -49,9 +49,9 @@ export const UNIT_REQUIREMENTS = {
 };
 
 export const RESOURCES = [
-  { key: "wood", label: "Wood", img: "/graphic/holz.png" },
-  { key: "clay", label: "Clay", img: "/graphic/lehm.png" },
-  { key: "iron", label: "Iron", img: "/graphic/eisen.png" },
+  { key: "wood", label: "Дерево", img: "/graphic/holz.png" },
+  { key: "clay", label: "Глина", img: "/graphic/lehm.png" },
+  { key: "iron", label: "Железо", img: "/graphic/eisen.png" },
 ];
 
 export function catalogBuilding(catalog, type) {
@@ -129,10 +129,10 @@ export const clampInt = (v, lo, hi) => {
 
 // development percentage -> plain-language stage (the five ticks of the slider)
 export const STAGES = [
-  [0, "Freshly founded"],
-  [25, "Small"],
-  [50, "Established"],
-  [75, "Well developed"],
-  [100, "Fully grown"],
+  [0, "Только основана"],,
+  [25, "Небольшая"],,
+  [50, "Развитая"],,
+  [75, "Хорошо развита"],,
+  [100, "Полностью развита"],,
 ];
 export const stageOf = (pct) => STAGES[Math.max(0, Math.min(4, Math.round(pct / 25)))][1];
