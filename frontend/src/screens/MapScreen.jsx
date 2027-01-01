@@ -142,7 +142,7 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
   const [sizePx, setSizePx] = useState(() => toPx(validSize(loadSetting("size", null), DEFAULT_MAP_SIZE)));
   const [miniPx, setMiniPx] = useState(() => validSize(loadSetting("minisize", null), DEFAULT_MINIMAP_SIZE).map((n) => n * MINI));
   const [pos, setPos] = useState(() => {
-    // "map:500,499" (e.g. "Center on map" of a village page) opens the map on those coordinates
+    // "map:500,499" (e.g. "Центрировать карту" of a village page) opens the map on those coordinates
     const m = /^(\d{1,4}),(\d{1,4})$/.exec(focusAt ?? "");
     return m ? focusPos(Number(m[1]), Number(m[2]), sizePx) : focusPos(village.x, village.y, sizePx);
   });
@@ -416,7 +416,7 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
     (mine ? api.unclaim(v.id) : api.claim(v.id))
       .then((list) => {
         takeClaims(list);
-        setNotice(mine ? "The noble claim has been deleted." : "The village has been claimed.");
+        setNotice(mine ? "Захват деревни отменён." : "Деревня захвачена.");
       })
       .catch((e) => setNotice(e.message));
   };
@@ -430,7 +430,7 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
     setFavorites(next);
     saveSetting("favorites", [...next]);
     setCtx(null);
-    setNotice(had ? "Village removed from favorites." : "Village added to favorites.");
+    setNotice(had ? "Деревня удалена из избранного." : "Деревня добавлена в избранное.");
   };
   // the farm templates as saved in the Farm Assistant (read when the menu opens, so edits there apply at once)
   const farm = useMemo(() => {
@@ -721,19 +721,19 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
                 <table cellSpacing="1" cellPadding="0" className="map_container minimap_container">
                   <tbody>
                     <tr>
-                      <td align="center">{arrow(-1, -1, "map_nw", "North west")}</td>
-                      <td align="center">{arrow(0, -1, "map_n", "North")}</td>
-                      <td align="center">{arrow(1, -1, "map_ne", "North east")}</td>
+                      <td align="center">{arrow(-1, -1, "map_nw", "Северо-запад")}</td>
+                      <td align="center">{arrow(0, -1, "map_n", "Север")}</td>
+                      <td align="center">{arrow(1, -1, "map_ne", "Северо-восток")}</td>
                     </tr>
                     <tr>
-                      <td align="center">{arrow(-1, 0, "map_w", "West")}</td>
+                      <td align="center">{arrow(-1, 0, "map_w", "Запад")}</td>
                       <td id="minimap_cont">{!fullscreen && miniMap}</td>
-                      <td align="center">{arrow(1, 0, "map_e", "East")}</td>
+                      <td align="center">{arrow(1, 0, "map_e", "Восток")}</td>
                     </tr>
                     <tr>
-                      <td align="center">{arrow(-1, 1, "map_sw", "South west")}</td>
-                      <td align="center">{arrow(0, 1, "map_s", "South")}</td>
-                      <td align="center">{arrow(1, 1, "map_se", "South east")}</td>
+                      <td align="center">{arrow(-1, 1, "map_sw", "Юго-запад")}</td>
+                      <td align="center">{arrow(0, 1, "map_s", "Юг")}</td>
+                      <td align="center">{arrow(1, 1, "map_se", "Юго-восток")}</td>
                     </tr>
                   </tbody>
                 </table>
@@ -764,15 +764,15 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
       </table>
       {/* Translations (read by the original's js) */}
       <input id="newbieProt" defaultValue="The target is still under beginner protection. You may not attack before %s." type="hidden" />
-      <input id="barbarianVillage" defaultValue="Barbarian village" type="hidden" />
+      <input id="barbarianVillage" defaultValue="Деревня варваров" type="hidden" />
       <input id="pointFormat" defaultValue="%s (%s points)" type="hidden" />
       <input id="villageFormat" defaultValue="%name% (%x%|%y%) K%con%" type="hidden" />
-      <input id="villageNotes" defaultValue="Notes" type="hidden" />
-      <input id="villageFavoriteAdded" defaultValue="Village added to favorites." type="hidden" />
-      <input id="villageFavoriteRemoved" defaultValue="Village removed from favorites." type="hidden" />
-      <input id="changesSaved" defaultValue="Changes saved." type="hidden" />
+      <input id="villageNotes" defaultValue="Заметки" type="hidden" />
+      <input id="villageFavoriteAdded" defaultValue="Деревня добавлена в избранное." type="hidden" />
+      <input id="villageFavoriteRemoved" defaultValue="Деревня удалена из избранного." type="hidden" />
+      <input id="changesSaved" defaultValue="Изменения сохранены." type="hidden" />
       <input id="confirmCenterDelete" defaultValue="Really delete the entry '%name%'?" type="hidden" />
-      <input id="troopsSent" defaultValue="Troops have been sent." type="hidden" />
+      <input id="troopsSent" defaultValue="Войска отправлены." type="hidden" />
       {!fullscreen && popupEl}
       {notice && <Notice text={notice} error={noticeError} onDone={() => setNotice(null)} />}
     </>
