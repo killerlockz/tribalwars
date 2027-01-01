@@ -77,7 +77,7 @@ public class BuildService {
         // a level that takes no farm space (farm, warehouse) is always allowed, even with the village over its limit
         if (type.popIncrease(targetLevel) > 0 && type.popIncrease(targetLevel) > freePop) {
             throw new BuildException("Недостаточно места в усадьбе для здания «" + type.displayName() + "», уровень " + targetLevel
-                    + " (требуется свободного населения: " + type.popIncrease(targetLevel) + " , доступно: " + Math.max(0, freePop) + " )");
+                    + " (требуется свободного населения: " + type.popIncrease(targetLevel) + ", доступно: " + Math.max(0, freePop) + ")");
         }
 
         if (village.getWood() < wood || village.getClay() < clay || village.getIron() < iron) {
