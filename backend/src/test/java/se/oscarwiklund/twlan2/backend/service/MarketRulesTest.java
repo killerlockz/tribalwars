@@ -32,6 +32,11 @@ class MarketRulesTest {
         assertEquals(5, MarketService.merchantsNeeded(4500));
     }
 
+    @Test
+    void merchantCountDoesNotOverflowForLargeTotals() {
+        assertEquals(4_294_969, MarketService.merchantsNeeded(4_294_968_296L));
+    }
+
     private static MarketOffer offer(int sell, int buy) {
         MarketOffer o = new MarketOffer();
         o.setSellAmount(sell);
