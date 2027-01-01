@@ -116,13 +116,13 @@ function BuildQueue({ village, hq, onCancel, onMove, onFinish }) {
                 </td>
                 <td className="lit-item">
                   <a className="btn btn-cancel" href="#" onClick={(e) => onCancel(e, r.q)}>
-                    cancel
+                    Отмена
                   </a>
                   {r.active && r.finish - Date.now() <= FREE_FINISH_MS && (
                     <>
                       {" "}
                       <a className="btn btn-instant-free" href="#" title="Завершить заказ бесплатно (осталось меньше 3 минут)" onClick={(e) => { e.preventDefault(); onFinish?.(r.q); }}>
-                        Complete
+                        Завершить
                       </a>
                     </>
                   )}
@@ -133,7 +133,7 @@ function BuildQueue({ village, hq, onCancel, onMove, onFinish }) {
                       style={{ width: 11, height: 11, backgroundImage: "url(/graphic/sorthandle.png)", cursor: "pointer" }}
                       className="bqhandle"
                       {...drag.handle(r.idx)}
-                      title="Here you can change the order of your building queue by dragging them to the desired location with your mouse."
+                      title="Порядок строительства можно изменить, перетащив заказ на нужное место."
                     />
                   )}
                 </td>
@@ -374,7 +374,7 @@ function DemolishTable({ village, onDemolish }) {
     .filter((r) => r.dto?.demolishSeconds > 0);
   const demolish = (e, r) => {
     e.preventDefault();
-    const pop = r.dto.demolishPop > 0 ? ` Frees ${r.dto.demolishPop} farm space; no resources are refunded.` : " No resources are refunded.";
+    const pop = r.dto.demolishPop > 0 ? ` Освободится ${r.dto.demolishPop} мест в усадьбе; ресурсы не возвращаются.` : " Ресурсы не возвращаются.";
     confirmBox(`Снести здание «${B[r.id].name}» до ${r.down - 1}-го уровня?${pop}`, () => onDemolish?.(B[r.id].type));
   };
   return (
