@@ -183,4 +183,44 @@ class SupportCombatReportTest {
         assertEquals(lost, secondAllyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
     }
 
+    @Test
+    void mixedUnitLossesAreSplitIndependentlyAndRemainWithTheirOriginalOwners() {
+        World world = worlds.createWorld("support-mixed-loss-test", 1);
+        Account defender = account("mixed-defender");
+        Account ally = account("mixed-ally");
+        Account secondAlly = account("mixed-second-ally");
+        Village host = worlds.joinWorld(world, defender);
+        Village allyHome = worlds.joinWorld(world, ally);
+        Village secondAllyHome = worlds.joinWorld(world, secondAlly);
+
+        stocks.deleteAll(stocks.findByVillage(host));
+        UnitStock hostSpears = new UnitStock();
+        hostSpears.setVillage(host);
+        hostSpears.setType(UnitType.SPEAR);
+        hostSpears.setCount(10);
+        stocks.save(hostSpears);
+        UnitStock hostAxes = new UnitStock();
+        hostAxes.setVillage(host);
+        hostAxes.setType(UnitType.AXE);
+        hostAxes.setCount(6);
+        stocks.save(hostAxes);
+        support.station(allyHome, host, Map.of(UnitType.SPEAR, 20, UnitType.AXE, 3));
+        support.station(secondAllyHome, host, Map.of(UnitType.SPEAR, 10, UnitType.AXE, 9));
+
+        Map<Long, Long> lostByOwner = support.applyDefenderLosses(host,
+                Map.of(UnitType.SPEAR, 12, UnitType.AXE, 9));
+
+        assertEquals(7, stocks.findByVillageAndType(host, UnitType.SPEAR).orElseThrow().getCount());
+        assertEquals(3, stocks.findByVillageAndType(host, UnitType.AXE).orElseThrow().getCount());
+        var armies = stationed.findByHostVillage(host);
+        var allyArmy = armies.stream().filter(a -> a.getOriginVillage().equals(allyHome)).findFirst().orElseThrow();
+        var secondAllyArmy = armies.stream().filter(a -> a.getOriginVillage().equals(secondAllyHome)).findFirst().orElseThrow();
+        assertEquals(14, allyArmy.getUnits().get(UnitType.SPEAR));
+        assertEquals(1, allyArmy.getUnits().get(UnitType.AXE));
+        assertEquals(7, secondAllyArmy.getUnits().get(UnitType.SPEAR));
+        assertEquals(5, secondAllyArmy.getUnits().get(UnitType.AXE));
+        assertEquals(8L, lostByOwner.get(ally.getId()));
+        assertEquals(7L, lostByOwner.get(secondAlly.getId()));
+    }
+
 }
