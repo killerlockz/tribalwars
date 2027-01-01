@@ -5,7 +5,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { api } from "../../api";
 
-export const CATEGORIES = ["Daily", "Combat", "Social", "Growth", "Other"];
+export const CATEGORIES = ["Ежедневные", "Боевые", "Общественные", "Развитие", "Другие"];
 
 const fmt = (n) => Number(n).toLocaleString("de-DE"); // "10.000" like the knowledge-base page
 
@@ -29,7 +29,7 @@ export function AwardImage({ icon, level }) {
 }
 
 function Progress({ e }) {
-  if (!e.available) return <p className="inactive">Not available in this game.</p>;
+  if (!e.available) return <p className="inactive">Недоступно в этой версии игры.</p>;
   const maxed = e.level >= e.maxLevel;
   const next = e.thresholds[Math.min(e.level, e.maxLevel - 1)];
   if (e.lowerIsBetter) {
@@ -38,7 +38,7 @@ function Progress({ e }) {
     const pct = maxed ? 100 : rank > 0 ? Math.min(100, (next / rank) * 100) : 0;
     return (
       <div className={"progress-bar" + (maxed ? " progress-bar-alive" : "")}>
-        <span className="label">{rank > 0 ? `Rank ${fmt(rank)} / top ${fmt(next)}` : `Not ranked yet / top ${fmt(next)}`}</span>
+        <span className="label">{rank > 0 ? `Место ${fmt(rank)} / цель — топ ${fmt(next)}` : `Пока нет в рейтинге / цель — топ ${fmt(next)}`}</span>
         <div className={maxed ? "full" : undefined} style={{ width: pct + "%" }} />
       </div>
     );
@@ -60,7 +60,7 @@ function AwardBox({ e }) {
         <div className="award-desc">
           <p>
             <strong>{e.name}</strong>
-            {e.level > 0 && e.maxLevel > 1 ? ` (Level ${e.level}/${e.maxLevel})` : e.level > 0 ? " (earned)" : ""}
+            {e.level > 0 && e.maxLevel > 1 ? ` (уровень ${e.level}/${e.maxLevel})` : e.level > 0 ? " (получено)" : ""}
           </p>
           <p className={e.available ? undefined : "inactive"}>{describe(e, e.level >= e.maxLevel ? e.maxLevel - 1 : e.level)}</p>
           <Progress e={e} />
@@ -117,10 +117,9 @@ export function AchievementsScreen() {
 
   return (
     <>
-      <h2>Achievements</h2>
+      <h2>Достижения</h2>
       <p>
-        You have earned <b>{earned}</b> achievement levels in <b>{distinct}</b> achievements. Achievements that need
-        things this game does not have (quests, paladin levels, premium, events, …) are shown greyed out.
+        Вы получили <b>{earned}</b> уровней в <b>{distinct}</b> достижениях. Достижения, связанные с отсутствующими в этой версии возможностями (задания, уровни паладина, премиум-функции, события и т. д.), отображаются серым цветом.
       </p>
       <table width="100%">
         <tbody>
