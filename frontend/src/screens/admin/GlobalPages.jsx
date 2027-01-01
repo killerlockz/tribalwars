@@ -65,7 +65,7 @@ export function AdminLog() {
 
 // ---- Health -------------------------------------------------------------------------------------------------------
 function TickStat({ label, t }) {
-  if (!t?.samples) return <Stat label={label} value="-" sub="no ticks yet" />;
+  if (!t?.samples) return <Stat label={label} value="-" sub="тики ещё не выполнялись" />;
   return (
     <Stat label={label} value={`${fmtInt(t.avgMs)} ms`} tone={t.slow ? "bad" : ""}
       sub={`avg of last ${t.samples} · last ${fmtInt(t.lastMs)} ms · max ${fmtInt(t.maxMs)} ms · ${t.slow} over ${fmtInt(t.slowMs)} ms`} />
@@ -92,10 +92,10 @@ export function Health() {
       <PageHead title="Состояние сервера" sub="Время игровых тиков и последние предупреждения с момента запуска сервера (хранятся только в памяти)."
         actions={<Btn icon="refresh" onClick={reload}>Обновить</Btn>} />
       <div className="stats">
-        <TickStat label="Game tick" t={data.gameTick} />
-        <TickStat label="NPC tick" t={data.npcTick} />
-        <Stat label="Memory" value={fmtBytes(data.memoryUsedBytes)} sub={`of ${fmtBytes(data.memoryMaxBytes)} max`} />
-        <Stat label="Errors" value={fmtInt(errors)} sub={plural(logs.length - errors, "warning")} tone={errors ? "bad" : ""} />
+        <TickStat label="Игровой тик" t={data.gameTick} />
+        <TickStat label="Тик NPC" t={data.npcTick} />
+        <Stat label="Память" value={fmtBytes(data.memoryUsedBytes)} sub={`of ${fmtBytes(data.memoryMaxBytes)} max`} />
+        <Stat label="Ошибки" value={fmtInt(errors)} sub={plural(logs.length - errors, "предупреждение")} tone={errors ? "bad" : ""} />
       </div>
       <Card title="Последние предупреждения и ошибки" sub={`Newest first, last ${logs.length}.`} flush
         actions={logs.length ? <Btn size="sm" icon="trash" onClick={clear}>Очистить</Btn> : null}>
@@ -197,20 +197,20 @@ export function Dashboard({ worlds, go }) {
     <>
       <PageHead
         title="Главная"
-        sub="Live overview of the running server."
+        sub="Текущее состояние работающего сервера."
         actions={<Btn icon="refresh" onClick={reload}>Обновить</Btn>}
       />
       <div className="stats">
-        <Stat label="Accounts" value={fmtInt(data.accounts)} sub={`plus ${fmtInt(data.npcs)} NPCs`} />
-        <Stat label="Worlds" value={fmtInt(data.worlds)} sub={`${fmtInt(totalVillages)} villages in total`} />
-        <Stat label="Constructions" value={fmtInt(data.queuedBuilds)} sub="queued right now" tone={data.queuedBuilds ? "accent" : ""} />
-        <Stat label="Recruitments" value={fmtInt(data.queuedTrainings)} sub="queued right now" tone={data.queuedTrainings ? "accent" : ""} />
-        <Stat label="Troop movements" value={fmtInt(data.movements)} sub="on their way" tone={data.movements ? "accent" : ""} />
+        <Stat label="Учётные записи" value={fmtInt(data.accounts)} sub={`plus ${fmtInt(data.npcs)} NPCs`} />
+        <Stat label="Миры" value={fmtInt(data.worlds)} sub={`${fmtInt(totalVillages)} villages in total`} />
+        <Stat label="Строительство" value={fmtInt(data.queuedBuilds)} sub="сейчас в очереди" tone={data.queuedBuilds ? "accent" : ""} />
+        <Stat label="Найм войск" value={fmtInt(data.queuedTrainings)} sub="сейчас в очереди" tone={data.queuedTrainings ? "accent" : ""} />
+        <Stat label="Передвижение войск" value={fmtInt(data.movements)} sub="в пути" tone={data.movements ? "accent" : ""} />
       </div>
 
       <div className="cols2">
         <Card title="Деревни" sub={`${fmtInt(totalVillages)} across all worlds`}>
-          <div className="bar" role="img" aria-label="Village ownership">
+          <div className="bar" role="img" aria-label="Владельцы деревень">
             <span className="seg-player" style={{ width: share(v.player ?? 0) + "%" }} />
             <span className="seg-npc" style={{ width: share(v.npc ?? 0) + "%" }} />
             <span className="seg-barb" style={{ width: share(v.barbarian ?? 0) + "%" }} />
@@ -222,7 +222,7 @@ export function Dashboard({ worlds, go }) {
           </ul>
         </Card>
         <Card title="Сервер">
-          <KV rows={[["Uptime", fmtUptime(data.uptimeSeconds)], ["Java", data.javaVersion ?? "-"], ["Database size", fmtBytes(data.dbSizeBytes)]]} />
+          <KV rows={[["Время работы", fmtUptime(data.uptimeSeconds)], ["Java", data.javaVersion ?? "-"], ["Размер базы данных", fmtBytes(data.dbSizeBytes)]]} />
           <RegistrationSwitch />
         </Card>
       </div>
@@ -258,7 +258,7 @@ export function Dashboard({ worlds, go }) {
 
       <Card
         title="Резервные копии"
-        sub="Snapshots of the whole save, stored on the server. A restore replaces the save at the next server start."
+        sub="Полные резервные копии сохранения на сервере. Восстановление заменяет сохранение при следующем запуске."
         flush
         actions={<Btn variant="primary" size="sm" icon="db" busy={busy} onClick={backup}>Создать копию</Btn>}
       >
@@ -382,7 +382,7 @@ export function Accounts({ account }) {
                 <td className="acts">
                   {a.npc ? null : (
                     <Btn size="sm" icon="shield" onClick={() => run(() => A.setAdmin(a.id, !a.admin), a.admin ? `${a.username} is no longer an admin.` : `${a.username} is now an admin.`)}>
-                      {a.admin ? "Remove admin" : "Make admin"}
+                      {a.admin ? "Снять права администратора" : "Сделать администратором"}
                     </Btn>
                   )}
                   {a.npc ? null : (
@@ -390,7 +390,7 @@ export function Accounts({ account }) {
                   )}
                   {a.npc || (account && account.id === a.id) ? null : (
                     <Btn size="sm" icon="lock" onClick={() => run(() => A.setBanned(a.id, !a.banned), a.banned ? `${a.username} may log in again.` : `${a.username} is banned and logged out.`)}>
-                      {a.banned ? "Unban" : "Ban"}
+                      {a.banned ? "Разблокировать" : "Заблокировать"}
                     </Btn>
                   )}
                   <Btn size="sm" variant="danger-ghost" icon="trash" onClick={() => setDlg({ kind: "delete", acc: a })} aria-label={"Delete " + a.username} />
@@ -406,7 +406,7 @@ export function Accounts({ account }) {
         <ConfirmDialog
           title={`Delete account "${dlg.acc.username}"?`}
           danger
-          confirmLabel="Delete account"
+          confirmLabel="Удалить учётную запись"
           busy={busy}
           onCancel={() => setDlg(null)}
           onConfirm={() => run(() => A.deleteAccount(dlg.acc.id), `Account ${dlg.acc.username} deleted.`)}
@@ -417,13 +417,13 @@ export function Accounts({ account }) {
       {dlg?.kind === "password" ? (
         <ConfirmDialog
           title={`Reset password of "${dlg.acc.username}"`}
-          confirmLabel="Set password"
+          confirmLabel="Установить пароль"
           busy={busy}
           disabled={!password}
           onCancel={() => setDlg(null)}
           onConfirm={() => run(() => A.setPassword(dlg.acc.id, password), `Password of ${dlg.acc.username} changed.`)}
         >
-          <Field label="New password" htmlFor="new_password">
+          <Field label="Новый пароль" htmlFor="new_password">
             <input id="new_password" className="inp" type="text" autoFocus value={password} onChange={(e) => setPassword(e.target.value)} onKeyDown={(e) => e.key === "Enter" && password && run(() => A.setPassword(dlg.acc.id, password), `Password of ${dlg.acc.username} changed.`)} />
           </Field>
         </ConfirmDialog>
@@ -448,8 +448,8 @@ export function CreateWorld({ catalog, reloadWorlds, go }) {
     setError(null);
     setCreated(null);
     const sp = toNum(speed);
-    if (!name.trim()) return setError("Please give the world a name.");
-    if (sp === undefined || Number.isNaN(sp) || sp <= 0) return setError("Speed must be a positive number.");
+    if (!name.trim()) return setError("Укажите название мира.");
+    if (sp === undefined || Number.isNaN(sp) || sp <= 0) return setError("Скорость должна быть положительным числом.");
     setBusy(true);
     try {
       const w = await A.createWorld({ name: name.trim(), speed: sp, settings: values, victoryType: victory.type, victoryParams: victory.params });
@@ -475,10 +475,10 @@ export function CreateWorld({ catalog, reloadWorlds, go }) {
       {error ? <ErrorNote>{error}</ErrorNote> : null}
       <Card title="Основные параметры">
         <div className="fgrid">
-          <Field label="World name" htmlFor="world_name_new">
+          <Field label="Название мира" htmlFor="world_name_new">
             <input id="world_name_new" className="inp" type="text" autoFocus value={name} onChange={(e) => setName(e.target.value)} placeholder="например, Мир 6" />
           </Field>
-          <Field label="Game speed" htmlFor="world_speed_new" hint="1 = normal, 100 = a hundred times faster.">
+          <Field label="Скорость мира" htmlFor="world_speed_new" hint="1 — обычная скорость, 100 — в сто раз быстрее.">
             <input id="world_speed_new" className="inp" type="text" inputMode="decimal" value={speed} onChange={(e) => setSpeed(e.target.value)} />
           </Field>
         </div>
