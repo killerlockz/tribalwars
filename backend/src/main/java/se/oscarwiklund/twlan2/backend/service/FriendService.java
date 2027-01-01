@@ -44,7 +44,7 @@ public class FriendService {
         Account other = accounts.findByUsernameLower(name == null ? "" : name.trim().toLowerCase())
                 .orElseThrow(() -> new IllegalArgumentException("Игрок с таким именем не найден"));
         if (other.getId().equals(me.getId())) throw new IllegalArgumentException("Нельзя добавить самого себя");
-        if (other.isNpc()) throw new IllegalArgumentException(other.getUsername() + " does not accept friend requests");
+        if (other.isNpc()) throw new IllegalArgumentException(other.getUsername() + " не принимает запросы в друзья");
         var incoming = friendships.findByRequesterIdAndTargetId(other.getId(), me.getId());
         if (incoming.isPresent()) { // they already asked: this answers it
             incoming.get().setAccepted(true);
