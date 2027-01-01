@@ -136,7 +136,7 @@ export function CombinedTable({ village, go, name, onRename, onSelectVillage, ro
         <tr>
           <th><span className="note-icon" /></th>
           <th style={{ textAlign: "left" }}>
-            <a href="#" onClick={sort("name")}>Village</a>
+            <a href="#" onClick={sort("name")}>Деревня</a>
             {` (${rows.length})`}
           </th>
           <th><img src="/graphic/overview/main.png" title="" alt="" /></th>
@@ -353,12 +353,12 @@ function GroupsView({ village, go, name, onRename, groups, villages: all }) {
           <tbody>
             <tr>
               <th width="280">
-                <a href="#" onClick={sortBy("village")}>Village</a>
+                <a href="#" onClick={sortBy("village")}>Деревня</a>
                 ({villages.length})
               </th>
-              <th><a href="#" onClick={sortBy("amount")}>Amount</a></th>
-              <th><a href="#" onClick={sortBy("points")}>Points</a></th>
-              <th><a href="#" onClick={sortBy("farm")}>Farm</a></th>
+              <th><a href="#" onClick={sortBy("amount")}>Количество</a></th>
+              <th><a href="#" onClick={sortBy("points")}>Очки</a></th>
+              <th><a href="#" onClick={sortBy("farm")}>Усадьба</a></th>
               <th>Группы</th>
               <th width="100">edit</th>
             </tr>
