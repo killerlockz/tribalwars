@@ -136,7 +136,7 @@ const UNIT_DATA = [
  },
  {
   "name": "Heavy cavalry",
-  "desc": "Тяжёлая кавалерия — элитные войска. Рыцари вооружены прочным оружием и защищены крепкой бронёй.",
+  "desc": "Тяжёлая кавалерия — элитные всадники с высокой силой атаки и надёжной защитой.",
   "wood": 200,
   "stone": 150,
   "iron": 600,
@@ -280,16 +280,16 @@ export const PLACE_COLUMNS = [
 
 // Requirements the original lists for units it cannot recruit (rendered text of screen=train)
 export const UNMET_REQS = {
-  spear: [["barracks", "Barracks", 1, "barracks1.png"]],
-  sword: [["smith", "Smithy", 1, "smith1.png"]],
-  axe: [["smith", "Smithy", 2, "smith1.png"]],
-  archer: [["smith", "Smithy", 5, "smith2.png"], ["barracks", "Barracks", 5, "barracks2.png"]],
-  spy: [["stable", "Stable", 1, "stable1.png"]],
-  light: [["stable", "Stable", 3, "stable1.png"]],
-  marcher: [["stable", "Stable", 5, "stable2.png"]],
-  heavy: [["stable", "Stable", 10, "stable3.png"], ["smith", "Smithy", 15, "smith3.png"]],
-  ram: [["garage", "Workshop", 1, "garage1.png"]],
-  catapult: [["garage", "Workshop", 2, "garage1.png"], ["smith", "Smithy", 12, "smith2.png"]],
+  spear: [["barracks", "Казармы", 1, "barracks1.png"]],
+  sword: [["smith", "Кузница", 1, "smith1.png"]],
+  axe: [["smith", "Кузница", 2, "smith1.png"]],
+  archer: [["smith", "Кузница", 5, "smith2.png"], ["barracks", "Казармы", 5, "barracks2.png"]],
+  spy: [["stable", "Конюшня", 1, "stable1.png"]],
+  light: [["stable", "Конюшня", 3, "stable1.png"]],
+  marcher: [["stable", "Конюшня", 5, "stable2.png"]],
+  heavy: [["stable", "Конюшня", 10, "stable3.png"], ["smith", "Кузница", 15, "smith3.png"]],
+  ram: [["garage", "Мастерская", 1, "garage1.png"]],
+  catapult: [["garage", "Мастерская", 2, "garage1.png"], ["smith", "Кузница", 12, "smith2.png"]],
 };
 
 export function unitsAtHome(village) {
