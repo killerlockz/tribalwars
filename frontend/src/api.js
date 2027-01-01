@@ -212,7 +212,7 @@ export const api = {
     const headers = requestHeaders();
     delete headers["Content-Type"]; // fetch supplies the multipart boundary.
     return request("/tribe/logo", { method: "POST", headers, body }).catch((err) => {
-      if (err.status === 413) err.message = "The logo must be no larger than 256 KiB.";
+      if (err.status === 413) err.message = "Размер логотипа не должен превышать 256 КиБ.";
       throw err;
     });
   },
