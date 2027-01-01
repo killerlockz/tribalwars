@@ -481,7 +481,7 @@ export function WorldVillages({ world, go }) {
     ["all", "Все", data.length],
     ["игрок", "Игроки", count((v) => !isBarb(v) && !v.npc)],
     ["npc", "NPC", count((v) => v.npc)],
-    ["barbarian", "Barbarian", count(isBarb)],
+    ["barbarian", "Варварские", count(isBarb)],
   ];
 
   return (
@@ -530,7 +530,7 @@ export function WorldVillages({ world, go }) {
         {!rows.length ? <Empty title="Деревни не найдены">{data.length ? "Попробуйте изменить фильтр." : "Используйте «Создать деревни», чтобы заселить этот мир."}</Empty> : null}
         {rows.length > limit ? (
           <div className="more">
-            Showing {fmtInt(limit)} of {fmtInt(rows.length)}
+            Показано {fmtInt(limit)} из {fmtInt(rows.length)}
             <Btn size="sm" onClick={() => setLimit((l) => l + PAGE * 5)}>Показать ещё</Btn>
           </div>
         ) : null}
