@@ -78,7 +78,7 @@ function VillageEditForm({ v, world, catalog, go }) {
     try {
       const r = await A.finishQueues(v.id);
       apply(await A.village(v.id));
-      toast(`Finished ${r?.finishedBuilds ?? 0} construction(s) and ${r?.finishedTrainings ?? 0} recruitment(s).`);
+      toast(`Завершено: построек — ${r?.finishedBuilds ?? 0}, наймов — ${r?.finishedTrainings ?? 0}.`);
     } catch (err) {
       setError(err.message);
     } finally {
