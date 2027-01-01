@@ -5,15 +5,15 @@ import { fmtDate, fmtInt, plural, useLoad } from "./util.jsx";
 
 const A = api.admin;
 const DIFFICULTY_TEXT = {
-  off: "NPCs build but never attack.",
-  passive: "A lively backdrop: raids on barbarians and other NPCs.",
-  normal: "Scouts before attacking, notices and dodges attacks, conquers barbarian villages.",
-  hard: "Farms barbarians, retaliates, asks tribe-mates for help, conquers NPC and player villages (not your last).",
-  brutal: "Fast and precise, coordinated waves, can take your last village.",
+  off: "NPC строят, но никогда не атакуют.",
+  passive: "Живой игровой мир: набеги на варварские деревни и других NPC.",
+  normal: "Разведывают цели перед атакой, замечают и уклоняются от нападений, захватывают варварские деревни.",
+  hard: "Фармят варварские деревни, отвечают на нападения, просят помощи у соплеменников, захватывают деревни NPC и игроков (кроме последней деревни игрока).",
+  brutal: "Действуют быстро и точно, отправляют скоординированные волны атак и могут захватить последнюю деревню игрока.",
 };
 const KIND_TONE = { CONQUEST: "bad", BATTLE: "neutral", RAID: "npc", SCOUT: "neutral", NOBLE: "admin", DODGE: "neutral", SUPPORT: "neutral", TRADE: "neutral", MARKET: "neutral", ALARM: "bad", WAR: "bad", SAVING: "neutral" };
 
-/* The NPC AI of a world: difficulty, who plays which archetype (editable) and what they have been doing. */
+/* The ИИ неигровых персонажей of a world: difficulty, who plays which archetype (editable) and what they have been doing. */
 export function NpcAi({ world, go }) {
   const toast = useToast();
   const npcs = useLoad(() => A.worldNpcs(world.id), [world.id]);
@@ -36,7 +36,7 @@ export function NpcAi({ world, go }) {
     setBusy(row.accountId);
     try {
       await A.updateNpcProfile(row.accountId, { archetype: e.archetype ?? row.archetype, skill: e.skill ?? row.skill });
-      toast?.(`${row.name} updated.`);
+      toast?.(`${row.name} обновлён.`);
       setEdits((x) => { const n = { ...x }; delete n[row.accountId]; return n; });
       await npcs.reload();
     } catch (err) {
@@ -52,16 +52,16 @@ export function NpcAi({ world, go }) {
   const kinds = Object.keys(log.data?.counts ?? {});
   return (
     <>
-      <PageHead title="NPC AI" sub={`How the NPC players of ${world.name} play, and what they have been doing.`} />
-      <Card title={`Difficulty: ${difficulty}`} sub={DIFFICULTY_TEXT[difficulty]}
-        actions={<NavLink go={go} to={"w/" + world.id}>Change in world settings</NavLink>}>
-        <p className="dim">Difficulty and conquest rules are world settings (group NPC). Each NPC has an archetype (its role) and a skill that scales the difficulty for that NPC.</p>
+      <PageHead title="ИИ неигровых персонажей" sub={`Поведение NPC-игроков мира ${world.name} и история их действий.`} />
+      <Card title={`Сложность: ${difficulty}`} sub={DIFFICULTY_TEXT[difficulty]}
+        actions={<NavLink go={go} to={"w/" + world.id}>Изменить в настройках мира</NavLink>}>
+        <p className="dim">Сложность и правила захвата задаются в настройках мира (раздел «NPC»). У каждого NPC есть архетип (роль) и уровень навыка, влияющий на сложность.</p>
       </Card>
-      <Card title={plural(rows.length, "NPC player")} flush>
+      <Card title={plural(rows.length, "NPC-игрок")} flush>
         {rows.length ? (
           <table className="tbl">
             <thead>
-              <tr><th>Name</th><th>Archetype</th><th>Skill</th><th>Villages</th><th>Rhythm</th><th>Hostile toward</th><th>Last action</th><th /></tr>
+              <tr><th>Имя</th><th>Архетип</th><th>Навык</th><th>Деревни</th><th>Ритм</th><th>Враждебность к</th><th>Последнее действие</th><th /></tr>
             </thead>
             <tbody>
               {rows.map((r) => {
@@ -84,8 +84,8 @@ export function NpcAi({ world, go }) {
                     <td className="dim">{r.hostility || "-"}</td>
                     <td className="dim">{r.lastMessage ? `${r.lastKind}: ${r.lastMessage}` : "-"}</td>
                     <td className="acts">
-                      <Btn size="sm" busy={busy === r.accountId} disabled={!dirty} onClick={() => save(r)}>Save</Btn>{" "}
-                      <Btn size="sm" onClick={() => setWho(String(who) === String(r.accountId) ? "" : String(r.accountId))}>{String(who) === String(r.accountId) ? "All" : "Log"}</Btn>
+                      <Btn size="sm" busy={busy === r.accountId} disabled={!dirty} onClick={() => save(r)}>Сохранить</Btn>{" "}
+                      <Btn size="sm" onClick={() => setWho(String(who) === String(r.accountId) ? "" : String(r.accountId))}>{String(who) === String(r.accountId) ? "Все" : "Журнал"}</Btn>
                     </td>
                   </tr>
                 );
@@ -93,20 +93,20 @@ export function NpcAi({ world, go }) {
             </tbody>
           </table>
         ) : (
-          <Empty title="No NPC players">Create some on the NPC players page.</Empty>
+          <Empty title="No NPC-игрокs">Create some on the NPC-игрокs page.</Empty>
         )}
       </Card>
-      <Card title="Activity" sub="The latest 100 actions (the log keeps the newest 1500 per world)"
+      <Card title="Активность" sub="Последние 100 действий (в журнале хранится до 1500 последних записей мира)"
         actions={
           <select className="inp" value={kind} onChange={(e) => setKind(e.target.value)}>
-            <option value="">All kinds</option>
+            <option value="">Все типы</option>
             {kinds.map((k) => <option key={k} value={k}>{k} ({fmtInt(log.data.counts[k])})</option>)}
           </select>
         } flush>
         {log.data?.entries?.length ? (
           <table className="tbl">
             <thead>
-              <tr><th>Time</th><th>NPC</th><th>Kind</th><th>What</th></tr>
+              <tr><th>Время</th><th>NPC</th><th>Тип</th><th>Описание</th></tr>
             </thead>
             <tbody>
               {log.data.entries.map((e) => (
@@ -120,7 +120,7 @@ export function NpcAi({ world, go }) {
             </tbody>
           </table>
         ) : (
-          <Empty title="Nothing yet">NPC actions show up here as they happen.</Empty>
+          <Empty title="Пока пусто">Действия NPC будут появляться здесь по мере выполнения.</Empty>
         )}
       </Card>
     </>
