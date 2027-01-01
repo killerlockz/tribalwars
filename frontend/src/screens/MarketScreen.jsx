@@ -238,7 +238,7 @@ function SendMode({ village, villages, market, go, presetId }) {
             ))}
             <tr>
               <td colSpan="3">
-                Merchants: <b>{merchants.available}/{merchants.total}</b> (each carries {fmt(merchants.capacity)}), needed: {needed}
+                Купцы: <b>{merchants.available}/{merchants.total}</b> (вместимость каждого — {fmt(merchants.capacity)}), требуется: {needed}
               </td>
             </tr>
           </tbody>
@@ -249,7 +249,7 @@ function SendMode({ village, villages, market, go, presetId }) {
         {ownTargets.length > 0 && (
           <p>
             <label>
-              Or one of your villages:{" "}
+              Или одна из ваших деревень:{" "}
               <select value={target && ownTargets.some((v) => v.id === target.id) ? target.id : ""} onChange={(e) => pickOwn(Number(e.target.value))}>
                 <option value="">Выберите деревню</option>
                 {ownTargets.map((v) => (
@@ -402,7 +402,7 @@ function BuyMode({ village, market, go }) {
           )}
         </tbody>
       </table>
-      <p>Купцы: <b>{merchants.available}/{merchants.total}</b> — you pay the requested resource and your merchants bring the offered one back.</p>
+      <p>Купцы: <b>{merchants.available}/{merchants.total}</b> — вы отдаёте запрошенный ресурс, а купцы привозят предложенный.</p>
       <ShipmentsTable shipments={state?.shipments} go={go} villageId={village.id} act={act} />
     </>
   );
