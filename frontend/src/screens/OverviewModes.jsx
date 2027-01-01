@@ -20,7 +20,7 @@ function useVillageOverview() {
     const load = () =>
       api.getVillageOverview()
         .then((r) => alive && (setRows(r), setError(null)))
-        .catch((e) => alive && setError(e?.message ?? "The overview could not be loaded."));
+        .catch((e) => alive && setError(e?.message ?? "Не удалось загрузить обзор деревень."));
     load();
     const t = setInterval(load, REFRESH_MS);
     return () => {
@@ -107,9 +107,9 @@ export function ProductionView({ rows, open }) {
             <td><VillageLink v={v} open={open} /></td>
             <td>{v.points}</td>
             <td className="nowrap">
-              <Res k="wood" n={v.wood} title={`+${Math.round(v.woodPerHour)} per hour`} />
-              <Res k="stone" n={v.clay} title={`+${Math.round(v.clayPerHour)} per hour`} />
-              <Res k="iron" n={v.iron} title={`+${Math.round(v.ironPerHour)} per hour`} />
+              <Res k="wood" n={v.wood} title={`+${Math.round(v.woodPerHour)} в час`} />
+              <Res k="stone" n={v.clay} title={`+${Math.round(v.clayPerHour)} в час`} />
+              <Res k="iron" n={v.iron} title={`+${Math.round(v.ironPerHour)} в час`} />
             </td>
             <td>{v.warehouseCapacity}</td>
             <td><a href={villageHref(v.id, "market")} onClick={open(v.id, "market")}>{`${v.merchantsAvailable}/${v.merchantsTotal}`}</a></td>
@@ -335,6 +335,6 @@ export function OverviewModeView({ mode, village, go, onSelectVillage, inGroup }
   const open = useOpen(village, go, onSelectVillage);
   const View = VIEWS[mode];
   if (error) return <div className="error_box">{error}</div>;
-  if (!rows) return <p>Loading…</p>;
+  if (!rows) return <p>Загрузка…</p>;
   return <View rows={inGroup ? inGroup(rows) : rows} open={open} />;
 }
