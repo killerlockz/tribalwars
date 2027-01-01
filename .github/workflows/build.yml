@@ -50,7 +50,11 @@ jobs:
               test "$(printf '%s' "$auth_response" | jq -r '.username')" = "ci-smoke"
               me_response=$(curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8080/api/auth/me)
               test "$(printf '%s' "$me_response" | jq -r '.username')" = "ci-smoke"
-              echo "Registration and authenticated /api/auth/me passed."
+              world_id=$(jq -er '.[0].id' "$RUNNER_TEMP/twlan-worlds.json")
+              curl -fsS -X POST -H "Authorization: Bearer $token" "http://127.0.0.1:8080/api/worlds/$world_id/join" > "$RUNNER_TEMP/twlan-join.json"
+              curl -fsS -H "Authorization: Bearer $token" http://127.0.0.1:8080/api/village > "$RUNNER_TEMP/twlan-village.json"
+              jq -e '.name == "Деревня ci-smoke" and .id != null and .x != null and .y != null' "$RUNNER_TEMP/twlan-village.json"
+              echo "Registration, authenticated API, world join and starting village passed."
               exit 0
             fi
             if ! kill -0 "$server_pid" 2>/dev/null; then
