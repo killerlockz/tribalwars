@@ -11,7 +11,7 @@ function speedLabel(w) {
 function WorldLink({ world, onClick }) {
   const hint = speedLabel(world);
   return (
-    <a href="#" title={hint ? "Speed " + hint : undefined} onClick={(e) => { e.preventDefault(); onClick(world); }}>
+    <a href="#" title={hint ? "Скорость " + hint : undefined} onClick={(e) => { e.preventDefault(); onClick(world); }}>
       {world.name}
       {hint && (
         <>
