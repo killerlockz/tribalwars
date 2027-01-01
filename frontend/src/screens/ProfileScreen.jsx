@@ -43,13 +43,13 @@ export function ProfileScreen({ name, go }) {
               <table className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th colSpan="2">Player</th>
+                    <th colSpan="2">Игрок</th>
                   </tr>
-                  <tr><td width="110">Name:</td><td>{p.name}</td></tr>
-                  <tr><td>Rank:</td><td>{p.rank} of {p.players}</td></tr>
-                  <tr><td>Points:</td><td>{fmt(p.points)}</td></tr>
+                  <tr><td width="110">Имя:</td><td>{p.name}</td></tr>
+                  <tr><td>Место:</td><td>{p.rank} of {p.players}</td></tr>
+                  <tr><td>Очки:</td><td>{fmt(p.points)}</td></tr>
                   <tr>
-                    <td>Tribe:</td>
+                    <td>Племя:</td>
                     <td>
                       {p.tribeId ? (
                         <>
@@ -59,11 +59,11 @@ export function ProfileScreen({ name, go }) {
                       ) : "—"}
                     </td>
                   </tr>
-                  <tr><td>Villages:</td><td>{(p.villages ?? []).length}</td></tr>
-                  <tr><td>Opponents defeated:</td><td>{fmt(p.kills)}</td></tr>
-                  <tr><td>Player since:</td><td>{fmtDay(p.memberSince)}</td></tr>
-                  {p.birthday && <tr><td>Birthday:</td><td>{fmtDay(p.birthday)}</td></tr>}
-                  {p.location && <tr><td>Location:</td><td>{p.location}</td></tr>}
+                  <tr><td>Деревни:</td><td>{(p.villages ?? []).length}</td></tr>
+                  <tr><td>Побеждённые противники:</td><td>{fmt(p.kills)}</td></tr>
+                  <tr><td>В игре с:</td><td>{fmtDay(p.memberSince)}</td></tr>
+                  {p.birthday && <tr><td>Дата рождения:</td><td>{fmtDay(p.birthday)}</td></tr>}
+                  {p.location && <tr><td>Местоположение:</td><td>{p.location}</td></tr>}
                 </tbody>
               </table>
               <br />
@@ -71,7 +71,7 @@ export function ProfileScreen({ name, go }) {
                 <tbody>
                   <tr>
                     <th>Villages</th>
-                    <th>Coordinates</th>
+                    <th>Координаты</th>
                     <th>Points</th>
                   </tr>
                   {(p.villages ?? []).map((v) => (
@@ -103,11 +103,11 @@ export function ProfileScreen({ name, go }) {
               <table className="vis" width="100%">
                 <tbody>
                   <tr>
-                    <th>Profile text</th>
+                    <th>Текст профиля</th>
                   </tr>
                   <tr>
                     <td>
-                      {p.description ? paragraphs.map((line, i) => <div key={i}>{line || " "}</div>) : <span className="inactive">{p.own ? "You have not written anything about yourself yet." : "This player has not written anything yet."}</span>}
+                      {p.description ? paragraphs.map((line, i) => <div key={i}>{line || " "}</div>) : <span className="inactive">{p.own ? "Вы пока ничего не рассказали о себе." : "Этот игрок пока ничего не рассказал о себе."}</span>}
                     </td>
                   </tr>
                 </tbody>
@@ -120,7 +120,7 @@ export function ProfileScreen({ name, go }) {
                   </tr>
                   <tr>
                     <td>
-                      {p.achievements.length === 0 && <span className="inactive">No achievements earned yet.</span>}
+                      {p.achievements.length === 0 && <span className="inactive">Пока нет достижений.</span>}
                       {p.achievements.map((a) => (
                         <span key={a.key} title={`${a.name} (level ${a.level}/${a.maxLevel})`} style={{ display: "inline-block", marginRight: 4, cursor: "pointer" }}
                           onClick={(e) => p.own && go(e, "info_player:awards")}>
