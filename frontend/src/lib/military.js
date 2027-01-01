@@ -363,11 +363,11 @@ export const isOwnCommand = (m) => isOutgoingCommand(m) || m.type === "RETURNING
 
 function defaultCommandInfo(m) {
   const name = villageDisplayName({ name: m.otherVillageName, x: m.otherX, y: m.otherY });
-  if (m.type === "SUPPORTING") return { icon: "support", label: `Support for ${name}` };
-  if (m.type === "SUPPORT_IN") return { icon: "support", label: `Support from ${name}` };
-  if (m.type === "INCOMING_ATTACK") return { icon: "attack", label: `Attack from ${name}` };
-  if (m.type === "RETURNING") return { icon: "return", label: `Return of ${name}` };
-  return { icon: "attack", label: `Attack on ${name}` };
+  if (m.type === "SUPPORTING") return { icon: "support", label: `Поддержка для ${name}` };
+  if (m.type === "SUPPORT_IN") return { icon: "support", label: `Поддержка от ${name}` };
+  if (m.type === "INCOMING_ATTACK") return { icon: "attack", label: `Атака от ${name}` };
+  if (m.type === "RETURNING") return { icon: "return", label: `Возвращение из ${name}` };
+  return { icon: "attack", label: `Атака на ${name}` };
 }
 
 export { continentOf };
@@ -381,9 +381,9 @@ export function fmtOnTime(target, showSeconds = true) {
   const tomorrow = new Date(now);
   tomorrow.setDate(now.getDate() + 1);
   const time = `${pad2(d.getHours())}:${pad2(d.getMinutes())}${showSeconds ? ":" + pad2(d.getSeconds()) : ""}`;
-  if (d.toDateString() === now.toDateString()) return `today at ${time}`;
-  if (d.toDateString() === tomorrow.toDateString()) return `tomorrow at ${time}`;
-  return `on ${pad2(d.getDate())}.${pad2(d.getMonth() + 1)}. at ${time}`;
+  if (d.toDateString() === now.toDateString()) return `сегодня в ${time}`;
+  if (d.toDateString() === tomorrow.toDateString()) return `завтра в ${time}`;
+  return `${pad2(d.getDate())}.${pad2(d.getMonth() + 1)} в ${time}`;
 }
 
 // Format.buildTime(ms): "h:mm:ss" (days: "d:hh:mm:ss")
