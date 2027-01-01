@@ -717,7 +717,7 @@ export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRe
       case "notes":
         return { active: true, body: <Notes villageId={village.id} /> };
       default:
-        return { active: false }; // newbie, loyalty, belief, flags
+        return { active: false }; // newbie, loyalty, flags
     }
   };
 
