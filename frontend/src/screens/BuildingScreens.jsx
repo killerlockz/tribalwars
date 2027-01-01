@@ -641,7 +641,7 @@ function StorageBody({ village, level }) {
         <tbody>
           <tr>
             <th width="150" colSpan="2">
-              Storage full
+              Склад заполнен
             </th>
             <th>Время (чч:мм:сс)</th>
           </tr>
@@ -653,7 +653,7 @@ function StorageBody({ village, level }) {
               <tr key={res}>
                 {full ? (
                   <td colSpan="3" className="error">
-                    {img} Warehouse is full. No more resources can be stored!
+                    {img} Склад заполнен. Больше нельзя хранить ресурсы!
                   </td>
                 ) : (
                   <>
@@ -693,7 +693,7 @@ function HideBody({ village, level }) {
             <b>
               <GreyNum n={cap} />
             </b>{" "}
-            Units per resource
+            единиц каждого ресурса
           </td>
         </tr>
         {level < B.hide.max && (
@@ -703,7 +703,7 @@ function HideBody({ village, level }) {
               <b>
                 <GreyNum n={hideCapacity(level + 1)} />
               </b>{" "}
-              Units per resource
+              единиц каждого ресурса
             </td>
           </tr>
         )}
