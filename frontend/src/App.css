@@ -217,3 +217,29 @@
     min-height: 32px;
   }
 }
+
+@media (max-width: 600px) {
+  .map-screen-layout,
+  .map-screen-layout > tbody {
+    display: block;
+    width: 100%;
+  }
+  .map-screen-layout > tbody > tr {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
+  .map-screen-layout #map_big,
+  .map-screen-layout #map_topo {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+  }
+  .map-screen-layout #map_topo {
+    padding-top: 8px;
+  }
+  .map-screen-layout #minimap_whole,
+  .map-screen-layout #map_config {
+    max-width: calc(100vw - 24px);
+  }
+}
