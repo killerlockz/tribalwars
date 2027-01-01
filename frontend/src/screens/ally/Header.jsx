@@ -1,14 +1,14 @@
 import { hashOf } from "../../lib/nav";
 /* templates ally/header.php: the tribe's name and the mode menu (only the modes the viewer may use). */
 export const ALLY_MODES = [
-  ["overview", "Overview", () => true],
-  ["profile", "Profile", () => true],
-  ["members", "Members", () => true],
-  ["contracts", "Diplomacy", (me) => me.permissions.includes("diplomacy")],
-  ["invite", "Recruitment", (me) => me.permissions.includes("invite")],
-  ["forum", "Tribal forum", () => true],
-  ["wars", "Wars", () => true],
-  ["properties", "Properties", (me) => me.permissions.includes("found") || me.permissions.includes("diplomacy")],
+  ["overview", "Обзор", () => true],
+  ["profile", "Профиль", () => true],
+  ["members", "Участники", () => true],
+  ["contracts", "Дипломатия", (me) => me.permissions.includes("diplomacy")],
+  ["invite", "Набор", (me) => me.permissions.includes("invite")],
+  ["forum", "Форум племени", () => true],
+  ["wars", "Войны", () => true],
+  ["properties", "Настройки племени", (me) => me.permissions.includes("found") || me.permissions.includes("diplomacy")],
 ];
 
 export const allyModes = (me) => ALLY_MODES.filter(([, , allowed]) => allowed(me));
