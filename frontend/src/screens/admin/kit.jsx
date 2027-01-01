@@ -143,7 +143,7 @@ export function NavLink({ go, to, children, className, ...rest }) {
 }
 
 // ---- states ------------------------------------------------------------------------------------------------
-export function Loading({ label = "Loading" }) {
+export function Loading({ label = "Загрузка…" }) {
   return (
     <div className="loading">
       <span className="spin" /> {label}
