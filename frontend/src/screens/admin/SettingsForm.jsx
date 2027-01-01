@@ -14,7 +14,7 @@ export function initialValues(catalog, world) {
 
 function Control({ s, value, onChange, id }) {
   if (s.type === "boolean") {
-    return <Switch id={id} checked={String(value) === "true"} onChange={(on) => onChange(on ? "true" : "false")} label={String(value) === "true" ? "On" : "Off"} />;
+    return <Switch id={id} checked={String(value) === "true"} onChange={(on) => onChange(on ? "true" : "false")} label={String(value) === "true" ? "Вкл." : "Выкл."} />;
   }
   if (s.type === "select") {
     return (
@@ -42,13 +42,13 @@ export function SettingsGroups({ catalog, values, onChange }) {
     <Card key={g.name} title={g.name} className="settings" flush>
       {g.items.map((s) => {
         const id = "setting_" + s.key;
-        const range = s.type === "number" && (s.min != null || s.max != null) ? `${s.min ?? ""} to ${s.max ?? ""}` : "";
+        const range = s.type === "number" && (s.min != null || s.max != null) ? `${s.min ?? ""}–${s.max ?? ""}` : "";
         return (
           <div className="setrow" key={s.key}>
             <div className="setrow-l">
               <label htmlFor={id}>
                 {s.label}
-                {s.implemented === false ? <Chip tone="muted" title="Stored, but the game does not use it yet">not active yet</Chip> : null}
+                {s.implemented === false ? <Chip tone="muted" title="Сохранено, но игра пока не использует этот параметр">not active yet</Chip> : null}
               </label>
               {s.help ? <p>{s.help}</p> : null}
             </div>
