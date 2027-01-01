@@ -1,3 +1,5 @@
+import { BUILDING_NAMES, UNIT_NAMES } from "./ru";
+
 export const BUILDINGS = {
   HEADQUARTERS: {
     id: "main",
@@ -90,6 +92,10 @@ export const UNITS = {
   PALADIN: { id: "knight", name: "Paladin" },
   SNOB: { id: "snob", name: "Nobleman" },
 };
+
+for (const [id, name] of Object.entries(BUILDING_NAMES)) {
+  if (BUILDINGS[id]) BUILDINGS[id].name = name;
+}
 
 export function tierFor(tiers, level) {
   const t = tiers.find(([min]) => level >= min);
