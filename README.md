@@ -139,6 +139,16 @@ The Compose setup builds the Java backend and React frontend, with the frontend 
 
 The project is intended for personal and private use.
 
+### Open the game on a phone (same Wi-Fi)
+
+The Compose setup binds to `127.0.0.1` by default, so it is available only on the computer running Docker. To let a phone on your private home Wi-Fi connect to that computer, start Compose with an explicit LAN bind address:
+
+```bash
+TWLAN_BIND_ADDRESS=0.0.0.0 docker compose up --build -d
+```
+
+Then open `http://<computer-LAN-IP>:8092` on the phone (for example, `http://192.168.1.20:8092`). Find the computer's private IPv4 address in its network settings. Allow the port through the computer's firewall only on the private network if prompted. Both devices must be on the same trusted Wi-Fi. Do not configure router port forwarding or expose this unauthenticated local service to the public internet. For computer-only access, omit `TWLAN_BIND_ADDRESS`; the default remains loopback-only.
+
 ## Special Thanks
 - Elliandr
 - EmboxCopilotAccount
