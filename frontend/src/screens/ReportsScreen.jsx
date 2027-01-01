@@ -267,7 +267,7 @@ function ReportList({ reports: everything, mode, villages, go, readIds, onDelete
         <tbody>
           <tr>
             <td align="center">
-              {folder == null ? <strong>&gt;All&lt;</strong> : <a href="#" onClick={(e) => { e.preventDefault(); setFolder(null); setPage(0); }}>[All]</a>}{" "}
+              {folder == null ? <strong>&gt;Все&lt;</strong> : <a href="#" onClick={(e) => { e.preventDefault(); setFolder(null); setPage(0); }}>[Все]</a>}{" "}
               {folders.map((f) => (
                 <span key={f.id}>
                   {folder === f.id ? <strong>&gt;{f.name}&lt;</strong> : <a href="#" onClick={(e) => { e.preventDefault(); setFolder(f.id); setPage(0); }}>[{f.name}]</a>}{" "}
@@ -548,7 +548,7 @@ function SpyInfo({ spy, popup }) {
               <th>Здания:</th>
               <td colSpan="2">
                 {Object.entries(spy.buildings ?? {}).map(([type, level]) => (
-                  <div key={type}>{`${buildingTypeName(type)} (Level ${level})`}</div>
+                  <div key={type}>{`${buildingTypeName(type)} (уровень ${level})`}</div>
                 ))}
               </td>
             </tr>
