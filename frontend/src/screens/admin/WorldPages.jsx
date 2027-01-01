@@ -61,7 +61,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
     setCompacting(true);
     try {
       const r = await A.compactWorld(world.id);
-      toast(`${plural(r.villages, "village")} размещены в круге радиусом ${r.radius}.`);
+      toast(`${plural(r.villages, "деревня")} размещены в круге радиусом ${r.radius}.`);
     } catch (err) {
       toast(err.message, "bad");
     } finally {
@@ -377,7 +377,7 @@ export function CreateNpcs({ world, go }) {
       if (skill != null) body.skill = skill;
       const r = await A.createNpcs(world.id, body);
       setCreated(r.created ?? []);
-      toast(`Создано: ${plural((r.created ?? []).length, "NPC player")}.`);
+      toast(`Создано: ${plural((r.created ?? []).length, "NPC-игрок")}.`);
     } catch (err) {
       setError(err.message);
     } finally {
