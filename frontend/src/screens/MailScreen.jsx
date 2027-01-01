@@ -199,7 +199,7 @@ function Conversation({ id, go }) {
         </table>
       </form>
       <p>
-        <a href="#" onClick={async (e) => { e.preventDefault(); if (await attempt(setError, async () => { await api.mailDelete([id]); })) go(null, "mail:in"); }}>» Delete</a>{" "}
+        <a href="#" onClick={async (e) => { e.preventDefault(); if (await attempt(setError, async () => { await api.mailDelete([id]); })) go(null, "mail:in"); }}>» Удалить</a>{" "}
         <a href="#" onClick={async (e) => { e.preventDefault(); if (await attempt(setError, () => api.mailRead([id], false))) go(null, "mail:in"); }}>» Отметить как непрочитанное</a>{" "}
         <select value={target} onChange={async (e) => {
           const v = e.target.value;
@@ -361,7 +361,7 @@ function ContactList({ blocked, go }) {
               <td><PlayerLink name={c.name} go={go} /></td>
               <td>
                 {!blocked && <><a href={hashOf("mail:new_" + c.name)} onClick={(e) => go(e, "mail:new_" + c.name)}>написать</a>{" "}</>}
-                <a href="#" onClick={(e) => { e.preventDefault(); swap(() => (blocked ? api.mailUnblock(c.id) : api.mailRemoveAddress(c.id))); }}>{blocked ? "unblock" : "remove"}</a>
+                <a href="#" onClick={(e) => { e.preventDefault(); swap(() => (blocked ? api.mailUnblock(c.id) : api.mailRemoveAddress(c.id))); }}>{blocked ? "Разблокировать" : "Удалить"}</a>
               </td>
             </tr>
           ))}
