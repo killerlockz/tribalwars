@@ -455,7 +455,7 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
     const template = farm?.templates[name];
     if (!template || !ctx) return CTX_TITLES[id];
     const units = Object.entries(template).map(([u, n]) => `${n}x ${UNIT_BY_ID[u].name}`).join(", ");
-    return `Template ${name}: ${units} - arrives in ${fmtDuration(travelSeconds(village, ctx.village, Object.keys(template), village.travelSpeed) * 1000)}`;
+    return `Шаблон ${name}: ${units} — прибудет через ${fmtDuration(travelSeconds(village, ctx.village, Object.keys(template), village.travelSpeed) * 1000)}`;
   };
   // the context-menu buttons that lead to a screen (the others act on the map)
   const ctxTarget = (id, v) => ({
@@ -696,7 +696,7 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
                             <div id="map_go_home" style={home ? { display: "block", left: home.left, top: home.top } : { display: "none" }}>
                               <div id="map_go_home_pointer" style={home ? { transform: `rotate(${home.pointer}rad)` } : undefined}></div>
                               <div id="map_go_home_circle" onClick={() => focusUser(village.x, village.y)}>
-                                <div id="map_go_home_text">{home ? home.distance : "home"}</div>
+                                <div id="map_go_home_text">{home ? home.distance : "домой"}</div>
                               </div>
                             </div>
                           </div>
