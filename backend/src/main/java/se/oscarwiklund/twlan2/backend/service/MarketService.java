@@ -39,7 +39,11 @@ public class MarketService {
     }
 
     public static int merchantsNeeded(int amount) {
-        return (amount + CAPACITY - 1) / CAPACITY;
+        return merchantsNeeded((long) amount);
+    }
+
+    public static int merchantsNeeded(long amount) {
+        return Math.toIntExact((amount + CAPACITY - 1) / CAPACITY);
     }
 
     private final LiveUpdates live;
@@ -121,7 +125,7 @@ public class MarketService {
         }
         if (target.getOwnerType() == OwnerType.BARBARIAN) throw new MarketException("Нельзя отправлять ресурсы в варварские деревни");
         if (wood < 0 || clay < 0 || iron < 0) throw new MarketException("Укажите количество ресурсов для отправки");
-        int sum = wood + clay + iron;
+        long sum = (long) wood + clay + iron;
         if (sum <= 0) throw new MarketException("Укажите количество ресурсов для отправки");
         if (totalMerchants(origin) == 0) throw new MarketException("Для отправки ресурсов нужен рынок");
         int needed = merchantsNeeded(sum);
