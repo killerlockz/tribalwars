@@ -111,7 +111,7 @@ export function CommandTables({ village, go, onCancel, onRename }) {
                   title="Войска развернутся и отправятся домой, пройдя такой же путь, как до этого"
                   onClick={(e) => {
                     e.preventDefault();
-                    confirmBox("Cancel this command? The troops turn round and come home.", () => onCancel(m.id));
+                    confirmBox("Отменить эту команду? Войска развернутся и вернутся домой.", () => onCancel(m.id));
                   }}
                 >
                   cancel
