@@ -448,7 +448,7 @@ function MainBody({ village, go, onBuild, onCancelBuild, onDemolish, onMoveBuild
   const rename = (e) => {
     e.preventDefault();
     const name = new FormData(e.currentTarget).get("name");
-    if (String(name).trim().length < 3) showMessage("The village name has to contain at least 3 characters.", "error");
+    if (String(name).trim().length < 3) showMessage("Название деревни должно содержать не менее 3 символов.", "error");
     else onRename?.(String(name).trim());
   };
 
