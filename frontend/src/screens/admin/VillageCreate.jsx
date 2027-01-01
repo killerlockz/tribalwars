@@ -334,7 +334,7 @@ function Custom({ world, catalog, go }) {
               <input id="cus_spread" className="inp" inputMode="numeric" placeholder="автоматически" value={spread} onChange={(e) => setSpread(e.target.value.replace(/[^\d.,]/g, ""))} />
             </Field>
             <Field label="Ресурсы (необязательно)" hint="Оставьте пустым, чтобы использовать стандартный запас.">
-              <ResourceFields res={res} onChange={(k, v) => setRes((o) => ({ ...o, [k]: v }))} placeholder="default" />
+              <ResourceFields res={res} onChange={(k, v) => setRes((o) => ({ ...o, [k]: v }))} placeholder="по умолчанию" />
             </Field>
             <div className="summary">
               <span>{fmtInt(BUILDINGS.reduce((a, b) => a + (levels[b.type] ?? 0), 0))} уровней зданий</span>
