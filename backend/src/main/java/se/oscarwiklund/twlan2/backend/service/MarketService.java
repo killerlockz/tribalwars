@@ -105,7 +105,7 @@ public class MarketService {
     private void take(Village v, Resource r, int amount) {
         if (amount <= 0) return;
         villageService.settleResources(v);
-        if (Math.floor(get(v, r)) < amount) throw new MarketException("Not enough resources");
+        if (Math.floor(get(v, r)) < amount) throw new MarketException("Недостаточно ресурсов");
         set(v, r, get(v, r) - amount);
         villages.save(v);
     }
@@ -114,23 +114,23 @@ public class MarketService {
 
     @Transactional(noRollbackFor = MarketException.class)
     public Transport send(Village origin, Village target, int wood, int clay, int iron) {
-        if (target == null) throw new MarketException("This village does not exist");
-        if (target.getId().equals(origin.getId())) throw new MarketException("You cannot send resources to the same village");
+        if (target == null) throw new MarketException("Эта деревня не существует");
+        if (target.getId().equals(origin.getId())) throw new MarketException("Нельзя отправлять ресурсы в ту же деревню");
         if (target.getWorld() == null || origin.getWorld() == null || !target.getWorld().getId().equals(origin.getWorld().getId())) {
-            throw new MarketException("This village does not exist");
+            throw new MarketException("Эта деревня не существует");
         }
-        if (target.getOwnerType() == OwnerType.BARBARIAN) throw new MarketException("Resources cannot be sent to barbarian villages");
-        if (wood < 0 || clay < 0 || iron < 0) throw new MarketException("You have to enter the resources to send");
+        if (target.getOwnerType() == OwnerType.BARBARIAN) throw new MarketException("Нельзя отправлять ресурсы в варварские деревни");
+        if (wood < 0 || clay < 0 || iron < 0) throw new MarketException("Укажите количество ресурсов для отправки");
         int sum = wood + clay + iron;
-        if (sum <= 0) throw new MarketException("You have to enter the resources to send");
-        if (totalMerchants(origin) == 0) throw new MarketException("You need a market to send resources");
+        if (sum <= 0) throw new MarketException("Укажите количество ресурсов для отправки");
+        if (totalMerchants(origin) == 0) throw new MarketException("Для отправки ресурсов нужен рынок");
         int needed = merchantsNeeded(sum);
         int available = availableMerchants(origin);
-        if (needed > available) throw new MarketException("Not enough merchants (" + needed + " needed, " + available + " available)");
+        if (needed > available) throw new MarketException("Недостаточно купцов (" + needed + " требуется, " + available + " доступно)");
         // check everything before taking anything: a refused order must not leave a partial withdrawal behind
         villageService.settleResources(origin);
         if (Math.floor(origin.getWood()) < wood || Math.floor(origin.getClay()) < clay || Math.floor(origin.getIron()) < iron) {
-            throw new MarketException("Not enough resources");
+            throw new MarketException("Недостаточно ресурсов");
         }
         take(origin, Resource.WOOD, wood);
         take(origin, Resource.CLAY, clay);
@@ -161,10 +161,10 @@ public class MarketService {
     // The merchants turn around with their cargo and take as long back as they have been on the road.
     @Transactional
     public void recall(Account account, Long transportId) {
-        Transport t = transports.findById(transportId).orElseThrow(() -> new MarketException("Transport not found"));
+        Transport t = transports.findById(transportId).orElseThrow(() -> new MarketException("Транспортировка не найдена"));
         Village origin = villages.findById(t.getOriginVillageId()).orElse(null);
-        if (origin == null || origin.getOwner() == null || !origin.getOwner().getId().equals(account.getId())) throw new MarketException("Transport not found");
-        if (!cancellable(t)) throw new MarketException("This transport can no longer be cancelled");
+        if (origin == null || origin.getOwner() == null || !origin.getOwner().getId().equals(account.getId())) throw new MarketException("Транспортировка не найдена");
+        if (!cancellable(t)) throw new MarketException("Эту транспортировку уже нельзя отменить");
         Instant now = Instant.now();
         t.setBackWood(t.getOutWood());
         t.setBackClay(t.getOutClay());
@@ -222,15 +222,15 @@ public class MarketService {
 
     @Transactional(noRollbackFor = MarketException.class)
     public MarketOffer createOffer(Village v, Resource sell, int sellAmount, Resource buy, int buyAmount, int times, int maxDistance) {
-        if (totalMerchants(v) == 0) throw new MarketException("You need a market to make offers");
-        if (sell == null || buy == null || sell == buy) throw new MarketException("Offer and request have to be different resources");
-        if (sellAmount < 1 || buyAmount < 1 || sellAmount > 100_000 || buyAmount > 100_000) throw new MarketException("Enter the amounts of the offer");
-        if (times < 1 || times > MAX_TIMES) throw new MarketException("The offer can be accepted 1 to " + MAX_TIMES + " times");
-        if (maxDistance < 0 || maxDistance > 100_000) throw new MarketException("Invalid maximum distance");
+        if (totalMerchants(v) == 0) throw new MarketException("Для создания предложений нужен рынок");
+        if (sell == null || buy == null || sell == buy) throw new MarketException("Предлагаемый и запрашиваемый ресурсы должны различаться");
+        if (sellAmount < 1 || buyAmount < 1 || sellAmount > 100_000 || buyAmount > 100_000) throw new MarketException("Укажите количество предлагаемого и запрашиваемого ресурсов");
+        if (times < 1 || times > MAX_TIMES) throw new MarketException("Предложение можно принять от 1 до " + MAX_TIMES + " раз");
+        if (maxDistance < 0 || maxDistance > 100_000) throw new MarketException("Недопустимая максимальная дистанция");
         double ratio = (double) buyAmount / sellAmount;
-        if (ratio < 0.1 || ratio > 10) throw new MarketException("The exchange ratio has to be between 1:10 and 10:1");
+        if (ratio < 0.1 || ratio > 10) throw new MarketException("Курс обмена должен быть в диапазоне от 1:10 до 10:1");
         if (offers.findByVillageId(v.getId()).size() >= MAX_OFFERS_PER_VILLAGE) {
-            throw new MarketException("A village can have at most " + MAX_OFFERS_PER_VILLAGE + " offers");
+            throw new MarketException("Деревня может иметь не более " + MAX_OFFERS_PER_VILLAGE + " предложений");
         }
         take(v, sell, sellAmount * times);
         MarketOffer o = new MarketOffer();
@@ -247,29 +247,29 @@ public class MarketService {
 
     @Transactional(noRollbackFor = MarketException.class)
     public void cancelOffer(Account account, Long offerId) {
-        MarketOffer o = offers.findById(offerId).orElseThrow(() -> new MarketException("This offer does not exist any more"));
+        MarketOffer o = offers.findById(offerId).orElseThrow(() -> new MarketException("Это предложение больше не существует"));
         Village v = villages.findById(o.getVillageId()).orElse(null);
-        if (v == null || v.getOwner() == null || !v.getOwner().getId().equals(account.getId())) throw new MarketException("This is not your offer");
+        if (v == null || v.getOwner() == null || !v.getOwner().getId().equals(account.getId())) throw new MarketException("Это не ваше предложение");
         deliver(v, o.getSellResource(), o.getSellAmount() * o.getRemaining());
         offers.delete(o);
     }
 
     @Transactional(noRollbackFor = MarketException.class)
     public Transport accept(Village acceptor, Long offerId, int times) {
-        MarketOffer o = offers.findById(offerId).orElseThrow(() -> new MarketException("This offer does not exist any more"));
-        Village seller = villages.findById(o.getVillageId()).orElseThrow(() -> new MarketException("This offer does not exist any more"));
-        if (!o.getWorldId().equals(acceptor.getWorld().getId())) throw new MarketException("This offer does not exist any more");
+        MarketOffer o = offers.findById(offerId).orElseThrow(() -> new MarketException("Это предложение больше не существует"));
+        Village seller = villages.findById(o.getVillageId()).orElseThrow(() -> new MarketException("Это предложение больше не существует"));
+        if (!o.getWorldId().equals(acceptor.getWorld().getId())) throw new MarketException("Это предложение больше не существует");
         if (seller.getOwner() != null && acceptor.getOwner() != null && seller.getOwner().getId().equals(acceptor.getOwner().getId())) {
-            throw new MarketException("You cannot accept your own offer");
+            throw new MarketException("Нельзя принять собственное предложение");
         }
-        if (times < 1 || times > o.getRemaining()) throw new MarketException("The offer can only be accepted " + o.getRemaining() + " more time(s)");
-        if (o.getMaxDistance() > 0 && distance(acceptor, seller) > o.getMaxDistance()) throw new MarketException("Your village is too far away for this offer");
-        if (totalMerchants(acceptor) == 0) throw new MarketException("You need a market to trade");
+        if (times < 1 || times > o.getRemaining()) throw new MarketException("Предложение можно принять ещё " + o.getRemaining() + " раз");
+        if (o.getMaxDistance() > 0 && distance(acceptor, seller) > o.getMaxDistance()) throw new MarketException("Ваша деревня находится слишком далеко от этой точки обмена");
+        if (totalMerchants(acceptor) == 0) throw new MarketException("Для торговли нужен рынок");
         int pay = o.getBuyAmount() * times;
         int get = o.getSellAmount() * times;
         int needed = merchantsNeeded(Math.max(pay, get));
         int available = availableMerchants(acceptor);
-        if (needed > available) throw new MarketException("Not enough merchants (" + needed + " needed, " + available + " available)");
+        if (needed > available) throw new MarketException("Недостаточно купцов (" + needed + " требуется, " + available + " доступно)");
         take(acceptor, o.getBuyResource(), pay);
 
         Instant now = Instant.now();
