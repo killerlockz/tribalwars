@@ -138,7 +138,7 @@ public class WorldService implements CommandLineRunner {
             return existing.get(0);
         }
         if (!WorldSettings.bool(world, "register") && !account.isNpc() && !account.isAdmin()) {
-            throw new IllegalArgumentException("Регистрация в мире «" + world.getName() + ".");
+            throw new IllegalArgumentException("Регистрация в мире «" + world.getName() + "» закрыта.");
         }
         if (!account.isNpc() && victoryService.isClosed(world)) {
             throw new IllegalArgumentException(world.getName() + " has ended. Join another world.");
