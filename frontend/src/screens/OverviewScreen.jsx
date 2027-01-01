@@ -492,10 +492,10 @@ function BuildQueue({ village, onCancelBuild }) {
                 <img width="40" src={"/graphic/big_buildings/" + bigImageFile(b, q.targetLevel)} alt={b.name} />
               </td>
               <td>
-                {q.demolish ? `${b.name} (demolish)` : b.name}
+                {q.demolish ? `${b.name} (снос)` : b.name}
                 <br />
                 <span className={active ? (remaining <= 0 ? "warn small" : "timer small") : "small"}>
-                  {active ? (remaining <= 0 ? "overdue" : fmtDuration(remaining)) : fmtDuration(waitingSecs * 1000)}
+                  {active ? (remaining <= 0 ? "просрочено" : fmtDuration(remaining)) : fmtDuration(waitingSecs * 1000)}
                 </span>
               </td>
               <td align="center">
