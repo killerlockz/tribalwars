@@ -152,7 +152,7 @@ export function StartPage({ account = null, worlds = [], error = null, onLogin, 
 }
 
 // Old entry point (logged-in world list only): kept as a thin alias.
-export function WorldSelect({ playerName = "Player", worlds = [], onSelect, onLogout }) {
+export function WorldSelect({ playerName = "Игрок", worlds = [], onSelect, onLogout }) {
   return (
     <StartPage
       account={{ id: 0, username: playerName }}
