@@ -390,7 +390,7 @@ public class AdminService {
         Map<String, Integer> u = req.units() == null ? Map.of() : req.units();
         for (var e : b.entrySet()) {
             BuildingType t = buildingType(e.getKey());
-            if (e.getValue() < 0 || e.getValue() > t.maxLevel) throw new IllegalArgumentException(t + " level must be 0-" + t.maxLevel);
+            if (e.getValue() < 0 || e.getValue() > t.maxLevel) throw new IllegalArgumentException("Уровень здания должен быть от 0 до " + t.maxLevel);
         }
         for (var e : u.entrySet()) {
             unitType(e.getKey());
@@ -513,7 +513,7 @@ public class AdminService {
         if (req.buildings() != null) {
             for (var e : req.buildings().entrySet()) {
                 BuildingType t = buildingType(e.getKey());
-                if (e.getValue() < 0 || e.getValue() > t.maxLevel) throw new IllegalArgumentException(t + " level must be 0-" + t.maxLevel);
+                if (e.getValue() < 0 || e.getValue() > t.maxLevel) throw new IllegalArgumentException("Уровень здания должен быть от 0 до " + t.maxLevel);
                 Building row = buildings.findByVillageAndType(v, t).orElseGet(() -> {
                     Building nb = new Building();
                     nb.setVillage(v);
