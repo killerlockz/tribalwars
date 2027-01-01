@@ -157,7 +157,7 @@ public class TrainService {
                 .mapToInt(q -> q.getTotalCount() - q.getProducedCount())
                 .sum();
         if (count > atHome - alreadyQueued) {
-            throw new TrainException("Недостаточно войск типа «" + type.displayName() + " в деревне для расформирования");
+            throw new TrainException("Недостаточно войск типа «" + type.displayName() + "» в деревне для расформирования");
         }
 
         double speedFactor = recruitFactor(buildingLevel) * BonusType.recruitTimeFactor(village, building);
