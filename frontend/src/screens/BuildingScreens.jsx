@@ -585,7 +585,7 @@ function FarmBody({ village, level }) {
             <th>Население</th>
           </tr>
           <tr>
-            <td>Buildings and troops (at home, on the road, as support and being recruited)</td>
+            <td>Постройки и войска (в деревне, в пути, в качестве подкрепления и в очереди найма)</td>
             <td width="160px">
               <GreyNum n={used} />
             </td>
@@ -723,7 +723,7 @@ function HideBody({ village, level }) {
           </td>
         </tr>
         <tr>
-          <td colSpan="2">Offers on the market can be plundered even if the resources fit into your hiding place.</td>
+          <td colSpan="2">Предложения на рынке могут быть разграблены, даже если ресурсы помещаются в тайник.</td>
         </tr>
       </tbody>
     </table>
