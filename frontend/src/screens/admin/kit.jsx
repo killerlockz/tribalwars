@@ -308,14 +308,14 @@ export function Modal({ title, children, onClose, footer, width }) {
   );
 }
 
-export function ConfirmDialog({ title, children, confirmLabel = "Confirm", danger, busy, onConfirm, onCancel, disabled }) {
+export function ConfirmDialog({ title, children, confirmLabel = "Подтвердить", danger, busy, onConfirm, onCancel, disabled }) {
   return (
     <Modal
       title={title}
       onClose={onCancel}
       footer={
         <>
-          <Btn onClick={onCancel}>Cancel</Btn>
+          <Btn onClick={onCancel}>Отмена</Btn>
           <Btn variant={danger ? "danger" : "primary"} busy={busy} disabled={disabled} onClick={onConfirm}>
             {confirmLabel}
           </Btn>
