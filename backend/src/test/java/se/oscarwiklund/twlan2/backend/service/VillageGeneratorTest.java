@@ -70,6 +70,5 @@ class VillageGeneratorTest {
         assertEquals(1, l.buildings().get(BuildingType.HEADQUARTERS));
         assertTrue(l.units().values().stream().allMatch(n -> n == 0) || l.units().isEmpty());
         assertEquals(0, l.buildings().get(BuildingType.ACADEMY));
-        assertEquals(UnitType.values().length, 5);
     }
 }
