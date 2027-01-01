@@ -35,7 +35,7 @@ export function MassTrain({ village, decommission, onDone }) {
           errors.push(`${UNIT_BY_ID[id].name}: ${err.message}`);
         }
       }
-      out[v.id] = [done ? `${done} ${decommission ? "to dismiss" : "queued"}` : "", ...errors].filter(Boolean).join(" · ");
+      out[v.id] = [done ? `${done} ${decommission ? "распущено" : "поставлено в очередь"}` : "", ...errors].filter(Boolean).join(" · ");
     }
     setResults(out);
     setAmounts({});
@@ -47,8 +47,8 @@ export function MassTrain({ village, decommission, onDone }) {
     <form onSubmit={submit}>
       <p>
         {decommission
-          ? "Dismiss units in several villages at once. Each village only dismisses units that are at home."
-          : "Recruit in several villages at once. Each village checks its own buildings, research, resources and farm space."}
+          ? "Распустить войска сразу в нескольких деревнях. В каждой деревне можно распустить только войска, находящиеся дома."
+          : "Нанять войска сразу в нескольких деревнях. Для каждой деревни отдельно проверяются здания, исследования, ресурсы и свободное место в усадьбе."}
       </p>
       <table className="vis" width="100%">
         <tbody>
