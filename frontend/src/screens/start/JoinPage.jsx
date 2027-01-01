@@ -38,38 +38,38 @@ export function JoinPage({ world, onJoin, onBack, error }) {
       <div className="tw2-content">
         <div className="box-border red">
           <div className="inner tw2-join">
-            <h2>Join</h2>
+            <h2>Присоединиться</h2>
             {shown ? (
               <div id="error" className="tw2-error-message">
                 {shown}
               </div>
             ) : null}
             <p>
-              <b>Description:</b>
+              <b>Описание:</b>
             </p>
             <div className="world-desc">
               <ul>
-                <li>{`Game speed: x${speed}`}</li>
+                <li>{`Скорость игры: x${speed}`}</li>
                 {world.description ? <li>{world.description}</li> : null}
               </ul>
               <a className="small" href="stat.php?mode=settings" onClick={settings}>
-                {"» World settings of "}
+                { "» Настройки мира "}
                 <strong>{world.name}</strong>
               </a>
             </div>
             <p>
-              Do you want to join <strong>{world.name}</strong>?
+              Хотите присоединиться к миру <strong>{world.name}</strong>?
             </p>
             <form method="post" action="create_account.php?action=confirm" onSubmit={submit}>
               <button type="submit" className="tw2-btn-big" disabled={busy}>
                 <span className="cap left" />
-                <span className="mid">{busy ? "Working..." : "Join"}</span>
+                <span className="mid">{busy ? "Выполняется..."  : "Присоединиться"}</span>
                 <span className="cap right" />
               </button>
             </form>
             <p className="back-link">
               <a href="#" onClick={back}>
-                {"« Back"}
+                {"« Назад"}
               </a>
             </p>
           </div>
