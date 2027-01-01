@@ -87,7 +87,7 @@ export function MassTrain({ village, decommission, onDone }) {
           ))}
         </tbody>
       </table>
-      <input className="btn" type="submit" value={busy ? "Working..." : decommission ? "Dismiss" : "Recruit"} disabled={busy} />
+      <input className="btn" type="submit" value={busy ? "Выполняется…" : decommission ? "Распустить" : "Нанять"} disabled={busy} />
     </form>
   );
 }
