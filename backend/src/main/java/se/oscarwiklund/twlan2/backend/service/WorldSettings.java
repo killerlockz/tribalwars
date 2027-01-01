@@ -144,7 +144,7 @@ public final class WorldSettings {
                         throw new IllegalArgumentException(s.label() + ": укажите число.");
                     }
                     if (s.min() != null && d < s.min() || s.max() != null && d > s.max()) {
-                        throw new IllegalArgumentException(s.label() + ": значение должно быть от " + s.min() + " до " + s.max() + ". ");
+                        throw new IllegalArgumentException(s.label() + ": значение должно быть от " + s.min() + " до " + s.max() + ".");
                     }
                 }
                 case "boolean" -> {
