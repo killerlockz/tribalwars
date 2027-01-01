@@ -226,7 +226,11 @@ const UNIT_DATA = [
  }
 ];
 
-const PLURAL = { spear: "Spear fighters" };
+for (const unit of UNIT_DATA) {
+  unit.name = UNIT_NAMES[unit.id] ?? unit.name;
+}
+
+const PLURAL = Object.fromEntries(Object.entries(UNIT_PLURALS));
 export const UNIT_LIST = UNIT_DATA.map((u) => ({ ...u, plural: PLURAL[u.id] ?? u.name }));
 export const UNIT_BY_ID = Object.fromEntries(UNIT_LIST.map((u) => [u.id, u]));
 
