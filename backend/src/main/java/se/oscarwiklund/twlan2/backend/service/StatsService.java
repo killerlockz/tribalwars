@@ -80,12 +80,12 @@ public class StatsService {
     @Transactional(readOnly = true)
     public Stats stats(String name, World world, Instant from) {
         Account a = accounts.findByUsernameLower(name == null ? "" : name.trim().toLowerCase())
-                .orElseThrow(() -> new IllegalArgumentException("Player not found"));
+                .orElseThrow(() -> new IllegalArgumentException("Игрок не найден."));
         Instant now = Instant.now();
         List<StatSnapshot> rows = new ArrayList<>();
         snapshots.findFirstByAccountIdAndWorldIdAndTakenAtLessThanEqualOrderByTakenAtDesc(a.getId(), world.getId(), from).ifPresent(rows::add);
         rows.addAll(snapshots.findByAccountIdAndWorldIdAndTakenAtAfterOrderByTakenAtAsc(a.getId(), world.getId(), from));
-        if (rows.isEmpty()) throw new IllegalArgumentException("No statistics recorded for this player yet.");
+        if (rows.isEmpty()) throw new IllegalArgumentException("Для этого игрока пока нет сохранённой статистики.");
         List<Point> series = new ArrayList<>();
         for (StatSnapshot s : rows) {
             long t = Math.max(from.toEpochMilli(), s.getTakenAt().toEpochMilli());
