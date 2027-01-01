@@ -24,7 +24,7 @@ test("Russian plural forms follow Russian number rules", () => {
 });
 
 test("every registered noun has three Russian forms", () => {
-  assert.deepEqual(pluralNounKeys.sort(), [
+  assert.deepEqual([...pluralNounKeys].sort(), [
     "NPC player", "NPC-игрок", "account", "dialog", "entry",
     "member", "player", "report", "tribe", "village",
     "warning", "диалог", "предупреждение",
