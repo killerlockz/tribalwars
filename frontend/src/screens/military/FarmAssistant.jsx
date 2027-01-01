@@ -157,7 +157,7 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
             <td>
               Расстояние до{" "}
               <input type="text" style={{ width: 36 }} value={settings.maxDistance || ""}
-                onChange={(e) => changeSettings({ maxDistance: num(e.target.value) })} /> fields
+                onChange={(e) => changeSettings({ maxDistance: num(e.target.value) })} /> полей
             </td>
             <td>
               Очки{" "}
@@ -228,7 +228,7 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
                 <td className="nowrap">
                   {loot && (
                     <span className={loot.stale ? "grey" : undefined}
-                      title={`Scouted ${ago(loot.at, now)}${loot.hideKnown ? ", hiding place subtracted" : " (hiding place unknown)"}${loot.stale ? "; attacked since, so less is left" : ""}`}>
+                      title={`Разведано ${ago(loot.at, now)}${loot.hideKnown ? ", содержимое тайника вычтено" : " (содержимое тайника неизвестно)"}${loot.stale ? "; после разведки была атака, ресурсов могло остаться меньше" : ""}`}>
                       {[["wood", loot.wood], ["stone", loot.clay], ["iron", loot.iron]].map(([k, n]) => (
                         <span key={k} style={{ marginRight: 4 }}><span className={`icon header ${k}`} /> {n}</span>
                       ))}
@@ -251,7 +251,7 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
                       <input key={name} type="button" className="btn" value={name}
                         style={{ marginRight: 3, opacity: problem ? 0.4 : 1 }}
                         disabled={!!problem || busy || sending != null}
-                        title={problem ?? `Send template ${name}: arrives in ${fmtDuration(secs * 1000)}`}
+                        title={problem ?? `Отправить шаблон «${name}»: прибытие через ${fmtDuration(secs * 1000)}`}
                         onClick={() => farm(t, name)} />
                     );
                   })}
