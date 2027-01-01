@@ -179,11 +179,11 @@ function DailyBonus({ onChanged }) {
   return (
     <div style={{ textAlign: "center" }}>
       <h3>Ежедневная награда за вход</h3>
-      <p>Rewards reset: on {d}.{m}.{y}</p>
+      <p>Сброс наград: {d}.{m}.{y}</p>
       {error && <div className="error_box">{error}</div>}
       {got && (
         <div className="info_box">
-          You received: <b>{got.name}</b>. It is waiting in your <a href={hashOf("inventory")}>inventory</a>.
+          Вы получили: <b>{got.name}</b>. Предмет находится в разделе <a href={hashOf("inventory")}>инвентаря</a>.
         </div>
       )}
       <div className="daily-grid">
