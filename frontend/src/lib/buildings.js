@@ -1,5 +1,6 @@
 import { useRef } from "react";
 import { useNow } from "./ui";
+import { BUILDING_NAMES } from "./ru";
 
 /* Per-building metadata for the screens that mirror the original's
    screen=main / screen=<building> pages. Names, descriptions, requirements and
@@ -164,6 +165,10 @@ export const ID_BY_TYPE = Object.fromEntries(ORDER.filter((id) => B[id].type).ma
 export const MISSING_CLASS = { market: "Market", church: "Church", watchtower: "Watchtower" };
 
 /* Accepts a backend type ("HEADQUARTERS") or an original screen id ("main"). */
+for (const [id, name] of Object.entries(BUILDING_NAMES)) {
+  if (B[id]) B[id].name = name;
+}
+
 export function resolveId(t) {
   if (!t) return null;
   if (ID_BY_TYPE[t]) return ID_BY_TYPE[t];
