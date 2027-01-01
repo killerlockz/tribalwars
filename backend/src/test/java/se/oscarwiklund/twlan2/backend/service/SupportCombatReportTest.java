@@ -122,4 +122,65 @@ class SupportCombatReportTest {
         assertEquals(40, allyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
         assertEquals(40, secondAllyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
     }
+
+    @Test
+    void partialBattleLossesAreAppliedToTheGarrisonAndEverySupportArmy() {
+        World world = worlds.createWorld("support-partial-combat-test", 1);
+        Account attacker = account("partial-attacker");
+        Account defender = account("partial-defender");
+        Account ally = account("partial-ally");
+        Account secondAlly = account("partial-second-ally");
+        Village origin = worlds.joinWorld(world, attacker);
+        Village host = worlds.joinWorld(world, defender);
+        Village allyHome = worlds.joinWorld(world, ally);
+        Village secondAllyHome = worlds.joinWorld(world, secondAlly);
+
+        stocks.deleteAll(stocks.findByVillage(host));
+        UnitStock garrison = new UnitStock();
+        garrison.setVillage(host);
+        garrison.setType(UnitType.SPEAR);
+        garrison.setCount(10);
+        stocks.save(garrison);
+        support.station(allyHome, host, Map.of(UnitType.SPEAR, 20));
+        support.station(secondAllyHome, host, Map.of(UnitType.SPEAR, 10));
+
+        Movement attack = new Movement();
+        attack.setOriginVillage(origin);
+        attack.setTargetVillage(host);
+        attack.setType(MovementType.ATTACK);
+        attack.getUnits().put(UnitType.AXE, 10);
+        attack.setDepartedAt(Instant.now().minusSeconds(600));
+        attack.setArrivesAt(Instant.now().minusSeconds(1));
+        movements.save(attack);
+
+        tick.tick();
+
+        var attackerReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), attacker.getId());
+        var defenderReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), defender.getId());
+        var allyReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), ally.getId());
+        var secondAllyReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), secondAlly.getId());
+        assertEquals(1, attackerReports.size());
+        assertEquals(1, defenderReports.size());
+        assertEquals(1, allyReports.size());
+        assertEquals(1, secondAllyReports.size());
+
+        var report = attackerReports.get(0);
+        assertEquals(BattleOutcome.DEFENDER_WIN, report.getOutcome());
+        int lost = report.getDefenderLosses().getOrDefault(UnitType.SPEAR, 0);
+        assertTrue(lost > 0 && lost < 40, "The chosen forces must cause partial, not total, defender losses");
+
+        int hostLeft = stocks.findByVillageAndType(host, UnitType.SPEAR).orElseThrow().getCount();
+        int allyLeft = stationed.findByHostVillage(host).stream()
+                .filter(a -> a.getOriginVillage().equals(allyHome))
+                .findFirst().orElseThrow().getUnits().getOrDefault(UnitType.SPEAR, 0);
+        int secondAllyLeft = stationed.findByHostVillage(host).stream()
+                .filter(a -> a.getOriginVillage().equals(secondAllyHome))
+                .findFirst().orElseThrow().getUnits().getOrDefault(UnitType.SPEAR, 0);
+        assertEquals(40 - lost, hostLeft + allyLeft + secondAllyLeft,
+                "Every defender survivor must remain with its original owner");
+        assertEquals(lost, 40 - hostLeft - allyLeft - secondAllyLeft);
+        assertEquals(lost, allyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
+        assertEquals(lost, secondAllyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
+    }
+
 }
