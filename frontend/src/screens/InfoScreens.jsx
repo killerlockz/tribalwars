@@ -108,7 +108,7 @@ export function InfoVillageScreen({ id, village, villages = [], go }) {
           </tr>
           {v.id !== village.id && (
             <tr>
-              <td><a href="#" onClick={toggleFavorite}>{isFavorite ? "» Remove from favorites" : "» Add to favorites"}</a></td>
+              <td><a href="#" onClick={toggleFavorite}>{isFavorite ? "» Убрать из избранного" : "» Добавить в избранное"}</a></td>
             </tr>
           )}
         </tbody>
