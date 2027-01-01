@@ -107,9 +107,9 @@ public class MovementService {
         return m;
     }
 
-    private static int totalPopulation(Map<UnitType, Integer> units) {
+    static long totalPopulation(Map<UnitType, Integer> units) {
         return units.entrySet().stream()
-                .mapToInt(e -> e.getKey().popCost * (e.getValue() == null ? 0 : e.getValue()))
+                .mapToLong(e -> (long) e.getKey().popCost * (e.getValue() == null ? 0 : e.getValue()))
                 .sum();
     }
 
