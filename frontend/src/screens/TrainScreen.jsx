@@ -414,7 +414,7 @@ function TrainBody({ village, buildings, queueId, isTrain, onTrain, onDecommissi
                                 <span key={b}>
                                   <span>
                                     <img src={`/graphic/buildings/mid/${reqImage(b, level)}`} style={{ verticalAlign: "middle" }} alt="" />{" "}
-                                    <span>{`${REQ_NAME[b]} (Level ${level})`}</span>
+                                    <span>{`${REQ_NAME[b]} (уровень ${level})`}</span>
                                   </span>
                                 </span>
                               ))}
