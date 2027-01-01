@@ -226,6 +226,36 @@ const UNIT_DATA = [
  }
 ];
 
+// Russian names used by the troop lists and command screens.
+const UNIT_NAMES = {
+  spear: "Копейщик",
+  sword: "Мечник",
+  axe: "Топорщик",
+  archer: "Лучник",
+  spy: "Разведчик",
+  light: "Лёгкая кавалерия",
+  marcher: "Конный лучник",
+  heavy: "Тяжёлая кавалерия",
+  ram: "Таран",
+  catapult: "Катапульта",
+  knight: "Паладин",
+  snob: "Дворянин",
+};
+const UNIT_PLURALS = {
+  spear: "Копейщики",
+  sword: "Мечники",
+  axe: "Топорщики",
+  archer: "Лучники",
+  spy: "Разведчики",
+  light: "Лёгкая кавалерия",
+  marcher: "Конные лучники",
+  heavy: "Тяжёлая кавалерия",
+  ram: "Тараны",
+  catapult: "Катапульты",
+  knight: "Паладины",
+  snob: "Дворяне",
+};
+
 for (const unit of UNIT_DATA) {
   unit.name = UNIT_NAMES[unit.id] ?? unit.name;
 }
@@ -437,7 +467,7 @@ export const BUILDING_UNITS = Object.fromEntries(
 
 // original building id -> backend BuildingType
 const REQ_TYPE = { barracks: "BARRACKS", stable: "STABLE", garage: "WORKSHOP", smith: "SMITHY" };
-export const REQ_NAME = { barracks: "Barracks", stable: "Stable", garage: "Workshop", smith: "Smithy" };
+export const REQ_NAME = { barracks: "Казармы", stable: "Конюшня", garage: "Мастерская", smith: "Кузница" };
 // building image tiers (buildings.json img.level)
 const REQ_TIERS = { barracks: [[5, 2], [20, 3]], stable: [[5, 2], [10, 3]], garage: [[5, 2], [10, 3]], smith: [[5, 2], [15, 3]] };
 export const reqImage = (b, level) => `${b}${REQ_TIERS[b].reduce((t, [min, tier]) => (level >= min ? tier : t), 1)}.png`;
