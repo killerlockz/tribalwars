@@ -209,7 +209,7 @@ export function BBToolbar({ area, onChange }) {
       {popup === "color" && (
         <div id="bb_color_picker" className="bb_color_picker" style={{ position: "static", clear: "both", display: "block" }}>
           <div className="popup_menu" style={{ cursor: "default" }}>
-            <a href="#" onClick={(e) => { e.preventDefault(); setPopup(null); }}>Close</a>
+            <a href="#" onClick={(e) => { e.preventDefault(); setPopup(null); }}>Закрыть</a>
           </div>
           <div id="bb_color_picker_colors">
             {COLORS.map((c, i) => (
@@ -219,7 +219,7 @@ export function BBToolbar({ area, onChange }) {
           </div>
           <div id="bb_color_picker_preview" style={{ color }}>Text</div>
           <input type="text" id="bb_color_picker_tx" value={color} onChange={(e) => setColor(e.target.value)} />
-          <input type="button" value="OK" id="bb_color_picker_ok" onClick={() => { insert(`[color=${color}]`, "[/color]"); setPopup(null); }} />
+          <input type="button" value="ОК" id="bb_color_picker_ok" onClick={() => { insert(`[color=${color}]`, "[/color]"); setPopup(null); }} />
         </div>
       )}
       {(popup === "units" || popup === "building") && (
