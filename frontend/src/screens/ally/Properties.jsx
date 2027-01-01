@@ -135,7 +135,7 @@ export function Properties({ state, run, go }) {
                 <table width="100%" className="vis">
                   <tbody style={{ display: editing ? undefined : "none" }} id="tribe_announcement_edit">
                     <tr>
-                      <th width="100%" colSpan="2">Description</th>
+                      <th width="100%" colSpan="2">Описание</th>
                     </tr>
                     <tr align="center" id="bb_row">
                       <td colSpan="2"><BBToolbar area={area} onChange={setDesc} /></td>
@@ -155,7 +155,7 @@ export function Properties({ state, run, go }) {
                   </tbody>
                   <tbody id="tribe_announcement_show" style={{ display: editing && preview === null ? "none" : undefined }}>
                     <tr>
-                      <th width="100%" colSpan="2">Description</th>
+                      <th width="100%" colSpan="2">Описание</th>
                     </tr>
                     <tr align="center" id="show_row">
                       <td><BB text={preview ?? tribe.description} go={go} /></td>
