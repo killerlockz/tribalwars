@@ -56,8 +56,8 @@ class ConquestRenameTest {
         Village a = playerVillage("p1"), b = playerVillage("p2"), c = playerVillage("p3");
         conquests.conquer(a, npc);
         conquests.conquer(b, npc);
-        assertEquals("Rowena Thatch's village 2", nameOf(a));
-        assertEquals("Rowena Thatch's village 3", nameOf(b));
+        assertEquals("Деревня Rowena Thatch 2", nameOf(a));
+        assertEquals("Деревня Rowena Thatch 3", nameOf(b));
         conquests.conquer(a, account("taker-" + System.nanoTime(), false)); // number 2 is free again
         conquests.conquer(c, npc);
         assertEquals("Rowena Thatch's village 2", nameOf(c));
@@ -72,7 +72,7 @@ class ConquestRenameTest {
         conquests.conquer(v, account("player-" + System.nanoTime(), false));
         assertEquals(before, nameOf(v));
         conquests.conquer(home, npc);
-        assertEquals("Osgar Venn's village", nameOf(home));
+        assertEquals("Деревня Osgar Venn", nameOf(home));
     }
 
     @Test
@@ -82,7 +82,8 @@ class ConquestRenameTest {
         conquests.conquer(v, npc);
         String name = nameOf(v);
         assertTrue(name.length() <= 32, name);
-        assertTrue(name.endsWith("'s village"), name);
+        assertTrue(name.startsWith("Деревня "), name);
+        assertTrue(NpcVillageNames.isOwnName(npc, name), name);
     }
 
     @Test
@@ -101,8 +102,8 @@ class ConquestRenameTest {
         marks.deleteById("npc-village-names-1"); // it ran when the test context started
         migration.run();
         assertEquals("Wendel Pike's village", nameOf(home));
-        assertEquals("Wendel Pike's village 2", nameOf(taken));
-        assertEquals("Wendel Pike's village 3", nameOf(camp));
+        assertEquals("Деревня Wendel Pike 2", nameOf(taken));
+        assertEquals("Деревня Wendel Pike 3", nameOf(camp));
         assertEquals(playerName, nameOf(player));
 
         taken.setName("Old name");
@@ -130,7 +131,7 @@ class ConquestRenameTest {
         marks.deleteById("npc-village-names-1");
         migration.run();
         assertEquals("Fortress", nameOf(fortress));
-        assertEquals("Hilda Marsh's village 2", nameOf(taken));
+        assertEquals("Деревня Hilda Marsh 2", nameOf(taken));
         assertEquals("Hilda Marsh's village 2", nameOf(elsewhere)); // its own numbering in the other world
     }
 }
