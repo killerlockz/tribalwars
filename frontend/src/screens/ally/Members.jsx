@@ -5,8 +5,8 @@ import { api } from "../../api";
 import { PlayerLink, RIGHT_ROLES, thousands } from "./common";
 
 const HEADERS = [
-  ["name", "name", 280],
-  ["rank", "rank", 40],
+  ["name", "Игрок", 280],
+  ["rank", "Место", 40],
   ["points", "Очки", 80],
   ["globalRank", "Общий рейтинг", 60],
   ["villages", "Деревни", 40],
