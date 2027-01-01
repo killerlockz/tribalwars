@@ -64,10 +64,12 @@ export function AdminLog() {
 }
 
 // ---- Health -------------------------------------------------------------------------------------------------------
+const LOG_LEVEL_LABELS = { ERROR: "Ошибка", WARN: "Предупреждение", INFO: "Информация", DEBUG: "Отладка", TRACE: "Трассировка" };
+
 function TickStat({ label, t }) {
   if (!t?.samples) return <Stat label={label} value="-" sub="тики ещё не выполнялись" />;
   return (
-    <Stat label={label} value={`${fmtInt(t.avgMs)} ms`} tone={t.slow ? "bad" : ""}
+    <Stat label={label} value={`${fmtInt(t.avgMs)} мс`} tone={t.slow ? "bad" : ""}
       sub={`среднее за ${t.samples} тиков · последний: ${fmtInt(t.lastMs)} мс · максимум: ${fmtInt(t.maxMs)} мс · медленных: ${t.slow} (свыше ${fmtInt(t.slowMs)} мс)`} />
   );
 }
@@ -108,7 +110,7 @@ export function Health() {
               {logs.map((l, i) => (
                 <tr key={i}>
                   <td style={{ whiteSpace: "nowrap" }}>{fmtDate(l.at)}</td>
-                  <td><Chip tone={l.level === "ERROR" ? "bad" : "warn"}>{l.level === "ERROR" ? "Ошибка" : l.level === "WARN" ? "Предупреждение" : l.level}</Chip></td>
+                  <td><Chip tone={l.level === "ERROR" ? "bad" : "warn"}>{LOG_LEVEL_LABELS[l.level] ?? l.level}</Chip></td>
                   <td>{l.logger}</td>
                   <td className="log-msg">{l.message}</td>
                 </tr>
