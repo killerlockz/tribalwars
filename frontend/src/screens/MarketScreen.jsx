@@ -213,7 +213,7 @@ function SendMode({ village, villages, market, go, presetId }) {
             </tr>
           </tbody>
         </table>
-        <input type="submit" className="btn" value="OK" />{" "}
+        <input type="submit" className="btn" value="ОК" />{" "}
         <a href="#" onClick={(e) => { e.preventDefault(); setConfirm(null); }}>Отмена</a>
       </form>
     );
@@ -260,7 +260,7 @@ function SendMode({ village, villages, market, go, presetId }) {
           </p>
         )}
         <p>
-          <input type="submit" className="btn" value="OK" />
+          <input type="submit" className="btn" value="ОК" />
         </p>
       </form>
       <ShipmentsTable shipments={state?.shipments} go={go} villageId={village.id} act={act} />
