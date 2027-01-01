@@ -133,8 +133,8 @@ export function fmtDate(date) {
 export function onTime(target) {
   const d = new Date(target);
   const now = new Date();
-  if (d.toDateString() === now.toDateString()) return `today at ${fmtClock(d)}`;
-  return `on ${fmtDate(d)} at ${fmtClock(d)}`;
+  if (d.toDateString() === now.toDateString()) return `сегодня в ${fmtClock(d)}`;
+  return `${fmtDate(d)} в ${fmtClock(d)}`;
 }
 
 export function resClass(amount, capacity) {
@@ -150,9 +150,9 @@ export function levelOf(village, type) {
 export const OV = (mode) => "overview_villages:" + mode;
 
 // the logged-in account's name (ES live binding: App sets it once the village has loaded)
-export let PLAYER_NAME = "Player";
+export let PLAYER_NAME = "Игрок";
 export function setPlayerName(name) {
-  PLAYER_NAME = name || "Player";
+  PLAYER_NAME = name || "Игрок";
 }
 
 // [base, factor] of the original world config's building "points" curve (buildings.json); mirrors
