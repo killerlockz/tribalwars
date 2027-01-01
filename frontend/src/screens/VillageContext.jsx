@@ -61,7 +61,7 @@ export function VillageContext({ village, currentId, go }) {
 
   return (
     <>
-      <a className="ctx" href="#" title="More" ref={arrow} onClick={open} />
+      <a className="ctx" href="#" title="Ещё" ref={arrow} onClick={open} />
       {at &&
         createPortal(
           buttons.map(([id, title, act], i) => (
