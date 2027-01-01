@@ -191,7 +191,7 @@ export function FarmAssistant({ village, villages, reports = [], home, onAttack,
             <th />
             <th>Последняя атака</th>
             <th>Добыча</th>
-            <th title="Ресурсы по последнему отчёту разведки за вычетом содержимого тайника">Resources</th>
+            <th title="Ресурсы по последнему отчёту разведки за вычетом содержимого тайника">Ресурсы</th>
             <th>Стена</th>
             <th>Деревня</th>
             <th>Очки</th>
