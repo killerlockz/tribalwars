@@ -51,10 +51,10 @@ public class VillageController {
     public VillageStateDto rename(@RequestBody RenameRequest request) {
         String name = request.name() == null ? "" : request.name().trim().replaceAll("\\s+", " ");
         if (name.length() < 3 || name.length() > 32) {
-            throw new IllegalArgumentException("The village name must be between 3 and 32 characters long.");
+            throw new IllegalArgumentException("Название деревни должно содержать от 3 до 32 символов.");
         }
         if (name.matches(".*[<>\"&].*")) {
-            throw new IllegalArgumentException("The village name may not contain < > & or quotes.");
+            throw new IllegalArgumentException("Название деревни не должно содержать знаки < > &, а также кавычки.");
         }
         var village = gameFacade.playerHomeVillage();
         village.setName(name);
