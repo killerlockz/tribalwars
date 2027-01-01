@@ -423,7 +423,7 @@ public class NpcService {
             }
             if (info.possible() > 0) {
                 trainService.enqueue(v, UnitType.SNOB, 1);
-                npcLog.add(world, owner, v, "NOBLE", "Educating a nobleman in " + v.getName() + " (" + (have + 1) + " of " + need + " for a conquest)");
+                npcLog.add(world, owner, v, "NOBLE", "Найм дворянина в деревне " + v.getName() + " (" + (have + 1) + " из " + need + " для захвата деревни)");
             }
         } catch (NobleService.NobleException | TrainService.TrainException ignored) {
             // no resources / warehouse too small / a nobleman is already being educated
