@@ -12,7 +12,7 @@ function Reports({ world, data, reload }) {
   const del = async () => {
     try {
       const r = await A.deletePlayerReports(world.id, data.accountId, confirm === "all" ? [] : confirm);
-      toast(`${plural(r.deleted, "report")} deleted.`);
+      toast(`Удалено: ${plural(r.deleted, "report")}.`);
       setConfirm(null);
       reload();
     } catch (e) {
@@ -43,7 +43,7 @@ function Reports({ world, data, reload }) {
       )}
       {confirm ? (
         <ConfirmDialog title={confirm === "all" ? "Удалить все отчёты?" : "Удалить этот отчёт?"} danger confirmLabel="Удалить" onCancel={() => setConfirm(null)} onConfirm={del}>
-          {confirm === "all" ? `All ${data.reports.length} reports of ${data.name} in ${world.name} are deleted.` : "The report is deleted for this player."}
+          {confirm === "all" ? `Все отчёты игрока ${data.name} в мире ${world.name} (${data.reports.length}) будут удалены.` : "Отчёт будет удалён у этого игрока."}
         </ConfirmDialog>
       ) : null}
     </Card>
@@ -109,7 +109,7 @@ function Mail({ world, data, reload }) {
       ) : null}
       {confirm ? (
         <ConfirmDialog title="Удалить этот диалог?" danger confirmLabel="Удалить" onCancel={() => setConfirm(null)} onConfirm={del}>
-          “{confirm.subject}” is removed from {data.name}’s mail. The other players keep their copy.
+          Из диалога «{confirm.subject}» будет удалена копия игрока {data.name}. У остальных участников копии сохранятся.
         </ConfirmDialog>
       ) : null}
     </Card>
@@ -121,7 +121,7 @@ function Achievements({ world, data, reload }) {
   const set = async (a, level) => {
     try {
       await A.setPlayerAchievement(world.id, data.accountId, a.key, level);
-      toast(`${a.name}: level ${level}.`);
+      toast(`${a.name}: уровень ${level}.`);
       reload();
     } catch (e) {
       toast(e.message, "bad");
@@ -140,7 +140,7 @@ function Achievements({ world, data, reload }) {
               <td><strong>{a.name}</strong><div className="dim">{a.description}</div></td>
               <td className="num">{a.value}</td>
               <td>
-                <select className="inp" value={a.level} disabled={!a.editable} title={a.editable ? undefined : "Computed by the game (points, ranks, targets, years, tribe days)"} aria-label={"Level of " + a.name} onChange={(e) => set(a, Number(e.target.value))}>
+                <select className="inp" value={a.level} disabled={!a.editable} title={a.editable ? undefined : "Рассчитывается игрой автоматически (очки, рейтинг, цели, стаж и дни в племени)."} aria-label={"Level of " + a.name} onChange={(e) => set(a, Number(e.target.value))}>
                   {Array.from({ length: a.maxLevel + 1 }, (_, l) => <option key={l} value={l}>{l === 0 ? "нет" : `${l} / ${a.maxLevel}`}</option>)}
                 </select>
               </td>
@@ -160,7 +160,7 @@ export function PlayerData({ world, accountId, go }) {
   const back = { href: `#admin/w/${world.id}/players`, label: "Игроки", onClick: (e) => { e.preventDefault(); go(`w/${world.id}/players`); } };
   return (
     <>
-      <PageHead title={data.name} sub={`Reports, mail and achievements in ${world.name}.`} back={back} />
+      <PageHead title={data.name} sub={`Отчёты, почта и достижения в мире ${world.name}.`} back={back} />
       <Tabs
         value={tab}
         onChange={setTab}
@@ -188,7 +188,7 @@ export function WorldMail({ world }) {
       setSent(r.recipients);
       setSubject("");
       setBody("");
-      toast(`Отправлено: ${plural(r.recipients, "player")}.`);
+      toast(`Письмо отправлено: ${plural(r.recipients, "player")}.`);
     } catch (e) {
       toast(e.message, "bad");
     } finally {
@@ -204,7 +204,7 @@ export function WorldMail({ world }) {
         <Field label="Тема" htmlFor="mail_subject">
           <input id="mail_subject" className="inp" type="text" maxLength={120} value={subject} onChange={(e) => setSubject(e.target.value)} />
         </Field>
-        <Field label="Сообщение" hint="BBCode works like in the game's mail." htmlFor="mail_body">
+        <Field label="Сообщение" hint="Поддерживается BBCode, как и в игровой почте." htmlFor="mail_body">
           <textarea id="mail_body" className="inp" rows={10} style={{ height: "auto", padding: "8px 11px", resize: "vertical" }} maxLength={8000} value={body} onChange={(e) => setBody(e.target.value)} />
         </Field>
         <div><Btn variant="primary" icon="mail" busy={busy} disabled={!subject.trim() || !body.trim()} onClick={send}>Отправить всем</Btn></div>
@@ -228,7 +228,7 @@ export function WorldMovements({ world }) {
   const recall = async (m) => {
     try {
       await A.recallMovement(m.id);
-      toast(m.type === "RETURN" ? "The troops are home." : "The troops turned round.");
+      toast(m.type === "RETURN" ? "Войска уже вернулись домой." : "Войска развернуты.");
       reload();
     } catch (err) {
       toast(err.message, "bad");
@@ -236,7 +236,7 @@ export function WorldMovements({ world }) {
   };
   return (
     <>
-      <PageHead title="Передвижение войск" sub={`Commands on the road in ${world.name}, the soonest first (at most 1000).`}
+      <PageHead title="Передвижение войск" sub={`Команды в пути в мире ${world.name}, сначала ближайшие к прибытию (не более 1000).`}
         actions={<Btn icon="refresh" onClick={reload}>Обновить</Btn>} />
       <Card flush actions={<input className="inp" placeholder="Фильтр по деревне, игроку или типу" value={q} onChange={(e) => setQ(e.target.value)} />}>
         {rows.length ? (
