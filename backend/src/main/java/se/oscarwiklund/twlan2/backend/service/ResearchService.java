@@ -99,6 +99,9 @@ public class ResearchService implements CommandLineRunner {
 
     @Transactional(noRollbackFor = ResearchException.class)
     public ResearchQueueItem start(Village village, UnitType unit) {
+        if ("off".equals(WorldSettings.get(village.getWorld(), "researchSystem"))) {
+            throw new ResearchException("Исследования отключены в этом мире.");
+        }
         Tech tech = TECHS.get(unit);
         if (tech == null) throw new ResearchException(unit.displayName() + " нельзя исследовать.");
         if (villageService.levelOf(village, BuildingType.SMITHY) < 1) throw new ResearchException("Для исследования нужна Кузница");
