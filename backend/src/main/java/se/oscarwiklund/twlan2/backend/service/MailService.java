@@ -78,7 +78,7 @@ public class MailService {
     private Account player(World world, String name) {
         Account a = accounts.findByUsernameLower(name == null ? "" : name.strip().toLowerCase()).orElse(null);
         if (a == null || villages.findByWorldAndOwner(world, a).isEmpty()) {
-            throw new IllegalArgumentException("The player \"" + (name == null ? "" : name.strip()) + "\" не существует.");
+            throw new IllegalArgumentException("Игрок \"" + (name == null ? "" : name.strip()) + "\" не существует.");
         }
         return a;
     }
@@ -336,7 +336,7 @@ public class MailService {
         String n = clean(name, MAX_FOLDER_NAME, "a name");
         List<MailFolder> mine = folders.findByAccountIdAndWorldIdOrderByIdAsc(account.getId(), world.getId());
         if (mine.size() >= MAX_FOLDERS) throw new IllegalArgumentException("Можно создать не более " + MAX_FOLDERS + " папок.");
-        if (mine.stream().anyMatch(f -> f.getName().equalsIgnoreCase(n)) || n.equalsIgnoreCase("Почта")) throw new IllegalArgumentException("Папка с таким названием уже существует.");
+        if (mine.stream().anyMatch(f -> f.getName().equalsIgnoreCase(n)) || n.equalsIgnoreCase("Mail")) throw new IllegalArgumentException("Папка с таким названием уже существует.");
         MailFolder f = new MailFolder();
         f.setAccountId(account.getId());
         f.setWorldId(world.getId());
