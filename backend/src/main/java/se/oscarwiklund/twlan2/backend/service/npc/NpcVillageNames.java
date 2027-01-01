@@ -32,11 +32,17 @@ public final class NpcVillageNames {
 
     public static boolean isRussianOwnName(Account npc, String name) {
         if (name == null || !name.startsWith(PREFIX)) return false;
-        String base = numbered(npc.getUsername(), 1);
-        if (name.equals(base)) return true;
-        if (!name.startsWith(base + " ")) return false;
-        String suffix = name.substring(base.length() + 1);
-        return suffix.matches("\\d{1,6}") && name.length() <= MAX_LENGTH;
+        String first = numbered(npc.getUsername(), 1);
+        if (name.equals(first)) return true;
+        if (!name.startsWith(PREFIX)) return false;
+        String suffix = name.substring(first.length() + 1);
+        if (!suffix.matches("\\d{1,6}")) return false;
+        try {
+            int number = Integer.parseInt(suffix);
+            return number >= 2 && name.equals(numbered(npc.getUsername(), number));
+        } catch (NumberFormatException ignored) {
+            return false;
+        }
     }
 
     static boolean isLegacyOwnName(Account npc, String name) {
