@@ -25,6 +25,7 @@ class ScoutReportTest {
     @Autowired MovementRepository movements;
     @Autowired CombatReportRepository reports;
     @Autowired TickService tick;
+    @Autowired SupportService support;
 
     private Account account(String name) {
         Account account = new Account();
@@ -69,6 +70,18 @@ class ScoutReportTest {
         away.setArrivesAt(Instant.now().plusSeconds(300));
         movements.save(away);
 
+        Movement returningHome = new Movement();
+        returningHome.setOriginVillage(remote);
+        returningHome.setTargetVillage(target);
+        returningHome.setType(MovementType.RETURN);
+        returningHome.getUnits().put(UnitType.LIGHT, 3);
+        returningHome.setDepartedAt(Instant.now().minusSeconds(60));
+        returningHome.setArrivesAt(Instant.now().plusSeconds(240));
+        movements.save(returningHome);
+
+        // Scouts also reveal this village's own troops stationed as support elsewhere.
+        support.station(target, remote, Map.of(UnitType.HEAVY, 7));
+
         Movement attack = new Movement();
         attack.setOriginVillage(origin);
         attack.setTargetVillage(target);
@@ -91,6 +104,8 @@ class ScoutReportTest {
         assertTrue(report.getDetail().keySet().stream().anyMatch(k -> k.startsWith("spy_building:")));
         assertEquals(12, report.getDetail().get("spy_home:SPEAR"));
         assertEquals(5, report.getDetail().get("spy_away:AXE"));
+        assertEquals(3, report.getDetail().get("spy_away:LIGHT"));
+        assertEquals(7, report.getDetail().get("spy_away:HEAVY"));
 
         Movement returning = movements.findAll().stream()
                 .filter(m -> m.getType() == MovementType.RETURN)
