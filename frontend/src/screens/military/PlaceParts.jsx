@@ -189,14 +189,14 @@ export function CommandName({ m, go, onRename }) {
 const COMMAND_LABEL_MAX = 60; // MovementService.LABEL_MAX
 
 /* ---------------- target field (VillageTarget.js) ---------------- */
-const PLACEHOLDER = { coord: "123|456", village_name: "Village name", player_name: "Player name" };
+const PLACEHOLDER = { coord: "123|456", village_name: "Название деревни", player_name: "Имя игрока" };
 
 function villageInfo(v, village, from) {
   const isPlayer = v.ownerType === "PLAYER";
   const points = v.id === village.id ? villagePoints(village) : v.points ?? 26;
   const dist = Math.round(Math.sqrt((v.x - from.x) ** 2 + (v.y - from.y) ** 2));
   const img = isPlayer ? "v2_icon.png" : "v1_left_icon.png";
-  return { points, dist, img, owner: isPlayer ? v.ownerName ?? PLAYER_NAME : "Barbarian" };
+  return { points, dist, img, owner: isPlayer ? v.ownerName ?? PLAYER_NAME : "Варвар" };
 }
 
 function VillageItem({ v, village, from, onClick }) {
@@ -328,9 +328,9 @@ export function TargetField({ village, villages, type, setType, text, setText, c
             <td>
               <div className="target-types">
                 {[
-                  ["coord", " Coordinates"],
-                  ["village_name", " Village name"],
-                  ["player_name", " Player name"],
+                  ["coord", " Координаты"],
+                  ["village_name", " Название деревни"],
+                  ["player_name", " Имя игрока"],
                 ].map(([v, label]) => (
                   <label key={v}>
                     <input
@@ -530,7 +530,7 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
                     className="attack btn btn-attack btn-target-action"
                     name="attack"
                     type="submit"
-                    value="Attack"
+                    value="Атаковать"
                     onClick={() => (clicked.current = "attack")}
                   />
                   <input
@@ -539,7 +539,7 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
                     className="support btn btn-support btn-target-action"
                     name="support"
                     type="submit"
-                    value="Support"
+                    value="Поддержать"
                     onClick={() => (clicked.current = "support")}
                   />
                 </td>
@@ -574,7 +574,7 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
             <tr className="row_b">
               <td>
                 <a id="selectAllUnits" href="#" onClick={doSelectAll}>
-                  All troops
+                  Все войска
                 </a>
               </td>
             </tr>
@@ -588,10 +588,10 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
             <a id="inline_popup_close" href="#" onClick={(e) => e.preventDefault()}>X</a>
           </div>
           <div id="inline_popup_main" style={{ height: "auto" }}>
-            <h3>Ziu</h3>
+            <h3>Загрузка…</h3>
             <div>
               <div id="inline_popup_content" style={{ height: 340, overflow: "auto" }}>
-                <img src="/graphic/throbber.gif" alt="Ladt" />
+                <img src="/graphic/throbber.gif" alt="Загрузка" />
               </div>
             </div>
           </div>
@@ -606,7 +606,7 @@ export function CommandForm({ village, home, counts, setCounts, popup, target, o
 
 /* ---------------- confirmation step (command_confirm.php) ---------------- */
 export function CommandConfirm({ target, units, isAttack, duration, morale = 100, now, busy, onSend, go }) {
-  const attackName = isAttack ? `Confirm attack on ${target.name}` : `Confirm support for ${target.name}`;
+  const attackName = isAttack ? `Атака на ${target.name}` : `Поддержка для ${target.name}`;
   const capacity = UNIT_LIST.reduce((s, u) => s + (units[u.id] || 0) * u.carry, 0);
   const arrival = fmtOnTime(now + duration * 1000);
   const [editing, setEditing] = useState(false);
@@ -780,7 +780,7 @@ export function CommandConfirm({ target, units, isAttack, duration, morale = 100
         className={"btn " + (isAttack ? "btn-attack" : "btn-support")}
         name="submit"
         type="submit"
-        value={isAttack ? "Attack" : "Support"}
+        value={isAttack ? "Атаковать" : "Поддержать"}
         disabled={sent || busy}
         autoFocus
       />
