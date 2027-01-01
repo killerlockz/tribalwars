@@ -3,10 +3,12 @@ package se.oscarwiklund.twlan2.backend.service.npc;
 import se.oscarwiklund.twlan2.backend.domain.Account;
 import se.oscarwiklund.twlan2.backend.domain.MigrationMark;
 import se.oscarwiklund.twlan2.backend.domain.OwnerType;
+import se.oscarwiklund.twlan2.backend.domain.World;
 import se.oscarwiklund.twlan2.backend.domain.Village;
 import se.oscarwiklund.twlan2.backend.repo.AccountRepository;
 import se.oscarwiklund.twlan2.backend.repo.MigrationMarkRepository;
 import se.oscarwiklund.twlan2.backend.repo.VillageRepository;
+import se.oscarwiklund.twlan2.backend.repo.WorldRepository;
 import se.oscarwiklund.twlan2.backend.service.GameLock;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -33,13 +35,15 @@ public class NpcVillageRussianNameMigration implements CommandLineRunner {
 
     private final AccountRepository accounts;
     private final VillageRepository villages;
+    private final WorldRepository worlds;
     private final MigrationMarkRepository marks;
     private final GameLock gameLock;
 
-    public NpcVillageRussianNameMigration(AccountRepository accounts, VillageRepository villages,
+    public NpcVillageRussianNameMigration(AccountRepository accounts, VillageRepository villages, WorldRepository worlds,
                                           MigrationMarkRepository marks, GameLock gameLock) {
         this.accounts = accounts;
         this.villages = villages;
+        this.worlds = worlds;
         this.marks = marks;
         this.gameLock = gameLock;
     }
@@ -50,6 +54,10 @@ public class NpcVillageRussianNameMigration implements CommandLineRunner {
         gameLock.holdForTransaction();
         if (marks.existsById(MARK)) return;
         int renamed = 0;
+        for (World world : worlds.findAll()) {
+            if ("World 1".equals(world.getName())) world.setName("Мир 1");
+            else if ("Speed 1".equals(world.getName())) world.setName("Скоростной мир 1");
+        }
         for (Account owner : accounts.findAll()) {
             Map<Long, List<Village>> byWorld = villages.findByOwner(owner).stream()
                     .sorted(Comparator.comparing(Village::getId))
