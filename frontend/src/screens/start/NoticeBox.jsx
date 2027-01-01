@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 // StartPage.noticeBox.show(message, type): a fixed box (.auto-hide-box .error-box) that stays for 2s, fades out
 // slowly (600ms) and disappears; a click removes it at once. `notice` = { key, message, type? } or null.
-export function ОбъявлениеBox({ notice }) {
+export function NoticeBox({ notice }) {
   const [gone, setGone] = useState(null); // key of the notice that was dismissed / timed out
   const [fading, setFading] = useState(null);
   const key = notice ? notice.key : null;
