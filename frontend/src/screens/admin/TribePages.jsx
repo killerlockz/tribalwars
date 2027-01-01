@@ -52,7 +52,7 @@ export function WorldTribes({ world }) {
                       {m.founder ? <Chip tone="admin">основатель</Chip> : null}
                     </td>
                     <td className="acts">
-                      <Btn size="sm" variant="danger-ghost" busy={busy} onClick={() => act(() => A.removeTribeMember(world.id, m.id), `${m.name} left the tribe.`)}>Исключить</Btn>
+                      <Btn size="sm" variant="danger-ghost" busy={busy} onClick={() => act(() => A.removeTribeMember(world.id, m.id), `${m.name} исключён из племени.`)}>Исключить</Btn>
                     </td>
                   </tr>
                 ))}
