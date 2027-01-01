@@ -646,7 +646,7 @@ export default function App() {
                 setWorldOpen((o) => !o);
               }}
             >
-              Worlds
+              Миры
             </a>
             {"\u00a0-\u00a0"}
             <a
@@ -656,7 +656,7 @@ export default function App() {
                 onLogout();
               }}
             >
-              Log out
+              Выйти
             </a>
           </div>
         </div>
