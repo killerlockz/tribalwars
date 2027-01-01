@@ -179,7 +179,7 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
       ) : null}
       {confirming ? (
         <ConfirmDialog
-          title={`Delete "${world.name}"?`}
+          title={`Удалить мир «${world.name}»?`}
           danger
           confirmLabel="Удалить мир"
           busy={deleting}
@@ -187,8 +187,8 @@ export function WorldSettings({ world, catalog, reloadWorlds, go }) {
           onCancel={() => setConfirming(false)}
           onConfirm={del}
         >
-          <p>{plural(world.villages, "village")} and {plural(world.players + world.npcs, "player")} will be removed for good.</p>
-          <Field label={`Type "${world.name}" to confirm`} htmlFor="del_world_confirm">
+          <p>Будут безвозвратно удалены {plural(world.villages, "village")} и {plural(world.players + world.npcs, "player")}.</p>
+          <Field label={`Введите «${world.name}» для подтверждения`} htmlFor="del_world_confirm">
             <input id="del_world_confirm" className="inp" autoFocus value={typed} onChange={(e) => setTyped(e.target.value)} />
           </Field>
         </ConfirmDialog>
@@ -338,13 +338,13 @@ export function DeletePlayer({ world, accountId, go }) {
         <Btn type="submit" variant="danger" icon="trash">Удалить игрока</Btn>
       </div>
       {asking ? (
-        <ConfirmDialog title={`Remove ${player.name}?`} danger confirmLabel="Удалить игрока" busy={busy} onCancel={() => setAsking(false)} onConfirm={run}>
+        <ConfirmDialog title={`Удалить игрока ${player.name}?`} danger confirmLabel="Удалить игрока" busy={busy} onCancel={() => setAsking(false)} onConfirm={run}>
           <p>
             {handle === "delete"
-              ? `${plural(player.villages, "village")} will be deleted.`
+              ? `${plural(player.villages, "village")} будут удалены.`
               : handle === "move"
-                ? `${plural(player.villages, "village")} will be transferred to ${moveUser.trim()}.`
-                : `${plural(player.villages, "village")} will become barbarian villages.`}
+                ? `${plural(player.villages, "village")} будут переданы игроку ${moveUser.trim()}.`
+                : `${plural(player.villages, "village")} станут варварскими деревнями.`}
           </p>
         </ConfirmDialog>
       ) : null}
@@ -377,7 +377,7 @@ export function CreateNpcs({ world, go }) {
       if (skill != null) body.skill = skill;
       const r = await A.createNpcs(world.id, body);
       setCreated(r.created ?? []);
-      toast(`${plural((r.created ?? []).length, "NPC player")} created.`);
+      toast(`Создано: ${plural((r.created ?? []).length, "NPC player")}.`);
     } catch (err) {
       setError(err.message);
     } finally {
@@ -410,7 +410,7 @@ export function CreateNpcs({ world, go }) {
               onChange={(e) => setSkill(e.target.value === "" ? null : Math.max(0, Math.min(100, Number(e.target.value) || 0)))} />
           </Field>
         </div>
-        <Field label={`Starting development · ${lo}% to ${hi}%`} hint="Каждый NPC получит собственную случайно сгенерированную деревню в этом диапазоне (0% — только что основанная, 100% — полностью развитая), расположенную в случайной точке рядом с центром.">
+        <Field label={`Начальное развитие · от ${lo}% до ${hi}%`} hint="Каждый NPC получит собственную случайно сгенерированную деревню в этом диапазоне (0% — только что основанная, 100% — полностью развитая), расположенную в случайной точке рядом с центром.">
           <DualRange lo={lo} hi={hi} onChange={(a, b) => { setLo(a); setHi(b); }} />
         </Field>
         <div className="formbar inline">
