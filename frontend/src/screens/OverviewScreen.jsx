@@ -780,7 +780,7 @@ export function OverviewScreen({ village, go, onBuild, busy, onCancelBuild, onRe
                   setCollapsed({});
                 }}
               >
-                » Reset overview
+                » Сбросить настройки обзора
               </a>
             </td>
           </tr>
