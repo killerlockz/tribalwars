@@ -35,12 +35,13 @@ class ScoutReportTest {
     }
 
     @Test
-    void fourSurvivingScoutsRevealResourcesBuildingsHomeAndAwayTroops() {
+    void fourSurvivingScoutsRevealResourcesBuildingsAndTroops() {
         World world = worlds.createWorld("scout-report-test", 1);
         Account attacker = account("scout-attacker");
         Account defender = account("scout-defender");
         Village origin = worlds.joinWorld(world, attacker);
         Village target = worlds.joinWorld(world, defender);
+        Village remote = worlds.joinWorld(world, account("scout-remote"));
 
         UnitStock scouts = stocks.findByVillageAndType(origin, UnitType.SCOUT).orElseGet(() -> {
             UnitStock stock = new UnitStock();
@@ -60,6 +61,15 @@ class ScoutReportTest {
         spears.setCount(12);
         stocks.save(spears);
 
+        Movement away = new Movement();
+        away.setOriginVillage(target);
+        away.setTargetVillage(remote);
+        away.setType(MovementType.ATTACK);
+        away.getUnits().put(UnitType.AXE, 5);
+        away.setDepartedAt(Instant.now());
+        away.setArrivesAt(Instant.now().plusSeconds(300));
+        movements.save(away);
+
         Movement attack = movementService.sendAttack(origin, target, Map.of(UnitType.SCOUT, 4));
         attack.setArrivesAt(Instant.now().minusSeconds(1));
         movements.save(attack);
@@ -76,6 +86,6 @@ class ScoutReportTest {
         assertTrue(report.getDetail().containsKey("spy_iron"));
         assertTrue(report.getDetail().keySet().stream().anyMatch(k -> k.startsWith("spy_building:")));
         assertEquals(12, report.getDetail().get("spy_home:SPEAR"));
-        assertEquals(4, report.getDetail().get("spy_level"));
+        assertEquals(5, report.getDetail().get("spy_away:AXE"));
     }
 }
