@@ -2,6 +2,20 @@ import { Card, Chip, Switch } from "./kit.jsx";
 
 const defaultOf = (s) => s.defaultValue ?? s.default;
 
+const OPTION_LABELS = {
+  morale: { off: "Отключена", points: "Очки", time: "Время" },
+  npcDifficulty: { off: "Отключены", passive: "Пассивный", normal: "Обычный", hard: "Сложный", brutal: "Беспощадный" },
+  npcConquest: { auto: "По уровню сложности", never: "Запрещён", "not-last": "Кроме последней деревни", anything: "Любые деревни" },
+  npcAchievements: { off: "Отключены", levels: "Уровни достижений", full: "Полные достижения" },
+  supportTargets: { any: "Любые деревни", tribe: "Своё племя" },
+  researchSystem: { off: "Без исследований", simple: "Упрощённая", advanced: "Расширенная" },
+  noblemanSystem: { off: "Отключена", coins: "Золотые монеты", packages: "Пакеты ресурсов" },
+  bonusVillages: { off: "Отключены", normal: "Обычные", better: "Улучшенные" },
+};
+
+const optionLabel = (setting, option) =>
+  OPTION_LABELS[setting.key]?.[String(option)] ?? String(option);
+
 // values are kept as strings (the backend reports "effective values ... as strings")
 export function initialValues(catalog, world) {
   const out = {};
@@ -20,7 +34,7 @@ function Control({ s, value, onChange, id }) {
     return (
       <select id={id} className="inp" value={value} onChange={(e) => onChange(e.target.value)}>
         {(s.options ?? []).map((o) => (
-          <option key={String(o)} value={String(o)}>
+          <option key={optionLabel(s, o)} value={String(o)}>
             {String(o)}
           </option>
         ))}
