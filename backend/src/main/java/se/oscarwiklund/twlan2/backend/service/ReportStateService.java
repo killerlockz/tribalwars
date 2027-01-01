@@ -100,7 +100,7 @@ public class ReportStateService {
     // Its reports stay, outside any folder.
     @Transactional
     public State deleteFolder(Long accountId, Long worldId, Long folderId) {
-        ReportFolder f = folders.findById(folderId).filter(x -> x.getAccountId().equals(accountId)).orElseThrow(() -> new IllegalArgumentException("Папка не найдена."));
+        ReportFolder f = folders.findById(folderId).filter(x -> x.getAccountId().equals(accountId) && x.getWorldId().equals(worldId)).orElseThrow(() -> new IllegalArgumentException("Папка не найдена."));
         for (ReportMeta m : metas.findByFolderId(f.getId())) {
             m.setFolderId(null);
             metas.save(m);
@@ -174,7 +174,7 @@ public class ReportStateService {
     @Transactional
     public State markRead(Long accountId, Long worldId, List<Long> ids) {
         if (ids != null && !ids.isEmpty()) {
-            if (ids.size() > 1000) throw new IllegalArgumentException("За один раз можно переслать не более 1000 отчётов.");
+            if (ids.size() > 1000) throw new IllegalArgumentException("За один раз можно отметить прочитанными не более 1000 отчётов.");
             Set<Long> already = new HashSet<>(reads.idsOf(accountId));
             for (CombatReport r : reports.findByIdInAndWorldIdAndAccountId(ids, worldId, accountId)) {
                 if (already.add(r.getId())) reads.save(new ReportRead(r.getId(), accountId));
