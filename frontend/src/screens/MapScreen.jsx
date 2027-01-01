@@ -584,7 +584,7 @@ export function MapScreen({ village, villages, go, focusAt, onAttack }) {
       <h2>
         Континент <span id="continent_id">{continentByXY(center[0], center[1])}</span>
       </h2>
-      <table cellSpacing="0" cellPadding="0">
+      <table cellSpacing="0" cellPadding="0" className="map-screen-layout">
         <tbody>
           <tr>
             <td valign="top" className="map_big visible" id="map_big">
