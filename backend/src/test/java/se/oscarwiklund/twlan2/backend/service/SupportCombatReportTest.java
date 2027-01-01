@@ -42,9 +42,11 @@ class SupportCombatReportTest {
         Account attacker = account("attacker");
         Account defender = account("defender");
         Account ally = account("ally");
+        Account secondAlly = account("second-ally");
         Village origin = worlds.joinWorld(world, attacker);
         Village host = worlds.joinWorld(world, defender);
         Village allyHome = worlds.joinWorld(world, ally);
+        Village secondAllyHome = worlds.joinWorld(world, secondAlly);
 
         stocks.deleteAll(stocks.findByVillage(host));
         UnitStock garrison = new UnitStock();
@@ -53,6 +55,7 @@ class SupportCombatReportTest {
         garrison.setCount(10);
         stocks.save(garrison);
         support.station(allyHome, host, Map.of(UnitType.SPEAR, 20));
+        support.station(secondAllyHome, host, Map.of(UnitType.SPEAR, 10));
 
         Movement attack = new Movement();
         attack.setOriginVillage(origin);
@@ -73,15 +76,18 @@ class SupportCombatReportTest {
         var attackerReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), attacker.getId());
         var defenderReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), defender.getId());
         var allyReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), ally.getId());
+        var secondAllyReports = reports.findByWorldIdAndAccountIdOrderByOccurredAtDesc(world.getId(), secondAlly.getId());
         assertEquals(1, attackerReports.size());
         assertEquals(1, defenderReports.size());
         assertEquals(1, allyReports.size());
+        assertEquals(1, secondAllyReports.size());
         assertFalse(attackerReports.get(0).isDefenderView());
         assertTrue(defenderReports.get(0).isDefenderView());
         assertTrue(allyReports.get(0).isDefenderView());
         assertEquals(BattleOutcome.ATTACKER_WIN, attackerReports.get(0).getOutcome());
-        assertEquals(30, attackerReports.get(0).getDefenderLosses().get(UnitType.SPEAR),
-                "The battle report must include losses from both the garrison and stationed support");
-        assertEquals(30, allyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
+        assertEquals(40, attackerReports.get(0).getDefenderLosses().get(UnitType.SPEAR),
+                "The battle report must include losses from the garrison and both stationed support armies");
+        assertEquals(40, allyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
+        assertEquals(40, secondAllyReports.get(0).getDefenderLosses().get(UnitType.SPEAR));
     }
 }
