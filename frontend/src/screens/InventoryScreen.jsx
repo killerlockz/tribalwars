@@ -49,7 +49,7 @@ function ItemInfo({ item, amount }) {
           <span style={{ float: "right" }}><ItemImage item={item} size={60} /></span>
           <b>{item.name}</b>
           <br />
-          Расходуемый предмет
+          Предмет инвентаря
           <br />
           {item.category}
           {amount != null && (
